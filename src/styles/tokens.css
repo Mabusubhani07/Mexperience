@@ -1,0 +1,62 @@
+:root {
+  /* Warm Indian Editorial Palette — Khadi Ivory, Sandstone, Terracotta & Deep Ink (No Black) */
+  --bg: #f5efe6;
+  --surface: #fbf8f3;
+  --surface-elevated: #ece3d5;
+  --surface-tint: #efe7da;
+  --text: #1c1815;
+  --muted: #5f554c;
+  --muted-soft: rgba(28, 24, 21, 0.62);
+  --accent: #a65830;
+  --accent-bright: #c97a4b;
+  --accent-soft: rgba(166, 88, 48, 0.14);
+  --accent-secondary: #48496c;
+  --accent-secondary-soft: rgba(72, 73, 108, 0.14);
+  --border: rgba(28, 24, 21, 0.13);
+  --border-strong: rgba(28, 24, 21, 0.24);
+  --glass: rgba(251, 248, 243, 0.74);
+  --glass-dark: rgba(34, 28, 26, 0.74);
+
+  /* Twilight Cinema Accent (for Hero & Media Overlays — Warm Sepia/Indigo, Not Black) */
+  --twilight: #221d24;
+  --twilight-soft: #2e2629;
+  --ink-on-media: #fbf7f0;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.72rem, 0.7rem + 0.12vw, 0.78rem);
+  --text-sm: clamp(0.84rem, 0.8rem + 0.2vw, 0.94rem);
+  --text-base: clamp(0.98rem, 0.94rem + 0.25vw, 1.08rem);
+  --text-lg: clamp(1.12rem, 1.04rem + 0.42vw, 1.34rem);
+  --text-xl: clamp(1.45rem, 1.18rem + 1.2vw, 2.2rem);
+  --text-2xl: clamp(2rem, 1.5rem + 2.3vw, 3.5rem);
+  --text-3xl: clamp(2.55rem, 1.75rem + 3.6vw, 4.9rem);
+  --text-hero: clamp(2.8rem, 1.65rem + 5.8vw, 7.6rem);
+
+  /* Spacing & Layout — Tight, Balanced Editorial Rhythm (No Empty Voids) */
+  --container-max: 1400px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-pad-y: clamp(3.75rem, 6.5vw, 5.75rem);
+
+  /* Motion */
+  --ease-cinema: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-silk: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Z-index Hierarchy */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 50;
+  --z-overlay: 70;
+  --z-modal: 90;
+  --z-grain: 95;
+  --z-cursor: 100;
+}

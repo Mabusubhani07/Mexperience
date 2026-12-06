@@ -1,0 +1,516 @@
+export const NAV_LINKS = [
+  { id: 'home', label: 'Home', href: '#home', index: '01' },
+  { id: 'about', label: 'About', href: '#about', index: '02' },
+  { id: 'services', label: 'Services', href: '#services', index: '03' },
+  { id: 'work', label: 'Our Work', href: '#work', index: '04' },
+  { id: 'process', label: 'Process', href: '#process', index: '05' },
+  { id: 'contact', label: 'Contact', href: '#contact', index: '06' },
+]
+
+export const PHOTO_CREDITS = [
+  { place: 'Varanasi, Uttar Pradesh', author: 'Schwiki', license: 'CC BY-SA 4.0' },
+  { place: 'Lake Pichola, Udaipur', author: 'Kandukuru Nagarjun', license: 'CC BY 2.0' },
+  { place: 'Kolkata, West Bengal (Rain)', author: 'Paramanu Sarkar', license: 'CC BY-SA 4.0' },
+  { place: 'Kolukkumalai, Kerala', author: 'Musheer1999', license: 'CC BY-SA 4.0' },
+  { place: 'Earthen Diya, India', author: 'Pinakpani', license: 'CC BY-SA 4.0' },
+  { place: 'National Library of India, Kolkata', author: 'Avrajyoti Mitra', license: 'CC BY-SA 2.0' },
+  { place: 'Taj Mahal Mist, Agra', author: 'Madhuranthakan Jagadeesan', license: 'CC BY-SA 4.0' },
+  { place: 'Alleppey Backwaters, Kerala', author: 'Sravanbaddi', license: 'CC BY-SA 4.0' },
+  { place: 'Batasia Loop, Darjeeling', author: 'Deb Anutosh', license: 'CC BY 2.0' },
+  { place: 'Jaisalmer Fort, Rajasthan', author: 'Debjeet Kundu', license: 'CC BY-SA 4.0' },
+  { place: 'Thar Desert, Rajasthan', author: 'Ashwin Kumar', license: 'CC BY-SA 2.0' },
+  { place: 'Marine Drive, Mumbai', author: 'Dr Vikramjit Kakati', license: 'CC BY-SA 4.0' },
+  { place: 'Fountain Pen & Notebook (Writing Ref)', author: 'Aaron Burden', license: 'CC0' },
+  { place: 'Vintage Typewriter (Editorial Ref)', author: 'Florian Klauer', license: 'CC0' },
+]
+
+export const HERO_SCENES = [
+  {
+    id: 'varanasi-dawn',
+    src: '/media/india-varanasi-ghat.webp',
+    alt: 'Wooden boats resting along the Varanasi ghats as dawn rises over the Ganga',
+    location: 'Varanasi, Uttar Pradesh',
+    credit: 'Schwiki (CC BY-SA 4.0)',
+    caption: 'MOOD REF · VARANASI DAWN',
+    focal: '50% 52%',
+  },
+  {
+    id: 'udaipur-dusk',
+    src: '/media/india-udaipur-pichola.webp',
+    alt: 'Quiet boat silhouetted against warm amber dusk on Lake Pichola in Udaipur',
+    location: 'Lake Pichola, Udaipur',
+    credit: 'Kandukuru Nagarjun (CC BY 2.0)',
+    caption: 'MOOD REF · UDAIPUR TWILIGHT',
+    focal: '52% 48%',
+  },
+  {
+    id: 'kolkata-monsoon',
+    src: '/media/india-kolkata-rain.webp',
+    alt: 'Monsoon rain falling through a solitary night streetlamp in Kolkata',
+    location: 'Kolkata, West Bengal',
+    credit: 'Paramanu Sarkar (CC BY-SA 4.0)',
+    caption: 'MOOD REF · KOLKATA MONSOON',
+    focal: '50% 45%',
+  },
+  {
+    id: 'kerala-sunrise',
+    src: '/media/india-kerala-mist.webp',
+    alt: 'First golden light breaking over misty mountain peaks at Kolukkumalai, Kerala',
+    location: 'Kolukkumalai, Kerala',
+    credit: 'Musheer1999 (CC BY-SA 4.0)',
+    caption: 'MOOD REF · WESTERN GHATS DAWN',
+    focal: '50% 46%',
+  },
+]
+
+export const SERVICES_DATA = [
+  {
+    id: 'content-writing',
+    number: '01',
+    title: 'Content Writing & Copywriting',
+    shortTitle: 'Content & Copy',
+    tagline: 'Words that feel warm, human, and unmistakably yours.',
+    description:
+      'Thoughtful website copy, brand narratives, and deeply researched writing shaped with emotional clarity, rhythm, and resonance.',
+    approach:
+      'Good writing does not shout—it stays with the reader like an evening conversation. We study your story and audience to craft clear, honest language across websites, campaigns, and long-form content.',
+    accent: '#D6A77A',
+    mood: 'rgba(214, 167, 122, 0.14)',
+    image: '/media/writing-fountain-pen.webp',
+    imageAlt: 'Fountain pen nib writing across cream notebook paper in warm light — visual mood reference for content writing',
+    imageLocation: 'Writing Desk Mood Ref',
+    imageCredit: 'Aaron Burden (CC0)',
+    deliverables: [
+      'Website content',
+      'Brand storytelling',
+      'Social media content',
+      'Creative copywriting',
+      'Articles and blogs',
+      'Research-based content',
+      'Editorial writing',
+    ],
+  },
+  {
+    id: 'books-literary',
+    number: '02',
+    title: 'Books & Literary Writing',
+    shortTitle: 'Books & Literature',
+    tagline: 'From quiet first notebooks to manuscripts meant to endure.',
+    description:
+      'Original books, e-books, short fiction, poetry, and careful manuscript editing crafted with literary sensitivity and narrative depth.',
+    approach:
+      'Inspired by India’s timeless literary soul, we help authors, thinkers, and storytellers shape outlines, develop voice, write chapters, and refine manuscripts with respect for every sentence.',
+    accent: '#C9B39B',
+    mood: 'rgba(201, 179, 155, 0.13)',
+    image: '/media/india-kolkata-library.webp',
+    imageAlt: 'The historic National Library of India in Kolkata — visual mood reference for literary craft',
+    imageLocation: 'National Library of India, Kolkata',
+    imageCredit: 'Avrajyoti Mitra (CC BY-SA 2.0)',
+    deliverables: [
+      'Book writing',
+      'E-books',
+      'Short stories',
+      'Creative literature',
+      'Poetry',
+      'Manuscript development',
+      'Book editing and proofreading',
+    ],
+  },
+  {
+    id: 'articles-editorial',
+    number: '03',
+    title: 'Articles & Editorial',
+    shortTitle: 'Articles & Editorial',
+    tagline: 'Unrushed research, cultural nuance, and editorial grace.',
+    description:
+      'Feature articles, magazine essays, research pieces, interviews, and long-form stories built for curious, discerning readers.',
+    approach:
+      'We approach editorial work with patience and honesty—combining thorough research, human interviews, and narrative structure that respects both the subject and the reader.',
+    accent: '#A9A4C8',
+    mood: 'rgba(169, 164, 200, 0.14)',
+    image: '/media/writing-typewriter.webp',
+    imageAlt: 'Minimal overhead photograph of a vintage typewriter with blank sheet — visual mood reference for editorial journalism',
+    imageLocation: 'Editorial Desk Mood Ref',
+    imageCredit: 'Florian Klauer (CC0)',
+    deliverables: [
+      'Feature articles',
+      'Magazine articles',
+      'Research articles',
+      'Editorial content',
+      'Interviews',
+      'Long-form storytelling',
+    ],
+  },
+  {
+    id: 'photography',
+    number: '04',
+    title: 'Photography',
+    shortTitle: 'Photography',
+    tagline: 'Quiet light, honest stillness, and stories held in a single frame.',
+    description:
+      'Creative portraits, conceptual photography, product studies, event coverage, and atmospheric visual storytelling.',
+    approach:
+      'From winter morning mist to soft evening shadows, we focus on human presence, natural emotion, and thoughtful composition rather than artificial over-staging.',
+    accent: '#D8C5B0',
+    mood: 'rgba(216, 197, 176, 0.13)',
+    image: '/media/india-taj-mist.webp',
+    imageAlt: 'Taj Mahal emerging gently through Agra winter mist with a lone morning silhouette — visual mood reference',
+    imageLocation: 'Agra, Uttar Pradesh',
+    imageCredit: 'Madhuranthakan Jagadeesan (CC BY-SA 4.0)',
+    deliverables: [
+      'Creative photography',
+      'Portrait photography',
+      'Product photography',
+      'Event photography',
+      'Conceptual photography',
+      'Visual storytelling',
+    ],
+  },
+  {
+    id: 'video-editing',
+    number: '05',
+    title: 'Video Editing & Post-Production',
+    shortTitle: 'Editing & Post',
+    tagline: 'Sculpting pace, colour, silence, and feeling frame by frame.',
+    description:
+      'Cinematic video editing, reels, promotional films, documentary cuts, colour grading, motion graphics, and visual effects.',
+    approach:
+      'Editing is where footage discovers its heartbeat. We shape pacing, tonal warmth, sound breath, and seamless visual transitions so every cut feels intentional.',
+    accent: '#D6A77A',
+    mood: 'rgba(214, 167, 122, 0.16)',
+    image: '/media/india-mumbai-evening.webp',
+    imageAlt: 'Marine Drive Mumbai glowing at blue hour — visual mood reference for cinematic colour and rhythm',
+    imageLocation: 'Marine Drive, Mumbai',
+    imageCredit: 'Dr Vikramjit Kakati (CC BY-SA 4.0)',
+    deliverables: [
+      'Cinematic video editing',
+      'Reels and short-form videos',
+      'Promotional videos',
+      'Documentary editing',
+      'Colour grading',
+      'Motion graphics',
+      'Visual effects',
+    ],
+  },
+  {
+    id: 'short-film-scriptwriting',
+    number: '06',
+    title: 'Short Film & Scriptwriting',
+    shortTitle: 'Script & Story',
+    tagline: 'Stories rooted in real life, unspoken glances, and emotional truth.',
+    description:
+      'Original short-film scripts, screenplays, character arcs, dialogue writing, storyboards, and creative narrative direction.',
+    approach:
+      'Whether an intimate monsoon chamber drama or a contemporary Indian slice-of-life film, we build scripts with lived-in characters, natural dialogue, and visual subtext.',
+    accent: '#B9B0D4',
+    mood: 'rgba(185, 176, 212, 0.14)',
+    image: '/media/india-darjeeling-mist.webp',
+    imageAlt: 'Steam train emerging from mist at Batasia Loop, Darjeeling — visual mood reference for narrative cinema',
+    imageLocation: 'Batasia Loop, Darjeeling',
+    imageCredit: 'Deb Anutosh (CC BY 2.0)',
+    deliverables: [
+      'Short film scripts',
+      'Screenplays',
+      'Story development',
+      'Dialogue writing',
+      'Character development',
+      'Storyboarding',
+      'Creative direction',
+    ],
+  },
+  {
+    id: 'cinematography-filmmaking',
+    number: '07',
+    title: 'Cinematography & Filmmaking',
+    shortTitle: 'Cinematography',
+    tagline: 'Framing atmosphere, heritage, and movement with poetic restraint.',
+    description:
+      'Visual film production, camera direction, shot composition, lighting design, and narrative cinematography.',
+    approach:
+      'Drawing emotional inspiration from India’s rich independent cinema tradition, we design lighting and camera movement to serve mood, character, and place.',
+    accent: '#E0B284',
+    mood: 'rgba(224, 178, 132, 0.15)',
+    image: '/media/india-jaisalmer-cinema.webp',
+    imageAlt: 'Golden sandstone alleys inside Jaisalmer Fort where Sonar Kella was filmed — visual mood reference',
+    imageLocation: 'Jaisalmer Fort, Rajasthan',
+    imageCredit: 'Debjeet Kundu (CC BY-SA 4.0)',
+    deliverables: [
+      'Cinematic visual production',
+      'Camera direction',
+      'Shot composition',
+      'Lighting design',
+      'Visual storytelling',
+      'Film production',
+      'Creative video direction',
+    ],
+  },
+  {
+    id: 'creative-direction',
+    number: '08',
+    title: 'Creative Direction & Visual Experiences',
+    shortTitle: 'Creative Direction',
+    tagline: 'Bringing words, imagery, and motion into one soulful world.',
+    description:
+      'Concept development, visual identity, art direction, creative campaigns, and cohesive multimedia storytelling.',
+    approach:
+      'We unite literary voice, visual aesthetics, and film sensibility so your brand, launch, or artistic project feels deeply coherent and emotionally memorable.',
+    accent: '#A9A4C8',
+    mood: 'rgba(169, 164, 200, 0.16)',
+    image: '/media/india-thar-sunset.webp',
+    imageAlt: 'Minimalist sun setting over the quiet Thar Desert dunes — visual mood reference for visual restraint',
+    imageLocation: 'Thar Desert, Rajasthan',
+    imageCredit: 'Ashwin Kumar (CC BY-SA 2.0)',
+    deliverables: [
+      'Concept development',
+      'Visual identity',
+      'Art direction',
+      'Creative campaigns',
+      'Multimedia storytelling',
+      'Experimental visual concepts',
+    ],
+  },
+]
+
+export const PORTFOLIO_CATEGORIES = [
+  'All',
+  'Writing & Editorial',
+  'Books & Stories',
+  'Photography',
+  'Video Editing',
+  'Short Films',
+  'Cinematography',
+  'Creative Direction',
+]
+
+/**
+ * Transparent Creative Directions & Mood References:
+ * Mexperience Studio does NOT claim to have photographed these reference images or completed
+ * fictional past commissions. These entries honestly illustrate the emotional Indian mood and
+ * creative scope available across all 7 categories while the original client archive is being built.
+ */
+export const PORTFOLIO_PROJECTS = [
+  {
+    id: 'direction-short-film',
+    title: 'Monsoon & Memory — Short Film Direction',
+    category: 'Short Films',
+    year: 'Archive Opening',
+    isReference: true,
+    featured: true,
+    runtime: 'CREATIVE MOOD STUDY',
+    location: 'Kolkata, West Bengal',
+    credit: 'Reference Photo: Paramanu Sarkar (CC BY-SA 4.0)',
+    shortDescription:
+      'Our creative direction for intimate, rain-soaked Indian short films—blending understated dialogue, ambient street sound, and quiet human emotion.',
+    fullStory:
+      'This entry represents the cinematic atmosphere we love to craft when commissioned for short films and screenplays. Rather than displaying fabricated credits, we share this authentic Indian monsoon mood reference to illustrate our narrative sensibility: unhurried pacing, natural silence, and stories rooted in real Indian evenings. Original studio films will appear in this archive upon release.',
+    disciplines: ['Short Film Scripts', 'Story Development', 'Dialogue Writing', 'Creative Direction'],
+    image: '/media/india-kolkata-rain.webp',
+    secondaryImage: '/media/india-darjeeling-mist.webp',
+    imageAlt: 'Rain falling through a Kolkata night streetlamp — credited mood reference for short film direction',
+    note: 'Visual mood reference only — not photographed by Mexperience Studio.',
+  },
+  {
+    id: 'direction-books',
+    title: 'Timeless Literary & Book Craft',
+    category: 'Books & Stories',
+    year: 'Archive Opening',
+    isReference: true,
+    featured: false,
+    runtime: 'LITERARY DIRECTION',
+    location: 'National Library of India, Kolkata',
+    credit: 'Reference Photo: Avrajyoti Mitra (CC BY-SA 2.0)',
+    shortDescription:
+      'Book writing, short fiction, poetry, and thoughtful manuscript development grounded in warmth, depth, and honest Indian voice.',
+    fullStory:
+      'From personal memoirs and literary fiction to e-books and poetry collections, Mexperience Studio partners with authors from first chapter outline through final proofreading. This curated photograph of India’s National Library represents our reverence for the written word—not a claim of a previously published title.',
+    disciplines: ['Book Writing', 'Short Stories', 'Poetry', 'Manuscript Editing'],
+    image: '/media/india-kolkata-library.webp',
+    secondaryImage: '/media/writing-typewriter.webp',
+    imageAlt: 'National Library of India in Kolkata — credited visual reference for literary services',
+    note: 'Visual mood reference only — original client manuscripts remain confidential or upcoming.',
+  },
+  {
+    id: 'direction-photography',
+    title: 'Stillness, Mist & Human Presence',
+    category: 'Photography',
+    year: 'Archive Opening',
+    isReference: true,
+    featured: false,
+    runtime: 'VISUAL TONE STUDY',
+    location: 'Agra, Uttar Pradesh',
+    credit: 'Reference Photo: Madhuranthakan Jagadeesan (CC BY-SA 4.0)',
+    shortDescription:
+      'Emotional, natural-light portraiture, conceptual photography, and documentary stillness inspired by India’s quieter hours.',
+    fullStory:
+      'We believe the most moving photographs happen in soft light and unforced moments—early winter fog, courtyard shadows, and honest expressions. This credited photograph from Agra illustrates the tonal restraint and human scale we aim for on real client shoots.',
+    disciplines: ['Portrait Photography', 'Conceptual Photography', 'Visual Storytelling'],
+    image: '/media/india-taj-mist.webp',
+    secondaryImage: '/media/india-varanasi-ghat.webp',
+    imageAlt: 'Taj Mahal in winter morning mist with a lone silhouette — credited visual mood reference',
+    note: 'Visual mood reference only — photographed by Madhuranthakan Jagadeesan, not Mexperience Studio.',
+  },
+  {
+    id: 'direction-cinematography',
+    title: 'Golden Hour & Heritage Cinematography',
+    category: 'Cinematography',
+    year: 'Archive Opening',
+    isReference: true,
+    featured: false,
+    runtime: 'OPTICAL MOOD STUDY',
+    location: 'Jaisalmer Fort, Rajasthan',
+    credit: 'Reference Photo: Debjeet Kundu (CC BY-SA 4.0)',
+    shortDescription:
+      'Warm natural light, architectural depth, and patient camera choreography inspired by India’s finest visual storytellers.',
+    fullStory:
+      'Pictured here is a sunlit sandstone alley in Jaisalmer Fort—the storied setting of Satyajit Ray’s Sonar Kella. We share it openly as an artistic homage and visual mood reference for how light, texture, and place can carry a story in our cinematography and filmmaking commissions.',
+    disciplines: ['Cinematography', 'Lighting Design', 'Shot Composition', 'Film Production'],
+    image: '/media/india-jaisalmer-cinema.webp',
+    secondaryImage: '/media/india-udaipur-pichola.webp',
+    imageAlt: 'Golden sandstone lane inside Jaisalmer Fort — credited mood reference for Indian cinematography',
+    note: 'Visual mood reference only — photographed by Debjeet Kundu, not Mexperience Studio.',
+  },
+  {
+    id: 'direction-editing',
+    title: 'Cadence, Colour & Night-Light Post',
+    category: 'Video Editing',
+    year: 'Archive Opening',
+    isReference: true,
+    featured: false,
+    runtime: 'POST-PRODUCTION VISION',
+    location: 'Marine Drive, Mumbai',
+    credit: 'Reference Photo: Dr Vikramjit Kakati (CC BY-SA 4.0)',
+    shortDescription:
+      'Rhythmic cuts, warm-versus-indigo cinematic colour grading, reels, documentary edits, and subtle motion design.',
+    fullStory:
+      'Post-production transforms raw captures into emotional rhythm. This credited blue-hour photograph of Mumbai’s Marine Drive illustrates the colour harmony—deep indigo shadows balanced with warm amber highlights—that guides our editing and grading sensibility.',
+    disciplines: ['Cinematic Video Editing', 'Colour Grading', 'Reels & Short-Form', 'VFX'],
+    image: '/media/india-mumbai-evening.webp',
+    secondaryImage: '/media/india-alleppey-sunset.webp',
+    imageAlt: 'Marine Drive Mumbai glowing in blue hour — credited mood reference for video editing and grading',
+    note: 'Visual mood reference only — photographed by Dr Vikramjit Kakati, not Mexperience Studio.',
+  },
+  {
+    id: 'direction-editorial',
+    title: 'Content Writing, Copy & Editorial',
+    category: 'Writing & Editorial',
+    year: 'Archive Opening',
+    isReference: true,
+    featured: false,
+    runtime: 'EDITORIAL DIRECTION',
+    location: 'Writing & Editorial Mood Ref',
+    credit: 'Reference Photo: Aaron Burden (CC0)',
+    shortDescription:
+      'Website copy, brand narratives, feature articles, founder interviews, and research-backed editorial writing crafted with warmth and clarity.',
+    fullStory:
+      'Whether articulating a brand’s voice or writing long-form Indian cultural essays, our writing practice prioritizes honesty, human cadence, and thoughtful research. This CC0 writing photograph is shared purely as a visual mood reference—never as a claim of past client copy.',
+    disciplines: ['Content Writing', 'Feature Articles', 'Interviews', 'Long-Form Storytelling'],
+    image: '/media/writing-fountain-pen.webp',
+    secondaryImage: '/media/writing-typewriter.webp',
+    imageAlt: 'Fountain pen gliding across cream notebook paper — credited visual reference for content and editorial writing',
+    note: 'Visual mood reference only — photographed by Aaron Burden (CC0), not Mexperience Studio.',
+  },
+  {
+    id: 'direction-creative',
+    title: 'Minimal Indian Soul — Creative Direction',
+    category: 'Creative Direction',
+    year: 'Archive Opening',
+    isReference: true,
+    featured: false,
+    runtime: 'BRAND WORLD STUDY',
+    location: 'Alleppey Backwaters, Kerala',
+    credit: 'Reference Photo: Sravanbaddi (CC BY-SA 4.0)',
+    shortDescription:
+      'Cohesive visual identities, campaign narratives, and sensory multimedia direction grounded in poetic restraint.',
+    fullStory:
+      'True creative direction removes clutter until only feeling remains. From Alleppey’s quiet twilight waters to the stillness of the Thar horizon, we draw from India’s natural poetry to craft modern, minimal brand worlds and campaigns.',
+    disciplines: ['Concept Development', 'Art Direction', 'Visual Identity', 'Multimedia Storytelling'],
+    image: '/media/india-alleppey-sunset.webp',
+    secondaryImage: '/media/india-thar-sunset.webp',
+    imageAlt: 'Alleppey backwaters shimmering at dusk — credited mood reference for creative direction',
+    note: 'Visual mood reference only — photographed by Sravanbaddi, not Mexperience Studio.',
+  },
+]
+
+export const PROCESS_STAGES = [
+  {
+    number: '01',
+    title: 'Discover',
+    subtitle: 'LISTENING & CLARITY',
+    description: 'Understand the idea, audience, vision and creative direction.',
+    detail:
+      'Every meaningful story starts with an honest conversation—uncovering the heart of your idea, the emotion you want people to carry, and the voice that feels true.',
+    image: '/media/writing-fountain-pen.webp',
+    imageCredit: 'Mood Ref · Writing Craft — Aaron Burden (CC0)',
+  },
+  {
+    number: '02',
+    title: 'Imagine',
+    subtitle: 'CONCEPT & NARRATIVE',
+    description: 'Develop concepts, narratives, scripts and visual references.',
+    detail:
+      'We shape treatments, outlines, scripts, and visual moodboards—aligning tone, pacing, and atmosphere before production begins.',
+    image: '/media/india-darjeeling-mist.webp',
+    imageCredit: 'Mood Ref · Batasia Loop, Darjeeling — Deb Anutosh (CC BY 2.0)',
+  },
+  {
+    number: '03',
+    title: 'Create',
+    subtitle: 'CRAFT & PRODUCTION',
+    description: 'Write, capture, design, film and produce.',
+    detail:
+      'With clarity locked, we write with care, shoot with natural sensitivity, and bring every creative element to life with dedication.',
+    image: '/media/india-varanasi-ghat.webp',
+    imageCredit: 'Mood Ref · Varanasi Dawn — Schwiki (CC BY-SA 4.0)',
+  },
+  {
+    number: '04',
+    title: 'Deliver',
+    subtitle: 'REFINEMENT & RELEASE',
+    description: 'Edit, refine and deliver polished creative work.',
+    detail:
+      'Thoughtful editing, proofreading, colour grading, and final mastering ensure your finished piece arrives heartfelt, cohesive, and ready for the world.',
+    image: '/media/india-udaipur-pichola.webp',
+    imageCredit: 'Mood Ref · Lake Pichola, Udaipur — Kandukuru Nagarjun (CC BY 2.0)',
+  },
+]
+
+export const WHY_PILLARS = [
+  {
+    index: 'I',
+    lead: 'Words',
+    rest: 'that communicate.',
+    medium: 'COPYWRITING & EDITORIAL',
+  },
+  {
+    index: 'II',
+    lead: 'Stories',
+    rest: 'that connect.',
+    medium: 'BOOKS & SCREENPLAYS',
+  },
+  {
+    index: 'III',
+    lead: 'Images',
+    rest: 'that inspire.',
+    medium: 'PHOTOGRAPHY & STILLNESS',
+  },
+  {
+    index: 'IV',
+    lead: 'Films',
+    rest: 'that move.',
+    medium: 'CINEMATOGRAPHY & EDITING',
+  },
+  {
+    index: 'V',
+    lead: 'Experiences',
+    rest: 'that remain.',
+    medium: 'CREATIVE DIRECTION',
+  },
+]
+
+export const BUDGET_RANGES = [
+  'Prefer to discuss',
+  'Under ₹25,000 / $300',
+  '₹25,000 – ₹75,000 / $300 – $900',
+  '₹75,000 – ₹2,50,000 / $900 – $3,000',
+  '₹2,50,000+ / $3,000+',
+]
