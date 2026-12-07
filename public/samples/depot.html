@@ -264,7 +264,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      z-index: 5;
+      z-index: 10;
+      pointer-events: auto;
     }
     .logo {
       font-family: 'Manrope', sans-serif;
@@ -275,33 +276,57 @@
       text-decoration: none;
       line-height: 1;
       cursor: pointer;
+      padding: 6px 0;
+      transition: opacity 0.2s ease;
+    }
+    .logo:hover {
+      opacity: 0.8;
     }
     .links {
       position: absolute;
       left: 50%;
-      transform: translateX(-50%);
+      translate: -50% 0;
       display: flex;
       align-items: center;
       gap: calc(36 * var(--n));
     }
     .links button,
     .talk {
+      position: relative;
       background: none;
       border: none;
       color: var(--ui);
       font-family: 'Manrope', sans-serif;
       font-weight: 700;
       font-size: max(12px, calc(15 * var(--n)));
-      padding: 6px 0;
-      min-height: 24px;
+      padding: 6px 2px;
+      min-height: 28px;
       cursor: pointer;
       text-decoration: none;
       transition: opacity 0.2s ease;
       line-height: 1;
     }
+    .links button::after,
+    .talk::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--ui);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
     .links button:hover,
     .talk:hover {
-      opacity: 0.75;
+      opacity: 0.78;
+    }
+    .links button.is-active::after,
+    .talk.is-active::after {
+      transform: scaleX(1);
     }
 
     @media (max-width: 819px) {
@@ -453,40 +478,40 @@
 
     const CARDS = {
       about: {
-        eb: '01 / HELLO',
-        title: 'Hi, we’re <em>Mexperience.</em>',
-        body: 'A design studio shaping calm, useful tools. Every container in the pile holds a piece of our work.',
+        eb: '01 / MEXPERIENCE STUDIO',
+        title: 'Where stories become <em>experiences.</em>',
+        body: 'An independent Bengaluru creative studio uniting literary craft, photography, cinema, and interactive web worlds.',
       },
       do: {
-        eb: '02 / WHAT I DO',
-        title: 'What we <em>do.</em>',
-        chips: ['Product design', 'Design systems', 'Prototyping', 'UX research'],
+        eb: '02 / SERVICES',
+        title: 'What we <em>craft.</em>',
+        chips: ['Writing & Books', 'Photography', 'Film & Editing', 'Creative Direction'],
       },
       work: {
-        eb: '03 / THE WORK',
+        eb: '03 / STUDIO WORK',
         title: 'Selected <em>work.</em>',
-        chips: ['Banking app', 'Health portal', 'Travel booking', 'Design system'],
+        chips: ['THALÏA Jewellery', 'Velva Smoothies', 'Veloce Run', 'Agni & Co 3D'],
       },
       process: {
-        eb: '04 / PROCESS',
-        title: 'How we <em>work.</em>',
-        body: 'Listen, sketch, prototype, test, repeat. Small steps, shipped often, measured honestly.',
+        eb: '04 / OUR PROCESS',
+        title: 'How we <em>create.</em>',
+        body: 'Discover, Imagine, Create, Deliver. Every project begins with listening deeply and ends with refined, soulful craft.',
       },
       kit: {
-        eb: '05 / TOOL KIT',
+        eb: '05 / DISCIPLINES',
         title: 'Our <em>kit.</em>',
-        chips: ['Sketchbooks', 'Prototypes', 'Design tokens', 'User interviews'],
+        chips: ['Scriptwriting', 'Cinematography', 'Colour Grading', 'WebGL Motion'],
       },
       archive: {
         eb: '06 / ARCHIVE',
-        title: 'Old <em>boxes.</em>',
-        body: 'Side projects, experiments and small things made for fun since 2016.',
+        title: 'Visual <em>studies.</em>',
+        body: 'Monsoon short-film directions, literary manuscripts, golden-hour stills, and interactive experiments across India.',
       },
       hello: {
-        eb: '07 / SAY HELLO',
-        title: 'Got an <em>idea?</em>',
-        body: 'Send a note, a half-formed idea, or just say hi.',
-        mail: 'hello@mexperience.studio',
+        eb: '07 / CONTACT · BENGALURU',
+        title: 'Start a <em>story.</em>',
+        body: 'Based in Yelahanka, Bengaluru. Send a brief, a script, or a brand vision.',
+        mail: '01.mabhusubhani@gmail.com',
       },
     };
 
@@ -1298,6 +1323,14 @@
     let animating = false;
     let queuedId = null;
 
+    function syncNavActive(activeId) {
+      document.querySelectorAll('.nav [data-pick]').forEach((btn) => {
+        const isOn = Boolean(activeId) && btn.dataset.pick === activeId;
+        btn.classList.toggle('is-active', isOn);
+        btn.setAttribute('aria-pressed', String(isOn));
+      });
+    }
+
     function setDoors(item, frac) {
       const maxRad = ((layout.portrait ? 98 : 122) * Math.PI) / 180;
       item.doorAngle = frac;
@@ -1427,13 +1460,18 @@
     }
 
     async function handlePick(id) {
+      const wantClose = id === '__close' || (openItem && openItem.id === id && !animating);
+      syncNavActive(wantClose ? null : id === '__close' ? null : id);
+
       if (animating) {
         queuedId = id;
         return;
       }
       animating = true;
       try {
-        if (openItem && openItem.id === id) {
+        if (id === '__close') {
+          if (openItem) await closeCurrent();
+        } else if (openItem && openItem.id === id) {
           await closeCurrent();
         } else {
           if (openItem) await closeCurrent();
@@ -1442,6 +1480,7 @@
         }
       } finally {
         animating = false;
+        syncNavActive(openItem ? openItem.id : null);
         if (queuedId) {
           const next = queuedId;
           queuedId = null;
@@ -1476,19 +1515,26 @@
     });
 
     document.querySelectorAll('[data-pick]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         void handlePick(btn.dataset.pick);
       });
     });
 
     document.getElementById('logoBtn').addEventListener('click', (e) => {
       e.preventDefault();
-      if (openItem && !animating) void handlePick(openItem.id);
+      e.stopPropagation();
+      if (openItem) {
+        void handlePick('__close');
+      } else {
+        void handlePick('about');
+      }
     });
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && openItem && !animating) {
-        void handlePick(openItem.id);
+      if (e.key === 'Escape' && openItem) {
+        void handlePick('__close');
       }
     });
 
