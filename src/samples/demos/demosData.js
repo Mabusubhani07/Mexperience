@@ -361,7 +361,7 @@ export const COMMERCIAL_CAMPAIGNS = [
     surface: '#09090B',
     textColor: '#F5F5F7',
     lightChrome: false,
-    previewImage: '/media/demos/hypercar-studio.jpg',
+    previewImage: '/media/demos/design-campus.jpg',
     fontFamily: 'var(--f-syne)',
     heroLine: 'AURA ONE PRO.',
     priceRange: 'From ₹1,19,900',

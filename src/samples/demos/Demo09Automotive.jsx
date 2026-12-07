@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { CheckCircle2, ChevronDown, Gauge, Play, Sparkles, Zap } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 import CinematicMediaStage from './CinematicMediaStage'
+import HypercarSprintStage from './HypercarSprintStage'
 
 const PAINTS = [
   { id: 'crimson', name: 'Rosso Corsa Crimson', swatch: '#DC2626', filter: 'hue-rotate(0deg) saturate(1.12) contrast(1.06)', delta: 0 },
@@ -36,6 +37,7 @@ const TECH_SPECS = [
 
 export default function Demo09Automotive({ onNavigatePath }) {
   const [shutterOpen, setShutterOpen] = useState(false)
+  const [heroView, setHeroView] = useState('sprint')
   const [paint, setPaint] = useState(PAINTS[0])
   const [pack, setPack] = useState(PACKAGES[0])
   const [lightsOn, setLightsOn] = useState(true)
@@ -116,7 +118,29 @@ export default function Demo09Automotive({ onNavigatePath }) {
             </div>
           </div>
 
-          {/* Photorealistic Studio Hypercar with Animated Garage Shutter + Interactive Engineering Hotspots */}
+          {/* View Toggle: Live Highway Sprint vs Static Studio Engineering Pins */}
+          <div className="mxd-pills" style={{ marginBottom: '1rem' }}>
+            <button
+              type="button"
+              className="mxd-pill mxd-pill--light"
+              style={heroView === 'sprint' ? { background: '#DC2626', color: '#FFFFFF', borderColor: '#DC2626' } : undefined}
+              onClick={() => setHeroView('sprint')}
+            >
+              Live Highway Sprint (248–318 km/h)
+            </button>
+            <button
+              type="button"
+              className="mxd-pill mxd-pill--light"
+              style={heroView === 'studio' ? { background: '#18181B', color: '#FFFFFF', borderColor: '#18181B' } : undefined}
+              onClick={() => setHeroView('studio')}
+            >
+              Studio Engineering Hotspots
+            </button>
+          </div>
+
+          {heroView === 'sprint' ? (
+            <HypercarSprintStage paintFilter={paint.filter} lightsOn={lightsOn} />
+          ) : (
           <div className="site09__stage">
             <motion.div
               initial={{ y: 0 }}
@@ -183,6 +207,7 @@ export default function Demo09Automotive({ onNavigatePath }) {
               </div>
             </div>
           </div>
+          )}
 
           {/* Paint & Track Package Controls */}
           <div className="mxd-2col" style={{ marginTop: '2rem' }}>
@@ -269,15 +294,18 @@ export default function Demo09Automotive({ onNavigatePath }) {
             </div>
           </div>
 
-          <CinematicMediaStage
-            videoSrc="/media/commercials/02-automotive.mp4"
-            expectedFile="02-automotive.mp4"
-            poster="/media/demos/hypercar-studio.jpg"
-            alt="Valkyrie GT-09 studio hypercar"
-            badge="02-AUTOMOTIVE.MP4 · ON-TRACK FILM SLOT"
-            aspect="16/9"
-            scrollScrub
-          />
+          <div style={{ display: 'grid', gap: '1.25rem' }}>
+            <HypercarSprintStage paintFilter={paint.filter} lightsOn={lightsOn} />
+            <CinematicMediaStage
+              videoSrc="/media/commercials/02-automotive.mp4"
+              expectedFile="02-automotive.mp4"
+              poster="/media/demos/hypercar-studio.jpg"
+              alt="Valkyrie GT-09 studio hypercar"
+              badge="02-AUTOMOTIVE.MP4 · OPTIONAL CUSTOM FILM SLOT"
+              aspect="16/7.5"
+              scrollScrub
+            />
+          </div>
         </div>
       </section>
 

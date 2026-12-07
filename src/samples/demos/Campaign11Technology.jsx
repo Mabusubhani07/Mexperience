@@ -75,13 +75,73 @@ export default function Campaign11Technology({ onNavigatePath }) {
             </p>
           </div>
 
+          {/* Dedicated Sleek Apple-Style Dark Titanium Device Showcase (Zero Car Image!) */}
+          <div
+            style={{
+              position: 'relative',
+              borderRadius: '28px',
+              padding: 'clamp(2.25rem, 5vw, 4rem)',
+              background: 'radial-gradient(circle at 50% 35%, rgba(59,130,246,0.22), #09090B 68%)',
+              border: '1px solid rgba(255,255,255,0.12)',
+              display: 'grid',
+              placeItems: 'center',
+              minHeight: '420px',
+              overflow: 'hidden',
+              marginBottom: '1.75rem',
+            }}
+          >
+            <motion.div
+              animate={{ rotateY: [-14, 14, -14], y: [0, -10, 0] }}
+              transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
+              style={{
+                width: 'min(100%, 420px)',
+                height: '220px',
+                borderRadius: '34px',
+                background: `linear-gradient(135deg, ${finish.hex} 0%, #27272A 48%, #09090B 100%)`,
+                border: '2px solid rgba(255,255,255,0.28)',
+                boxShadow: '0 40px 90px -20px rgba(37,99,235,0.45), inset 0 1px 18px rgba(255,255,255,0.35)',
+                padding: '1.75rem',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                position: 'relative',
+                overflow: 'hidden',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.7rem', letterSpacing: '0.18em', color: '#93C5FD', fontWeight: 700 }}>
+                <span>AURA ONE PRO · TITANIUM</span>
+                <span>A19 NEURAL · 2NM</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                {[0, 1, 2].map((lens) => (
+                  <span
+                    key={lens}
+                    style={{
+                      width: 46,
+                      height: 46,
+                      borderRadius: '999px',
+                      background: 'radial-gradient(circle at 35% 35%, #60A5FA, #0F172A 62%, #000000 100%)',
+                      border: '2px solid rgba(255,255,255,0.28)',
+                      boxShadow: 'inset 0 0 12px rgba(96,165,250,0.6)',
+                    }}
+                  />
+                ))}
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', opacity: 0.85 }}>
+                <span>{finish.name}</span>
+                <strong>{storage.label}</strong>
+              </div>
+              <div className="mx-noeme__sheen" />
+            </motion.div>
+          </div>
+
           <CinematicMediaStage
             videoSrc="/media/commercials/11-technology.mp4"
             expectedFile="11-technology.mp4"
-            poster="/media/demos/hypercar-studio.jpg"
-            alt="Aura One Pro dark studio hardware reveal"
+            poster="/media/demos/design-campus.jpg"
+            alt="Aura One Pro flagship studio hardware launch slot"
             badge="11-TECHNOLOGY.MP4 · HARDWARE ROTATION SLOT"
-            aspect="16/8.2"
+            aspect="16/7.5"
             scrollScrub
           />
         </div>
