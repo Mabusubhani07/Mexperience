@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import CustomCursor from './components/CustomCursor'
 import FilmAtmosphere from './components/FilmAtmosphere'
@@ -16,6 +16,10 @@ import ServiceModal from './components/ServiceModal'
 import ProjectModal from './components/ProjectModal'
 import { NAV_LINKS, SERVICES_DATA } from './data/studioData'
 
+const ShowcaseRouter = lazy(() => import('./showcase/ShowcaseRouter'))
+
+const isShowcaseRoute = (path) => path.startsWith('/showcase')
+
 const CATEGORY_TO_SERVICE = {
   'Writing & Editorial': SERVICES_DATA[2].title,
   'Books & Stories': SERVICES_DATA[1].title,
@@ -27,10 +31,28 @@ const CATEGORY_TO_SERVICE = {
 }
 
 export default function App() {
+  const [pathname, setPathname] = useState(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  )
   const [activeSection, setActiveSection] = useState('home')
   const [selectedService, setSelectedService] = useState(null)
   const [selectedProject, setSelectedProject] = useState(null)
   const [enquiryService, setEnquiryService] = useState(SERVICES_DATA[0].title)
+
+  const navigatePath = useCallback((nextPath) => {
+    if (typeof window === 'undefined') return
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath)
+    }
+    setPathname(nextPath)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [])
+
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname)
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
 
   const handleNavigate = useCallback((sectionId) => {
     const el = document.getElementById(sectionId)
@@ -58,6 +80,7 @@ export default function App() {
 
   // Track active navigation link via IntersectionObserver
   useEffect(() => {
+    if (isShowcaseRoute(pathname)) return
     const ids = NAV_LINKS.map((l) => l.id)
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean)
     if (!sections.length) return
@@ -76,42 +99,76 @@ export default function App() {
 
     sections.forEach((sec) => observer.observe(sec))
     return () => observer.disconnect()
-  }, [])
+  }, [pathname])
+
+  const inShowcase = isShowcaseRoute(pathname)
 
   return (
     <MotionConfig reducedMotion="user">
-      <FilmAtmosphere />
       <CustomCursor />
 
-      <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+      {inShowcase ? (
+        <Suspense
+          fallback={
+            <div
+              style={{
+                minHeight: '100vh',
+                display: 'grid',
+                placeItems: 'center',
+                background: '#050609',
+                color: '#f5c869',
+                fontFamily: '"Space Grotesk", sans-serif',
+                letterSpacing: '0.2em',
+              }}
+            >
+              LOADING VFX SHOWCASE...
+            </div>
+          }
+        >
+          <ShowcaseRouter pathname={pathname} onNavigatePath={navigatePath} />
+        </Suspense>
+      ) : (
+        <>
+          <FilmAtmosphere />
 
-      <main id="main-content">
-        <HeroSection onNavigate={handleNavigate} />
-        <AboutSection />
-        <ServicesSection onSelectService={setSelectedService} />
-        <PortfolioSection onSelectProject={setSelectedProject} />
-        <ProcessSection />
-        <ExperimentalSection />
-        <WhySection />
-        <ContactSection
-          selectedService={enquiryService}
-          onServiceChange={setEnquiryService}
-        />
-      </main>
+          <Navbar
+            activeSection={activeSection}
+            onNavigate={handleNavigate}
+            onOpenShowcase={() => navigatePath('/showcase')}
+          />
 
-      <Footer onNavigate={handleNavigate} />
+          <main id="main-content">
+            <HeroSection onNavigate={handleNavigate} />
+            <AboutSection />
+            <ServicesSection onSelectService={setSelectedService} />
+            <PortfolioSection onSelectProject={setSelectedProject} />
+            <ProcessSection />
+            <ExperimentalSection />
+            <WhySection />
+            <ContactSection
+              selectedService={enquiryService}
+              onServiceChange={setEnquiryService}
+            />
+          </main>
 
-      <ServiceModal
-        service={selectedService}
-        onClose={() => setSelectedService(null)}
-        onEnquire={handleEnquireFromService}
-      />
+          <Footer
+            onNavigate={handleNavigate}
+            onOpenShowcase={() => navigatePath('/showcase')}
+          />
 
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onEnquire={handleEnquireFromProject}
-      />
+          <ServiceModal
+            service={selectedService}
+            onClose={() => setSelectedService(null)}
+            onEnquire={handleEnquireFromService}
+          />
+
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+            onEnquire={handleEnquireFromProject}
+          />
+        </>
+      )}
     </MotionConfig>
   )
 }

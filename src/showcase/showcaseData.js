@@ -1,0 +1,96 @@
+export const SHOWCASE_SITES = [
+  {
+    id: 'mountain-forge',
+    number: '01',
+    slug: 'mountain-forge',
+    path: '/showcase/mountain-forge',
+    title: 'SUMMIT · THE FORGE',
+    subtitle: '45s Interactive Mountain Brand Film & 3D Corridor Experience',
+    category: 'Brand Identity Film · 3D VFX',
+    accent: '#F5B942',
+    glow: 'rgba(245, 185, 66, 0.34)',
+    image: '/media/india-kerala-mist.webp',
+    vfxTags: ['Night→Dawn Mountain Grade', 'WebGL Forge Embers', '3D Infinite Corridor', 'Sunrise God-Rays'],
+    summary:
+      'Directly inspired by higgs.mp4: starlit mountain constellation links, molten-to-gold ember forging, curved 3D card fan dive-through, morphing bento showcase, dual-wall 3D corridor fly-through, golden world pulse map, and sunrise god-ray lockup.',
+  },
+  {
+    id: 'prism-optics',
+    number: '02',
+    slug: 'prism-optics',
+    path: '/showcase/prism-optics',
+    title: 'AETHERIA OPTICS',
+    subtitle: 'Real-Time GLSL Caustics, Chromatic Glass & Volumetric Beams',
+    category: 'WebGL Shader Studio · Luxury Optics',
+    accent: '#60A5FA',
+    glow: 'rgba(96, 165, 250, 0.34)',
+    image: '/media/india-taj-mist.webp',
+    vfxTags: ['Custom GLSL Caustics', 'Interactive Light Prism', '3D Refractive Monoliths', 'Chromatic Glass'],
+    summary:
+      'Custom Three.js fragment shader rendering liquid obsidian and real-time prismatic caustics that bend with cursor velocity, paired with floating refractive crystal sculptures and architectural mist photography.',
+  },
+  {
+    id: 'desert-odyssey',
+    number: '03',
+    slug: 'desert-odyssey',
+    path: '/showcase/desert-odyssey',
+    title: 'SOLARIS ODYSSEY',
+    subtitle: '2.39:1 Anamorphic Desert Epic & GPU Sandstorm Particle Engine',
+    category: 'Cinema Production · Heritage Expedition',
+    accent: '#F97316',
+    glow: 'rgba(249, 115, 22, 0.34)',
+    image: '/media/india-jaisalmer-cinema.webp',
+    vfxTags: ['2.39:1 Scope Matte', '1,800 GPU Sand Particles', 'Anamorphic Flare', 'Golden Compass Chapters'],
+    summary:
+      'Widescreen anamorphic cinema experience powered by a Three.js golden wind-particle storm sweeping across Jaisalmer, Thar, Udaipur, and Varanasi frames with heat-shimmer lighting and chapter transitions.',
+  },
+  {
+    id: 'monsoon-noir',
+    number: '04',
+    slug: 'monsoon-noir',
+    path: '/showcase/monsoon-noir',
+    title: 'MONSOON NOIR',
+    subtitle: '3D Rainstorm VFX, Wet-Glass Reflections & Streetlamp Volumetrics',
+    category: 'Atmospheric Cinema · Interactive Film',
+    accent: '#38BDF8',
+    glow: 'rgba(56, 189, 248, 0.32)',
+    image: '/media/india-kolkata-rain.webp',
+    vfxTags: ['3D Perspective Rain', 'Wet-Glass Ripples', 'Volumetric Amber Cones', 'Director Slate Cuts'],
+    summary:
+      'Moody neo-noir monsoon world featuring 60fps 3D slanted rain streaks, concentric puddle ripples, glowing amber streetlamp light cones cutting through dark rain, and 4 interactive film chapters.',
+  },
+  {
+    id: 'infinite-corridor',
+    number: '05',
+    slug: 'infinite-corridor',
+    path: '/showcase/infinite-corridor',
+    title: 'KINETIC CORRIDOR',
+    subtitle: 'Hyperspace 3D Tunnel Warp & Suspended Spatial Gallery',
+    category: 'Spatial Web · 3D Motion Showcase',
+    accent: '#E11D48',
+    glow: 'rgba(225, 29, 72, 0.34)',
+    image: '/media/india-mumbai-evening.webp',
+    vfxTags: ['Three.js Warp Tunnel', '3D Gimbal Art Planes', 'Velocity Trail Streaks', 'Spatial Lightbox'],
+    summary:
+      'High-velocity 3D WebGL light-ribbon warp corridor opening into suspended 3D exhibition portals that tilt smoothly with pointer depth and launch full-bleed cinema inspection views.',
+  },
+  {
+    id: 'celestial-orbit',
+    number: '06',
+    slug: 'celestial-orbit',
+    path: '/showcase/celestial-orbit',
+    title: 'AURORA ASTROLABE',
+    subtitle: '3D Metallic Gold Astrolabe Rings, Eclipse Corona & Starfield',
+    category: 'Luxury Brand World · 3D Sculpture',
+    accent: '#EAB308',
+    glow: 'rgba(234, 179, 8, 0.34)',
+    image: '/media/india-darjeeling-mist.webp',
+    vfxTags: ['3D Gold Astrolabe', '2,400-Star Nebula', 'Eclipse Corona Flare', 'Orbital Camera Switch'],
+    summary:
+      'Real-time Three.js metallic-gold concentric astrolabe sculpture spinning inside a 2,400-star deep-space nebula with interactive orbital camera presets and bespoke Indian Rupee commissioning chapters.',
+  },
+]
+
+export const SHOWCASE_BY_SLUG = Object.fromEntries(
+  SHOWCASE_SITES.map((s) => [s.slug, s])
+)

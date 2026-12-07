@@ -34,7 +34,7 @@ const itemVariants = {
   },
 }
 
-export default function Navbar({ activeSection, onNavigate }) {
+export default function Navbar({ activeSection, onNavigate, onOpenShowcase }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [hoveredPreview, setHoveredPreview] = useState(0)
@@ -96,6 +96,19 @@ export default function Navbar({ activeSection, onNavigate }) {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="/showcase"
+                className="mx-nav__link"
+                style={{ color: 'var(--accent)', opacity: 1, fontWeight: 600 }}
+                onClick={(e) => {
+                  e.preventDefault()
+                  onOpenShowcase?.()
+                }}
+              >
+                VFX Showcase
+              </a>
+            </li>
           </ul>
         </nav>
 
@@ -182,6 +195,25 @@ export default function Navbar({ activeSection, onNavigate }) {
                     </a>
                   </motion.li>
                 ))}
+                <motion.li className="mx-overlay__item" variants={itemVariants}>
+                  <a
+                    href="/showcase"
+                    className="mx-overlay__link"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      setMenuOpen(false)
+                      onOpenShowcase?.()
+                    }}
+                  >
+                    <span className="mx-overlay__link-left">
+                      <span className="mx-overlay__num">07</span>
+                      <span className="mx-overlay__label" style={{ color: 'var(--accent)' }}>
+                        VFX Showcase (6 Sites)
+                      </span>
+                    </span>
+                    <ArrowUpRight size={24} color="var(--accent)" aria-hidden="true" />
+                  </a>
+                </motion.li>
               </motion.ul>
 
               <motion.aside
