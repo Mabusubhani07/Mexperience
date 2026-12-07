@@ -32,13 +32,13 @@ export default function ShowcaseHub({ onNavigatePath }) {
         <div className="mxv-hub__hero">
           <span className="mxv-hub__kicker">
             <Sparkles size={13} aria-hidden="true" />
-            Mexperience Studio · Selected Samples
+            Mexperience Studio
           </span>
           <h1 className="mxv-hub__title">
-            How We Craft Web Design.
+            A Few Samples of How We Design.
           </h1>
           <p className="mxv-hub__sub">
-            A few samples of our work—showing how Mexperience Studio shapes stories, brands, and creative ideas on the web.
+            A glimpse into how Mexperience Studio crafts creative web work.
           </p>
         </div>
 
