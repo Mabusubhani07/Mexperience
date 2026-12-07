@@ -50,7 +50,7 @@ export const products: Product[] = [
       ['Diamonds', '0.42 ct, D–F'],
       ['Drop', '28 mm'],
     ],
-    price: 12400,
+    price: 1040000,
   },
   {
     id: 'deep-end-pendant',
@@ -66,7 +66,7 @@ export const products: Product[] = [
       ['Chain', '42 + 3 cm'],
       ['Metal', '18K white gold'],
     ],
-    price: 9600,
+    price: 810000,
   },
   {
     id: 'night-swim-ring',
@@ -82,7 +82,7 @@ export const products: Product[] = [
       ['Halo', '28 × 0.01 ct'],
       ['Band', '1.8 mm'],
     ],
-    price: 16200,
+    price: 1360000,
   },
 ];
 
@@ -108,4 +108,4 @@ export const footer = {
 };
 
 export const formatPrice = (n: number) =>
-  new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0}).format(n);
+  new Intl.NumberFormat('en-IN', {style: 'currency', currency: 'INR', maximumFractionDigits: 0}).format(n);
