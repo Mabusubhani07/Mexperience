@@ -2,12 +2,26 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { BookOpen, CheckCircle2, GraduationCap } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import { ScrollDrawPath, ScrollPrismMarquee } from './MotionPrimitives'
 
 const FACULTIES = [
-  { id: 'design', building: 'DESIGN PAVILION', color: '#7C9EFF', course: 'Interactive Typography & UI Systems', lessons: 18, progress: 72 },
-  { id: 'code', building: 'ENGINEERING LAB', color: '#38BDF8', course: 'Creative WebGL & Three.js Architecture', lessons: 24, progress: 45 },
-  { id: 'film', building: 'CINEMA HALL', color: '#F59E0B', course: 'Visual Storytelling & Film Direction', lessons: 14, progress: 88 },
-  { id: 'strategy', building: 'STRATEGY TOWER', color: '#A78BFA', course: 'Digital Brand Positioning & Craft', lessons: 12, progress: 30 },
+  { id: 'design', building: 'DESIGN PAVILION', color: '#7C9EFF', course: 'Interactive Typography & UI Systems', mentor: 'Prof. Meera Iyer', lessons: 18, progress: 72 },
+  { id: 'code', building: 'ENGINEERING LAB', color: '#38BDF8', course: 'Creative WebGL & Three.js Architecture', mentor: 'Dr. Rohan Kulkarni', lessons: 24, progress: 45 },
+  { id: 'film', building: 'CINEMA HALL', color: '#F59E0B', course: 'Visual Storytelling & Film Direction', mentor: 'Ananya Sen', lessons: 14, progress: 88 },
+  { id: 'strategy', building: 'STRATEGY TOWER', color: '#A78BFA', course: 'Digital Brand Positioning & Craft', mentor: 'Vikramaditya Rao', lessons: 12, progress: 30 },
+]
+
+const ACADEMY_FACES = [
+  { label: 'COMPLETION RATE', value: '94%', sub: 'Cohort studio projects', image: '/media/writing-typewriter.webp' },
+  { label: 'MENTOR CRITICS', value: '120+', sub: 'Practicing studio leads', image: '/media/writing-fountain-pen.webp' },
+  { label: 'LIVE LABS', value: '42', sub: 'Interactive weekly critiques', image: '/media/india-kolkata-rain.webp' },
+  { label: 'CAPSTONE OUTPUT', value: '4.8×', sub: 'Portfolio readiness lift', image: '/media/india-thar-sunset.webp' },
+]
+
+const LEARNING_STEPS = [
+  { num: '01', title: 'Spatial Studio', desc: 'Join live architectural critiques inside small 16-student digital ateliers.' },
+  { num: '02', title: 'Ship Weekly', desc: 'Build production typography, WebGL prototypes, and interactive essays every Friday.' },
+  { num: '03', title: 'Public Showcase', desc: 'Present your finished capstone work in the Nexus global exhibition.' },
 ]
 
 export default function Demo08Education({ onNavigatePath }) {
@@ -183,15 +197,38 @@ export default function Demo08Education({ onNavigatePath }) {
         </div>
       </section>
 
+      {/* Scroll-Rotating 3D Metric Cube Over Editorial Marquee */}
+      <ScrollPrismMarquee
+        marqueeText="build real craft • live studio critiques • ship every week • "
+        faces={ACADEMY_FACES}
+        theme="dark"
+        accent="#4F46E5"
+      />
+
+      {/* Scroll-Drawn Curriculum Path */}
+      <ScrollDrawPath
+        eyebrow="COHORT ARCHITECTURE"
+        heading="How Every Fellow Graduates"
+        strokeColor="#7C9EFF"
+        nodeBg="#0D1120"
+        nodeText="#7C9EFF"
+        theme="dark"
+        steps={LEARNING_STEPS}
+      />
+
       <section id="d08-dash" className="mxdemo-sec mxdemo-sec--alt">
         <div className="mxs-container">
+          <span className="mxdemo-kicker" style={{ color: '#7C9EFF' }}>ACTIVE FELLOWSHIP TRACKS</span>
           <h2>Student Learning Dashboard</h2>
           <div className="mxdemo-grid-2" style={{ marginTop: '1.5rem' }}>
             {FACULTIES.filter((f) => enrolled.includes(f.id)).map((f) => (
               <div key={f.id} className="mxdemo-panel">
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <strong>{f.course}</strong>
-                  <span style={{ color: f.color }}>{f.progress}%</span>
+                  <div>
+                    <strong>{f.course}</strong>
+                    <small style={{ display: 'block', opacity: 0.65, marginTop: '0.2rem' }}>Mentor: {f.mentor}</small>
+                  </div>
+                  <span style={{ color: f.color, fontWeight: 700 }}>{f.progress}%</span>
                 </div>
                 <div className="mxdemo-progress-track">
                   <div style={{ width: `${f.progress}%`, background: f.color }} />

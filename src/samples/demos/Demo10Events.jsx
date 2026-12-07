@@ -1,11 +1,19 @@
 import { useEffect, useState } from 'react'
 import { CheckCircle2, MailOpen, Sparkles } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import { CircularStamp, ScrollDrawPath, ScrollZTunnel } from './MotionPrimitives'
 
 const SCHEDULE = [
   { time: '18:00', title: 'Candlelit Courtyard Reception', detail: 'String quartet welcome & botanical aperitifs.' },
   { time: '19:30', title: 'Keynote & Cultural Showcase', detail: 'Main Pavilion evening presentation.' },
   { time: '21:00', title: 'Gala Tasting Dinner', detail: 'Five-course plated seasonal celebration.' },
+]
+
+const VENUE_CARDS = [
+  { title: 'The Glass Conservatory', tag: '18:00 · ARRIVAL', image: '/media/india-alleppey-sunset.webp' },
+  { title: 'Lantern Reflection Pool', tag: '19:30 · SHOWCASE', image: '/media/india-udaipur-pichola.webp' },
+  { title: 'Sandstone Banquet Hall', tag: '21:00 · TASTING', image: '/media/india-diya-light.webp' },
+  { title: 'Midnight Jazz Terrace', tag: '23:00 · AFTERPARTY', image: '/media/india-jaisalmer-cinema.webp' },
 ]
 
 export default function Demo10Events({ onNavigatePath }) {
@@ -63,6 +71,9 @@ export default function Demo10Events({ onNavigatePath }) {
                 <MailOpen size={15} />
                 <span>{inviteOpen ? 'Fold Invitation' : 'Break Wax Seal & Open'}</span>
               </button>
+              <div style={{ marginTop: '1.25rem' }}>
+                <CircularStamp text="LUMINA GALA • BLACK TIE • DEC 26 • " color="#C28E5C" size={88} />
+              </div>
             </div>
           </div>
 
@@ -83,6 +94,26 @@ export default function Demo10Events({ onNavigatePath }) {
           </div>
         </div>
       </section>
+
+      {/* Z-Depth Venue Preview Tunnel */}
+      <ScrollZTunnel
+        eyebrow="THE CONSERVATORY GROUNDS"
+        emblemLabel="SCROLL TO EVENING PROGRAMME"
+        accent="#C28E5C"
+        bg="#140F12"
+        cards={VENUE_CARDS}
+      />
+
+      {/* Scroll-Drawn Gilded Evening Ribbon */}
+      <ScrollDrawPath
+        eyebrow="EVENING CHOREOGRAPHY"
+        heading="Three Acts Under Candlelight"
+        strokeColor="#C28E5C"
+        nodeBg="#241B20"
+        nodeText="#FAF5EE"
+        theme="light"
+        steps={SCHEDULE.map((s, i) => ({ num: `0${i + 1}`, title: `${s.time} · ${s.title}`, desc: s.detail }))}
+      />
 
       <section id="d10-schedule" className="mxdemo-sec mxdemo-sec--warm">
         <div className="mxs-container mxdemo-2col">

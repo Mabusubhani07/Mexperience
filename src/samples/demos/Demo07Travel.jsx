@@ -2,12 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Globe, Plane, Plus, Trash2 } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import { ScrollDrawPath, ScrollZTunnel } from './MotionPrimitives'
 
 const DESTINATIONS = [
-  { id: 'kyoto', name: 'Kyoto, Japan', flight: '₹42,500', hotel: 'Ryokan Cedar House · ₹18,000/nt', rotY: 2.3, tip: 'Dawn bamboo groves & temple tea ceremonies.' },
-  { id: 'ladakh', name: 'Leh-Ladakh, India', flight: '₹11,800', hotel: 'Indus Stone Camp · ₹12,500/nt', rotY: 1.4, tip: 'High-altitude starlit passes and monastery valleys.' },
-  { id: 'amalfi', name: 'Amalfi Coast, Italy', flight: '₹54,200', hotel: 'Cliffside Villa · ₹29,000/nt', rotY: 0.25, tip: 'Lemon groves overlooking turquoise Tyrrhenian cliffs.' },
-  { id: 'udaipur', name: 'Udaipur, India', flight: '₹7,400', hotel: 'Lake Heritage Haveli · ₹15,500/nt', rotY: 1.28, tip: 'Sunset boat rides across Lake Pichola.' },
+  { id: 'kyoto', name: 'Kyoto, Japan', flight: '₹42,500', hotel: 'Ryokan Cedar House · ₹18,000/nt', rotY: 2.3, tip: 'Dawn bamboo groves & temple tea ceremonies.', image: '/media/india-kerala-mist.webp' },
+  { id: 'ladakh', name: 'Leh-Ladakh, India', flight: '₹11,800', hotel: 'Indus Stone Camp · ₹12,500/nt', rotY: 1.4, tip: 'High-altitude starlit passes and monastery valleys.', image: '/media/india-darjeeling-mist.webp' },
+  { id: 'amalfi', name: 'Amalfi Coast, Italy', flight: '₹54,200', hotel: 'Cliffside Villa · ₹29,000/nt', rotY: 0.25, tip: 'Lemon groves overlooking turquoise Tyrrhenian cliffs.', image: '/media/india-varanasi-ghat.webp' },
+  { id: 'udaipur', name: 'Udaipur, India', flight: '₹7,400', hotel: 'Lake Heritage Haveli · ₹15,500/nt', rotY: 1.28, tip: 'Sunset boat rides across Lake Pichola.', image: '/media/india-udaipur-pichola.webp' },
+]
+
+const JOURNEY_STEPS = [
+  { num: '01', title: 'Select Orbit', desc: 'Spin the live 3D Meridian globe to compare seasonal routes and direct flights.' },
+  { num: '02', title: 'Curate Stays', desc: 'Pair flights with hand-vetted architectural ryokans, heritage havelis, and cliffside villas.' },
+  { num: '03', title: 'Build Itinerary', desc: 'Assemble day-by-day local rituals and export your bespoke route blueprint.' },
 ]
 
 export default function Demo07Travel({ onNavigatePath }) {
@@ -168,6 +175,30 @@ export default function Demo07Travel({ onNavigatePath }) {
           </div>
         </div>
       </section>
+
+      {/* Z-Depth 3D Destination Tunnel */}
+      <ScrollZTunnel
+        eyebrow="ORBIT YOU CAN REACH · 3D HORIZON TUNNEL"
+        emblemLabel="PLAN YOUR ROUTE BELOW"
+        accent="#4ADEDE"
+        bg="#040D17"
+        cards={DESTINATIONS.map((d) => ({
+          title: d.name,
+          tag: `FLIGHT ${d.flight}`,
+          image: d.image,
+        }))}
+      />
+
+      {/* Scroll-Drawn Journey Ribbon */}
+      <ScrollDrawPath
+        eyebrow="MERIDIAN FLIGHT CHOREOGRAPHY"
+        heading="Three Steps From Map to Boarding"
+        strokeColor="#4ADEDE"
+        nodeBg="#061321"
+        nodeText="#4ADEDE"
+        theme="dark"
+        steps={JOURNEY_STEPS}
+      />
 
       <section id="d07-itinerary" className="mxdemo-sec mxdemo-sec--alt">
         <div className="mxs-container mxdemo-2col">

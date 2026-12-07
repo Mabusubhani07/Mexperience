@@ -2,6 +2,28 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { CheckCircle2, Gauge } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import { Pinned3DScrollStage } from './MotionPrimitives'
+
+const AERO_CHAPTERS = [
+  {
+    id: 'gt-1',
+    badge: 'DUAL-MOTOR VECTORING',
+    outlineTitle: '0–100 KM/H',
+    solidTitle: 'IN 2.2 SEC.',
+    copy: 'Carbon monocoque chassis paired with active rear diffuser blades that shift angle dynamically at 180 km/h.',
+    image: '/media/india-mumbai-evening.webp',
+    cta: 'Book Track Drive ↓',
+  },
+  {
+    id: 'gt-2',
+    badge: '800V ARCHITECTURE',
+    outlineTitle: 'SILENT FURY.',
+    solidTitle: '980 PS.',
+    copy: '10% to 80% trackside charge in 18 minutes with regenerative ceramic braking tuned on alpine switchbacks.',
+    image: '/media/india-kolkata-rain.webp',
+    cta: 'Reserve Slot ↓',
+  },
+]
 
 const PAINTS = [
   { name: 'Obsidian', hex: 0x161922 },
@@ -224,6 +246,20 @@ export default function Demo09Automotive({ onNavigatePath }) {
           </div>
         </div>
       </section>
+
+      {/* Scroll-Scrubbed 3D Hypercar Telemetry Stage */}
+      <Pinned3DScrollStage
+        shape="car"
+        color="#EF4438"
+        accent="#F8FAFC"
+        bg="#07070A"
+        textColor="#F8F8FA"
+        chapters={AERO_CHAPTERS}
+        onChapterCta={() => {
+          const el = document.getElementById('d09-drive')
+          if (el) el.scrollIntoView({ behavior: 'smooth' })
+        }}
+      />
 
       <section id="d09-drive" className="mxdemo-sec mxdemo-sec--alt">
         <div className="mxs-container mxdemo-2col">

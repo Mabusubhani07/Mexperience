@@ -1,193 +1,211 @@
-import { useEffect, useRef, useState } from 'react'
-import * as THREE from 'three'
-import { Building2, CheckCircle2, MapPin } from 'lucide-react'
+import { useState } from 'react'
+import { Building2, CheckCircle2, Compass, Home, MapPin, Sparkles } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import { CircularStamp, Pinned3DScrollStage, ScrollDrawPath } from './MotionPrimitives'
 
 const PROPERTIES = [
-  { id: 'v1', type: 'Villa', name: 'The Courtyard Residence', loc: 'Indiranagar, Bengaluru', price: '₹8.4 Cr', area: '4,800 sq.ft', beds: '4 Bed · Private Garden', img: '/media/india-taj-mist.webp' },
-  { id: 'v2', type: 'Penthouse', name: 'Skyline Glass Penthouse', loc: 'Sadashivanagar, Bengaluru', price: '₹11.2 Cr', area: '5,600 sq.ft', beds: '4 Bed · Terrace Pool', img: '/media/india-mumbai-evening.webp' },
-  { id: 'v3', type: 'Villa', name: 'Sandstone Ridge Villa', loc: 'Nandi Hills, Karnataka', price: '₹6.9 Cr', area: '6,200 sq.ft', beds: '5 Bed · Valley View', img: '/media/india-kerala-mist.webp' },
+  {
+    id: 'cantilever',
+    name: 'Cantilever Glass Residence IV',
+    city: 'Bengaluru North',
+    type: 'Villa',
+    beds: 5,
+    area: '6,800 sq.ft',
+    price: '$2.4M',
+    image: '/media/india-taj-mist.webp',
+  },
+  {
+    id: 'courtyard',
+    name: 'Limestone Courtyard Estate',
+    city: 'Goa Coast',
+    type: 'Estate',
+    beds: 6,
+    area: '8,200 sq.ft',
+    price: '$3.1M',
+    image: '/media/india-udaipur-pichola.webp',
+  },
+  {
+    id: 'skyline',
+    name: 'Monolith Sky Penthouse',
+    city: 'Mumbai Worli',
+    type: 'Penthouse',
+    beds: 4,
+    area: '5,100 sq.ft',
+    price: '$4.2M',
+    image: '/media/india-mumbai-evening.webp',
+  },
 ]
 
-const FLOOR_PLANS = {
-  'Ground Floor': [
-    { room: 'Double-Height Living Court', dims: '9.2m × 6.4m' },
-    { room: 'Chef Kitchen & Pantry', dims: '5.5m × 4.2m' },
-    { room: 'Reflective Courtyard Pool', dims: '11.0m × 3.8m' },
-  ],
-  'Upper Level': [
-    { room: 'Primary Suite + Walk-In', dims: '7.4m × 5.6m' },
-    { room: 'Library & Study Bridge', dims: '4.8m × 3.6m' },
-    { room: 'Guest Suites (×2)', dims: '5.2m × 4.4m' },
-  ],
-  'Rooftop Terrace': [
-    { room: 'Sunset Lounge Pergola', dims: '8.5m × 5.0m' },
-    { room: 'Herb & Botanical Deck', dims: '6.0m × 3.2m' },
-  ],
-}
+const FLOOR_PLANS = [
+  {
+    level: 'Ground Pavilion',
+    sqft: '3,400 sq.ft',
+    rooms: [
+      { name: 'Double-Height Living Gallery', dim: '11.2m × 7.4m', note: 'Acoustic travertine wall' },
+      { name: 'Cantilever Infinity Pool Deck', dim: '18.0m × 4.2m', note: 'Heated basalt stone' },
+      { name: 'Show & Service Kitchens', dim: '6.8m × 5.2m', note: 'Brushed bronze cabinetry' },
+    ],
+  },
+  {
+    level: 'Upper Sanctuary',
+    sqft: '2,650 sq.ft',
+    rooms: [
+      { name: 'Primary Horizon Suite', dim: '8.4m × 6.2m', note: '270° frameless glass' },
+      { name: 'Library & Architectural Study', dim: '5.5m × 4.6m', note: 'North daylight skylight' },
+      { name: 'Two Guest Suites', dim: '5.2m × 4.4m each', note: 'Private planted terraces' },
+    ],
+  },
+  {
+    level: 'Subterranean Studio',
+    sqft: '1,250 sq.ft',
+    rooms: [
+      { name: 'Private Cinema & Acoustic Room', dim: '7.0m × 5.4m', note: 'Dolby Atmos calibrated' },
+      { name: 'Temperature-Controlled Cellar', dim: '4.2m × 3.0m', note: '800-bottle oak racks' },
+    ],
+  },
+]
+
+const VILLA_CHAPTERS = [
+  {
+    id: 're-1',
+    badge: 'ARCHITECTURAL MAQUETTE',
+    outlineTitle: 'GLASS &',
+    solidTitle: 'CANTILEVER.',
+    copy: 'Three post-tensioned travertine slabs suspended over reflection water, engineered for zero visual clutter and natural cross-ventilation.',
+    image: '/media/india-taj-mist.webp',
+    cta: 'Inspect Floor Plans ↓',
+  },
+  {
+    id: 're-2',
+    badge: 'SPATIAL SILENCE',
+    outlineTitle: 'BUILT FOR',
+    solidTitle: 'HORIZON LIGHT.',
+    copy: 'Every elevation is sun-path calibrated so golden hour sweeps uninterrupted from the western terrace straight through the gallery.',
+    image: '/media/india-alleppey-sunset.webp',
+    cta: 'Schedule Viewing ↓',
+  },
+]
+
+const ACQUISITION_STEPS = [
+  { num: '01', title: 'Private Walk', desc: 'Arrive at golden hour for an architectural tour led by the lead site architect.' },
+  { num: '02', title: 'Spatial Dossier', desc: 'Review full structural drawings, acoustic modeling, and bespoke material palettes.' },
+  { num: '03', title: 'Turnkey Handover', desc: 'Seamless private acquisition, landscape maturation, and dedicated estate stewardship.' },
+]
 
 export default function Demo05RealEstate({ onNavigatePath }) {
-  const hostRef = useRef(null)
   const [filter, setFilter] = useState('All')
-  const [floor, setFloor] = useState('Ground Floor')
-  const [inquired, setInquired] = useState(false)
+  const [floorIdx, setFloorIdx] = useState(0)
+  const [selectedProp, setSelectedProp] = useState(PROPERTIES[0])
+  const [visitor, setVisitor] = useState('')
+  const [date, setDate] = useState('2026-11-20')
+  const [sent, setSent] = useState(false)
 
-  // Self-Constructing 3D Architectural Villa in Three.js
-  useEffect(() => {
-    const host = hostRef.current
-    if (!host) return
-    let renderer
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-    } catch {
-      return
-    }
-    const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(
-      36,
-      Math.max(1, host.clientWidth) / Math.max(1, host.clientHeight),
-      0.1,
-      100
-    )
-    camera.position.set(5.2, 3.8, 5.8)
-    camera.lookAt(0, 0.7, 0)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
-    renderer.setSize(host.clientWidth, host.clientHeight)
-    host.appendChild(renderer.domElement)
-
-    scene.add(new THREE.AmbientLight(0xfff8ef, 0.9))
-    const sun = new THREE.DirectionalLight(0xffe7c7, 1.8)
-    sun.position.set(6, 9, 5)
-    scene.add(sun)
-
-    const villa = new THREE.Group()
-    scene.add(villa)
-
-    const stone = new THREE.MeshStandardMaterial({ color: 0xd9cfc1, roughness: 0.7 })
-    const timber = new THREE.MeshStandardMaterial({ color: 0x8e6e4e, roughness: 0.55 })
-    const glass = new THREE.MeshStandardMaterial({ color: 0x7aa3b8, metalness: 0.4, roughness: 0.15, transparent: true, opacity: 0.65 })
-    const poolMat = new THREE.MeshStandardMaterial({ color: 0x3b8ca8, roughness: 0.15 })
-
-    const parts = [
-      { mesh: new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.18, 3.4), stone), goalY: 0, delay: 0.0 },
-      { mesh: new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.08, 2.4), poolMat), goalY: 0.11, delay: 0.25 },
-      { mesh: new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.0, 2.6), stone), goalY: 0.58, delay: 0.45 },
-      { mesh: new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.92, 2.3), glass), goalY: 0.56, delay: 0.65 },
-      { mesh: new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.85, 2.2), timber), goalY: 1.5, delay: 0.9 },
-      { mesh: new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.14, 2.8), stone), goalY: 1.98, delay: 1.15 },
-    ]
-    parts[0].mesh.position.set(0, -2, 0)
-    parts[1].mesh.position.set(1.2, -2, 0.1)
-    parts[2].mesh.position.set(-0.7, -2, -0.1)
-    parts[3].mesh.position.set(-0.2, -2, 0.2)
-    parts[4].mesh.position.set(-0.3, -2, -0.15)
-    parts[5].mesh.position.set(-0.2, 5, -0.1)
-    parts.forEach((p) => villa.add(p.mesh))
-
-    const onResize = () => {
-      if (!host) return
-      camera.aspect = Math.max(1, host.clientWidth) / Math.max(1, host.clientHeight)
-      camera.updateProjectionMatrix()
-      renderer.setSize(host.clientWidth, host.clientHeight)
-    }
-    window.addEventListener('resize', onResize)
-
-    const clock = new THREE.Clock()
-    let rafId = 0
-    const animate = () => {
-      rafId = requestAnimationFrame(animate)
-      const t = clock.getElapsedTime()
-      parts.forEach((p) => {
-        if (t > p.delay) {
-          p.mesh.position.y += (p.goalY - p.mesh.position.y) * 0.09
-        }
-      })
-      villa.rotation.y = Math.sin(t * 0.35) * 0.45
-      renderer.render(scene, camera)
-    }
-    animate()
-
-    return () => {
-      cancelAnimationFrame(rafId)
-      window.removeEventListener('resize', onResize)
-      renderer.dispose()
-      if (renderer.domElement.parentNode === host) host.removeChild(renderer.domElement)
-    }
-  }, [])
-
-  const visibleProps = filter === 'All' ? PROPERTIES : PROPERTIES.filter((p) => p.type === filter)
+  const list = filter === 'All' ? PROPERTIES : PROPERTIES.filter((p) => p.type === filter)
+  const activeFloor = FLOOR_PLANS[floorIdx]
 
   return (
     <div className="mxdemo mxdemo-05">
       <DemoBackPill onNavigatePath={onNavigatePath} light />
-      <nav className="mxdemo-nav is-light">
-        <div className="mxdemo-logo">
-          <Building2 size={17} color="#8E6E4E" />
+
+      <nav className="mxdemo-nav mxdemo-nav--light">
+        <div className="mxdemo-nav__brand">
+          <Building2 size={18} color="#8E6E4E" />
           <span>VERDANT ESTATES</span>
         </div>
         <div className="mxdemo-nav__links">
-          <a href="#d05-props">Residences</a>
-          <a href="#d05-plans">Floor Plans</a>
-          <a href="#d05-inquire">Private Viewing</a>
+          <a href="#re-maquette">3D Structure</a>
+          <a href="#re-listings">Residences</a>
+          <a href="#re-plans">Floor Plans</a>
+          <a href="#re-tour">Private Viewing</a>
         </div>
+        <a href="#re-tour" className="mxdemo-btn mxdemo-btn--gold">
+          Book Viewing
+        </a>
       </nav>
 
-      <section className="mxdemo-sec" style={{ paddingTop: '6.5rem' }}>
-        <div className="mxs-container mxdemo-2col">
+      {/* Architectural Editorial Opening */}
+      <header className="mxdemo-section" style={{ paddingTop: '7rem', paddingBottom: '3.5rem', background: '#F3F0EA', color: '#1D231F' }}>
+        <div className="mxdemo-container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '2rem' }}>
           <div>
-            <span className="mxdemo-kicker" style={{ color: '#8E6E4E' }}>
-              3D ARCHITECTURAL VISUALIZATION · SELF-CONSTRUCTING VILLA
+            <span className="mxdemo-eyebrow" style={{ color: '#8E6E4E' }}>
+              <Sparkles size={13} /> ARCHITECTURAL RESIDENCES · 2026 PORTFOLIO
             </span>
-            <h1 style={{ fontSize: 'clamp(2.5rem, 5.5vw, 4.8rem)', lineHeight: 0.98, marginTop: '0.6rem' }}>
-              Architecture Shaped by Light &amp; Calm.
+            <h1 style={{ fontFamily: 'var(--font-editorial)', fontSize: 'clamp(3rem, 7vw, 6.2rem)', lineHeight: 0.94, marginTop: '0.5rem' }}>
+              Monolithic Calm.
+              <br />
+              <em style={{ color: '#8E6E4E' }}>Sculpted in Light.</em>
             </h1>
-            <p style={{ opacity: 0.78, marginTop: '1rem', maxWidth: '46ch' }}>
-              Curated modern villas and glass penthouses with transparent architectural plans and
-              private concierge viewings.
+            <p style={{ marginTop: '1.1rem', maxWidth: '48ch', opacity: 0.78, lineHeight: 1.65 }}>
+              Scroll to rotate the 3D cantilevered villa structure, explore multi-level floor plans,
+              and reserve a private twilight site visit.
             </p>
-            <a href="#d05-inquire" className="mxdemo-btn" style={{ marginTop: '1.4rem', background: '#1D231F', color: '#F3F0EA' }}>
-              Book Private Viewing
-            </a>
           </div>
-          <div className="mxdemo-3d-box is-light">
-            <div ref={hostRef} className="mxdemo-3d-canvas" />
-          </div>
+          <CircularStamp text="VERDANT ESTATES • ARCHITECTURAL LIVING • " color="#1D231F" size={104} />
         </div>
-      </section>
+      </header>
 
-      <section id="d05-props" className="mxdemo-sec mxdemo-sec--warm">
-        <div className="mxs-container">
-          <div className="mxdemo-head-row">
-            <h2>Featured Residences</h2>
+      {/* Scroll-Scrubbed 3D Villa Maquette (Helio&Co Architecture Edition) */}
+      <div id="re-maquette">
+        <Pinned3DScrollStage
+          shape="villa"
+          color="#C9B296"
+          accent="#8E6E4E"
+          bg="#181C19"
+          textColor="#F3F0EA"
+          chapters={VILLA_CHAPTERS}
+          onChapterCta={() => {
+            const el = document.getElementById('re-plans')
+            if (el) el.scrollIntoView({ behavior: 'smooth' })
+          }}
+        />
+      </div>
+
+      {/* Property Listings */}
+      <section id="re-listings" className="mxdemo-section" style={{ background: '#F3F0EA', color: '#1D231F' }}>
+        <div className="mxdemo-container">
+          <div className="mxdemo-section-head">
+            <div>
+              <span className="mxdemo-eyebrow" style={{ color: '#8E6E4E' }}>AVAILABLE PORTFOLIO</span>
+              <h2>Curated Architectural Homes</h2>
+            </div>
             <div className="mxdemo-pills">
-              {['All', 'Villa', 'Penthouse'].map((f) => (
+              {['All', 'Villa', 'Estate', 'Penthouse'].map((t) => (
                 <button
-                  key={f}
+                  key={t}
                   type="button"
-                  className={`mxdemo-pill is-light ${filter === f ? 'is-active' : ''}`}
-                  onClick={() => setFilter(f)}
+                  className={`mxdemo-pill ${filter === t ? 'is-active' : ''}`}
+                  style={filter === t ? { background: '#1D231F', color: '#F3F0EA', borderColor: '#1D231F' } : { color: '#1D231F', borderColor: 'rgba(29,35,31,0.22)' }}
+                  onClick={() => setFilter(t)}
                 >
-                  {f}
+                  {t}
                 </button>
               ))}
             </div>
           </div>
 
           <div className="mxdemo-grid-3">
-            {visibleProps.map((prop) => (
-              <article key={prop.id} className="mxdemo-card is-light">
-                <div className="mxdemo-card__img">
-                  <img src={prop.img} alt={prop.name} loading="lazy" />
-                  <span className="mxdemo-badge">{prop.type}</span>
+            {list.map((prop) => (
+              <article
+                key={prop.id}
+                className={`mxdemo-card mxdemo-card--light ${selectedProp.id === prop.id ? 'is-selected-light' : ''}`}
+                onClick={() => setSelectedProp(prop)}
+                style={{ cursor: 'pointer' }}
+              >
+                <div style={{ aspectRatio: '16/10', borderRadius: '14px', overflow: 'hidden', marginBottom: '1rem' }}>
+                  <img src={prop.image} alt={prop.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
-                <div className="mxdemo-card__body">
-                  <small>
-                    <MapPin size={12} style={{ display: 'inline', marginRight: 4 }} />
-                    {prop.loc}
-                  </small>
-                  <h3>{prop.name}</h3>
-                  <p>{prop.area} · {prop.beds}</p>
-                  <strong>{prop.price}</strong>
+                <span className="mxdemo-eyebrow" style={{ color: '#8E6E4E' }}>
+                  <MapPin size={12} /> {prop.city} · {prop.type}
+                </span>
+                <h3 style={{ marginTop: '0.35rem' }}>{prop.name}</h3>
+                <p className="mxdemo-muted" style={{ marginTop: '0.4rem' }}>
+                  {prop.beds} Bedrooms · {prop.area}
+                </p>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1rem' }}>
+                  <strong style={{ fontSize: '1.25rem' }}>{prop.price}</strong>
+                  <span style={{ fontSize: '0.8rem', color: '#8E6E4E', fontWeight: 700 }}>
+                    {selectedProp.id === prop.id ? 'Selected ✓' : 'Inspect →'}
+                  </span>
                 </div>
               </article>
             ))}
@@ -195,63 +213,101 @@ export default function Demo05RealEstate({ onNavigatePath }) {
         </div>
       </section>
 
-      <section id="d05-plans" className="mxdemo-sec">
-        <div className="mxs-container mxdemo-2col">
-          <div>
-            <span className="mxdemo-kicker" style={{ color: '#8E6E4E' }}>INTERACTIVE FLOOR PLANS</span>
-            <h2>Spatial Breakdown</h2>
-            <div className="mxdemo-pills" style={{ marginBlock: '1rem 1.5rem' }}>
-              {Object.keys(FLOOR_PLANS).map((lvl) => (
-                <button
-                  key={lvl}
-                  type="button"
-                  className={`mxdemo-pill is-light ${floor === lvl ? 'is-active' : ''}`}
-                  onClick={() => setFloor(lvl)}
-                >
-                  {lvl}
-                </button>
-              ))}
+      {/* Interactive Multi-Level Floor Plans */}
+      <section id="re-plans" className="mxdemo-section" style={{ background: '#EAE5DC', color: '#1D231F' }}>
+        <div className="mxdemo-container">
+          <div className="mxdemo-section-head">
+            <div>
+              <span className="mxdemo-eyebrow" style={{ color: '#8E6E4E' }}>
+                <Compass size={13} /> INTERACTIVE BLUEPRINT
+              </span>
+              <h2>{selectedProp.name} — Floor Plans</h2>
             </div>
-            <div className="mxdemo-history-list">
-              {FLOOR_PLANS[floor].map((r) => (
-                <div key={r.room} className="mxdemo-history-row is-light">
-                  <strong>{r.room}</strong>
-                  <span>{r.dims}</span>
-                </div>
+            <div className="mxdemo-pills">
+              {FLOOR_PLANS.map((fp, i) => (
+                <button
+                  key={fp.level}
+                  type="button"
+                  className={`mxdemo-pill ${floorIdx === i ? 'is-active' : ''}`}
+                  style={floorIdx === i ? { background: '#8E6E4E', color: '#FFFFFF', borderColor: '#8E6E4E' } : { color: '#1D231F', borderColor: 'rgba(29,35,31,0.22)' }}
+                  onClick={() => setFloorIdx(i)}
+                >
+                  {fp.level}
+                </button>
               ))}
             </div>
           </div>
 
+          <div className="mxdemo-card mxdemo-card--light">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+              <h3>{activeFloor.level}</h3>
+              <strong style={{ color: '#8E6E4E' }}>{activeFloor.sqft}</strong>
+            </div>
+            <div className="mxdemo-grid-3">
+              {activeFloor.rooms.map((r) => (
+                <div key={r.name} style={{ padding: '1.15rem', borderRadius: '14px', border: '1px dashed rgba(142,110,78,0.45)', background: '#F8F6F1' }}>
+                  <Home size={16} color="#8E6E4E" />
+                  <h4 style={{ marginTop: '0.5rem' }}>{r.name}</h4>
+                  <strong style={{ display: 'block', marginTop: '0.35rem', color: '#8E6E4E' }}>{r.dim}</strong>
+                  <small className="mxdemo-muted">{r.note}</small>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Scroll-Drawn Acquisition Journey */}
+      <ScrollDrawPath
+        eyebrow="PRIVATE ACQUISITION"
+        heading="From Site Walk to Stewardship"
+        strokeColor="#8E6E4E"
+        nodeBg="#1D231F"
+        nodeText="#F3F0EA"
+        theme="light"
+        steps={ACQUISITION_STEPS}
+      />
+
+      {/* Viewing Inquiry */}
+      <section id="re-tour" className="mxdemo-section" style={{ background: '#F3F0EA', color: '#1D231F' }}>
+        <div className="mxdemo-container mxdemo-2col">
+          <div>
+            <span className="mxdemo-eyebrow" style={{ color: '#8E6E4E' }}>PRIVATE SHOWING</span>
+            <h2>Schedule an Architectural Tour</h2>
+            <p className="mxdemo-muted" style={{ marginTop: '0.8rem', maxWidth: '44ch' }}>
+              Request a private walkthrough of <strong>{selectedProp.name}</strong> ({selectedProp.city}) with our residential advisor.
+            </p>
+          </div>
+
           <form
-            id="d05-inquire"
-            className="mxdemo-panel is-light"
+            className="mxdemo-card mxdemo-card--light"
             onSubmit={(e) => {
               e.preventDefault()
-              setInquired(true)
+              setSent(true)
             }}
           >
-            <h3>Schedule a Private Tour</h3>
-            <input className="mxdemo-input is-light" placeholder="Your Full Name" required />
-            <input className="mxdemo-input is-light" type="email" placeholder="Email Address" required />
-            <select className="mxdemo-input is-light">
-              {PROPERTIES.map((p) => (
-                <option key={p.id}>{p.name}</option>
-              ))}
-            </select>
-            <button type="submit" className="mxdemo-btn" style={{ width: '100%', background: '#8E6E4E', color: '#fff', justifyContent: 'center' }}>
-              Request Floorplan &amp; Viewing
+            <label className="mxdemo-field">
+              <span>Your Name</span>
+              <input value={visitor} onChange={(e) => setVisitor(e.target.value)} placeholder="Full name" required />
+            </label>
+            <label className="mxdemo-field">
+              <span>Preferred Date</span>
+              <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+            </label>
+            <button type="submit" className="mxdemo-btn mxdemo-btn--gold mxdemo-btn--full">
+              Request Private Viewing (Demo)
             </button>
-            {inquired ? (
-              <div className="mxdemo-toast is-light">
-                <CheckCircle2 size={15} />
-                <span>Demo viewing request logged cleanly.</span>
+            {sent && (
+              <div className="mxdemo-success mxdemo-success--light">
+                <CheckCircle2 size={18} />
+                <span>Viewing request logged for {visitor || 'Guest'} on {date} (Demo).</span>
               </div>
-            ) : null}
+            )}
           </form>
         </div>
       </section>
 
-      <DemoStudioCredit brandName="Verdant Estates" onNavigatePath={onNavigatePath} light />
+      <DemoStudioCredit onNavigatePath={onNavigatePath} light />
     </div>
   )
 }

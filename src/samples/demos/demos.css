@@ -862,3 +862,1781 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   REFERENCE-VIDEO MOTION PRIMITIVES (.mxmp-*) & LIVE PREVIEWS (.mxlp-*)
+   ========================================================================== */
+
+.mxmp-hidden-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* 1. Circular Rotating Stamp */
+.mxmp-stamp {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mxmp-stamp__svg {
+  width: 100%;
+  height: 100%;
+  animation: mxmpSpin 18s linear infinite;
+}
+
+.mxmp-stamp__text {
+  font-size: 9.2px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.mxmp-stamp__core {
+  position: absolute;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+@keyframes mxmpSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 2. Liquid Wave Heading */
+.mxmp-liquid {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.mxmp-liquid__text {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 11vw, 9.5rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  will-change: filter;
+}
+
+/* 3. Scroll-Drawn Bezier Ribbon Roadmap (Lumen & Co.) */
+.mxmp-ribbon {
+  position: relative;
+  padding: clamp(4.5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4.5rem);
+  overflow: hidden;
+}
+
+.mxmp-ribbon--light {
+  background: #ffffff;
+  color: #0b0f1a;
+}
+
+.mxmp-ribbon--dark {
+  background: #07090f;
+  color: #f5f7ff;
+}
+
+.mxmp-ribbon__header {
+  max-width: 1240px;
+  margin: 0 auto 3rem;
+}
+
+.mxmp-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ribbon-accent, #1e40ff);
+  margin-bottom: 0.65rem;
+}
+
+.mxmp-ribbon__title {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.mxmp-ribbon__stage {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  min-height: 520px;
+}
+
+.mxmp-ribbon__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mxmp-ribbon__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  padding-top: 2rem;
+}
+
+.mxmp-ribbon__step {
+  padding: 1.75rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.mxmp-ribbon--dark .mxmp-ribbon__step {
+  background: rgba(12, 16, 28, 0.82);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.mxmp-ribbon__step:nth-child(2) {
+  transform: translateY(4.5rem);
+}
+
+.mxmp-ribbon__step:nth-child(3) {
+  transform: translateY(9rem);
+}
+
+.mxmp-ribbon__step.is-active {
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.25);
+}
+
+.mxmp-ribbon__node {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 2px solid;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  transition: all 0.35s ease;
+}
+
+.mxmp-ribbon__step h3 {
+  font-family: var(--font-editorial);
+  font-size: 1.85rem;
+  line-height: 1.1;
+  margin-bottom: 0.6rem;
+}
+
+.mxmp-ribbon__step p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  opacity: 0.78;
+}
+
+/* 4. Scroll-Rotating 3D Metric Prism + Giant Editorial Marquee */
+.mxmp-prism {
+  position: relative;
+  min-height: 82vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 5rem 1.5rem;
+}
+
+.mxmp-prism--light {
+  background: #ffffff;
+  color: #0b0f1a;
+}
+
+.mxmp-prism--dark {
+  background: #06080f;
+  color: #ffffff;
+}
+
+.mxmp-prism__marquee {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mxmp-prism__track {
+  display: flex;
+  gap: 2.5rem;
+  white-space: nowrap;
+  font-family: var(--font-editorial);
+  font-size: clamp(3.8rem, 10vw, 8.5rem);
+  font-style: italic;
+  letter-spacing: -0.03em;
+  opacity: 0.92;
+  will-change: transform;
+}
+
+.mxmp-prism__viewport {
+  position: relative;
+  z-index: 3;
+  perspective: 1100px;
+  width: 260px;
+  height: 320px;
+}
+
+.mxmp-prism__cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 80ms linear;
+}
+
+.mxmp-prism__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--prism-accent, #1e40ff);
+  color: #ffffff;
+  box-shadow: 0 32px 70px -20px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backface-visibility: hidden;
+}
+
+.mxmp-prism__face--0 { transform: rotateY(0deg) translateZ(132px); }
+.mxmp-prism__face--1 { transform: rotateY(90deg) translateZ(132px); }
+.mxmp-prism__face--2 { transform: rotateY(180deg) translateZ(132px); }
+.mxmp-prism__face--3 { transform: rotateY(270deg) translateZ(132px); }
+
+.mxmp-prism__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  mix-blend-mode: luminosity;
+}
+
+.mxmp-prism__tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 22, 65, 0.3), rgba(8, 12, 32, 0.85));
+}
+
+.mxmp-prism__inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mxmp-prism__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.mxmp-prism__val {
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+/* 5. Z-Depth Perspective Tunnel */
+.mxmp-tunnel {
+  position: relative;
+  height: 220vh;
+  color: #ffffff;
+}
+
+.mxmp-tunnel__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 950px;
+}
+
+.mxmp-tunnel__eyebrow {
+  position: absolute;
+  top: 5.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  z-index: 5;
+}
+
+.mxmp-tunnel__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  display: grid;
+  place-items: center;
+}
+
+.mxmp-tunnel__card {
+  position: absolute;
+  width: clamp(220px, 24vw, 340px);
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0d1324;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+  will-change: transform, opacity;
+}
+
+.mxmp-tunnel__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.1) contrast(1.06);
+}
+
+.mxmp-tunnel__card-copy {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.25rem;
+  background: linear-gradient(180deg, transparent, rgba(3, 5, 12, 0.92));
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mxmp-tunnel__card-copy span {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tunnel-accent, #60a5fa);
+}
+
+.mxmp-tunnel__card-copy strong {
+  font-family: var(--font-editorial);
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.mxmp-tunnel__star {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  pointer-events: none;
+}
+
+.mxmp-tunnel__star-svg {
+  width: 180px;
+  height: 180px;
+  filter: drop-shadow(0 0 36px var(--tunnel-accent, #2563eb));
+}
+
+.mxmp-tunnel__emblem-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* 6. Pinned 3D Scroll-Scrubbed Stage (Helio&Co Style) */
+.mxmp-pinned3d {
+  position: relative;
+  overflow-x: clip;
+}
+
+.mxmp-pinned3d__canvas-wrap {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  z-index: 3;
+  pointer-events: none;
+  margin-bottom: -100vh;
+}
+
+.mxmp-pinned3d__canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.mxmp-pinned3d__chapters {
+  position: relative;
+  z-index: 2;
+}
+
+.mxmp-pinned3d__chapter {
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 5vw, 4.5rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mxmp-pinned3d__row {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.mxmp-pinned3d__badge {
+  display: inline-block;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background: var(--p3d-accent, #facc15);
+  color: #09090b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+}
+
+.mxmp-pinned3d__outline {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.6vw, 6.8rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+  opacity: 0.82;
+}
+
+.mxmp-pinned3d__solid {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6.8vw, 6.2rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--p3d-accent, #facc15);
+}
+
+.mxmp-pinned3d__copy {
+  margin-top: 1.4rem;
+  max-width: 38ch;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  opacity: 0.78;
+}
+
+.mxmp-pinned3d__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 1.4rem;
+}
+
+.mxmp-pinned3d__photo {
+  margin: 0;
+  width: min(100%, 420px);
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mxmp-pinned3d__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mxmp-pinned3d__cta {
+  padding: 0.82rem 1.5rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--p3d-accent, #facc15);
+  color: #09090b;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  position: relative;
+  z-index: 5;
+  transition: transform 0.25s ease;
+}
+
+.mxmp-pinned3d__cta:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* 7. Interactive Hotspot Stage ("Try the Look.") */
+.mxmp-lookstage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  min-height: 86vh;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.mxmp-lookstage--light {
+  background: #ffffff;
+  color: #111111;
+}
+
+.mxmp-lookstage--dark {
+  background: #0c0d12;
+  color: #f5f5f5;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.mxmp-lookstage__main {
+  padding: clamp(2rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  overflow: hidden;
+}
+
+.mxmp-lookstage__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.mxmp-lookstage__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.mxmp-lookstage__sub {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  opacity: 0.65;
+}
+
+.mxmp-lookstage__look-tag {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+.mxmp-lookstage__close {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.mxmp-lookstage__carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 460px;
+}
+
+.mxmp-lookstage__slide {
+  flex: 0 0 210px;
+  cursor: pointer;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease, opacity 0.45s ease, flex-basis 0.5s ease;
+}
+
+.mxmp-lookstage__slide.is-active {
+  flex: 0 0 clamp(260px, 32vw, 390px);
+}
+
+.mxmp-lookstage__frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #f1f1f1;
+  box-shadow: 0 26px 64px -28px rgba(0, 0, 0, 0.35);
+}
+
+.mxmp-lookstage__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mxmp-lookstage__pill {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(15, 15, 18, 0.82);
+  color: #ffffff;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+
+.mxmp-lookstage__pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: #111111;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.mxmp-lookstage__pin.is-open {
+  background: var(--look-accent, #111111);
+  z-index: 6;
+}
+
+.mxmp-lookstage__tooltip {
+  position: absolute;
+  left: 38px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.78rem;
+}
+
+.mxmp-lookstage__pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mxmp-lookstage__dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mxmp-lookstage__dots button {
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  background: transparent;
+  color: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.mxmp-lookstage__dots button.is-active {
+  background: var(--look-accent, #111111);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.mxmp-lookstage__caption {
+  font-size: 0.82rem;
+  opacity: 0.7;
+}
+
+.mxmp-lookstage__sidebar {
+  border-left: 1px solid rgba(128, 128, 128, 0.16);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.mxmp-lookstage__side-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  opacity: 0.72;
+}
+
+.mxmp-lookstage__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1;
+}
+
+.mxmp-lookstage__item {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.mxmp-lookstage__item.is-highlighted {
+  border-color: var(--look-accent, #111111);
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.mxmp-lookstage__thumb {
+  position: relative;
+  width: 58px;
+  height: 66px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e5e5e5;
+}
+
+.mxmp-lookstage__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mxmp-lookstage__thumb em {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #111111;
+  color: #ffffff;
+  font-style: normal;
+  font-size: 0.65rem;
+  display: grid;
+  place-items: center;
+}
+
+.mxmp-lookstage__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.mxmp-lookstage__meta small {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.mxmp-lookstage__meta strong {
+  font-size: 0.88rem;
+}
+
+.mxmp-lookstage__meta span {
+  font-size: 0.82rem;
+  opacity: 0.78;
+}
+
+.mxmp-lookstage__add {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  background: transparent;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.mxmp-lookstage__add.is-added {
+  background: var(--look-accent, #111111);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.mxmp-lookstage__bundle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.mxmp-lookstage__bundle small {
+  display: block;
+  font-size: 0.72rem;
+  opacity: 0.6;
+}
+
+.mxmp-lookstage__prices {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.mxmp-lookstage__prices s {
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+
+.mxmp-lookstage__cta {
+  width: 100%;
+  padding: 0.95rem 1.25rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--look-accent, #111111);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   GENUINE LIVE MINI PREVIEWS (.mxlp-*) FOR SHOWCASE GALLERY (Reference Image 2)
+   ========================================================================== */
+.mxlp {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  overflow: hidden;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.mxlp__bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxlp__bg-img--soft {
+  opacity: 0.28;
+}
+
+.mxs-card:hover .mxlp__bg-img {
+  transform: scale(1.07);
+}
+
+.mxlp__nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.mxlp__nav--dark {
+  color: rgba(15, 23, 42, 0.78);
+}
+
+/* 01 Ticket Booking Preview */
+.mxlp--01 {
+  background: radial-gradient(circle at 75% 15%, rgba(255, 46, 126, 0.34), transparent 55%), #090712;
+  color: #ffffff;
+}
+
+.mxlp-01__beams {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mxlp-01__beams i {
+  position: absolute;
+  top: -20%;
+  width: 90px;
+  height: 150%;
+  background: linear-gradient(180deg, rgba(255, 46, 126, 0.35), transparent);
+  transform: rotate(22deg);
+  left: 18%;
+  transition: transform 0.7s ease;
+}
+
+.mxlp-01__beams i:last-child {
+  left: auto;
+  right: 20%;
+  transform: rotate(-20deg);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.32), transparent);
+}
+
+.mxs-card:hover .mxlp-01__beams i:first-child { transform: rotate(8deg); }
+.mxs-card:hover .mxlp-01__beams i:last-child { transform: rotate(-6deg); }
+
+.mxlp-01__type {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.mxlp-01__outline {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.85);
+}
+
+.mxlp-01__solid {
+  color: #ff2e7e;
+}
+
+.mxlp-01__ticket {
+  position: relative;
+  z-index: 3;
+  align-self: flex-end;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(15, 11, 29, 0.86);
+  border: 1px dashed rgba(255, 46, 126, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.62rem;
+  transform: rotate(-3deg);
+  transition: transform 0.45s ease;
+}
+
+.mxs-card:hover .mxlp-01__ticket { transform: rotate(0deg) translateY(-4px); }
+
+/* 02 Resort Preview */
+.mxlp--02 {
+  background: #f5efe6;
+  color: #ffffff;
+}
+
+.mxlp-02__curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24%;
+  background: linear-gradient(90deg, #f6f1e8, rgba(246, 241, 232, 0.75));
+  z-index: 2;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxlp-02__curtain--l { left: 0; }
+.mxlp-02__curtain--r { right: 0; background: linear-gradient(270deg, #f6f1e8, rgba(246, 241, 232, 0.75)); }
+.mxs-card:hover .mxlp-02__curtain--l { transform: translateX(-65%); }
+.mxs-card:hover .mxlp-02__curtain--r { transform: translateX(65%); }
+
+.mxlp-02__center {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 0.6rem;
+  background: linear-gradient(180deg, transparent, rgba(16, 28, 30, 0.65));
+  border-radius: 10px;
+}
+
+.mxlp-02__center em { display: block; font-style: normal; font-size: 0.52rem; letter-spacing: 0.2em; color: #f6ddb3; }
+.mxlp-02__center strong { font-family: var(--font-editorial); font-size: 1.45rem; }
+
+/* 03 Portfolio Preview (Lumen & Co. Inspired) */
+.mxlp--03 {
+  background: #ffffff;
+  color: #0b1024;
+}
+
+.mxlp-03__headline {
+  position: relative;
+  z-index: 2;
+  text-align: right;
+  font-family: var(--font-editorial);
+  font-size: 1.45rem;
+  line-height: 0.98;
+}
+
+.mxlp-03__headline em { display: block; color: #1d4ed8; }
+
+.mxlp-03__fan {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+  margin-top: 0.35rem;
+}
+
+.mxlp-03__card {
+  width: 62px;
+  height: 78px;
+  border-radius: 9px;
+  padding: 0.4rem;
+  font-size: 0.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: flex-end;
+  transition: transform 0.45s ease;
+}
+
+.mxlp-03__card--1 { background: #0f172a; transform: rotate(-9deg) translateY(6px); }
+.mxlp-03__card--2 { background: #1d4ed8; transform: rotate(-3deg); }
+.mxlp-03__card--3 { background: #0b1024; transform: rotate(3deg); }
+.mxlp-03__card--4 { background: #2563eb; transform: rotate(9deg) translateY(6px); }
+
+.mxs-card:hover .mxlp-03__card--1 { transform: rotate(-14deg) translateY(-4px); }
+.mxs-card:hover .mxlp-03__card--4 { transform: rotate(14deg) translateY(-4px); }
+
+.mxlp-03__stamp {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.85rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px dashed #1d4ed8;
+  color: #1d4ed8;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  animation: mxmpSpin 10s linear infinite;
+}
+
+/* 04 E-Commerce Preview (Try the Look) */
+.mxlp--04 {
+  background: #fafafa;
+  color: #111111;
+}
+
+.mxlp-04__stage {
+  display: grid;
+  grid-template-columns: 0.6fr 1fr 0.9fr;
+  gap: 0.5rem;
+  align-items: center;
+  flex: 1;
+  margin-top: 0.45rem;
+}
+
+.mxlp-04__look {
+  position: relative;
+  height: 155px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.mxlp-04__look img { width: 100%; height: 100%; object-fit: cover; }
+.mxlp-04__look--blur { filter: blur(2.5px); opacity: 0.55; transform: scale(0.9); }
+
+.mxlp-04__pin {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 0.55rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #fff;
+}
+
+.mxlp-04__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.58rem;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  padding-left: 0.55rem;
+}
+
+.mxlp-04__rail small { opacity: 0.55; letter-spacing: 0.1em; }
+.mxlp-04__pill {
+  margin-top: 0.25rem;
+  padding: 0.28rem 0.5rem;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  text-align: center;
+  font-size: 0.55rem;
+}
+
+/* 05 Real Estate Preview */
+.mxlp--05 {
+  background: #f3f0ea;
+  color: #1d231f;
+}
+
+.mxlp-05__wireframe {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  transform: perspective(400px) rotateX(22deg) rotateY(-18deg);
+  transition: transform 0.6s ease;
+}
+
+.mxs-card:hover .mxlp-05__wireframe {
+  transform: perspective(400px) rotateX(12deg) rotateY(14deg);
+}
+
+.mxlp-05__slab {
+  width: 120px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid #8e6e4e;
+  background: rgba(142, 110, 78, 0.2);
+}
+
+.mxlp-05__slab:nth-child(2) { width: 96px; margin-left: 18px; }
+.mxlp-05__slab:nth-child(3) { width: 78px; margin-right: 16px; }
+
+.mxlp-05__copy {
+  position: relative;
+  z-index: 2;
+}
+
+.mxlp-05__copy span { display: block; font-size: 0.55rem; letter-spacing: 0.16em; color: #8e6e4e; }
+.mxlp-05__copy strong { font-family: var(--font-editorial); font-size: 1.25rem; }
+
+/* 06 Restaurant Preview (Helio&Co Inspired) */
+.mxlp--06 {
+  background: #0a0705;
+  color: #facc15;
+}
+
+.mxlp-06__big {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+
+.mxlp-06__big span {
+  color: transparent;
+  -webkit-text-stroke: 1.3px #faf2e8;
+}
+
+.mxlp-06__big em { font-style: normal; color: #facc15; }
+
+.mxlp-06__bottle {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  width: 145px;
+  height: 38px;
+  border-radius: 18px 8px 8px 18px;
+  background: linear-gradient(180deg, #ff6b2b, #b91c1c);
+  box-shadow: 0 12px 30px rgba(255, 77, 26, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mxs-card:hover .mxlp-06__bottle { transform: translate(-50%, -50%) rotate(4deg) scale(1.06); }
+
+.mxlp-06__label {
+  font-size: 0.52rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #fef08a;
+}
+
+.mxlp-06__plate {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  width: 82px;
+  height: 54px;
+  border-radius: 10px;
+  overflow: hidden;
+  opacity: 0.85;
+}
+
+.mxlp-06__plate img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 07 Travel Preview (3D Orbit Globe) */
+.mxlp--07 {
+  background: radial-gradient(circle at 50% 55%, rgba(74, 222, 222, 0.2), transparent 60%), #061321;
+  color: #ecf9fb;
+}
+
+.mxlp-07__globe {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0.25rem auto;
+  border-radius: 999px;
+  border: 1.5px solid rgba(74, 222, 222, 0.45);
+  background: radial-gradient(circle at 35% 30%, rgba(74, 222, 222, 0.35), rgba(6, 19, 33, 0.9));
+}
+
+.mxlp-07__ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: 999px;
+  border: 1px dashed rgba(74, 222, 222, 0.5);
+  transform: rotateX(68deg) rotateZ(-20deg);
+  animation: mxmpSpin 12s linear infinite;
+}
+
+.mxlp-07__ring--2 {
+  inset: -4px;
+  transform: rotateY(55deg);
+}
+
+.mxlp-07__dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #4adede;
+  box-shadow: 0 0 12px #4adede;
+}
+
+.mxlp-07__dot--1 { top: 28%; left: 32%; }
+.mxlp-07__dot--2 { top: 46%; right: 22%; }
+.mxlp-07__dot--3 { bottom: 24%; left: 48%; }
+
+.mxlp-07__copy small { display: block; font-size: 0.52rem; letter-spacing: 0.16em; color: #4adede; }
+.mxlp-07__copy strong { font-size: 0.92rem; }
+
+/* 08 Education Preview (3D Metric Prism) */
+.mxlp--08 {
+  background: #0d1120;
+  color: #f4f6ff;
+}
+
+.mxlp-08__prism {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin: 0.5rem auto;
+  perspective: 400px;
+}
+
+.mxlp-08__face {
+  width: 78px;
+  height: 92px;
+  border-radius: 8px;
+  background: linear-gradient(155deg, #6366f1, #312e81);
+  padding: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: rotateY(14deg);
+  transition: transform 0.5s ease;
+}
+
+.mxlp-08__face--side {
+  background: linear-gradient(155deg, #22d3ee, #1d4ed8);
+  transform: rotateY(-18deg);
+}
+
+.mxs-card:hover .mxlp-08__face { transform: rotateY(-10deg); }
+.mxs-card:hover .mxlp-08__face--side { transform: rotateY(10deg); }
+
+.mxlp-08__face small { font-size: 0.48rem; letter-spacing: 0.1em; opacity: 0.85; }
+.mxlp-08__face strong { font-size: 1.55rem; font-family: var(--font-display); }
+
+.mxlp-08__marquee {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  opacity: 0.65;
+  text-align: center;
+}
+
+/* 09 Automotive Preview */
+.mxlp--09 {
+  background: radial-gradient(circle at 50% 60%, rgba(239, 68, 56, 0.24), transparent 55%), #070709;
+  color: #f8f8fa;
+}
+
+.mxlp-09__lights {
+  display: flex;
+  justify-content: center;
+  gap: 3.5rem;
+  margin-top: 1.4rem;
+}
+
+.mxlp-09__lights span {
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 28px 8px rgba(239, 68, 56, 0.75), 0 0 10px 2px #ffffff;
+  transition: transform 0.45s ease;
+}
+
+.mxs-card:hover .mxlp-09__lights span { transform: scaleX(1.3); }
+
+.mxlp-09__silhouette { text-align: center; }
+.mxlp-09__silhouette strong { display: block; font-family: var(--font-display); font-size: 2.35rem; letter-spacing: 0.08em; }
+.mxlp-09__silhouette small { font-size: 0.52rem; letter-spacing: 0.16em; opacity: 0.65; }
+
+/* 10 Events Preview */
+.mxlp--10 {
+  background: linear-gradient(145deg, #241b20, #120d10);
+  color: #f8efe6;
+}
+
+.mxlp-10__envelope {
+  position: relative;
+  width: 120px;
+  height: 76px;
+  margin: 0.4rem auto;
+  border-radius: 8px;
+  background: #faf5ef;
+  border: 1px solid #c28e5c;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.mxlp-10__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: linear-gradient(135deg, #d7b28a, #b6804f);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.6s ease;
+}
+
+.mxs-card:hover .mxlp-10__flap { transform: rotateX(145deg); }
+
+.mxlp-10__seal {
+  position: relative;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #8c2d3b;
+  color: #f8efe6;
+  font-family: var(--font-editorial);
+  font-size: 0.75rem;
+  display: grid;
+  place-items: center;
+}
+
+.mxlp-10__copy { text-align: center; }
+.mxlp-10__copy em { display: block; font-style: normal; font-size: 0.52rem; letter-spacing: 0.18em; color: #d7b28a; }
+.mxlp-10__copy strong { font-family: var(--font-editorial); font-size: 1.25rem; }
+
+/* 11 Jewelry Preview */
+.mxlp--11 {
+  background: radial-gradient(circle at 50% 45%, rgba(215, 184, 128, 0.2), transparent 60%), #0a090c;
+  color: #f7f3eb;
+}
+
+.mxlp-11__gem {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin: 0.5rem auto;
+  display: grid;
+  place-items: center;
+}
+
+.mxlp-11__facet {
+  width: 54px;
+  height: 54px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #ffffff 0%, #d7b880 48%, #473923 100%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 36px rgba(215, 184, 128, 0.45);
+  transition: transform 0.7s ease;
+}
+
+.mxs-card:hover .mxlp-11__facet { transform: rotate(225deg) scale(1.08); }
+
+.mxlp-11__copy { text-align: center; }
+.mxlp-11__copy em { display: block; font-style: normal; font-size: 0.52rem; letter-spacing: 0.2em; color: #d7b880; }
+.mxlp-11__copy strong { font-family: var(--font-editorial); font-size: 1.3rem; }
+
+/* 12 Fitness Preview */
+.mxlp--12 {
+  background: radial-gradient(circle at 80% 25%, rgba(196, 255, 51, 0.26), transparent 50%), #070809;
+  color: #ffffff;
+}
+
+.mxlp-12__type {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}
+
+.mxlp-12__type span {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1.2px #ffffff;
+}
+
+.mxlp-12__type em {
+  display: block;
+  font-style: normal;
+  color: #c4ff33;
+}
+
+.mxlp-12__timer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.45rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(196, 255, 51, 0.12);
+  border: 1px solid rgba(196, 255, 51, 0.35);
+}
+
+.mxlp-12__timer span { font-size: 0.54rem; letter-spacing: 0.15em; }
+.mxlp-12__timer strong { font-family: var(--font-display); color: #c4ff33; font-size: 1.15rem; }
+
+/* ==========================================================================
+   LUMEN & CO. EDITORIAL HERO + FANNED RIBBON CARDS (Demo 03)
+   ========================================================================== */
+.mxdemo-lumen-hero {
+  background: #ffffff;
+  color: #0b1024;
+  padding: 6.5rem clamp(1.25rem, 5vw, 4.5rem) 4rem;
+  overflow: hidden;
+}
+
+.mxdemo-lumen-hero__top {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.mxdemo-lumen-hero__sculpt {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #1d4ed8;
+  box-shadow: 0 36px 80px -30px rgba(29, 78, 216, 0.55);
+}
+
+.mxdemo-lumen-hero__sculpt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.25);
+  mix-blend-mode: hard-light;
+}
+
+.mxdemo-lumen-hero__tape {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  padding: 0.45rem 0;
+  background: #1e40ff;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-align: center;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.mxdemo-lumen-hero__tape--1 { top: 22%; transform: rotate(-11deg); }
+.mxdemo-lumen-hero__tape--2 { top: 56%; transform: rotate(8deg); }
+
+.mxdemo-lumen-hero__headline {
+  font-family: var(--font-editorial);
+  font-size: clamp(3rem, 6.8vw, 6.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+
+.mxdemo-lumen-hero__headline em {
+  font-style: italic;
+  color: #1d4ed8;
+}
+
+.mxdemo-lumen-fan {
+  max-width: 1360px;
+  margin: -3.5rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.1rem;
+  position: relative;
+  z-index: 4;
+}
+
+.mxdemo-lumen-fan__card {
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  padding: 1.25rem;
+  background: #0b1024;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 50px -22px rgba(11, 16, 36, 0.45);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.mxdemo-lumen-fan__card:nth-child(1) { transform: rotate(-7deg) translateY(24px); background: #0f172a; }
+.mxdemo-lumen-fan__card:nth-child(2) { transform: rotate(-3deg) translateY(6px); background: #1d4ed8; }
+.mxdemo-lumen-fan__card:nth-child(3) { transform: rotate(0deg); background: #0b1024; }
+.mxdemo-lumen-fan__card:nth-child(4) { transform: rotate(3deg) translateY(8px); background: #2563eb; }
+.mxdemo-lumen-fan__card:nth-child(5) { transform: rotate(7deg) translateY(24px); background: #111827; }
+
+.mxdemo-lumen-fan__card:hover {
+  transform: rotate(0deg) translateY(-14px) scale(1.04);
+  z-index: 6;
+}
+
+.mxdemo-lumen-fan__card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.36;
+  mix-blend-mode: luminosity;
+}
+
+.mxdemo-lumen-fan__card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.mxdemo-lumen-fan__card strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   FLARE / YELLOW THEME BAND (Helio&Co Video 1 Finale)
+   ========================================================================== */
+.mxdemo-flare-band {
+  background: #facc15;
+  color: #0b0908;
+  padding: clamp(4.5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4.5rem);
+  text-align: center;
+  overflow: hidden;
+}
+
+.mxdemo-flare-band p {
+  max-width: 48ch;
+  margin: 1.25rem auto 2rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Responsive adjustments for Motion Primitives */
+@media (max-width: 980px) {
+  .mxmp-pinned3d__row,
+  .mxmp-lookstage,
+  .mxmp-ribbon__grid,
+  .mxdemo-lumen-hero__top {
+    grid-template-columns: 1fr;
+  }
+
+  .mxmp-pinned3d__right {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .mxmp-ribbon__step:nth-child(2),
+  .mxmp-ribbon__step:nth-child(3) {
+    transform: none;
+  }
+
+  .mxmp-lookstage__sidebar {
+    border-left: none;
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+  }
+
+  .mxdemo-lumen-fan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 2rem;
+  }
+
+  .mxdemo-lumen-fan__card {
+    transform: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   SHOWCASE GALLERY MASONRY LIVE-PREVIEW GRID (Reference Image 2)
+   ========================================================================== */
+.mxs-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.mxs-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(18, 18, 22, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+.mxs-card:hover,
+.mxs-card.is-focused {
+  transform: translateY(-6px);
+  border-color: var(--card-accent, rgba(255, 255, 255, 0.25));
+  box-shadow: 0 32px 70px -28px rgba(0, 0, 0, 0.8);
+}
+
+.mxs-card__viewport {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.mxs-card__bar {
+  padding: 1.15rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  flex: 1;
+  color: #f4f4f6;
+}
+
+.mxs-card__title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.mxs-card__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.mxs-card__name small {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.mxs-card__num {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--card-accent, #d9a773);
+}
+
+.mxs-card__desc {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.mxs-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mxs-card__tags span {
+  font-size: 0.68rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.mxs-card__actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.35rem;
+}
+
+@media (max-width: 1080px) {
+  .mxs-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .mxs-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+}

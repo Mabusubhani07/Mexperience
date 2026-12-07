@@ -4,7 +4,10 @@ import { ArrowLeft, ArrowUpRight, Eye, RotateCcw, Sparkles, X } from 'lucide-rea
 import { BRAND_WORLDS } from './samplesData'
 import { STUDIO_DESIGNS } from './designs/designsData'
 import { INDUSTRY_DEMOS } from './demos/demosData'
+import LiveMiniPreview from './demos/LiveMiniPreview'
 import MagneticButton from './components/MagneticButton'
+
+const DEMO_ID_SET = new Set(INDUSTRY_DEMOS.map((d) => d.id))
 
 export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
   const [hoveredItem, setHoveredItem] = useState(INDUSTRY_DEMOS[0])
@@ -112,21 +115,27 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
             {/* Live Stage Preview Monitor */}
             <aside className="mxs-stage-monitor" aria-live="polite">
               <div className="mxs-stage-monitor__frame">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={hoveredItem.id}
-                    src={hoveredItem.previewImage}
-                    alt={hoveredItem.title}
-                    initial={{ opacity: 0, scale: 1.07 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.55, ease: [0.19, 1, 0.22, 1] }}
-                  />
-                </AnimatePresence>
+                {DEMO_ID_SET.has(hoveredItem.id) ? (
+                  <div style={{ position: 'absolute', inset: 0 }}>
+                    <LiveMiniPreview id={hoveredItem.id} previewImage={hoveredItem.previewImage} />
+                  </div>
+                ) : (
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={hoveredItem.id}
+                      src={hoveredItem.previewImage}
+                      alt={hoveredItem.title}
+                      initial={{ opacity: 0, scale: 1.07 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.55, ease: [0.19, 1, 0.22, 1] }}
+                    />
+                  </AnimatePresence>
+                )}
                 <div
                   className="mxs-stage-monitor__veil"
                   style={{
-                    background: `linear-gradient(180deg, transparent 18%, ${hoveredItem.surface}f2 100%)`,
+                    background: `linear-gradient(180deg, transparent 36%, ${hoveredItem.surface}f2 100%)`,
                   }}
                 />
                 <div
@@ -173,58 +182,54 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
                 <h2>Twelve Premium Website Demonstrations</h2>
               </div>
 
-              <div className="mxs-exhibition-list">
-                {INDUSTRY_DEMOS.map((demo, idx) => (
+              <div className="mxs-showcase-grid">
+                {INDUSTRY_DEMOS.map((demo) => (
                   <article
                     key={demo.id}
-                    className={`mxs-ex-card ${idx % 4 === 0 ? 'mxs-ex-card--wide' : ''} ${
-                      hoveredItem.id === demo.id ? 'is-focused' : ''
-                    }`}
-                    style={{
-                      '--card-bg': demo.surface,
-                      '--card-ink': demo.textColor,
-                      '--card-accent': demo.accent,
-                    }}
+                    className={`mxs-card ${hoveredItem.id === demo.id ? 'is-focused' : ''}`}
+                    style={{ '--card-accent': demo.accent }}
                     onMouseEnter={() => setHoveredItem(demo)}
                     onFocus={() => setHoveredItem(demo)}
                   >
-                    <div className="mxs-ex-card__media">
-                      <img src={demo.previewImage} alt={demo.title} loading="lazy" decoding="async" />
-                      <div
-                        className="mxs-ex-card__tint"
-                        style={{
-                          background: `linear-gradient(155deg, ${demo.surface}99 0%, ${demo.surface}f2 88%)`,
-                        }}
-                      />
+                    <div
+                      className="mxs-card__viewport"
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => onNavigatePath(demo.path)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          onNavigatePath(demo.path)
+                        }
+                      }}
+                      aria-label={`Enter ${demo.title} website`}
+                    >
+                      <LiveMiniPreview id={demo.id} previewImage={demo.previewImage} />
                     </div>
 
-                    <div className="mxs-ex-card__content">
-                      <div className="mxs-ex-card__top">
-                        <span className="mxs-ex-card__num">{demo.number} · {demo.brand}</span>
-                        <span className="mxs-ex-card__cat">{demo.category}</span>
-                      </div>
-
-                      <div className="mxs-ex-card__mid">
-                        <h3 className="mxs-ex-card__title">{demo.title}</h3>
-                        <p className="mxs-ex-card__desc">{demo.description}</p>
-                        <div className="mxs-ex-card__tags">
-                          {demo.highlights.map((h) => (
-                            <span key={h} className="mxs-ex-tag">
-                              {h}
-                            </span>
-                          ))}
+                    <div className="mxs-card__bar">
+                      <div className="mxs-card__title-row">
+                        <div>
+                          <h3 className="mxs-card__name">
+                            <span>{demo.brand}</span>
+                            <small>{demo.category}</small>
+                          </h3>
+                          <p className="mxs-card__desc">{demo.description}</p>
                         </div>
+                        <span className="mxs-card__num">{demo.number}</span>
                       </div>
 
-                      <div className="mxs-ex-card__actions">
+                      <div className="mxs-card__tags">
+                        {demo.highlights.map((h) => (
+                          <span key={h}>{h}</span>
+                        ))}
+                      </div>
+
+                      <div className="mxs-card__actions">
                         <MagneticButton
                           type="button"
                           className="mxs-enter-btn"
-                          style={
-                            demo.lightChrome
-                              ? { background: demo.accent, color: '#fbf8f3', borderColor: demo.accent }
-                              : undefined
-                          }
+                          style={{ background: demo.accent, color: demo.lightChrome ? '#ffffff' : '#09090b', borderColor: demo.accent }}
                           onClick={() => onNavigatePath(demo.path)}
                         >
                           <span>Enter Website</span>
@@ -237,6 +242,7 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
                           onClick={() =>
                             setPreviewWorld({
                               ...demo,
+                              isIndustryDemo: true,
                               theme: demo.category,
                               headline: `${demo.brand} — ${demo.category}`,
                               tagline: demo.description,
@@ -244,7 +250,7 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
                           }
                         >
                           <Eye size={14} aria-hidden="true" />
-                          <span>Interactive Preview</span>
+                          <span>Preview</span>
                         </button>
                       </div>
                     </div>
@@ -452,11 +458,15 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
               </button>
 
               <div className="mxs-preview-modal__hero">
-                <img src={previewWorld.previewImage} alt={previewWorld.title} />
+                {previewWorld.isIndustryDemo ? (
+                  <LiveMiniPreview id={previewWorld.id} previewImage={previewWorld.previewImage} />
+                ) : (
+                  <img src={previewWorld.previewImage} alt={previewWorld.title} />
+                )}
                 <div
                   className="mxs-preview-modal__scrim"
                   style={{
-                    background: `linear-gradient(180deg, transparent 20%, ${previewWorld.surface} 100%)`,
+                    background: `linear-gradient(180deg, transparent 42%, ${previewWorld.surface} 100%)`,
                   }}
                 />
               </div>

@@ -1,188 +1,256 @@
 import { useState } from 'react'
-import { CheckCircle2, UtensilsCrossed } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Calendar, CheckCircle2, Flame, Sparkles, UtensilsCrossed } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import { LiquidWaveHeading, Pinned3DScrollStage } from './MotionPrimitives'
 
-const MENU = {
-  'Small Plates': [
-    { name: 'Charred Jackfruit Galouti', tag: 'Vegan', price: '₹680', desc: 'Smoked clove crust, saffron warqi paratha, pickled green mango.' },
-    { name: 'Heirloom Burrata & Fig Chaat', tag: 'Vegetarian', price: '₹760', desc: 'Tamarind glaze, roasted cumin crisp, pomegranate molasses.' },
-  ],
-  'Hearth Mains': [
-    { name: 'Black Garlic Malabar Roast', tag: 'Signature', price: '₹1,240', desc: 'Tellicherry pepper jus, toasted curry leaf butter, flaky appam.' },
-    { name: 'Smoked Kashmiri Morel Pulao', tag: 'Vegetarian · GF', price: '₹1,180', desc: 'Aged basmati, saffron steam, caramelized shallots, walnut raita.' },
-  ],
-  Desserts: [
-    { name: 'Burnt Jaggery & Filter Coffee Tart', tag: 'Signature', price: '₹540', desc: 'Dark cocoa pastry, roasted Chikmagalur espresso ganache.' },
-    { name: 'Cardamom Milk Cake', tag: 'Vegetarian', price: '₹490', desc: 'Saffron rabri foam, pistachio crumble, rose petals.' },
-  ],
-}
+const HELIO_CHAPTERS = [
+  {
+    id: 'ch-solar',
+    badge: 'SIGNATURE ELIXIR',
+    outlineTitle: 'YUP, IT BITES',
+    solidTitle: 'SLOW BURN.',
+    copy: 'Real smoked Kashmiri chillies, cracked Tellicherry black pepper, and wild saffron threads. A slow build of heat that keeps you coming back.',
+    image: '/media/india-jaisalmer-cinema.webp',
+    cta: 'Reserve Table ↓',
+  },
+  {
+    id: 'ch-small',
+    badge: 'WOOD-FIRED KITCHEN',
+    outlineTitle: 'MADE IN SMALL',
+    solidTitle: 'BATCHES.',
+    copy: 'Charred heirloom flatbreads, ember-roasted jackfruit, and slow-fermented tamarind glazes finished tableside over glowing tamarind wood.',
+    image: '/media/india-diya-light.webp',
+    cta: 'Explore Tasting Menu ↓',
+  },
+  {
+    id: 'ch-heat',
+    badge: 'SEVEN COURSES',
+    outlineTitle: 'NOT YOUR AVERAGE',
+    solidTitle: 'ALL GOOD HEAT.',
+    copy: 'No shortcuts. Just pure open flame, heirloom spices, and seasonal coastal produce plated with theatrical precision.',
+    image: '/media/india-alleppey-sunset.webp',
+    cta: 'Book Tasting Seat ↓',
+  },
+]
+
+const MENU = [
+  { id: 1, name: 'Charred Kashmiri Chilli Consommé', course: 'Starter', diet: 'Vegan', price: 24, note: 'Smoked saffron oil, blistered shallots, ember broth' },
+  { id: 2, name: 'Tamarind Wood-Fired Black Cod', course: 'Main', diet: 'Pescatarian', price: 46, note: 'Fermented kokum emulsion, crispy curry leaf, charred lime' },
+  { id: 3, name: 'Heirloom Millet & Wild Morel Khichdi', course: 'Main', diet: 'Vegetarian', price: 38, note: 'Aged ghee froth, Tellicherry peppercorn jus' },
+  { id: 4, name: 'Burnt Jaggery & Cardamom Mille-Feuille', course: 'Dessert', diet: 'Vegetarian', price: 21, note: 'Smoked vanilla cream, toasted pistachio praline' },
+  { id: 5, name: 'Zero-Proof Solar Saffron Tonic', course: 'Pairing', diet: 'Vegan', price: 16, note: 'Cold-steeped saffron, smoked orange peel, botanical bitters' },
+]
 
 export default function Demo06Restaurant({ onNavigatePath }) {
-  const [course, setCourse] = useState('Small Plates')
-  const [date, setDate] = useState('2026-12-18')
-  const [slot, setSlot] = useState('20:00')
-  const [guests, setGuests] = useState('2 Guests')
-  const [reserved, setReserved] = useState(false)
+  const [diet, setDiet] = useState('All')
+  const [date, setDate] = useState('2026-11-18')
+  const [time, setTime] = useState('20:00')
+  const [party, setParty] = useState(2)
+  const [guest, setGuest] = useState('')
+  const [reserved, setReserved] = useState(null)
+
+  const items = diet === 'All' ? MENU : MENU.filter((m) => m.diet === diet)
 
   return (
-    <div className="mxdemo mxdemo-06">
+    <div className="mxdemo mxdemo-06" style={{ background: '#090706', color: '#FAF2E8' }}>
       <DemoBackPill onNavigatePath={onNavigatePath} />
 
       <nav className="mxdemo-nav">
-        <div className="mxdemo-logo">
-          <UtensilsCrossed size={17} color="#E0A458" />
+        <div className="mxdemo-nav__brand">
+          <Flame size={18} color="#FACC15" />
           <span>SAFFRON &amp; ASH</span>
         </div>
         <div className="mxdemo-nav__links">
-          <a href="#d06-menu">Tasting Menu</a>
-          <a href="#d06-book">Reserve a Table</a>
+          <a href="#sa-solar">Fire &amp; Spice</a>
+          <a href="#sa-flare">Flare Pairing</a>
+          <a href="#sa-menu">Tasting Menu</a>
+          <a href="#sa-book">Reserve</a>
         </div>
+        <a href="#sa-book" className="mxdemo-btn" style={{ background: '#FACC15', color: '#090706', fontWeight: 800 }}>
+          Book Table
+        </a>
       </nav>
 
-      <section className="mxdemo-06__hero">
-        <img src="/media/india-diya-light.webp" alt="Warm candlelight fine dining ambiance" />
+      {/* Bold Helio&Co Inspired Opening Header */}
+      <header className="mxdemo-06__hero" style={{ background: '#090706' }}>
+        <img src="/media/india-jaisalmer-cinema.webp" alt="Saffron & Ash kitchen fire" className="mxdemo-06__bg" />
         <div className="mxdemo-06__veil" />
-        <div className="mxs-container mxdemo-06__inner">
-          <div className="mxdemo-06__floats" aria-hidden="true">
-            <span>Kashmiri Saffron</span>
-            <span>Smoked Cardamom</span>
-            <span>Tellicherry Pepper</span>
-            <span>Wood-Fire Hearth</span>
+        <div className="mxdemo-container mxdemo-06__inner">
+          <div className="mxdemo-06__floats">
+            {['KASHMIRI CHILLI', 'TAMARIND EMBER', 'WILD SAFFRON', 'TELLICHERRY PEPPER'].map((tag, i) => (
+              <motion.span
+                key={tag}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.12 * i, duration: 0.6 }}
+              >
+                {tag}
+              </motion.span>
+            ))}
           </div>
-          <h1>
-            Fire, Spice,
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            style={{ fontFamily: 'var(--font-display)', fontWeight: 900, letterSpacing: '-0.04em', color: '#FACC15' }}
+          >
+            SOLAR HEAT.
             <br />
-            <em>Quiet Craft.</em>
-          </h1>
+            <span style={{ color: '#FAF2E8', fontFamily: 'var(--font-editorial)', fontStyle: 'italic', fontWeight: 400 }}>
+              Open-Fire Gastronomy.
+            </span>
+          </motion.h1>
           <p>
-            Contemporary wood-fired Indian gastronomy celebrating seasonal ingredients, slow smoke,
-            and intimate evening hospitality.
+            Scroll through our rotating house elixir and seven-course tasting narrative cooked
+            exclusively over live wood embers.
           </p>
-          <a href="#d06-book" className="mxdemo-btn" style={{ background: '#E0A458', color: '#18120F' }}>
-            Reserve Your Table
-          </a>
+          <div className="mxdemo-hero-actions">
+            <a href="#sa-book" className="mxdemo-btn" style={{ background: '#FACC15', color: '#090706', fontWeight: 800 }}>
+              Reserve Tasting Counter
+            </a>
+            <a href="#sa-menu" className="mxdemo-btn mxdemo-btn--ghost">
+              Inspect Menu
+            </a>
+          </div>
         </div>
+      </header>
+
+      {/* Reference Video 1 (HELIO&CO): Scroll-Pinned 3D Rotating Bottle + Bold Outline/Solid Typography */}
+      <div id="sa-solar">
+        <Pinned3DScrollStage
+          shape="bottle"
+          color="#E13A1A"
+          accent="#FACC15"
+          bg="#090706"
+          textColor="#FAF2E8"
+          chapters={HELIO_CHAPTERS}
+          onChapterCta={() => {
+            const el = document.getElementById('sa-book')
+            if (el) el.scrollIntoView({ behavior: 'smooth' })
+          }}
+        />
+      </div>
+
+      {/* Reference Video 1 Finale: Bold Yellow "FLARE" Band with Liquid Wave Typography */}
+      <section id="sa-flare" className="mxdemo-flare-band">
+        <span className="mxdemo-eyebrow" style={{ color: '#090706' }}>
+          <Sparkles size={13} /> HOUSE FERMENTED HEAT · EDITION 07
+        </span>
+        <div style={{ marginTop: '0.5rem' }}>
+          <LiquidWaveHeading text="FLARE" accent="#090706" scale={20} />
+        </div>
+        <p>
+          Golden heat. Sharp habanero and toasted saffron nectar. Our sunniest small-batch table
+          elixir, poured warm alongside every tasting flight.
+        </p>
+        <a href="#sa-book" className="mxdemo-btn" style={{ background: '#090706', color: '#FACC15' }}>
+          Reserve the Tasting Counter
+        </a>
       </section>
 
-      <section id="d06-menu" className="mxdemo-sec">
-        <div className="mxs-container">
-          <div className="mxdemo-head-row">
+      {/* Tasting Menu */}
+      <section id="sa-menu" className="mxdemo-section">
+        <div className="mxdemo-container">
+          <div className="mxdemo-section-head">
             <div>
-              <span className="mxdemo-kicker" style={{ color: '#E0A458' }}>SEASONAL HEARTH MENU</span>
-              <h2>Tasting Selection</h2>
+              <span className="mxdemo-eyebrow" style={{ color: '#FACC15' }}>
+                <UtensilsCrossed size={13} /> AUTUMN TASTING MENU
+              </span>
+              <h2>Courses from the Hearth</h2>
             </div>
             <div className="mxdemo-pills">
-              {Object.keys(MENU).map((c) => (
+              {['All', 'Vegan', 'Vegetarian', 'Pescatarian'].map((d) => (
                 <button
-                  key={c}
+                  key={d}
                   type="button"
-                  className={`mxdemo-pill ${course === c ? 'is-active' : ''}`}
-                  onClick={() => setCourse(c)}
+                  className={`mxdemo-pill ${diet === d ? 'is-active' : ''}`}
+                  style={diet === d ? { background: '#FACC15', color: '#090706', borderColor: '#FACC15' } : undefined}
+                  onClick={() => setDiet(d)}
                 >
-                  {c}
+                  {d}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="mxdemo-2col">
-            {MENU[course].map((dish) => (
-              <article key={dish.name} className="mxdemo-panel">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <span style={{ color: '#E0A458', fontSize: '0.72rem', letterSpacing: '0.16em' }}>
-                    {dish.tag}
+          <div className="mxdemo-grid-2">
+            {items.map((m) => (
+              <div key={m.id} className="mxdemo-card" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem' }}>
+                <div>
+                  <span className="mxdemo-eyebrow" style={{ color: '#FACC15' }}>
+                    {m.course} · {m.diet}
                   </span>
-                  <strong>{dish.price}</strong>
+                  <h4 style={{ marginTop: '0.25rem' }}>{m.name}</h4>
+                  <p className="mxdemo-muted" style={{ marginTop: '0.3rem' }}>{m.note}</p>
                 </div>
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: '1.7rem', marginTop: '0.4rem' }}>
-                  {dish.name}
-                </h3>
-                <p style={{ opacity: 0.78, marginTop: '0.45rem' }}>{dish.desc}</p>
-              </article>
+                <strong style={{ color: '#FACC15', fontSize: '1.2rem' }}>${m.price}</strong>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="d06-book" className="mxdemo-sec mxdemo-sec--alt">
-        <div className="mxs-container mxdemo-2col">
+      {/* Table Reservation Desk */}
+      <section id="sa-book" className="mxdemo-section mxdemo-section--tinted">
+        <div className="mxdemo-container mxdemo-2col">
           <div>
-            <span className="mxdemo-kicker" style={{ color: '#E0A458' }}>EVENING SEATING</span>
-            <h2>Book Your Table</h2>
-            <p style={{ opacity: 0.78, marginTop: '0.7rem', maxWidth: '42ch' }}>
-              Open Tuesday through Sunday, 18:30 to 23:30. Choose your preferred evening seating slot
-              for the Main Dining Room or Chef&apos;s Hearth Counter.
+            <span className="mxdemo-eyebrow" style={{ color: '#FACC15' }}>RESERVATIONS</span>
+            <h2>Chef&rsquo;s Counter &amp; Dining Room</h2>
+            <p className="mxdemo-muted" style={{ marginTop: '0.8rem', maxWidth: '44ch' }}>
+              Intimate 28-seat dining room with live hearth theater. Demo table reservations confirm instantly.
             </p>
           </div>
 
           <form
-            className="mxdemo-panel"
+            className="mxdemo-card"
             onSubmit={(e) => {
               e.preventDefault()
-              setReserved(true)
+              setReserved({ guest: guest.trim() || 'Dinner Guest', date, time, party })
             }}
           >
             <div className="mxdemo-2col-tight">
               <label className="mxdemo-field">
-                <span>Date</span>
-                <input
-                  type="date"
-                  className="mxdemo-input"
-                  value={date}
-                  onChange={(e) => {
-                    setDate(e.target.value)
-                    setReserved(false)
-                  }}
-                />
+                <span><Calendar size={13} /> Date</span>
+                <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
               </label>
               <label className="mxdemo-field">
-                <span>Party Size</span>
-                <select
-                  className="mxdemo-input"
-                  value={guests}
-                  onChange={(e) => setGuests(e.target.value)}
-                >
-                  {['2 Guests', '4 Guests', '6 Guests', 'Chef Counter (2)'].map((g) => (
-                    <option key={g}>{g}</option>
+                <span>Seating Time</span>
+                <select value={time} onChange={(e) => setTime(e.target.value)}>
+                  {['18:30', '19:30', '20:00', '21:15'].map((t) => (
+                    <option key={t} value={t}>{t}</option>
                   ))}
                 </select>
               </label>
             </div>
-
-            <div className="mxdemo-field">
-              <span>Preferred Seating Slot</span>
-              <div className="mxdemo-pills">
-                {['19:00', '20:00', '21:15', '22:00'].map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    className={`mxdemo-pill ${slot === t ? 'is-active' : ''}`}
-                    onClick={() => {
-                      setSlot(t)
-                      setReserved(false)
-                    }}
-                  >
-                    {t}
-                  </button>
-                ))}
-              </div>
+            <div className="mxdemo-2col-tight">
+              <label className="mxdemo-field">
+                <span>Party Size</span>
+                <select value={party} onChange={(e) => setParty(Number(e.target.value))}>
+                  {[1, 2, 4, 6].map((n) => (
+                    <option key={n} value={n}>{n} Guests</option>
+                  ))}
+                </select>
+              </label>
+              <label className="mxdemo-field">
+                <span>Guest Name</span>
+                <input value={guest} onChange={(e) => setGuest(e.target.value)} placeholder="Your name" />
+              </label>
             </div>
-
-            <button type="submit" className="mxdemo-btn" style={{ width: '100%', background: '#E0A458', color: '#18120F', justifyContent: 'center' }}>
+            <button type="submit" className="mxdemo-btn mxdemo-btn--full" style={{ background: '#FACC15', color: '#090706', fontWeight: 800 }}>
               Confirm Demo Table
             </button>
-
-            {reserved ? (
-              <div className="mxdemo-toast">
-                <CheckCircle2 size={15} />
-                <span>Table held for {guests} on {date} at {slot}.</span>
+            {reserved && (
+              <div className="mxdemo-success">
+                <CheckCircle2 size={18} />
+                <span>Table held for {reserved.guest} ({reserved.party} guests) on {reserved.date} at {reserved.time} (Demo).</span>
               </div>
-            ) : null}
+            )}
           </form>
         </div>
       </section>
 
-      <DemoStudioCredit brandName="Saffron & Ash" onNavigatePath={onNavigatePath} />
+      <DemoStudioCredit onNavigatePath={onNavigatePath} />
     </div>
   )
 }

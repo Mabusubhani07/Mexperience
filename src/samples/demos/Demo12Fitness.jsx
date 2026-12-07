@@ -1,6 +1,28 @@
 import { useEffect, useState } from 'react'
 import { CheckCircle2, Dumbbell, Pause, Play, RotateCcw } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import { LiquidWaveHeading, Pinned3DScrollStage } from './MotionPrimitives'
+
+const KINETIC_CHAPTERS = [
+  {
+    id: 'fit-1',
+    badge: 'METABOLIC LAB',
+    outlineTitle: 'NO EXCUSES.',
+    solidTitle: 'PURE POWER.',
+    copy: '45-minute threshold blocks combining sled pushes, barbell complexes, and real-time heart-rate telemetry.',
+    image: '/media/india-kolkata-rain.webp',
+    cta: 'Try Interval Timer ↓',
+  },
+  {
+    id: 'fit-2',
+    badge: 'CONTRAST RECOVERY',
+    outlineTitle: 'TRAIN HARD.',
+    solidTitle: 'RECOVER DEEP.',
+    copy: '4°C cold plunge pools, cedar infrared saunas, and sports mobility coaches under one industrial roof.',
+    image: '/media/india-darjeeling-mist.webp',
+    cta: 'View Plans ↓',
+  },
+]
 
 const WORKOUTS = [
   { name: 'HIIT Sprint Block', secs: 45, focus: 'Explosive Conditioning & VO2 Max' },
@@ -69,6 +91,31 @@ export default function Demo12Fitness({ onNavigatePath }) {
             Join Kinetic Lab
           </a>
         </div>
+      </section>
+
+      {/* Scroll-Scrubbed 3D Kinetic Torus + Brutalist Outline/Solid Typography */}
+      <Pinned3DScrollStage
+        shape="kettle"
+        color="#272A30"
+        accent="#C4FF33"
+        bg="#070809"
+        textColor="#FFFFFF"
+        chapters={KINETIC_CHAPTERS}
+        onChapterCta={() => {
+          const el = document.getElementById('d12-timer')
+          if (el) el.scrollIntoView({ behavior: 'smooth' })
+        }}
+      />
+
+      {/* High-Voltage Volt Lime Liquid Wave Banner */}
+      <section className="mxdemo-flare-band" style={{ background: '#C4FF33', color: '#070809' }}>
+        <span className="mxdemo-eyebrow" style={{ color: '#070809' }}>
+          PEAK OUTPUT PROTOCOL
+        </span>
+        <div style={{ marginTop: '0.4rem' }}>
+          <LiquidWaveHeading text="UNSTOPPABLE" accent="#070809" scale={18} />
+        </div>
+        <p>Test our live athletic interval timer below or book a complimentary performance assessment.</p>
       </section>
 
       {/* Interactive Live Workout Interval Timer */}

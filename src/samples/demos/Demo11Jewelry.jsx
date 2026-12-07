@@ -2,6 +2,35 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { CheckCircle2, Gem, ShoppingBag } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import { Pinned3DScrollStage, ScrollPrismMarquee } from './MotionPrimitives'
+
+const GEM_CHAPTERS = [
+  {
+    id: 'jw-1',
+    badge: 'CONFLICT-FREE BRILLIANCE',
+    outlineTitle: '58 FACETS',
+    solidTitle: 'PURE LIGHT.',
+    copy: 'Each solitaire is hand-cut for maximum prismatic fire and set inside whisper-thin 18K champagne gold prongs.',
+    image: '/media/india-diya-light.webp',
+    cta: 'Explore Collection ↓',
+  },
+  {
+    id: 'jw-2',
+    badge: 'ATELIER BENCHWORK',
+    outlineTitle: 'CAST FOR',
+    solidTitle: 'HEIRLOOMS.',
+    copy: 'Micro-pavé settings inspected under 40× loupe magnification and hallmarked individually in our Bengaluru atelier.',
+    image: '/media/india-alleppey-sunset.webp',
+    cta: 'Customize Alloy ↑',
+  },
+]
+
+const ATELIER_FACES = [
+  { label: 'CLARITY GRADE', value: 'VVS1', sub: 'GIA certified stones', image: '/media/india-diya-light.webp' },
+  { label: 'PRECIOUS ALLOY', value: '18K', sub: 'Recycled solid gold', image: '/media/india-alleppey-sunset.webp' },
+  { label: 'BENCH HOURS', value: '64h', sub: 'Per bespoke solitaire', image: '/media/india-udaipur-pichola.webp' },
+  { label: 'LIFETIME CARE', value: '∞', sub: 'Complimentary re-polishing', image: '/media/india-taj-mist.webp' },
+]
 
 const METALS = [
   { name: '18K Yellow Gold', hex: 0xe9c98b },
@@ -159,6 +188,24 @@ export default function Demo11Jewelry({ onNavigatePath }) {
           </div>
         </div>
       </section>
+
+      {/* Scroll-Pinned 3D Faceted Gemstone Choreography */}
+      <Pinned3DScrollStage
+        shape="diamond"
+        color="#F8F4EC"
+        accent="#E9C98B"
+        bg="#08070B"
+        textColor="#F7F3EB"
+        chapters={GEM_CHAPTERS}
+      />
+
+      {/* 3D Rotating Craft Spec Prism Over Editorial Marquee */}
+      <ScrollPrismMarquee
+        marqueeText="cut for eternity • luminous solitaire craft • bespoke 18k gold • "
+        faces={ATELIER_FACES}
+        theme="dark"
+        accent="#B89050"
+      />
 
       <section className="mxdemo-sec mxdemo-sec--alt">
         <div className="mxs-container">
