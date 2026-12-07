@@ -1,99 +1,82 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CheckCircle2, Minus, Plus, ShoppingBag, Sparkles, X } from 'lucide-react'
+import { Check, CheckCircle2, Minus, Plus, ShoppingBag, Sparkles, X } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
-import { InteractiveHotspotStage, Pinned3DScrollStage } from './MotionPrimitives'
+
+const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
 const LOOKS = [
   {
-    id: 'look-courtyard',
-    name: 'The Courtyard Edit',
+    id: 'city-edit',
+    name: 'The Bengaluru City Edit',
+    image: '/media/demos/fashion-lookbook.jpg',
+    items: [
+      { id: 'ak-knit', brand: 'ATELIER KALA', name: 'Heavyweight Charcoal Knit Crew', price: 5499, x: 48, y: 33 },
+      { id: 'ak-denim', brand: 'ATELIER KALA', name: 'Japanese Selvedge Wide Denim', price: 6999, x: 52, y: 63 },
+      { id: 'ak-shoe', brand: 'KALA FOOTWEAR', name: 'Minimalist Calfskin Court Trainer', price: 9499, x: 46, y: 90 },
+    ],
+  },
+  {
+    id: 'evening-craft',
+    name: 'The Monsoon Craft Capsule',
+    image: '/media/india-diya-light.webp',
+    items: [
+      { id: 'ak-jacket', brand: 'ATELIER KALA', name: 'Hand-Loomed Indigo Khadi Chore Coat', price: 8499, x: 44, y: 38 },
+      { id: 'ak-tote', brand: 'ATELIER KALA', name: 'Vegetable-Tanned Saddle Weekender', price: 11900, x: 65, y: 60 },
+      { id: 'ak-lamp', brand: 'KALA OBJECTS', name: 'Sand-Cast Brass Table Luminaire', price: 6200, x: 34, y: 74 },
+    ],
+  },
+  {
+    id: 'resort-linen',
+    name: 'The Coastal Linen Edit',
     image: '/media/india-alleppey-sunset.webp',
     items: [
-      { id: 'lk-1', brand: 'ATELIER KALA', name: 'Hand-Cast Brass Diya Lamp', price: 280, priceLabel: '$280.00', x: 46, y: 34, thumb: '/media/india-diya-light.webp' },
-      { id: 'lk-2', brand: 'LOOM ARCHIVE', name: 'Indigo Dyed Khadi Throw', price: 165, priceLabel: '$165.00', x: 64, y: 58, thumb: '/media/india-udaipur-pichola.webp' },
-      { id: 'lk-3', brand: 'STONE CRAFT', name: 'Carved Travertine Tray', price: 140, priceLabel: '$140.00', x: 35, y: 74, thumb: '/media/india-thar-sunset.webp' },
-    ],
-  },
-  {
-    id: 'look-solstice',
-    name: 'The Evening Study',
-    image: '/media/india-diya-light.webp',
-    items: [
-      { id: 'lk-4', brand: 'ATELIER KALA', name: 'Spun Bronze Vessel 04', price: 320, priceLabel: '$320.00', x: 52, y: 42, thumb: '/media/india-diya-light.webp' },
-      { id: 'lk-5', brand: 'PAPER HOUSE', name: 'Cotton-Rag Editorial Folio', price: 90, priceLabel: '$90.00', x: 32, y: 66, thumb: '/media/writing-fountain-pen.webp' },
-      { id: 'lk-6', brand: 'SCENT LAB', name: 'Vetiver & Ash Ceramic Burner', price: 115, priceLabel: '$115.00', x: 68, y: 68, thumb: '/media/india-jaisalmer-cinema.webp' },
-    ],
-  },
-  {
-    id: 'look-monsoon',
-    name: 'The Monsoon Gallery',
-    image: '/media/india-kerala-mist.webp',
-    items: [
-      { id: 'lk-7', brand: 'ATELIER KALA', name: 'Teak & Cane Lounge Stool', price: 420, priceLabel: '$420.00', x: 48, y: 55, thumb: '/media/india-kerala-mist.webp' },
-      { id: 'lk-8', brand: 'LOOM ARCHIVE', name: 'Unbleached Linen Cushion Pair', price: 130, priceLabel: '$130.00', x: 65, y: 38, thumb: '/media/writing-typewriter.webp' },
-      { id: 'lk-9', brand: 'ATELIER KALA', name: 'Smoked Glass Carafe Set', price: 155, priceLabel: '$155.00', x: 36, y: 72, thumb: '/media/india-kolkata-rain.webp' },
+      { id: 'ak-shirt', brand: 'ATELIER KALA', name: 'Unbleached Belgian Linen Overshirt', price: 4899, x: 50, y: 36 },
+      { id: 'ak-trouser', brand: 'ATELIER KALA', name: 'Pleated Raw-Silk Resort Trouser', price: 5800, x: 54, y: 66 },
+      { id: 'ak-scent', brand: 'KALA APOTHECARY', name: 'Vetiver & Rain Eau de Parfum 50ml', price: 3950, x: 35, y: 52 },
     ],
   },
 ]
 
-const P3D_CHAPTERS = [
-  {
-    id: 'ec-1',
-    badge: 'SMALL BATCH OBJECTS',
-    outlineTitle: 'HAND-CAST',
-    solidTitle: 'PURE BRASS.',
-    copy: 'Every vessel is sand-cast in small runs of forty, left unlacquered so it develops a living patina over decades.',
-    image: '/media/india-diya-light.webp',
-    cta: 'Explore Catalog ↓',
-  },
-  {
-    id: 'ec-2',
-    badge: 'TACTILE ARCHIVE',
-    outlineTitle: 'BUILT TO',
-    solidTitle: 'OUTLAST TRENDS.',
-    copy: 'Paired with hand-loomed khadi textiles and raw stone platters curated directly from master craft ateliers.',
-    image: '/media/india-thar-sunset.webp',
-    cta: 'Try The Look ↑',
-  },
-]
-
-const PRODUCTS = [
-  { id: 'lamp', name: 'Sculpted Brass Vessel 04', cat: 'Lighting', price: 320, color: '#D9A16B', img: '/media/india-diya-light.webp' },
-  { id: 'vase', name: 'Obsidian Stone Amphora', cat: 'Ceramics', price: 240, color: '#94A3B8', img: '/media/india-thar-sunset.webp' },
-  { id: 'throw', name: 'Hand-Loomed Indigo Khadi', cat: 'Textiles', price: 165, color: '#60A5FA', img: '/media/india-udaipur-pichola.webp' },
-  { id: 'folio', name: 'Archival Cotton Desk Folio', cat: 'Desk', price: 110, color: '#C08457', img: '/media/writing-fountain-pen.webp' },
+const CATALOG = [
+  { id: 'ak-knit', name: 'Heavyweight Charcoal Knit Crew', cat: 'Apparel', price: 5499, img: '/media/demos/fashion-lookbook.jpg' },
+  { id: 'ak-denim', name: 'Japanese Selvedge Wide Denim', cat: 'Apparel', price: 6999, img: '/media/demos/fashion-lookbook.jpg' },
+  { id: 'ak-shoe', name: 'Minimalist Calfskin Court Trainer', cat: 'Footwear', price: 9499, img: '/media/demos/fashion-lookbook.jpg' },
+  { id: 'ak-lamp', name: 'Sand-Cast Brass Table Luminaire', cat: 'Objects', price: 6200, img: '/media/india-diya-light.webp' },
 ]
 
 export default function Demo04Ecommerce({ onNavigatePath }) {
+  const [activeLookIdx, setActiveLookIdx] = useState(0)
+  const [inspecting, setInspecting] = useState(true)
+  const [activePin, setActivePin] = useState('ak-knit')
   const [cat, setCat] = useState('All')
   const [bagOpen, setBagOpen] = useState(false)
-  const [bag, setBag] = useState([{ id: 'lamp', name: 'Sculpted Brass Vessel 04', price: 320, qty: 1 }])
+  const [bag, setBag] = useState([{ id: 'ak-knit', name: 'Heavyweight Charcoal Knit Crew', price: 5499, qty: 1 }])
   const [checkedOut, setCheckedOut] = useState(false)
 
-  const visible = cat === 'All' ? PRODUCTS : PRODUCTS.filter((p) => p.cat === cat)
+  const currentLook = LOOKS[activeLookIdx]
+  const lookSum = currentLook.items.reduce((s, it) => s + it.price, 0)
+  const lookBundle = Math.round(lookSum * 0.9)
+  const bagIds = bag.map((b) => b.id)
 
   const addToBag = (item) => {
     setCheckedOut(false)
     setBag((prev) => {
-      const existing = prev.find((x) => x.id === item.id)
-      if (existing) return prev.map((x) => (x.id === item.id ? { ...x, qty: x.qty + 1 } : x))
+      const found = prev.find((x) => x.id === item.id)
+      if (found) return prev.map((x) => (x.id === item.id ? { ...x, qty: x.qty + 1 } : x))
       return [...prev, { id: item.id, name: item.name, price: item.price, qty: 1 }]
     })
-    setBagOpen(true)
   }
 
-  const addFullLook = (look) => {
+  const addFullLook = () => {
     setCheckedOut(false)
     setBag((prev) => {
       let next = [...prev]
-      for (const item of look.items) {
-        const existing = next.find((x) => x.id === item.id)
-        if (existing) {
-          next = next.map((x) => (x.id === item.id ? { ...x, qty: x.qty + 1 } : x))
-        } else {
-          next.push({ id: item.id, name: item.name, price: Math.round(item.price * 0.9), qty: 1 })
-        }
+      for (const item of currentLook.items) {
+        const discounted = Math.round(item.price * 0.9)
+        const found = next.find((x) => x.id === item.id)
+        if (found) next = next.map((x) => (x.id === item.id ? { ...x, qty: x.qty + 1 } : x))
+        else next.push({ id: item.id, name: item.name, price: discounted, qty: 1 })
       }
       return next
     })
@@ -101,33 +84,29 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
   }
 
   const updateQty = (id, delta) => {
-    setBag((prev) =>
-      prev
-        .map((x) => (x.id === id ? { ...x, qty: x.qty + delta } : x))
-        .filter((x) => x.qty > 0)
-    )
+    setBag((prev) => prev.map((x) => (x.id === id ? { ...x, qty: x.qty + delta } : x)).filter((x) => x.qty > 0))
   }
 
   const bagCount = bag.reduce((s, x) => s + x.qty, 0)
   const bagTotal = bag.reduce((s, x) => s + x.price * x.qty, 0)
+  const visibleCatalog = cat === 'All' ? CATALOG : CATALOG.filter((c) => c.cat === cat)
 
   return (
-    <div className="mxdemo mxdemo-04" style={{ background: '#FFFFFF', color: '#111111' }}>
+    <div className="mxd site04">
       <DemoBackPill onNavigatePath={onNavigatePath} light />
 
-      <nav className="mxdemo-nav mxdemo-nav--light">
-        <div className="mxdemo-nav__brand">
+      <nav className="mxd-nav mxd-nav--light">
+        <div className="mxd-nav__brand">
           <Sparkles size={17} color="#111111" />
           <span>ATELIER KALA</span>
         </div>
-        <div className="mxdemo-nav__links">
-          <a href="#kala-look">Try the Look</a>
-          <a href="#kala-3d">3D Craft</a>
-          <a href="#kala-shop">All Objects</a>
+        <div className="mxd-nav__links">
+          <a href="#s04-look">Try the Look</a>
+          <a href="#s04-catalog">New Arrivals</a>
         </div>
         <button
           type="button"
-          className="mxdemo-btn"
+          className="mxd-btn"
           style={{ background: '#111111', color: '#FFFFFF' }}
           onClick={() => setBagOpen(true)}
         >
@@ -135,51 +114,214 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
         </button>
       </nav>
 
-      {/* Reference Video 2: "Try the Look." Depth-of-Field Carousel + Numbered Hotspot Pins + Shoppable Rail */}
-      <div id="kala-look" style={{ paddingTop: '4.5rem' }}>
-        <InteractiveHotspotStage
-          title="Try the Look."
-          subtitle="Styled object compositions, head to surface. Click the center scene to inspect numbered pins."
-          looks={LOOKS}
-          accent="#111111"
-          theme="light"
-          addedIds={bag.map((b) => b.id)}
-          onAddItem={addToBag}
-          onAddFullLook={addFullLook}
-        />
-      </div>
-
-      {/* Reference Video 1: Pinned 3D Scroll-Rotating Sculptural Vessel */}
-      <div id="kala-3d">
-        <Pinned3DScrollStage
-          shape="vessel"
-          color="#C78A4F"
-          accent="#F3D19C"
-          bg="#0E0F12"
-          textColor="#F7F4EE"
-          chapters={P3D_CHAPTERS}
-          onChapterCta={() => {
-            const el = document.getElementById('kala-shop')
-            if (el) el.scrollIntoView({ behavior: 'smooth' })
-          }}
-        />
-      </div>
-
-      {/* Interactive Catalog */}
-      <section id="kala-shop" className="mxdemo-section" style={{ background: '#F8F7F4', color: '#111111' }}>
-        <div className="mxdemo-container">
-          <div className="mxdemo-section-head">
+      {/* Authentic "Try the Look." Studio Interactive Hotspot Stage */}
+      <section id="s04-look" className="site04__look-layout">
+        <div className="site04__stage">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
             <div>
-              <span className="mxdemo-eyebrow" style={{ color: '#8C6239' }}>OBJECT EDITION 04</span>
-              <h2>Shop Individual Pieces</h2>
+              <h1 className="site04__title" style={{ fontSize: 'clamp(2.4rem, 4.5vw, 3.6rem)', lineHeight: 1 }}>
+                Try the Look.
+              </h1>
+              <p style={{ marginTop: '0.4rem', fontSize: '0.92rem', opacity: 0.65 }}>
+                Styled head to toe. Tap any numbered pin on the lookbook to inspect or add to bag.
+              </p>
             </div>
-            <div className="mxdemo-pills">
-              {['All', 'Lighting', 'Ceramics', 'Textiles', 'Desk'].map((c) => (
+            <button
+              type="button"
+              className="mxd-pill mxd-pill--light"
+              onClick={() => setInspecting((v) => !v)}
+            >
+              {inspecting ? 'Compare All Looks' : 'Inspect Pins'}
+            </button>
+          </div>
+
+          <div className="site04__carousel">
+            {LOOKS.map((look, idx) => {
+              const isActive = idx === activeLookIdx
+              const dist = Math.abs(idx - activeLookIdx)
+              return (
+                <div
+                  key={look.id}
+                  className={`site04__slide ${isActive ? 'is-active' : ''}`}
+                  style={{
+                    opacity: inspecting ? (isActive ? 1 : 0.22) : Math.max(0.42, 1 - dist * 0.25),
+                    filter: isActive ? 'blur(0px)' : `blur(${inspecting ? 5 : 2.5}px)`,
+                    transform: isActive ? 'scale(1)' : 'scale(0.84)',
+                  }}
+                  onClick={() => {
+                    setActiveLookIdx(idx)
+                    setInspecting(true)
+                    setActivePin(look.items[0].id)
+                  }}
+                >
+                  <div className="site04__frame">
+                    <img src={look.image} alt={look.name} />
+                    {isActive && inspecting && look.items.map((item, pinIdx) => {
+                      const open = activePin === item.id
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className="site04__pin"
+                          style={{
+                            left: `${item.x}%`,
+                            top: `${item.y}%`,
+                            background: open ? '#1D4ED8' : '#111111',
+                          }}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            setActivePin(open ? null : item.id)
+                          }}
+                        >
+                          {pinIdx + 1}
+                          {open && (
+                            <span className="site04__tooltip">
+                              <strong style={{ display: 'block' }}>{item.name}</strong>
+                              <small>{inr(item.price)}</small>
+                            </span>
+                          )}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+            <div className="mxd-pills">
+              {LOOKS.map((l, idx) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  className="mxd-pill mxd-pill--light"
+                  style={idx === activeLookIdx ? { background: '#111111', color: '#FFFFFF', borderColor: '#111111' } : undefined}
+                  onClick={() => {
+                    setActiveLookIdx(idx)
+                    setActivePin(l.items[0].id)
+                  }}
+                >
+                  0{idx + 1} · {l.name}
+                </button>
+              ))}
+            </div>
+            <span style={{ fontSize: '0.8rem', opacity: 0.6 }}>Free express delivery across India</span>
+          </div>
+        </div>
+
+        {/* Shoppable "In this look" Sidebar */}
+        <aside className="site04__rail">
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', opacity: 0.65, marginBottom: '1.25rem' }}>
+              <span>IN THIS LOOK</span>
+              <span>{currentLook.items.length} PIECES</span>
+            </div>
+
+            <div style={{ display: 'grid', gap: '0.85rem' }}>
+              {currentLook.items.map((item, idx) => {
+                const inBag = bagIds.includes(item.id)
+                const focused = activePin === item.id
+                return (
+                  <div
+                    key={item.id}
+                    onMouseEnter={() => setActivePin(item.id)}
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: '42px minmax(0,1fr) 36px',
+                      alignItems: 'center',
+                      gap: '0.85rem',
+                      padding: '0.85rem',
+                      borderRadius: '14px',
+                      background: '#FFFFFF',
+                      border: focused ? '1px solid #111111' : '1px solid rgba(17,17,17,0.08)',
+                      transition: 'border-color 0.2s ease',
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 34,
+                        height: 34,
+                        borderRadius: '999px',
+                        background: focused ? '#111111' : '#EFEFEF',
+                        color: focused ? '#FFFFFF' : '#111111',
+                        fontSize: '0.78rem',
+                        fontWeight: 800,
+                        display: 'grid',
+                        placeItems: 'center',
+                      }}
+                    >
+                      {idx + 1}
+                    </span>
+                    <div>
+                      <small style={{ display: 'block', fontSize: '0.65rem', letterSpacing: '0.1em', opacity: 0.55 }}>{item.brand}</small>
+                      <strong style={{ fontSize: '0.9rem' }}>{item.name}</strong>
+                      <div style={{ fontSize: '0.85rem', marginTop: '0.15rem' }}>{inr(item.price)}</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => addToBag(item)}
+                      aria-label={`Add ${item.name} to bag`}
+                      style={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: '999px',
+                        border: '1px solid rgba(17,17,17,0.2)',
+                        background: inBag ? '#111111' : '#FFFFFF',
+                        color: inBag ? '#FFFFFF' : '#111111',
+                        display: 'grid',
+                        placeItems: 'center',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {inBag ? <Check size={14} /> : <Plus size={14} />}
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+
+          <div style={{ paddingTop: '1.25rem', borderTop: '1px solid rgba(17,17,17,0.12)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '1rem' }}>
+              <div>
+                <strong style={{ display: 'block', fontSize: '0.92rem' }}>Complete the look</strong>
+                <small style={{ opacity: 0.6 }}>10% set savings applied</small>
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <s style={{ fontSize: '0.8rem', opacity: 0.5, marginRight: '0.45rem' }}>{inr(lookSum)}</s>
+                <strong style={{ fontSize: '1.2rem' }}>{inr(lookBundle)}</strong>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="mxd-btn mxd-btn--full"
+              style={{ background: '#111111', color: '#FFFFFF' }}
+              onClick={addFullLook}
+            >
+              Add Full Look to Bag ({inr(lookBundle)})
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      {/* Individual Catalog */}
+      <section id="s04-catalog" className="mxd-sec" style={{ background: '#F7F7F8' }}>
+        <div className="mxd-wrap">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2rem' }}>
+            <div>
+              <span className="mxd-kicker" style={{ opacity: 0.6 }}>AUTUMN / WINTER INDIA EDITION</span>
+              <h2 className="site04__title" style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)', marginTop: '0.35rem' }}>
+                Shop Individual Pieces
+              </h2>
+            </div>
+            <div className="mxd-pills">
+              {['All', 'Apparel', 'Footwear', 'Objects'].map((c) => (
                 <button
                   key={c}
                   type="button"
-                  className={`mxdemo-pill ${cat === c ? 'is-active' : ''}`}
-                  style={cat === c ? { background: '#111111', color: '#FFFFFF', borderColor: '#111111' } : { color: '#111111', borderColor: 'rgba(0,0,0,0.2)' }}
+                  className="mxd-pill mxd-pill--light"
+                  style={cat === c ? { background: '#111111', color: '#FFFFFF', borderColor: '#111111' } : undefined}
                   onClick={() => setCat(c)}
                 >
                   {c}
@@ -188,21 +330,24 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
             </div>
           </div>
 
-          <div className="mxdemo-grid-4">
-            {visible.map((p) => (
-              <article key={p.id} className="mxdemo-card mxdemo-card--light">
-                <div style={{ aspectRatio: '4/3', borderRadius: '14px', overflow: 'hidden', marginBottom: '1rem' }}>
+          <div className="mxd-4col">
+            {visibleCatalog.map((p) => (
+              <article key={p.id} className="mxd-card mxd-card--light">
+                <div style={{ aspectRatio: '4/3', borderRadius: '14px', overflow: 'hidden', marginBottom: '1rem', background: '#F2F2F4' }}>
                   <img src={p.img} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
-                <span className="mxdemo-eyebrow" style={{ color: '#8C6239' }}>{p.cat}</span>
-                <h4 style={{ marginTop: '0.25rem' }}>{p.name}</h4>
+                <span className="mxd-kicker" style={{ opacity: 0.55 }}>{p.cat}</span>
+                <h4 style={{ marginTop: '0.35rem', fontSize: '1.02rem' }}>{p.name}</h4>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1rem' }}>
-                  <strong>${p.price}</strong>
+                  <strong>{inr(p.price)}</strong>
                   <button
                     type="button"
-                    className="mxdemo-btn"
-                    style={{ background: '#111111', color: '#FFFFFF' }}
-                    onClick={() => addToBag(p)}
+                    className="mxd-btn"
+                    style={{ background: '#111111', color: '#FFFFFF', padding: '0.58rem 1rem' }}
+                    onClick={() => {
+                      addToBag(p)
+                      setBagOpen(true)
+                    }}
                   >
                     <Plus size={14} /> Add
                   </button>
@@ -213,59 +358,67 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
         </div>
       </section>
 
-      {/* Slide-out Shopping Bag Drawer */}
+      {/* Slide-Out Shopping Bag Drawer */}
       <AnimatePresence>
         {bagOpen && (
           <motion.div
-            className="mxdemo-drawer-backdrop"
+            className="mxd-drawer-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setBagOpen(false)}
           >
             <motion.aside
-              className="mxdemo-drawer"
+              className="mxd-drawer"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="mxdemo-drawer__head">
-                <h3>Shopping Bag ({bagCount})</h3>
-                <button type="button" className="mxdemo-icon-btn" onClick={() => setBagOpen(false)} aria-label="Close bag">
-                  <X size={18} />
-                </button>
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '1rem', borderBottom: '1px solid rgba(17,17,17,0.1)' }}>
+                  <h3 className="site04__title" style={{ fontSize: '1.5rem' }}>Shopping Bag ({bagCount})</h3>
+                  <button
+                    type="button"
+                    onClick={() => setBagOpen(false)}
+                    aria-label="Close shopping bag"
+                    style={{ width: 36, height: 36, borderRadius: '999px', border: '1px solid rgba(17,17,17,0.2)', background: 'transparent', display: 'grid', placeItems: 'center', cursor: 'pointer' }}
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+
+                <div style={{ display: 'grid', gap: '1rem', marginTop: '1.25rem' }}>
+                  {bag.length === 0 ? (
+                    <p style={{ opacity: 0.6 }}>Your bag is empty. Add a piece from the lookbook.</p>
+                  ) : (
+                    bag.map((item) => (
+                      <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', paddingBottom: '0.85rem', borderBottom: '1px solid rgba(17,17,17,0.08)' }}>
+                        <div>
+                          <strong style={{ display: 'block', fontSize: '0.92rem' }}>{item.name}</strong>
+                          <small style={{ opacity: 0.65 }}>{inr(item.price)} each</small>
+                        </div>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', border: '1px solid rgba(17,17,17,0.2)', borderRadius: '999px', padding: '0.2rem 0.5rem' }}>
+                          <button type="button" onClick={() => updateQty(item.id, -1)} style={{ border: 'none', background: 'transparent', cursor: 'pointer' }}><Minus size={12} /></button>
+                          <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>{item.qty}</span>
+                          <button type="button" onClick={() => updateQty(item.id, 1)} style={{ border: 'none', background: 'transparent', cursor: 'pointer' }}><Plus size={12} /></button>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
               </div>
 
-              <div className="mxdemo-drawer__items">
-                {bag.length === 0 ? (
-                  <p className="mxdemo-muted">Your bag is empty. Add a piece or complete a look.</p>
-                ) : (
-                  bag.map((item) => (
-                    <div key={item.id} className="mxdemo-drawer__row">
-                      <div>
-                        <strong>{item.name}</strong>
-                        <p className="mxdemo-muted">${item.price} each</p>
-                      </div>
-                      <div className="mxdemo-qty">
-                        <button type="button" onClick={() => updateQty(item.id, -1)} aria-label="Decrease quantity"><Minus size={13} /></button>
-                        <span>{item.qty}</span>
-                        <button type="button" onClick={() => updateQty(item.id, 1)} aria-label="Increase quantity"><Plus size={13} /></button>
-                      </div>
-                    </div>
-                  ))
-                )}
-              </div>
-
-              <div className="mxdemo-drawer__foot">
-                <div className="mxdemo-meta-row" style={{ justifyContent: 'space-between', marginBottom: '0.85rem' }}>
-                  <span>Subtotal</span>
-                  <strong>${bagTotal.toLocaleString()}</strong>
+              <div style={{ paddingTop: '1rem', borderTop: '1px solid rgba(17,17,17,0.12)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', fontSize: '1.1rem' }}>
+                  <span>Subtotal (incl. GST)</span>
+                  <strong>{inr(bagTotal)}</strong>
                 </div>
                 <button
                   type="button"
-                  className="mxdemo-btn mxdemo-btn--gold mxdemo-btn--full"
+                  className="mxd-btn mxd-btn--full"
+                  style={{ background: '#111111', color: '#FFFFFF' }}
                   disabled={!bag.length}
                   onClick={() => {
                     setCheckedOut(true)
@@ -275,9 +428,9 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
                   Complete Demo Order
                 </button>
                 {checkedOut && (
-                  <div className="mxdemo-success" style={{ marginTop: '0.8rem' }}>
-                    <CheckCircle2 size={16} />
-                    <span>Demo order confirmed — no payment was charged.</span>
+                  <div className="mxd-toast">
+                    <CheckCircle2 size={16} color="#15803D" />
+                    <span>Demo order confirmed — no payment charged.</span>
                   </div>
                 )}
               </div>
@@ -286,7 +439,7 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
         )}
       </AnimatePresence>
 
-      <DemoStudioCredit onNavigatePath={onNavigatePath} light />
+      <DemoStudioCredit brandName="Atelier Kala" onNavigatePath={onNavigatePath} light />
     </div>
   )
 }

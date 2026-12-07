@@ -1,112 +1,82 @@
-import { useEffect, useRef, useState } from 'react'
-import * as THREE from 'three'
-import { Globe, Plane, Plus, Trash2 } from 'lucide-react'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { Compass, Globe, Plane, Plus, Trash2 } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
-import { ScrollDrawPath, ScrollZTunnel } from './MotionPrimitives'
 
-const DESTINATIONS = [
-  { id: 'kyoto', name: 'Kyoto, Japan', flight: '₹42,500', hotel: 'Ryokan Cedar House · ₹18,000/nt', rotY: 2.3, tip: 'Dawn bamboo groves & temple tea ceremonies.', image: '/media/india-kerala-mist.webp' },
-  { id: 'ladakh', name: 'Leh-Ladakh, India', flight: '₹11,800', hotel: 'Indus Stone Camp · ₹12,500/nt', rotY: 1.4, tip: 'High-altitude starlit passes and monastery valleys.', image: '/media/india-darjeeling-mist.webp' },
-  { id: 'amalfi', name: 'Amalfi Coast, Italy', flight: '₹54,200', hotel: 'Cliffside Villa · ₹29,000/nt', rotY: 0.25, tip: 'Lemon groves overlooking turquoise Tyrrhenian cliffs.', image: '/media/india-varanasi-ghat.webp' },
-  { id: 'udaipur', name: 'Udaipur, India', flight: '₹7,400', hotel: 'Lake Heritage Haveli · ₹15,500/nt', rotY: 1.28, tip: 'Sunset boat rides across Lake Pichola.', image: '/media/india-udaipur-pichola.webp' },
-]
+const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
-const JOURNEY_STEPS = [
-  { num: '01', title: 'Select Orbit', desc: 'Spin the live 3D Meridian globe to compare seasonal routes and direct flights.' },
-  { num: '02', title: 'Curate Stays', desc: 'Pair flights with hand-vetted architectural ryokans, heritage havelis, and cliffside villas.' },
-  { num: '03', title: 'Build Itinerary', desc: 'Assemble day-by-day local rituals and export your bespoke route blueprint.' },
+const ROUTES = [
+  {
+    id: 'kyoto',
+    code: 'BLR → KIX',
+    name: 'Kyoto, Japan',
+    flight: 44500,
+    hotel: 'Cedar Ryokan Sanctuary',
+    hotelNight: 21500,
+    duration: '8h 40m · 1 Stop',
+    tip: 'Dawn bamboo groves, moss temple gardens, and private matcha ceremonies.',
+    image: '/media/demos/travel-horizon.jpg',
+    arc: 'M 54 58 Q 68 30 82 42',
+    x: 82,
+    y: 42,
+  },
+  {
+    id: 'amalfi',
+    code: 'BOM → NAP',
+    name: 'Amalfi Coast, Italy',
+    flight: 58900,
+    hotel: 'Cliffside Limestone Villa',
+    hotelNight: 32000,
+    duration: '9h 15m · 1 Stop',
+    tip: 'Private Riva wooden boat charters along turquoise Tyrrhenian cliffs.',
+    image: '/media/demos/travel-horizon.jpg',
+    arc: 'M 52 56 Q 40 30 28 38',
+    x: 28,
+    y: 38,
+  },
+  {
+    id: 'ladakh',
+    code: 'DEL → IXL',
+    name: 'Leh–Ladakh, India',
+    flight: 14900,
+    hotel: 'Indus Starlight Eco-Camp',
+    hotelNight: 14500,
+    duration: '1h 25m · Direct',
+    tip: 'High-altitude monastery passes, apricot orchards, and crystal night skies.',
+    image: '/media/india-darjeeling-mist.webp',
+    arc: 'M 54 58 Q 56 44 57 42',
+    x: 57,
+    y: 42,
+  },
+  {
+    id: 'zurich',
+    code: 'DEL → ZRH',
+    name: 'Swiss Alps & Zurich',
+    flight: 62400,
+    hotel: 'Alpine Timber Chalet',
+    hotelNight: 36000,
+    duration: '8h 30m · Direct',
+    tip: 'Glacier Express panoramic rail journeys through emerald valley peaks.',
+    image: '/media/india-kerala-mist.webp',
+    arc: 'M 54 58 Q 38 24 26 32',
+    x: 26,
+    y: 32,
+  },
 ]
 
 export default function Demo07Travel({ onNavigatePath }) {
-  const hostRef = useRef(null)
-  const [dest, setDest] = useState(DESTINATIONS[0])
+  const [route, setRoute] = useState(ROUTES[0])
+  const [nights, setNights] = useState(4)
   const [itinerary, setItinerary] = useState([
-    'Day 01 — Arrive & twilight lakeside walk',
-    'Day 02 — Guided architectural heritage tour',
+    'Day 01 — Arrive & sunset coastal promenade',
+    'Day 02 — Guided architectural & culinary walk',
+    'Day 03 — Private boat charter & golden hour overlook',
   ])
   const [newStop, setNewStop] = useState('')
-  const rotRef = useRef(DESTINATIONS[0].rotY)
 
-  useEffect(() => {
-    rotRef.current = dest.rotY
-  }, [dest])
+  const tripTotal = route.flight + route.hotelNight * nights
 
-  // Real-Time 3D Rotating Globe + Curved Flight Path Arcs
-  useEffect(() => {
-    const host = hostRef.current
-    if (!host) return
-    let renderer
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-    } catch {
-      return
-    }
-    const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(
-      40,
-      Math.max(1, host.clientWidth) / Math.max(1, host.clientHeight),
-      0.1,
-      100
-    )
-    camera.position.set(0, 0.3, 5.4)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
-    renderer.setSize(host.clientWidth, host.clientHeight)
-    host.appendChild(renderer.domElement)
-
-    scene.add(new THREE.AmbientLight(0xd8f8ff, 0.65))
-    const key = new THREE.PointLight(0x4adede, 22, 24)
-    key.position.set(4, 3, 5)
-    scene.add(key)
-
-    const globeGroup = new THREE.Group()
-    scene.add(globeGroup)
-
-    const sphere = new THREE.Mesh(
-      new THREE.SphereGeometry(1.65, 42, 42),
-      new THREE.MeshStandardMaterial({ color: 0x0d2b45, roughness: 0.45, metalness: 0.2 })
-    )
-    const wire = new THREE.Mesh(
-      new THREE.SphereGeometry(1.67, 24, 18),
-      new THREE.MeshBasicMaterial({ color: 0x4adede, wireframe: true, transparent: true, opacity: 0.2 })
-    )
-    globeGroup.add(sphere, wire)
-
-    // Flight Arc Rings
-    for (let i = 0; i < 3; i += 1) {
-      const arc = new THREE.Mesh(
-        new THREE.TorusGeometry(1.88 + i * 0.08, 0.014, 10, 80, Math.PI * 0.85),
-        new THREE.MeshBasicMaterial({ color: i === 0 ? 0xffc86b : 0x4adede, transparent: true, opacity: 0.78 })
-      )
-      arc.rotation.set(0.4 + i * 0.6, i * 1.1, 0.3)
-      globeGroup.add(arc)
-    }
-
-    const onResize = () => {
-      if (!host) return
-      camera.aspect = Math.max(1, host.clientWidth) / Math.max(1, host.clientHeight)
-      camera.updateProjectionMatrix()
-      renderer.setSize(host.clientWidth, host.clientHeight)
-    }
-    window.addEventListener('resize', onResize)
-
-    let rafId = 0
-    const animate = () => {
-      rafId = requestAnimationFrame(animate)
-      globeGroup.rotation.y += (rotRef.current - globeGroup.rotation.y) * 0.05
-      globeGroup.rotation.y += 0.002
-      renderer.render(scene, camera)
-    }
-    animate()
-
-    return () => {
-      cancelAnimationFrame(rafId)
-      window.removeEventListener('resize', onResize)
-      renderer.dispose()
-      if (renderer.domElement.parentNode === host) host.removeChild(renderer.domElement)
-    }
-  }, [])
-
-  const addActivity = (e) => {
+  const addStop = (e) => {
     e.preventDefault()
     if (!newStop.trim()) return
     setItinerary((prev) => [...prev, `Day 0${prev.length + 1} — ${newStop.trim()}`])
@@ -114,118 +84,192 @@ export default function Demo07Travel({ onNavigatePath }) {
   }
 
   return (
-    <div className="mxdemo mxdemo-07">
+    <div className="mxd site07">
       <DemoBackPill onNavigatePath={onNavigatePath} />
-      <nav className="mxdemo-nav">
-        <div className="mxdemo-logo">
-          <Globe size={17} color="#4ADEDE" />
+
+      <nav className="mxd-nav">
+        <div className="mxd-nav__brand">
+          <Globe size={18} color="#4ADEDE" />
           <span>MERIDIAN TRAVEL</span>
         </div>
-        <div className="mxdemo-nav__links">
-          <a href="#d07-globe">3D Globe</a>
-          <a href="#d07-itinerary">Itinerary Builder</a>
+        <div className="mxd-nav__links">
+          <a href="#s07-routes">Flight Map</a>
+          <a href="#s07-planner">Itinerary Builder</a>
         </div>
+        <a href="#s07-planner" className="mxd-btn" style={{ background: '#4ADEDE', color: '#06121F' }}>
+          Plan Journey
+        </a>
       </nav>
 
-      <section id="d07-globe" className="mxdemo-sec" style={{ paddingTop: '6.5rem' }}>
-        <div className="mxs-container mxdemo-2col">
-          <div>
-            <span className="mxdemo-kicker" style={{ color: '#4ADEDE' }}>
-              <Plane size={13} style={{ display: 'inline', marginRight: 6 }} />
-              INTERACTIVE 3D GLOBE · FLIGHT &amp; STAY FINDER
-            </span>
-            <h1 style={{ fontSize: 'clamp(2.5rem, 5.5vw, 4.8rem)', lineHeight: 0.98, marginTop: '0.55rem' }}>
-              Explore Without Borders.
-            </h1>
-            <p style={{ opacity: 0.78, marginTop: '0.85rem' }}>
-              Select a destination to spin the 3D globe, inspect live return flight estimates, and
-              build your custom trip itinerary.
-            </p>
+      {/* Panoramic Aerial Coastal Hero */}
+      <header style={{ position: 'relative', minHeight: '86vh', display: 'flex', alignItems: 'flex-end', padding: '7.5rem 0 4rem', overflow: 'hidden' }}>
+        <img
+          src="/media/demos/travel-horizon.jpg"
+          alt="Meridian Travel aerial coastal horizon"
+          className="site01__hero-photo"
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(180deg, rgba(6,18,31,0.35) 0%, rgba(6,18,31,0.72) 60%, #06121F 100%)',
+          }}
+        />
+        <div className="mxd-wrap" style={{ position: 'relative', zIndex: 3 }}>
+          <span className="mxd-kicker" style={{ color: '#4ADEDE' }}>
+            <Plane size={13} /> DEPARTING BENGALURU · MUMBAI · DELHI
+          </span>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75 }}
+            style={{ fontFamily: 'var(--f-syne)', fontSize: 'clamp(3rem, 7vw, 6.2rem)', lineHeight: 0.96, fontWeight: 800, marginTop: '0.6rem' }}
+          >
+            Horizons Without
+            <br />
+            <span style={{ color: '#4ADEDE' }}>Ordinary Routes.</span>
+          </motion.h1>
+          <p style={{ marginTop: '1.1rem', maxWidth: '48ch', opacity: 0.85, lineHeight: 1.7 }}>
+            Explore direct international &amp; Himalayan routes on our interactive flight map,
+            compare boutique stays in INR, and craft your custom day-by-day itinerary.
+          </p>
+        </div>
+      </header>
 
-            <div className="mxdemo-pills" style={{ marginTop: '1.4rem' }}>
-              {DESTINATIONS.map((d) => (
+      {/* Interactive Animated SVG Flight Route Map + Live Fare Calculator */}
+      <section id="s07-routes" className="mxd-sec">
+        <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
+          <div>
+            <span className="mxd-kicker" style={{ color: '#4ADEDE' }}>LIVE ROUTE NAVIGATOR</span>
+            <h2 style={{ fontFamily: 'var(--f-syne)', fontSize: 'clamp(2rem, 4.2vw, 3.2rem)', marginTop: '0.4rem' }}>
+              Select Your Destination
+            </h2>
+
+            <div className="mxd-pills" style={{ marginTop: '1.35rem', marginBottom: '1.5rem' }}>
+              {ROUTES.map((r) => (
                 <button
-                  key={d.id}
+                  key={r.id}
                   type="button"
-                  className={`mxdemo-pill ${dest.id === d.id ? 'is-active' : ''}`}
-                  onClick={() => setDest(d)}
+                  className="mxd-pill"
+                  style={route.id === r.id ? { background: '#4ADEDE', color: '#06121F', borderColor: '#4ADEDE' } : undefined}
+                  onClick={() => setRoute(r)}
                 >
-                  {d.name}
+                  {r.name}
                 </button>
               ))}
             </div>
 
-            <div className="mxdemo-panel" style={{ marginTop: '1.35rem' }}>
-              <span className="mxdemo-kicker" style={{ color: '#4ADEDE' }}>SELECTED ROUTE</span>
-              <h3 style={{ marginTop: '0.3rem' }}>{dest.name}</h3>
-              <p style={{ opacity: 0.78, fontSize: '0.92rem' }}>{dest.tip}</p>
-              <div className="mxdemo-summary-line">
-                <span>Return Flights</span>
-                <strong style={{ color: '#4ADEDE' }}>{dest.flight}</strong>
+            <div className="mxd-card" style={{ borderColor: 'rgba(74,222,222,0.28)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span className="mxd-kicker" style={{ color: '#4ADEDE' }}>{route.code}</span>
+                <span style={{ fontSize: '0.78rem', opacity: 0.7 }}>{route.duration}</span>
               </div>
-              <div className="mxdemo-summary-line">
-                <span>Curated Stay</span>
-                <strong>{dest.hotel}</strong>
+              <h3 style={{ fontFamily: 'var(--f-syne)', fontSize: '1.65rem', marginTop: '0.45rem' }}>{route.name}</h3>
+              <p style={{ opacity: 0.78, marginTop: '0.45rem', lineHeight: 1.6, fontSize: '0.92rem' }}>{route.tip}</p>
+
+              <div style={{ display: 'grid', gap: '0.6rem', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.1)', fontSize: '0.92rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span style={{ opacity: 0.72 }}>Return Economy / Premium Fare</span>
+                  <strong style={{ color: '#4ADEDE' }}>{inr(route.flight)}</strong>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span style={{ opacity: 0.72 }}>{route.hotel} ({nights} nights)</span>
+                  <strong>{inr(route.hotelNight * nights)}</strong>
+                </div>
+                <label className="mxd-field" style={{ marginTop: '0.5rem', marginBottom: 0 }}>
+                  <span>Trip Length: {nights} Nights</span>
+                  <input type="range" min="2" max="10" value={nights} onChange={(e) => setNights(Number(e.target.value))} style={{ accentColor: '#4ADEDE' }} />
+                </label>
+                <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.65rem', borderTop: '1px solid rgba(255,255,255,0.1)', fontSize: '1.2rem' }}>
+                  <span>Estimated Total</span>
+                  <strong style={{ color: '#4ADEDE' }}>{inr(tripTotal)}</strong>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="mxdemo-3d-box">
-            <div ref={hostRef} className="mxdemo-3d-canvas" />
+          {/* Crisp Animated SVG World Flight Radar */}
+          <div className="mxd-card" style={{ padding: '1.5rem', background: '#081829', borderColor: 'rgba(74,222,222,0.22)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem', fontSize: '0.74rem', opacity: 0.7 }}>
+              <span><Compass size={13} style={{ display: 'inline', marginRight: 6 }} /> LIVE CORRIDOR RADAR</span>
+              <span style={{ color: '#4ADEDE' }}>{route.code}</span>
+            </div>
+            <svg className="site07__route-svg" viewBox="0 0 100 72" style={{ width: '100%', borderRadius: '14px', background: 'radial-gradient(circle at 50% 45%, #0F2B46, #06121F)' }}>
+              {/* Latitude/longitude grid */}
+              {[18, 36, 54].map((y) => (
+                <line key={y} x1="0" y1={y} x2="100" y2={y} stroke="rgba(74,222,222,0.1)" strokeWidth="0.3" />
+              ))}
+              {[20, 40, 60, 80].map((x) => (
+                <line key={x} x1={x} y1="0" x2={x} y2="72" stroke="rgba(74,222,222,0.1)" strokeWidth="0.3" />
+              ))}
+
+              {/* All flight arcs */}
+              {ROUTES.map((r) => {
+                const active = r.id === route.id
+                return (
+                  <g key={r.id} onClick={() => setRoute(r)} style={{ cursor: 'pointer' }}>
+                    <path
+                      d={r.arc}
+                      fill="none"
+                      stroke={active ? '#4ADEDE' : 'rgba(255,255,255,0.22)'}
+                      strokeWidth={active ? '0.9' : '0.45'}
+                      className={active ? 'arc-live' : ''}
+                    />
+                    <circle cx={r.x} cy={r.y} r={active ? '2.2' : '1.3'} fill={active ? '#4ADEDE' : '#94A3B8'} />
+                    <text x={r.x} y={r.y - 3.5} textAnchor="middle" fill={active ? '#FFFFFF' : 'rgba(255,255,255,0.55)'} fontSize="2.8" fontWeight="700">
+                      {r.name.split(',')[0]}
+                    </text>
+                  </g>
+                )
+              })}
+
+              {/* India Departure Hub */}
+              <circle cx="54" cy="58" r="2.2" fill="#FACC15" />
+              <text x="54" y="64" textAnchor="middle" fill="#FACC15" fontSize="2.8" fontWeight="800">
+                INDIA HUB
+              </text>
+            </svg>
           </div>
         </div>
       </section>
 
-      {/* Z-Depth 3D Destination Tunnel */}
-      <ScrollZTunnel
-        eyebrow="ORBIT YOU CAN REACH · 3D HORIZON TUNNEL"
-        emblemLabel="PLAN YOUR ROUTE BELOW"
-        accent="#4ADEDE"
-        bg="#040D17"
-        cards={DESTINATIONS.map((d) => ({
-          title: d.name,
-          tag: `FLIGHT ${d.flight}`,
-          image: d.image,
-        }))}
-      />
-
-      {/* Scroll-Drawn Journey Ribbon */}
-      <ScrollDrawPath
-        eyebrow="MERIDIAN FLIGHT CHOREOGRAPHY"
-        heading="Three Steps From Map to Boarding"
-        strokeColor="#4ADEDE"
-        nodeBg="#061321"
-        nodeText="#4ADEDE"
-        theme="dark"
-        steps={JOURNEY_STEPS}
-      />
-
-      <section id="d07-itinerary" className="mxdemo-sec mxdemo-sec--alt">
-        <div className="mxs-container mxdemo-2col">
+      {/* Custom Day-by-Day Itinerary Builder */}
+      <section id="s07-planner" className="mxd-sec" style={{ background: '#091A2B' }}>
+        <div className="mxd-wrap mxd-2col">
           <div>
-            <span className="mxdemo-kicker" style={{ color: '#4ADEDE' }}>CUSTOM TRIP PLANNER</span>
-            <h2>{dest.name} Itinerary Builder</h2>
-            <form onSubmit={addActivity} style={{ display: 'flex', gap: '0.6rem', marginTop: '1.25rem' }}>
+            <span className="mxd-kicker" style={{ color: '#4ADEDE' }}>CUSTOM TRIP PLANNER</span>
+            <h2 style={{ fontFamily: 'var(--f-syne)', fontSize: 'clamp(2rem, 4.2vw, 3.2rem)', marginTop: '0.35rem' }}>
+              {route.name} Itinerary
+            </h2>
+            <p style={{ opacity: 0.76, marginTop: '0.65rem', lineHeight: 1.65 }}>
+              Add or remove daily experiences to tailor your journey before requesting a travel concierge quote.
+            </p>
+            <form onSubmit={addStop} style={{ display: 'flex', gap: '0.65rem', marginTop: '1.35rem' }}>
               <input
-                className="mxdemo-input"
-                placeholder="Add activity or place..."
+                className="mxd-input"
+                placeholder="e.g. Private ramen masterclass..."
                 value={newStop}
                 onChange={(e) => setNewStop(e.target.value)}
               />
-              <button type="submit" className="mxdemo-btn" style={{ background: '#4ADEDE', color: '#061321' }}>
-                <Plus size={15} /> Add
+              <button type="submit" className="mxd-btn" style={{ background: '#4ADEDE', color: '#06121F', flexShrink: 0 }}>
+                <Plus size={15} /> Add Day
               </button>
             </form>
           </div>
 
-          <div className="mxdemo-history-list">
+          <div style={{ display: 'grid', gap: '0.75rem' }}>
             {itinerary.map((step, i) => (
-              <div key={`${step}-${i}`} className="mxdemo-history-row">
-                <span>{step}</span>
+              <div
+                key={`${step}-${i}`}
+                className="mxd-card"
+                style={{ padding: '1rem 1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}
+              >
+                <span style={{ fontSize: '0.94rem' }}>{step}</span>
                 <button
                   type="button"
                   onClick={() => setItinerary((prev) => prev.filter((_, idx) => idx !== i))}
-                  aria-label="Remove stop"
+                  aria-label="Remove day"
+                  style={{ width: 32, height: 32, borderRadius: '999px', border: '1px solid rgba(255,255,255,0.2)', background: 'transparent', color: '#FFFFFF', display: 'grid', placeItems: 'center', cursor: 'pointer' }}
                 >
                   <Trash2 size={14} />
                 </button>

@@ -1,39 +1,20 @@
 import { useEffect, useState } from 'react'
-import { CheckCircle2, Dumbbell, Pause, Play, RotateCcw } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { CheckCircle2, Dumbbell, Pause, Play, RotateCcw, Sparkles } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
-import { LiquidWaveHeading, Pinned3DScrollStage } from './MotionPrimitives'
 
-const KINETIC_CHAPTERS = [
-  {
-    id: 'fit-1',
-    badge: 'METABOLIC LAB',
-    outlineTitle: 'NO EXCUSES.',
-    solidTitle: 'PURE POWER.',
-    copy: '45-minute threshold blocks combining sled pushes, barbell complexes, and real-time heart-rate telemetry.',
-    image: '/media/india-kolkata-rain.webp',
-    cta: 'Try Interval Timer ↓',
-  },
-  {
-    id: 'fit-2',
-    badge: 'CONTRAST RECOVERY',
-    outlineTitle: 'TRAIN HARD.',
-    solidTitle: 'RECOVER DEEP.',
-    copy: '4°C cold plunge pools, cedar infrared saunas, and sports mobility coaches under one industrial roof.',
-    image: '/media/india-darjeeling-mist.webp',
-    cta: 'View Plans ↓',
-  },
-]
+const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
 const WORKOUTS = [
   { name: 'HIIT Sprint Block', secs: 45, focus: 'Explosive Conditioning & VO2 Max' },
-  { name: 'Barbell Strength', secs: 60, focus: 'Compound Power & Core Stability' },
-  { name: 'Athletic Mobility', secs: 30, focus: 'Joint Range & Active Recovery' },
+  { name: 'Barbell Strength', secs: 60, focus: 'Compound Power & Posterior Chain' },
+  { name: 'Athletic Mobility', secs: 30, focus: 'Joint Range & Contrast Recovery' },
 ]
 
 const TRAINERS = [
-  { name: 'Vikram Nair', role: 'Strength & Conditioning Lead', exp: '11 yrs · CSCS' },
-  { name: 'Meera Menon', role: 'HIIT & Metabolic Performance', exp: '8 yrs · Athletics' },
-  { name: 'Rohan Shetty', role: 'Mobility & Recovery Coach', exp: '9 yrs · Rehab' },
+  { name: 'Vikram Nair', role: 'Strength & Conditioning Head', exp: '11 yrs · CSCS Certified' },
+  { name: 'Meera Menon', role: 'HIIT & Metabolic Specialist', exp: '8 yrs · Track Athletics' },
+  { name: 'Rohan Shetty', role: 'Mobility & Sports Rehab Lead', exp: '9 yrs · Physiotherapy' },
 ]
 
 export default function Demo12Fitness({ onNavigatePath }) {
@@ -41,6 +22,7 @@ export default function Demo12Fitness({ onNavigatePath }) {
   const [secsLeft, setSecsLeft] = useState(WORKOUTS[0].secs)
   const [running, setRunning] = useState(false)
   const [annual, setAnnual] = useState(true)
+  const [memberName, setMemberName] = useState('')
   const [joined, setJoined] = useState(false)
 
   useEffect(() => {
@@ -57,188 +39,228 @@ export default function Demo12Fitness({ onNavigatePath }) {
     setSecsLeft(w.secs)
   }
 
+  const radius = 98
+  const circumference = 2 * Math.PI * radius
+  const dashOffset = circumference * (1 - secsLeft / workout.secs)
+
   return (
-    <div className="mxdemo mxdemo-12">
+    <div className="mxd site12">
       <DemoBackPill onNavigatePath={onNavigatePath} />
-      <nav className="mxdemo-nav">
-        <div className="mxdemo-logo">
+
+      <nav className="mxd-nav">
+        <div className="mxd-nav__brand">
           <Dumbbell size={18} color="#C4FF33" />
-          <span>KINETIC LAB</span>
+          <span>KINETIC LAB · BENGALURU</span>
         </div>
-        <div className="mxdemo-nav__links">
-          <a href="#d12-timer">Workout Timer</a>
-          <a href="#d12-trainers">Coaches</a>
-          <a href="#d12-plans">Membership</a>
+        <div className="mxd-nav__links">
+          <a href="#s12-timer">Interval Timer</a>
+          <a href="#s12-coaches">Coaches</a>
+          <a href="#s12-plans">Membership</a>
         </div>
+        <a href="#s12-plans" className="mxd-btn" style={{ background: '#C4FF33', color: '#07080A' }}>
+          Start 7-Day Trial
+        </a>
       </nav>
 
-      {/* Dramatic Strobe Silhouette Hero */}
-      <section className="mxdemo-12__hero">
-        <div className="mxs-container">
-          <span className="mxdemo-kicker" style={{ color: '#C4FF33' }}>
-            PERFORMANCE CLUB · STRENGTH · CONDITIONING · RECOVERY
+      {/* Commercial Athlete Photography Hero */}
+      <header style={{ position: 'relative', minHeight: '92vh', display: 'flex', alignItems: 'flex-end', padding: '7.5rem 0 4.5rem', overflow: 'hidden' }}>
+        <img
+          src="/media/demos/fitness-athlete.jpg"
+          alt="Kinetic Lab athletic sprinter under dramatic studio rim light"
+          className="site01__hero-photo"
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(90deg, rgba(7,8,10,0.92) 0%, rgba(7,8,10,0.58) 55%, rgba(7,8,10,0.3) 100%), linear-gradient(180deg, transparent 50%, #07080A 100%)',
+          }}
+        />
+        <div className="mxd-wrap" style={{ position: 'relative', zIndex: 3 }}>
+          <span className="mxd-kicker" style={{ color: '#C4FF33' }}>
+            <Sparkles size={13} /> KORAMANGALA &amp; INDIRANAGAR · PERFORMANCE TRAINING CLUB
           </span>
-          <h1 className="mxdemo-12__title">
+          <motion.h1
+            className="site12__display"
+            style={{ marginTop: '0.65rem' }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+          >
             BUILT FOR
             <br />
-            <span>RELENTLESS MOTION.</span>
-          </h1>
-          <p style={{ maxWidth: '48ch', opacity: 0.78, marginTop: '1rem' }}>
-            Elite athletic programming, biometric conditioning zones, and small-group strength labs
-            designed to push past limits.
+            <span style={{ color: '#C4FF33' }}>RELENTLESS MOTION.</span>
+          </motion.h1>
+          <p style={{ marginTop: '1.15rem', maxWidth: '48ch', opacity: 0.84, lineHeight: 1.7 }}>
+            Biometric strength floors, small-group metabolic conditioning, and 4°C cold plunge
+            recovery suites. Memberships starting at {inr(3999)}/month.
           </p>
-          <a href="#d12-plans" className="mxdemo-btn" style={{ marginTop: '1.5rem', background: '#C4FF33', color: '#0C0E10' }}>
-            Join Kinetic Lab
-          </a>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', marginTop: '2rem' }}>
+            <a href="#s12-plans" className="mxd-btn" style={{ background: '#C4FF33', color: '#07080A' }}>
+              Join Kinetic Lab
+            </a>
+            <a href="#s12-timer" className="mxd-btn" style={{ borderColor: 'rgba(255,255,255,0.28)', color: '#FFFFFF' }}>
+              Test Live Interval Timer
+            </a>
+          </div>
         </div>
-      </section>
+      </header>
 
-      {/* Scroll-Scrubbed 3D Kinetic Torus + Brutalist Outline/Solid Typography */}
-      <Pinned3DScrollStage
-        shape="kettle"
-        color="#272A30"
-        accent="#C4FF33"
-        bg="#070809"
-        textColor="#FFFFFF"
-        chapters={KINETIC_CHAPTERS}
-        onChapterCta={() => {
-          const el = document.getElementById('d12-timer')
-          if (el) el.scrollIntoView({ behavior: 'smooth' })
-        }}
-      />
-
-      {/* High-Voltage Volt Lime Liquid Wave Banner */}
-      <section className="mxdemo-flare-band" style={{ background: '#C4FF33', color: '#070809' }}>
-        <span className="mxdemo-eyebrow" style={{ color: '#070809' }}>
-          PEAK OUTPUT PROTOCOL
-        </span>
-        <div style={{ marginTop: '0.4rem' }}>
-          <LiquidWaveHeading text="UNSTOPPABLE" accent="#070809" scale={18} />
-        </div>
-        <p>Test our live athletic interval timer below or book a complimentary performance assessment.</p>
-      </section>
-
-      {/* Interactive Live Workout Interval Timer */}
-      <section id="d12-timer" className="mxdemo-sec mxdemo-sec--alt">
-        <div className="mxs-container mxdemo-2col">
+      {/* Live HIIT Workout Timer with Circular SVG Progress Ring */}
+      <section id="s12-timer" className="mxd-sec" style={{ background: '#0E1014', borderBlock: '1px solid rgba(196,255,51,0.14)' }}>
+        <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
           <div>
-            <span className="mxdemo-kicker" style={{ color: '#C4FF33' }}>INTERACTIVE TRAINING DEMO</span>
-            <h2>Live Interval Workout Timer</h2>
-            <div className="mxdemo-pills" style={{ marginTop: '1.2rem' }}>
+            <span className="mxd-kicker" style={{ color: '#C4FF33' }}>INTERACTIVE TRAINING BLOCK</span>
+            <h2 className="site12__display" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)', marginTop: '0.35rem' }}>
+              LIVE INTERVAL TIMER
+            </h2>
+            <p style={{ opacity: 0.78, marginTop: '0.75rem', lineHeight: 1.65 }}>{workout.focus}</p>
+            <div className="mxd-pills" style={{ marginTop: '1.35rem' }}>
               {WORKOUTS.map((w) => (
                 <button
                   key={w.name}
                   type="button"
-                  className={`mxdemo-pill ${workout.name === w.name ? 'is-active' : ''}`}
+                  className="mxd-pill"
+                  style={workout.name === w.name ? { background: '#C4FF33', color: '#07080A', borderColor: '#C4FF33' } : undefined}
                   onClick={() => selectWorkout(w)}
                 >
-                  {w.name}
+                  {w.name} ({w.secs}s)
                 </button>
               ))}
             </div>
-            <p style={{ opacity: 0.76, marginTop: '1rem' }}>{workout.focus}</p>
           </div>
 
-          <div className="mxdemo-panel" style={{ textAlign: 'center' }}>
-            <span style={{ color: '#C4FF33', fontSize: '0.72rem', letterSpacing: '0.2em' }}>
-              {workout.name.toUpperCase()}
-            </span>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '4.5rem', fontWeight: 700, lineHeight: 1.1 }}>
-              00:{String(secsLeft).padStart(2, '0')}
+          <div className="mxd-card" style={{ textAlign: 'center', borderColor: 'rgba(196,255,51,0.25)' }}>
+            <div className="site12__ring">
+              <svg width="240" height="240" style={{ transform: 'rotate(-90deg)' }}>
+                <circle cx="120" cy="120" r={radius} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="10" />
+                <circle
+                  cx="120"
+                  cy="120"
+                  r={radius}
+                  fill="none"
+                  stroke="#C4FF33"
+                  strokeWidth="10"
+                  strokeLinecap="round"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={dashOffset}
+                  style={{ transition: 'stroke-dashoffset 0.35s linear' }}
+                />
+              </svg>
+              <div style={{ position: 'absolute', textAlign: 'center' }}>
+                <small style={{ color: '#C4FF33', fontSize: '0.68rem', letterSpacing: '0.16em' }}>
+                  {workout.name.toUpperCase()}
+                </small>
+                <div style={{ fontFamily: 'var(--f-anton)', fontSize: '3.6rem', lineHeight: 1 }}>
+                  00:{String(secsLeft).padStart(2, '0')}
+                </div>
+              </div>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', marginTop: '1rem' }}>
+
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', marginTop: '1.4rem' }}>
               <button
                 type="button"
-                className="mxdemo-btn"
-                style={{ background: '#C4FF33', color: '#0C0E10' }}
+                className="mxd-btn"
+                style={{ background: '#C4FF33', color: '#07080A' }}
                 onClick={() => setRunning((r) => !r)}
               >
                 {running ? <Pause size={15} /> : <Play size={15} />}
-                <span>{running ? 'Pause' : 'Start Interval'}</span>
+                {running ? 'Pause' : 'Start Block'}
               </button>
               <button
                 type="button"
-                className="mxdemo-pill"
+                className="mxd-pill"
                 onClick={() => {
                   setRunning(false)
                   setSecsLeft(workout.secs)
                 }}
+                aria-label="Reset timer"
               >
-                <RotateCcw size={14} />
+                <RotateCcw size={15} />
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Trainers + Membership Registration */}
-      <section id="d12-trainers" className="mxdemo-sec">
-        <div className="mxs-container">
-          <h2>Performance Coaches</h2>
-          <div className="mxdemo-grid-3" style={{ marginTop: '1.25rem' }}>
+      {/* Performance Coaches */}
+      <section id="s12-coaches" className="mxd-sec">
+        <div className="mxd-wrap">
+          <span className="mxd-kicker" style={{ color: '#C4FF33' }}>ELITE COACHING ROSTER</span>
+          <h2 className="site12__display" style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.6rem)', marginTop: '0.35rem', marginBottom: '2rem' }}>
+            PERFORMANCE COACHES
+          </h2>
+          <div className="mxd-3col">
             {TRAINERS.map((t) => (
-              <article key={t.name} className="mxdemo-panel">
-                <span style={{ color: '#C4FF33', fontSize: '0.7rem', letterSpacing: '0.16em' }}>
-                  {t.exp}
-                </span>
-                <h3 style={{ marginTop: '0.35rem' }}>{t.name}</h3>
-                <p style={{ opacity: 0.74, fontSize: '0.9rem' }}>{t.role}</p>
+              <article key={t.name} className="mxd-card">
+                <span className="mxd-kicker" style={{ color: '#C4FF33', fontSize: '0.68rem' }}>{t.exp}</span>
+                <h3 style={{ fontSize: '1.35rem', marginTop: '0.5rem' }}>{t.name}</h3>
+                <p style={{ opacity: 0.74, marginTop: '0.3rem', fontSize: '0.92rem' }}>{t.role}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="d12-plans" className="mxdemo-sec mxdemo-sec--alt">
-        <div className="mxs-container mxdemo-2col">
+      {/* Membership Plans in INR */}
+      <section id="s12-plans" className="mxd-sec" style={{ background: '#0E1014' }}>
+        <div className="mxd-wrap mxd-2col">
           <div>
-            <div className="mxdemo-head-row">
-              <h2>Membership Plans</h2>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
+              <h2 className="site12__display" style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)' }}>MEMBERSHIPS</h2>
               <button
                 type="button"
-                className="mxdemo-pill is-active"
+                className="mxd-pill"
+                style={{ background: '#C4FF33', color: '#07080A', borderColor: '#C4FF33' }}
                 onClick={() => setAnnual((a) => !a)}
               >
-                {annual ? 'Annual (Save 20%)' : 'Monthly Flex'}
+                {annual ? 'Annual Plan (Save 20%)' : 'Monthly Flex'}
               </button>
             </div>
-            <div className="mxdemo-grid-2" style={{ marginTop: '1.25rem' }}>
-              <div className="mxdemo-panel">
-                <span>ATHLETE ACCESS</span>
-                <strong style={{ display: 'block', fontSize: '2rem', color: '#C4FF33' }}>
-                  ₹{annual ? '3,600' : '4,500'}/mo
+
+            <div className="mxd-2col" style={{ gap: '1rem' }}>
+              <div className="mxd-card">
+                <span className="mxd-kicker" style={{ opacity: 0.7 }}>ATHLETE FLOOR</span>
+                <strong style={{ display: 'block', fontFamily: 'var(--f-anton)', fontSize: '2.5rem', color: '#C4FF33', marginTop: '0.4rem' }}>
+                  {inr(annual ? 3999 : 4999)}<small style={{ fontSize: '0.9rem', fontFamily: 'var(--f-grotesk)' }}>/mo</small>
                 </strong>
-                <small style={{ opacity: 0.7 }}>Open floor + unlimited group HIIT</small>
+                <p style={{ opacity: 0.72, fontSize: '0.86rem', marginTop: '0.45rem' }}>Open strength floor + unlimited daily HIIT blocks</p>
               </div>
-              <div className="mxdemo-panel">
-                <span>PRO PERFORMANCE</span>
-                <strong style={{ display: 'block', fontSize: '2rem', color: '#C4FF33' }}>
-                  ₹{annual ? '6,400' : '8,000'}/mo
+              <div className="mxd-card" style={{ borderColor: 'rgba(196,255,51,0.45)' }}>
+                <span className="mxd-kicker" style={{ color: '#C4FF33' }}>PRO RECOVERY</span>
+                <strong style={{ display: 'block', fontFamily: 'var(--f-anton)', fontSize: '2.5rem', color: '#C4FF33', marginTop: '0.4rem' }}>
+                  {inr(annual ? 6499 : 7999)}<small style={{ fontSize: '0.9rem', fontFamily: 'var(--f-grotesk)' }}>/mo</small>
                 </strong>
-                <small style={{ opacity: 0.7 }}>1-on-1 coaching + cold plunge recovery</small>
+                <p style={{ opacity: 0.72, fontSize: '0.86rem', marginTop: '0.45rem' }}>1-on-1 coaching + cold plunge &amp; infrared sauna access</p>
               </div>
             </div>
           </div>
 
           <form
-            className="mxdemo-panel"
+            className="mxd-card"
             onSubmit={(e) => {
               e.preventDefault()
               setJoined(true)
             }}
           >
-            <h3>Register Membership Trial</h3>
-            <input className="mxdemo-input" placeholder="Member Full Name" required />
-            <input className="mxdemo-input" type="email" placeholder="Email Address" required />
-            <button type="submit" className="mxdemo-btn" style={{ width: '100%', background: '#C4FF33', color: '#0C0E10', justifyContent: 'center' }}>
+            <h3 style={{ fontSize: '1.45rem', marginBottom: '1.25rem' }}>Activate 7-Day Trial Pass</h3>
+            <label className="mxd-field">
+              <span>Full Name</span>
+              <input className="mxd-input" value={memberName} onChange={(e) => setMemberName(e.target.value)} placeholder="Your full name" required />
+            </label>
+            <label className="mxd-field">
+              <span>Phone / Email</span>
+              <input className="mxd-input" type="email" placeholder="you@example.com" required />
+            </label>
+            <button type="submit" className="mxd-btn mxd-btn--full" style={{ background: '#C4FF33', color: '#07080A' }}>
               Activate Demo Trial Pass
             </button>
-            {joined ? (
-              <div className="mxdemo-toast">
-                <CheckCircle2 size={15} />
-                <span>7-Day Kinetic Lab trial pass activated!</span>
+            {joined && (
+              <div className="mxd-toast">
+                <CheckCircle2 size={18} color="#22C55E" />
+                <span>7-Day Kinetic Lab trial pass activated for {memberName || 'Athlete'} (Demo).</span>
               </div>
-            ) : null}
+            )}
           </form>
         </div>
       </section>

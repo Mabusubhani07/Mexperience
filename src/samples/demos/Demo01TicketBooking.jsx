@@ -2,75 +2,60 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Calendar, CheckCircle2, MapPin, Music2, Sparkles, Ticket } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
-import { Pinned3DScrollStage, ScrollZTunnel } from './MotionPrimitives'
+
+const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
 const EVENTS = [
   {
     id: 'aurora',
-    title: 'Aurora Pulse World Tour',
-    artist: 'Nora Vane & The Synth Orchestra',
+    title: 'Aurora Pulse Arena Tour',
+    artist: 'Nora Vane & Live Synth Orchestra',
     cat: 'Electronic',
-    date: 'Oct 24 · 20:00',
-    venue: 'Prism Arena, Bengaluru',
-    basePrice: 120,
-    image: '/media/india-kolkata-rain.webp',
+    date: '24 Oct 2026 · 7:30 PM',
+    venue: 'BIEC Main Arena, Bengaluru',
+    basePrice: 2499,
+    image: '/media/demos/concert-arena.jpg',
   },
   {
     id: 'velvet',
     title: 'Midnight Jazz Philharmonic',
-    artist: 'The Blue Note Quartet',
+    artist: 'The Bombay Quartet & Strings',
     cat: 'Jazz',
-    date: 'Nov 08 · 19:30',
-    venue: 'Grand Acoustic Hall, Mumbai',
-    basePrice: 95,
-    image: '/media/india-jaisalmer-cinema.webp',
+    date: '08 Nov 2026 · 8:00 PM',
+    venue: 'NMACC Grand Theatre, Mumbai',
+    basePrice: 1899,
+    image: '/media/india-kolkata-rain.webp',
   },
   {
     id: 'solstice',
-    title: 'Solstice Indie Festival',
-    artist: '14 Headliners · 3 Open Stages',
+    title: 'Solstice Coastal Music Festival',
+    artist: '14 Headliners · 3 Open-Air Stages',
     cat: 'Festival',
-    date: 'Nov 22 · 16:00',
-    venue: 'Skyline Grounds, Goa',
-    basePrice: 150,
-    image: '/media/india-varanasi-ghat.webp',
+    date: '22 Nov 2026 · 4:00 PM',
+    venue: 'Vagator Cliff Grounds, Goa',
+    basePrice: 3999,
+    image: '/media/india-jaisalmer-cinema.webp',
   },
   {
     id: 'chamber',
     title: 'Candlelight Strings & Cinema',
     artist: 'Deccan Chamber Ensemble',
     cat: 'Classical',
-    date: 'Dec 06 · 20:30',
-    venue: 'Heritage Opera Pavilion, Delhi',
-    basePrice: 85,
-    image: '/media/india-alleppey-sunset.webp',
+    date: '06 Dec 2026 · 7:00 PM',
+    venue: 'Siri Fort Auditorium, New Delhi',
+    basePrice: 1499,
+    image: '/media/india-varanasi-ghat.webp',
   },
 ]
 
-const ROWS = ['A', 'B', 'C', 'D']
+const ROWS = [
+  { id: 'A', label: 'FAN PIT A', mult: 1.8, vip: true },
+  { id: 'B', label: 'PLATINUM B', mult: 1.35, vip: false },
+  { id: 'C', label: 'GOLD C', mult: 1.0, vip: false },
+  { id: 'D', label: 'SILVER D', mult: 0.8, vip: false },
+]
 const COLS = [1, 2, 3, 4, 5, 6, 7, 8]
 const TAKEN = new Set(['A3', 'A4', 'B5', 'B6', 'C2', 'D7'])
-
-const P3D_CHAPTERS = [
-  {
-    id: 'ch1',
-    badge: '360° LIVE STAGE',
-    outlineTitle: 'FEEL THE',
-    solidTitle: 'FRONT ROW.',
-    copy: 'Every sightline mapped in real time. Acoustic zones calibrated so every seat locks straight into the stage light.',
-    image: '/media/india-kolkata-rain.webp',
-    cta: 'Select Seats ↓',
-  },
-  {
-    id: 'ch2',
-    badge: 'INSTANT PASSES',
-    outlineTitle: 'ZERO QUEUES.',
-    solidTitle: 'PURE SOUND.',
-    copy: 'Interactive arena seating with live VIP tiers, encrypted QR gate passes, and seamless transfer controls.',
-    image: '/media/india-jaisalmer-cinema.webp',
-    cta: 'Explore Lineup ↓',
-  },
-]
 
 export default function Demo01TicketBooking({ onNavigatePath }) {
   const [category, setCategory] = useState('All')
@@ -80,11 +65,11 @@ export default function Demo01TicketBooking({ onNavigatePath }) {
   const [bookings, setBookings] = useState([
     {
       ref: 'SL-4821',
-      event: 'Solstice Indie Festival',
+      event: 'Solstice Coastal Music Festival',
       seats: ['B2', 'B3'],
-      total: 300,
-      date: 'Nov 22 · 16:00',
-      holder: 'Demo Pass',
+      total: 10798,
+      date: '22 Nov 2026 · 4:00 PM',
+      holder: 'Aarav Sharma',
     },
   ])
   const [justBooked, setJustBooked] = useState(null)
@@ -99,15 +84,15 @@ export default function Demo01TicketBooking({ onNavigatePath }) {
   }
 
   const totalCost = selectedSeats.reduce((sum, seat) => {
-    const isVip = seat.startsWith('A')
-    return sum + (isVip ? Math.round(activeEvent.basePrice * 1.5) : activeEvent.basePrice)
+    const rowObj = ROWS.find((r) => seat.startsWith(r.id)) || ROWS[2]
+    return sum + Math.round(activeEvent.basePrice * rowObj.mult)
   }, 0)
 
   const handleCheckout = (e) => {
     e.preventDefault()
     if (!selectedSeats.length) return
     const record = {
-      ref: `SL-${4821 + bookings.length * 137 + selectedSeats.length * 19}`,
+      ref: `SL-${5100 + bookings.length * 143 + selectedSeats.length * 17}`,
       event: activeEvent.title,
       seats: [...selectedSeats],
       total: totalCost,
@@ -121,122 +106,94 @@ export default function Demo01TicketBooking({ onNavigatePath }) {
   }
 
   return (
-    <div className="mxdemo mxdemo-01">
+    <div className="mxd site01">
       <DemoBackPill onNavigatePath={onNavigatePath} />
 
-      <nav className="mxdemo-nav">
-        <div className="mxdemo-nav__brand">
+      <nav className="mxd-nav">
+        <div className="mxd-nav__brand">
           <Music2 size={18} color="#FF2E7E" />
-          <span>SONIC LIVE</span>
+          <span>SONIC LIVE INDIA</span>
         </div>
-        <div className="mxdemo-nav__links">
-          <a href="#sonic-stage">Stage 3D</a>
-          <a href="#sonic-events">Lineup</a>
-          <a href="#sonic-seats">Seat Map</a>
-          <a href="#sonic-history">My Tickets ({bookings.length})</a>
+        <div className="mxd-nav__links">
+          <a href="#s01-lineup">Tour Lineup</a>
+          <a href="#s01-seats">Arena Seat Map</a>
+          <a href="#s01-passes">My Passes ({bookings.length})</a>
         </div>
-        <a href="#sonic-seats" className="mxdemo-btn mxdemo-btn--primary">
+        <a href="#s01-seats" className="mxd-btn" style={{ background: '#FF2E7E', color: '#FFFFFF' }}>
           <Ticket size={14} /> Book Seats
         </a>
       </nav>
 
-      {/* Cinematic Concert Stage Opening */}
-      <header className="mxdemo-01__hero">
-        <div className="mxdemo-01__beams" aria-hidden="true">
-          <div className="mxdemo-01__beam mxdemo-01__beam--1" />
-          <div className="mxdemo-01__beam mxdemo-01__beam--2" />
-          <div className="mxdemo-01__beam mxdemo-01__beam--3" />
+      {/* Full-Bleed Real Concert Arena Hero */}
+      <header className="site01__hero">
+        <img src="/media/demos/concert-arena.jpg" alt="Sonic Live concert arena stage" className="site01__hero-photo" />
+        <div className="site01__hero-scrim" />
+        <div className="site01__beams" aria-hidden="true">
+          <div className="site01__beam" style={{ left: '16%' }} />
+          <div className="site01__beam site01__beam--2" />
         </div>
 
-        <div className="mxdemo-container mxdemo-01__hero-inner">
+        <div className="mxd-wrap" style={{ position: 'relative', zIndex: 3 }}>
           <motion.span
-            className="mxdemo-eyebrow"
+            className="mxd-kicker"
+            style={{ color: '#38BDF8' }}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <Sparkles size={13} /> LIVE CONCERT ARENA · SEASON 2026
+            <Sparkles size={13} /> BENGALURU · MUMBAI · GOA · DELHI — SEASON 2026
           </motion.span>
+
           <motion.h1
-            className="mxdemo-01__title"
+            className="site01__display"
+            style={{ marginTop: '0.75rem' }}
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.15 }}
+            transition={{ duration: 0.75, delay: 0.12 }}
           >
             LIGHTS UP.
             <br />
             <span>FRONT ROW LIVE.</span>
           </motion.h1>
+
           <motion.p
-            className="mxdemo-01__lead"
+            style={{ marginTop: '1.1rem', maxWidth: '50ch', fontSize: '1.05rem', lineHeight: 1.65, opacity: 0.84 }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
+            transition={{ duration: 0.8, delay: 0.28 }}
           >
-            Discover arena headliners, lock in exact floor or VIP seats with real-time acoustics,
-            and receive instant digital passes.
+            Reserve acoustic-mapped arena seats across India&rsquo;s biggest concerts and festivals.
+            Passes starting from {inr(1499)} with instant QR gate access.
           </motion.p>
-          <div className="mxdemo-hero-actions">
-            <a href="#sonic-seats" className="mxdemo-btn mxdemo-btn--primary">
-              Select Seats Now
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', marginTop: '2rem' }}>
+            <a href="#s01-seats" className="mxd-btn" style={{ background: '#FF2E7E', color: '#FFFFFF' }}>
+              Select Arena Seats
             </a>
-            <a href="#sonic-events" className="mxdemo-btn mxdemo-btn--ghost">
-              Browse {EVENTS.length} Upcoming Shows
+            <a href="#s01-lineup" className="mxd-btn" style={{ borderColor: 'rgba(255,255,255,0.28)', color: '#FFFFFF' }}>
+              Browse {EVENTS.length} Shows
             </a>
           </div>
         </div>
-
-        <svg className="mxdemo-01__crowd" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-          <path
-            d="M0,120 L0,88 C30,72 52,95 85,78 C110,60 142,84 176,72 C215,56 244,86 286,74 C324,52 360,82 402,68 C445,48 485,84 528,66 C572,52 612,86 658,70 C700,50 742,84 788,68 C832,54 875,86 920,70 C968,54 1010,82 1058,66 C1106,52 1152,82 1200,72 L1200,120 Z"
-            fill="#090712"
-          />
-        </svg>
       </header>
 
-      {/* Helio&Co-Style Pinned 3D Scroll Stage */}
-      <div id="sonic-stage">
-        <Pinned3DScrollStage
-          shape="vinyl"
-          color="#FF2E7E"
-          accent="#38BDF8"
-          bg="#07050F"
-          textColor="#F7F5FF"
-          chapters={P3D_CHAPTERS}
-          onChapterCta={() => {
-            const el = document.getElementById('sonic-seats')
-            if (el) el.scrollIntoView({ behavior: 'smooth' })
-          }}
-        />
-      </div>
-
-      {/* Z-Depth Flying Concert Posters Tunnel (Lumen & Co. Reference) */}
-      <ScrollZTunnel
-        eyebrow="UPCOMING ARENA POSTERS"
-        emblemLabel="SCROLL TO BOOK YOUR SEAT"
-        accent="#FF2E7E"
-        bg="#06040D"
-        cards={EVENTS.map((ev) => ({
-          title: ev.title,
-          tag: `${ev.cat} · ${ev.date}`,
-          image: ev.image,
-        }))}
-      />
-
-      {/* Event Posters & Category Filter */}
-      <section id="sonic-events" className="mxdemo-section">
-        <div className="mxdemo-container">
-          <div className="mxdemo-section-head">
+      {/* Tour Posters & Category Filter */}
+      <section id="s01-lineup" className="mxd-sec">
+        <div className="mxd-wrap">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2.25rem' }}>
             <div>
-              <span className="mxdemo-eyebrow">CURATED LINEUP</span>
-              <h2>Choose Your Concert</h2>
+              <span className="mxd-kicker" style={{ color: '#FF2E7E' }}>CURATED INDIA TOUR</span>
+              <h2 style={{ fontFamily: 'var(--f-anton)', fontSize: 'clamp(2.2rem, 4.8vw, 3.6rem)', marginTop: '0.35rem', letterSpacing: '0.01em' }}>
+                UPCOMING ARENA SHOWS
+              </h2>
             </div>
-            <div className="mxdemo-pills">
+            <div className="mxd-pills">
               {['All', 'Electronic', 'Jazz', 'Festival', 'Classical'].map((c) => (
                 <button
                   key={c}
                   type="button"
-                  className={`mxdemo-pill ${category === c ? 'is-active' : ''}`}
+                  className="mxd-pill"
+                  style={category === c ? { background: '#FF2E7E', borderColor: '#FF2E7E', color: '#FFFFFF' } : undefined}
                   onClick={() => setCategory(c)}
                 >
                   {c}
@@ -245,33 +202,49 @@ export default function Demo01TicketBooking({ onNavigatePath }) {
             </div>
           </div>
 
-          <div className="mxdemo-grid-4">
+          <div className="mxd-4col">
             {visibleEvents.map((ev) => {
               const selected = activeEvent.id === ev.id
               return (
                 <article
                   key={ev.id}
-                  className={`mxdemo-01__poster ${selected ? 'is-selected' : ''}`}
+                  className={`site01__poster ${selected ? 'is-selected' : ''}`}
                   onClick={() => {
                     setActiveEvent(ev)
                     setSelectedSeats(['A2'])
                     setJustBooked(null)
                   }}
                 >
-                  <div className="mxdemo-01__poster-img">
-                    <img src={ev.image} alt={ev.title} />
-                    <span className="mxdemo-badge">{ev.cat}</span>
+                  <div style={{ position: 'relative', aspectRatio: '16/10', overflow: 'hidden' }}>
+                    <img src={ev.image} alt={ev.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: '0.75rem',
+                        left: '0.75rem',
+                        padding: '0.28rem 0.65rem',
+                        borderRadius: '999px',
+                        background: 'rgba(8,6,16,0.82)',
+                        border: '1px solid rgba(255,255,255,0.2)',
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                      }}
+                    >
+                      {ev.cat}
+                    </span>
                   </div>
-                  <div className="mxdemo-01__poster-body">
-                    <h3>{ev.title}</h3>
-                    <p>{ev.artist}</p>
-                    <div className="mxdemo-meta-row">
-                      <span><Calendar size={13} /> {ev.date}</span>
-                      <span><MapPin size={13} /> {ev.venue}</span>
+                  <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                    <h3 style={{ fontSize: '1.12rem', fontWeight: 700 }}>{ev.title}</h3>
+                    <p style={{ fontSize: '0.84rem', opacity: 0.72 }}>{ev.artist}</p>
+                    <div style={{ fontSize: '0.78rem', opacity: 0.75, display: 'grid', gap: '0.3rem', marginTop: '0.35rem' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}><Calendar size={13} color="#38BDF8" /> {ev.date}</span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}><MapPin size={13} color="#FF2E7E" /> {ev.venue}</span>
                     </div>
-                    <div className="mxdemo-01__poster-foot">
-                      <strong>From ${ev.basePrice}</strong>
-                      <span>{selected ? 'Selected ✓' : 'Select Show →'}</span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+                      <strong style={{ color: '#38BDF8', fontSize: '1rem' }}>From {inr(ev.basePrice)}</strong>
+                      <span style={{ fontSize: '0.78rem', color: selected ? '#FF2E7E' : 'rgba(255,255,255,0.7)', fontWeight: 700 }}>
+                        {selected ? 'Selected ✓' : 'Select →'}
+                      </span>
                     </div>
                   </div>
                 </article>
@@ -281,23 +254,25 @@ export default function Demo01TicketBooking({ onNavigatePath }) {
         </div>
       </section>
 
-      {/* Interactive Seat Selection & Animated Ticket Purchase */}
-      <section id="sonic-seats" className="mxdemo-section mxdemo-section--tinted">
-        <div className="mxdemo-container mxdemo-2col">
-          <div className="mxdemo-card">
-            <span className="mxdemo-eyebrow">INTERACTIVE ARENA MAP</span>
-            <h3>{activeEvent.title}</h3>
-            <p className="mxdemo-muted">{activeEvent.venue} · {activeEvent.date}</p>
+      {/* Interactive Arena Seat Map + Digital Boarding Pass Checkout */}
+      <section id="s01-seats" className="mxd-sec" style={{ background: '#0E0B1A', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+        <div className="mxd-wrap mxd-2col">
+          <div className="mxd-card">
+            <span className="mxd-kicker" style={{ color: '#38BDF8' }}>INTERACTIVE ARENA MAP</span>
+            <h3 style={{ fontSize: '1.65rem', marginTop: '0.35rem' }}>{activeEvent.title}</h3>
+            <p style={{ opacity: 0.72, fontSize: '0.9rem', marginTop: '0.25rem' }}>
+              {activeEvent.venue} · {activeEvent.date}
+            </p>
 
-            <div className="mxdemo-01__stage-arc">MAIN STAGE · 360° AUDIO</div>
+            <div className="site01__stage-arc">MAIN CONCERT STAGE · 360° LINE-ARRAY AUDIO</div>
 
-            <div className="mxdemo-01__seatmap" role="group" aria-label="Arena seat map">
+            <div role="group" aria-label="Arena seat map">
               {ROWS.map((row) => (
-                <div key={row} className="mxdemo-01__seat-row">
-                  <span className="mxdemo-01__row-label">{row === 'A' ? 'VIP A' : `ROW ${row}`}</span>
-                  <div className="mxdemo-01__seats">
+                <div key={row.id} className="site01__seat-row">
+                  <span className="site01__row-label">{row.label}</span>
+                  <div className="site01__seats">
                     {COLS.map((col) => {
-                      const id = `${row}${col}`
+                      const id = `${row.id}${col}`
                       const isTaken = TAKEN.has(id)
                       const isPicked = selectedSeats.includes(id)
                       return (
@@ -305,9 +280,9 @@ export default function Demo01TicketBooking({ onNavigatePath }) {
                           key={id}
                           type="button"
                           disabled={isTaken}
-                          className={`mxdemo-01__seat ${isTaken ? 'is-taken' : ''} ${isPicked ? 'is-picked' : ''} ${row === 'A' ? 'is-vip' : ''}`}
+                          className={`site01__seat ${isTaken ? 'is-taken' : ''} ${isPicked ? 'is-picked' : ''} ${row.vip ? 'is-vip' : ''}`}
                           onClick={() => toggleSeat(id)}
-                          aria-label={`Seat ${id} ${isTaken ? 'unavailable' : isPicked ? 'selected' : 'available'}`}
+                          aria-label={`Seat ${id}`}
                         >
                           {col}
                         </button>
@@ -318,38 +293,40 @@ export default function Demo01TicketBooking({ onNavigatePath }) {
               ))}
             </div>
 
-            <div className="mxdemo-01__legend">
-              <span><i className="dot dot--avail" /> Available</span>
-              <span><i className="dot dot--vip" /> VIP Front (1.5×)</span>
-              <span><i className="dot dot--picked" /> Your Selection</span>
-              <span><i className="dot dot--taken" /> Reserved</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.15rem', marginTop: '1.4rem', fontSize: '0.76rem', opacity: 0.78 }}>
+              <span>● Fan Pit (1.8×)</span>
+              <span>● Platinum (1.35×)</span>
+              <span style={{ color: '#FF2E7E' }}>● Your Selection</span>
+              <span style={{ opacity: 0.45 }}>● Reserved</span>
             </div>
           </div>
 
-          <form className="mxdemo-card mxdemo-01__checkout" onSubmit={handleCheckout}>
-            <span className="mxdemo-eyebrow">PASS SUMMARY</span>
-            <h3>Digital Ticket Checkout</h3>
+          <form className="mxd-card" onSubmit={handleCheckout}>
+            <span className="mxd-kicker" style={{ color: '#FF2E7E' }}>DIGITAL PASS CHECKOUT</span>
+            <h3 style={{ fontSize: '1.65rem', marginTop: '0.35rem' }}>Order Summary</h3>
 
-            <div className="mxdemo-01__ticket-stub">
-              <div>
-                <small>SHOW</small>
-                <strong>{activeEvent.title}</strong>
+            <div className="site01__pass-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <small style={{ opacity: 0.65, letterSpacing: '0.14em' }}>SELECTED SHOW</small>
+                <span style={{ fontSize: '0.72rem', color: '#38BDF8', fontWeight: 700 }}>{activeEvent.cat.toUpperCase()}</span>
               </div>
-              <div>
-                <small>SEATS ({selectedSeats.length})</small>
-                <strong>{selectedSeats.length ? selectedSeats.join(', ') : 'None selected'}</strong>
+              <strong style={{ fontSize: '1.2rem' }}>{activeEvent.title}</strong>
+              <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.65rem', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+                <span>Seats ({selectedSeats.length})</span>
+                <strong>{selectedSeats.length ? selectedSeats.join(', ') : 'Pick seats on left'}</strong>
               </div>
-              <div>
-                <small>TOTAL</small>
-                <strong style={{ color: '#FF2E7E', fontSize: '1.5rem' }}>${totalCost}</strong>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                <span>Total Payable (incl. GST)</span>
+                <strong style={{ color: '#FF2E7E', fontSize: '1.65rem' }}>{inr(totalCost)}</strong>
               </div>
             </div>
 
-            <label className="mxdemo-field">
-              <span>Pass Holder Name</span>
+            <label className="mxd-field">
+              <span>Pass Holder Full Name</span>
               <input
                 type="text"
-                placeholder="e.g. Aarav Mehta"
+                className="mxd-input"
+                placeholder="e.g. Rohan Deshmukh"
                 value={buyerName}
                 onChange={(e) => setBuyerName(e.target.value)}
               />
@@ -357,52 +334,49 @@ export default function Demo01TicketBooking({ onNavigatePath }) {
 
             <button
               type="submit"
-              className="mxdemo-btn mxdemo-btn--primary mxdemo-btn--full"
+              className="mxd-btn mxd-btn--full"
+              style={{ background: '#FF2E7E', color: '#FFFFFF' }}
               disabled={!selectedSeats.length}
             >
-              <Ticket size={15} /> Confirm Demo Booking (${totalCost})
+              <Ticket size={15} /> Confirm Demo Booking ({inr(totalCost)})
             </button>
-            <small className="mxdemo-muted" style={{ display: 'block', marginTop: '0.6rem' }}>
-              Interactive demonstration checkout — no real payment is processed.
+            <small style={{ display: 'block', marginTop: '0.7rem', opacity: 0.58 }}>
+              Interactive demonstration checkout — no real UPI or card charge is processed.
             </small>
 
             {justBooked && (
-              <motion.div
-                className="mxdemo-success"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-              >
-                <CheckCircle2 size={18} />
+              <div className="mxd-toast">
+                <CheckCircle2 size={18} color="#22C55E" />
                 <div>
                   <strong>Pass {justBooked.ref} Issued!</strong>
-                  <p>
-                    {justBooked.holder} · Seats {justBooked.seats.join(', ')} added to booking history.
-                  </p>
+                  <div>{justBooked.holder} · Seats {justBooked.seats.join(', ')} ({inr(justBooked.total)})</div>
                 </div>
-              </motion.div>
+              </div>
             )}
           </form>
         </div>
       </section>
 
       {/* Booking History */}
-      <section id="sonic-history" className="mxdemo-section">
-        <div className="mxdemo-container">
-          <span className="mxdemo-eyebrow">YOUR PASSES</span>
-          <h2>Booking History</h2>
-          <div className="mxdemo-grid-3" style={{ marginTop: '1.5rem' }}>
+      <section id="s01-passes" className="mxd-sec">
+        <div className="mxd-wrap">
+          <span className="mxd-kicker" style={{ color: '#38BDF8' }}>YOUR WALLET</span>
+          <h2 style={{ fontFamily: 'var(--f-anton)', fontSize: 'clamp(2rem, 4vw, 3rem)', marginTop: '0.35rem' }}>
+            BOOKING HISTORY
+          </h2>
+          <div className="mxd-3col" style={{ marginTop: '1.75rem' }}>
             {bookings.map((b) => (
-              <div key={b.ref} className="mxdemo-card">
-                <div className="mxdemo-meta-row" style={{ justifyContent: 'space-between' }}>
+              <div key={b.ref} className="mxd-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
                   <strong style={{ color: '#38BDF8' }}>{b.ref}</strong>
-                  <span>{b.date}</span>
+                  <span style={{ opacity: 0.68 }}>{b.date}</span>
                 </div>
-                <h4 style={{ marginTop: '0.6rem' }}>{b.event}</h4>
-                <p className="mxdemo-muted" style={{ marginTop: '0.35rem' }}>
-                  Holder: {b.holder} · Seats: {b.seats.join(', ')}
+                <h4 style={{ marginTop: '0.65rem', fontSize: '1.1rem' }}>{b.event}</h4>
+                <p style={{ opacity: 0.72, fontSize: '0.86rem', marginTop: '0.3rem' }}>
+                  {b.holder} · Seats {b.seats.join(', ')}
                 </p>
-                <strong style={{ display: 'block', marginTop: '0.8rem', color: '#FF2E7E' }}>
-                  ${b.total} · Confirmed (Demo)
+                <strong style={{ display: 'block', marginTop: '0.85rem', color: '#FF2E7E', fontSize: '1.08rem' }}>
+                  {inr(b.total)} · Confirmed (Demo)
                 </strong>
               </div>
             ))}
@@ -410,7 +384,7 @@ export default function Demo01TicketBooking({ onNavigatePath }) {
         </div>
       </section>
 
-      <DemoStudioCredit onNavigatePath={onNavigatePath} />
+      <DemoStudioCredit brandName="Sonic Live India" onNavigatePath={onNavigatePath} />
     </div>
   )
 }

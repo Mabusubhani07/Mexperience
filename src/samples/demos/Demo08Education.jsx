@@ -1,245 +1,219 @@
-import { useEffect, useRef, useState } from 'react'
-import * as THREE from 'three'
-import { BookOpen, CheckCircle2, GraduationCap } from 'lucide-react'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { BookOpen, CheckCircle2, GraduationCap, Sparkles, Users } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
-import { ScrollDrawPath, ScrollPrismMarquee } from './MotionPrimitives'
 
-const FACULTIES = [
-  { id: 'design', building: 'DESIGN PAVILION', color: '#7C9EFF', course: 'Interactive Typography & UI Systems', mentor: 'Prof. Meera Iyer', lessons: 18, progress: 72 },
-  { id: 'code', building: 'ENGINEERING LAB', color: '#38BDF8', course: 'Creative WebGL & Three.js Architecture', mentor: 'Dr. Rohan Kulkarni', lessons: 24, progress: 45 },
-  { id: 'film', building: 'CINEMA HALL', color: '#F59E0B', course: 'Visual Storytelling & Film Direction', mentor: 'Ananya Sen', lessons: 14, progress: 88 },
-  { id: 'strategy', building: 'STRATEGY TOWER', color: '#A78BFA', course: 'Digital Brand Positioning & Craft', mentor: 'Vikramaditya Rao', lessons: 12, progress: 30 },
-]
+const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
-const ACADEMY_FACES = [
-  { label: 'COMPLETION RATE', value: '94%', sub: 'Cohort studio projects', image: '/media/writing-typewriter.webp' },
-  { label: 'MENTOR CRITICS', value: '120+', sub: 'Practicing studio leads', image: '/media/writing-fountain-pen.webp' },
-  { label: 'LIVE LABS', value: '42', sub: 'Interactive weekly critiques', image: '/media/india-kolkata-rain.webp' },
-  { label: 'CAPSTONE OUTPUT', value: '4.8×', sub: 'Portfolio readiness lift', image: '/media/india-thar-sunset.webp' },
-]
-
-const LEARNING_STEPS = [
-  { num: '01', title: 'Spatial Studio', desc: 'Join live architectural critiques inside small 16-student digital ateliers.' },
-  { num: '02', title: 'Ship Weekly', desc: 'Build production typography, WebGL prototypes, and interactive essays every Friday.' },
-  { num: '03', title: 'Public Showcase', desc: 'Present your finished capstone work in the Nexus global exhibition.' },
+const TRACKS = [
+  {
+    id: 'design',
+    faculty: 'SCHOOL OF INTERACTION',
+    course: 'Editorial Typography & Digital Product Systems',
+    mentor: 'Prof. Meera Iyer · Ex-Design Director',
+    weeks: '12 Weeks · Live Studio',
+    fee: 42000,
+    progress: 76,
+    accent: '#2563EB',
+    modules: ['Typographic Grid Architecture', 'Design Token Engineering', 'Portfolio Capstone Review'],
+  },
+  {
+    id: 'code',
+    faculty: 'CREATIVE ENGINEERING LAB',
+    course: 'React, Motion Choreography & Modern Frontend',
+    mentor: 'Dr. Rohan Kulkarni · Principal Architect',
+    weeks: '16 Weeks · Live Studio',
+    fee: 58000,
+    progress: 48,
+    accent: '#0891B2',
+    modules: ['Component Architecture', 'GSAP & Framer Motion Physics', 'Production Performance Audits'],
+  },
+  {
+    id: 'film',
+    faculty: 'CINEMA & STORYTELLING',
+    course: 'Documentary Direction & Visual Narrative',
+    mentor: 'Ananya Sen · Independent Filmmaker',
+    weeks: '10 Weeks · Live Studio',
+    fee: 36000,
+    progress: 90,
+    accent: '#D97706',
+    modules: ['Visual Script Breakdown', 'Natural Light Cinematography', 'Editorial Colour Grading'],
+  },
+  {
+    id: 'strategy',
+    faculty: 'BRAND STRATEGY STUDIO',
+    course: 'Creative Direction & Independent Studio Practice',
+    mentor: 'Vikramaditya Rao · Brand Strategist',
+    weeks: '8 Weeks · Live Studio',
+    fee: 28000,
+    progress: 34,
+    accent: '#7C3AED',
+    modules: ['Positioning & Pricing in India', 'Client Proposal Systems', 'Building Flagship Case Studies'],
+  },
 ]
 
 export default function Demo08Education({ onNavigatePath }) {
-  const hostRef = useRef(null)
-  const [activeIdx, setActiveIdx] = useState(0)
+  const [activeTrack, setActiveTrack] = useState(TRACKS[0])
   const [enrolled, setEnrolled] = useState(['design', 'film'])
-  const idxRef = useRef(0)
 
-  useEffect(() => {
-    idxRef.current = activeIdx
-  }, [activeIdx])
-
-  // Three.js 3D University Campus with 4 Faculty Buildings
-  useEffect(() => {
-    const host = hostRef.current
-    if (!host) return
-    let renderer
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-    } catch {
-      return
-    }
-    const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(
-      38,
-      Math.max(1, host.clientWidth) / Math.max(1, host.clientHeight),
-      0.1,
-      100
-    )
-    camera.position.set(5.4, 4.2, 5.8)
-    camera.lookAt(0, 0.4, 0)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
-    renderer.setSize(host.clientWidth, host.clientHeight)
-    host.appendChild(renderer.domElement)
-
-    scene.add(new THREE.AmbientLight(0xdbeafe, 0.7))
-    const key = new THREE.DirectionalLight(0xffffff, 1.9)
-    key.position.set(5, 8, 5)
-    scene.add(key)
-
-    const campus = new THREE.Group()
-    scene.add(campus)
-
-    const ground = new THREE.Mesh(
-      new THREE.CylinderGeometry(3.4, 3.6, 0.16, 48),
-      new THREE.MeshStandardMaterial({ color: 0x162038, roughness: 0.7 })
-    )
-    campus.add(ground)
-
-    const coords = [
-      [-1.1, -0.9, 1.5],
-      [1.1, -0.9, 1.9],
-      [-1.1, 1.0, 1.2],
-      [1.1, 1.0, 2.2],
-    ]
-    const bldgs = FACULTIES.map((f, i) => {
-      const [x, z, h] = coords[i]
-      const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(1.1, h, 1.1),
-        new THREE.MeshStandardMaterial({
-          color: f.color,
-          roughness: 0.32,
-          metalness: 0.35,
-          emissive: f.color,
-          emissiveIntensity: 0.15,
-        })
-      )
-      mesh.position.set(x, h / 2 + 0.08, z)
-      campus.add(mesh)
-      return mesh
-    })
-
-    const onResize = () => {
-      if (!host) return
-      camera.aspect = Math.max(1, host.clientWidth) / Math.max(1, host.clientHeight)
-      camera.updateProjectionMatrix()
-      renderer.setSize(host.clientWidth, host.clientHeight)
-    }
-    window.addEventListener('resize', onResize)
-
-    let rafId = 0
-    const clock = new THREE.Clock()
-    const animate = () => {
-      rafId = requestAnimationFrame(animate)
-      const t = clock.getElapsedTime()
-      campus.rotation.y = Math.sin(t * 0.25) * 0.45
-      bldgs.forEach((b, i) => {
-        const isAct = i === idxRef.current
-        b.material.emissiveIntensity += ((isAct ? 0.65 : 0.12) - b.material.emissiveIntensity) * 0.08
-      })
-      renderer.render(scene, camera)
-    }
-    animate()
-
-    return () => {
-      cancelAnimationFrame(rafId)
-      window.removeEventListener('resize', onResize)
-      renderer.dispose()
-      if (renderer.domElement.parentNode === host) host.removeChild(renderer.domElement)
-    }
-  }, [])
-
-  const faculty = FACULTIES[activeIdx]
-  const isEnrolled = enrolled.includes(faculty.id)
-
+  const isEnrolled = enrolled.includes(activeTrack.id)
   const toggleEnroll = () => {
     setEnrolled((prev) =>
-      prev.includes(faculty.id) ? prev.filter((id) => id !== faculty.id) : [...prev, faculty.id]
+      prev.includes(activeTrack.id) ? prev.filter((id) => id !== activeTrack.id) : [...prev, activeTrack.id]
     )
   }
 
   return (
-    <div className="mxdemo mxdemo-08">
-      <DemoBackPill onNavigatePath={onNavigatePath} />
-      <nav className="mxdemo-nav">
-        <div className="mxdemo-logo">
-          <GraduationCap size={18} color="#7C9EFF" />
-          <span>NEXUS ACADEMY</span>
+    <div className="mxd site08">
+      <DemoBackPill onNavigatePath={onNavigatePath} light />
+
+      <nav className="mxd-nav mxd-nav--light">
+        <div className="mxd-nav__brand">
+          <GraduationCap size={18} color="#2563EB" />
+          <span>NEXUS ACADEMY · BENGALURU</span>
         </div>
-        <div className="mxdemo-nav__links">
-          <a href="#d08-campus">3D Campus</a>
-          <a href="#d08-dash">My Dashboard ({enrolled.length})</a>
+        <div className="mxd-nav__links">
+          <a href="#s08-programs">Fellowships</a>
+          <a href="#s08-dashboard">My Dashboard ({enrolled.length})</a>
         </div>
+        <a href="#s08-programs" className="mxd-btn" style={{ background: '#0E1324', color: '#FFFFFF' }}>
+          Apply Cohort 2026
+        </a>
       </nav>
 
-      <section id="d08-campus" className="mxdemo-sec" style={{ paddingTop: '6.5rem' }}>
-        <div className="mxs-container mxdemo-2col">
+      {/* Sunlit Architectural Campus Hero */}
+      <header className="mxd-sec" style={{ paddingTop: '7.5rem' }}>
+        <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
           <div>
-            <span className="mxdemo-kicker" style={{ color: '#7C9EFF' }}>
-              3D SPATIAL CAMPUS · SELECT A FACULTY BUILDING
+            <span className="mxd-kicker" style={{ color: '#2563EB' }}>
+              <Sparkles size={13} /> HYBRID CAMPUS &amp; LIVE CRITIQUE STUDIO · INDIA
             </span>
-            <h1 style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.6rem)', lineHeight: 0.98, marginTop: '0.55rem' }}>
-              Learn Inside Living Classrooms.
-            </h1>
-            <p style={{ opacity: 0.78, marginTop: '0.85rem' }}>
-              Explore interactive faculty buildings across design, creative engineering, cinema,
-              and digital strategy.
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              style={{ fontFamily: 'var(--f-instrument)', fontSize: 'clamp(3.2rem, 6.8vw, 6rem)', lineHeight: 0.94, fontWeight: 400, marginTop: '0.6rem' }}
+            >
+              Learn Craft Inside
+              <br />
+              <em style={{ color: '#2563EB' }}>Living Studios.</em>
+            </motion.h1>
+            <p style={{ marginTop: '1.1rem', maxWidth: '46ch', lineHeight: 1.7, opacity: 0.76 }}>
+              Small 16-fellow cohorts taught live by practicing Indian designers, filmmakers, and
+              frontend architects. Transparent tuition starting at {inr(28000)}.
             </p>
+            <div className="mxd-3col" style={{ marginTop: '2rem' }}>
+              {[['94%', 'Completion'], ['16', 'Max Cohort'], ['42', 'Live Labs']].map(([v, l]) => (
+                <div key={l} className="mxd-card mxd-card--light" style={{ padding: '1rem', textAlign: 'center' }}>
+                  <strong style={{ fontSize: '1.75rem', color: '#2563EB' }}>{v}</strong>
+                  <div style={{ fontSize: '0.74rem', opacity: 0.65 }}>{l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
 
-            <div className="mxdemo-pills" style={{ marginTop: '1.3rem' }}>
-              {FACULTIES.map((f, idx) => (
+          <div style={{ borderRadius: '26px', overflow: 'hidden', boxShadow: '0 32px 70px -30px rgba(14,19,36,0.28)' }}>
+            <img
+              src="/media/demos/design-campus.jpg"
+              alt="Nexus Academy sunlit concrete and oak studio atrium"
+              style={{ width: '100%', aspectRatio: '16/11', objectFit: 'cover', display: 'block' }}
+            />
+          </div>
+        </div>
+      </header>
+
+      {/* Interactive Faculty Course Explorer */}
+      <section id="s08-programs" className="mxd-sec" style={{ background: '#EEF1F8' }}>
+        <div className="mxd-wrap">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2rem' }}>
+            <div>
+              <span className="mxd-kicker" style={{ color: '#2563EB' }}>CURRICULUM DIRECTORY</span>
+              <h2 style={{ fontFamily: 'var(--f-instrument)', fontSize: 'clamp(2.4rem, 5vw, 4rem)', fontWeight: 400, marginTop: '0.35rem' }}>
+                Select a Fellowship Track
+              </h2>
+            </div>
+            <div className="mxd-pills">
+              {TRACKS.map((t) => (
                 <button
-                  key={f.id}
+                  key={t.id}
                   type="button"
-                  className={`mxdemo-pill ${activeIdx === idx ? 'is-active' : ''}`}
-                  onClick={() => setActiveIdx(idx)}
+                  className="mxd-pill mxd-pill--light"
+                  style={activeTrack.id === t.id ? { background: t.accent, color: '#FFFFFF', borderColor: t.accent } : undefined}
+                  onClick={() => setActiveTrack(t)}
                 >
-                  {f.building}
+                  {t.faculty.split(' ')[0]} · {inr(t.fee)}
                 </button>
               ))}
             </div>
+          </div>
 
-            <div className="mxdemo-panel" style={{ marginTop: '1.3rem' }}>
-              <span style={{ color: faculty.color, fontSize: '0.7rem', letterSpacing: '0.2em' }}>
-                {faculty.building} · {faculty.lessons} STUDIO LESSONS
+          <div className="mxd-2col">
+            <div className="mxd-card mxd-card--light">
+              <span className="mxd-kicker" style={{ color: activeTrack.accent }}>
+                {activeTrack.faculty} · {activeTrack.weeks}
               </span>
-              <h3 style={{ marginTop: '0.35rem' }}>{faculty.course}</h3>
-              <button
-                type="button"
-                className="mxdemo-btn"
-                style={{ marginTop: '1rem', background: faculty.color, color: '#0C1222' }}
-                onClick={toggleEnroll}
-              >
-                {isEnrolled ? <CheckCircle2 size={15} /> : <BookOpen size={15} />}
-                <span>{isEnrolled ? 'Enrolled in Dashboard' : 'Enroll in Course'}</span>
-              </button>
+              <h3 style={{ fontSize: '1.8rem', marginTop: '0.5rem', lineHeight: 1.2 }}>{activeTrack.course}</h3>
+              <p style={{ marginTop: '0.65rem', opacity: 0.72, display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                <Users size={15} color={activeTrack.accent} /> {activeTrack.mentor}
+              </p>
+
+              <div style={{ marginTop: '1.4rem', display: 'grid', gap: '0.6rem' }}>
+                {activeTrack.modules.map((mod, idx) => (
+                  <div key={mod} style={{ padding: '0.8rem 1rem', borderRadius: '12px', background: '#F7F8FC', fontSize: '0.9rem' }}>
+                    <strong style={{ color: activeTrack.accent, marginRight: '0.6rem' }}>0{idx + 1}</strong> {mod}
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1.75rem', paddingTop: '1.25rem', borderTop: '1px solid rgba(14,19,36,0.1)' }}>
+                <div>
+                  <small style={{ display: 'block', opacity: 0.6, fontSize: '0.72rem' }}>COHORT TUITION (INCL. GST)</small>
+                  <strong style={{ fontSize: '1.65rem' }}>{inr(activeTrack.fee)}</strong>
+                </div>
+                <button
+                  type="button"
+                  className="mxd-btn"
+                  style={{ background: isEnrolled ? '#15803D' : activeTrack.accent, color: '#FFFFFF' }}
+                  onClick={toggleEnroll}
+                >
+                  {isEnrolled ? <CheckCircle2 size={15} /> : <BookOpen size={15} />}
+                  {isEnrolled ? 'Enrolled ✓' : 'Enroll (Demo)'}
+                </button>
+              </div>
+            </div>
+
+            {/* Live Student Dashboard */}
+            <div id="s08-dashboard" className="mxd-card mxd-card--light">
+              <span className="mxd-kicker" style={{ color: '#2563EB' }}>STUDENT LEARNING PORTAL</span>
+              <h3 style={{ fontSize: '1.65rem', marginTop: '0.35rem', marginBottom: '1.25rem' }}>
+                Enrolled Courses ({enrolled.length})
+              </h3>
+
+              <div style={{ display: 'grid', gap: '1rem' }}>
+                {TRACKS.filter((t) => enrolled.includes(t.id)).map((t) => (
+                  <div key={t.id} style={{ padding: '1rem 1.15rem', borderRadius: '14px', background: '#F7F8FC', border: '1px solid rgba(14,19,36,0.08)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem' }}>
+                      <strong style={{ fontSize: '0.95rem' }}>{t.course}</strong>
+                      <strong style={{ color: t.accent }}>{t.progress}%</strong>
+                    </div>
+                    <small style={{ display: 'block', opacity: 0.62, marginTop: '0.2rem' }}>{t.mentor}</small>
+                    <div style={{ marginTop: '0.75rem', height: 8, borderRadius: 999, background: 'rgba(14,19,36,0.1)', overflow: 'hidden' }}>
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: `${t.progress}%` }}
+                        transition={{ duration: 0.8 }}
+                        style={{ height: '100%', background: t.accent, borderRadius: 999 }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-
-          <div className="mxdemo-3d-box">
-            <div ref={hostRef} className="mxdemo-3d-canvas" />
-          </div>
         </div>
       </section>
 
-      {/* Scroll-Rotating 3D Metric Cube Over Editorial Marquee */}
-      <ScrollPrismMarquee
-        marqueeText="build real craft • live studio critiques • ship every week • "
-        faces={ACADEMY_FACES}
-        theme="dark"
-        accent="#4F46E5"
-      />
-
-      {/* Scroll-Drawn Curriculum Path */}
-      <ScrollDrawPath
-        eyebrow="COHORT ARCHITECTURE"
-        heading="How Every Fellow Graduates"
-        strokeColor="#7C9EFF"
-        nodeBg="#0D1120"
-        nodeText="#7C9EFF"
-        theme="dark"
-        steps={LEARNING_STEPS}
-      />
-
-      <section id="d08-dash" className="mxdemo-sec mxdemo-sec--alt">
-        <div className="mxs-container">
-          <span className="mxdemo-kicker" style={{ color: '#7C9EFF' }}>ACTIVE FELLOWSHIP TRACKS</span>
-          <h2>Student Learning Dashboard</h2>
-          <div className="mxdemo-grid-2" style={{ marginTop: '1.5rem' }}>
-            {FACULTIES.filter((f) => enrolled.includes(f.id)).map((f) => (
-              <div key={f.id} className="mxdemo-panel">
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <div>
-                    <strong>{f.course}</strong>
-                    <small style={{ display: 'block', opacity: 0.65, marginTop: '0.2rem' }}>Mentor: {f.mentor}</small>
-                  </div>
-                  <span style={{ color: f.color, fontWeight: 700 }}>{f.progress}%</span>
-                </div>
-                <div className="mxdemo-progress-track">
-                  <div style={{ width: `${f.progress}%`, background: f.color }} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <DemoStudioCredit brandName="Nexus Academy" onNavigatePath={onNavigatePath} />
+      <DemoStudioCredit brandName="Nexus Academy" onNavigatePath={onNavigatePath} light />
     </div>
   )
 }
