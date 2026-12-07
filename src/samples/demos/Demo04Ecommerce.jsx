@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, CheckCircle2, ChevronDown, Minus, Plus, RotateCw, ShieldCheck, ShoppingBag, Sparkles, Truck, X } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import FisheyeLensGrid from './FisheyeLensGrid'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -272,6 +273,24 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
           </div>
         </div>
       </header>
+
+      {/* Reference Video 4: 60fps Spherical Fisheye Lens Product Explorer */}
+      <FisheyeLensGrid
+        title="Spherical Collection Lens"
+        subtitle="Glide or drag across the topographic sphere. Click any piece to inspect specs or toggle Zoom In."
+        accent="#143628"
+        bg="#F9FAFB"
+        categories={['All', 'Knitwear', 'Footwear', 'Leather', 'Lighting', 'Fragrance', 'Apparel']}
+        items={CATALOG.map((p) => ({
+          id: p.id,
+          title: p.name,
+          category: p.cat,
+          image: p.img,
+          priceLabel: inr(p.price),
+          raw: p,
+        }))}
+        onSelectItem={(item) => setQuickView(item.raw)}
+      />
 
       {/* Section 2: "Try the Look." Studio Interactive Hotspot Stage (100% Clean Verified Photos) */}
       <section id="s04-look" className="site04__look-layout" style={{ marginTop: 0 }}>

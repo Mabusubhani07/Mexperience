@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Compass, Globe, Plane, Plus, Trash2 } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import FisheyeLensGrid from './FisheyeLensGrid'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -135,6 +136,32 @@ export default function Demo07Travel({ onNavigatePath }) {
           </p>
         </div>
       </header>
+
+      {/* Reference Video 4: Spherical Fisheye World Destinations Lens */}
+      <FisheyeLensGrid
+        title="Global Destinations Sphere"
+        subtitle="Drag across the topographic globe lens. Click any destination to load live Indian fares & flight arcs below."
+        accent="#0C4A6E"
+        bg="#F8FCFF"
+        categories={['All', 'International', 'India']}
+        items={[
+          ...ROUTES.map((r) => ({
+            id: r.id,
+            title: r.name,
+            category: r.id === 'ladakh' ? 'India' : 'International',
+            image: r.image,
+            priceLabel: `From ${inr(r.flight)}`,
+            raw: r,
+          })),
+          { id: 'udaipur-extra', title: 'Udaipur Lakes, India', category: 'India', image: '/media/demos/luxury-resort.jpg', priceLabel: 'From ₹9,800', raw: ROUTES[2] },
+          { id: 'alleppey-extra', title: 'Alleppey Backwaters', category: 'India', image: '/media/india-alleppey-sunset.webp', priceLabel: 'From ₹8,400', raw: ROUTES[2] },
+        ]}
+        onSelectItem={(item) => {
+          if (item.raw) setRoute(item.raw)
+          const el = document.getElementById('s07-routes')
+          if (el) el.scrollIntoView({ behavior: 'smooth' })
+        }}
+      />
 
       {/* Interactive Animated SVG Flight Route Map on Bright Mediterranean Azure */}
       <section id="s07-routes" className="mxd-sec">

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { CheckCircle2, Gem, Plus, RotateCw, ShieldCheck, ShoppingBag, Sparkles } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import FisheyeLensGrid from './FisheyeLensGrid'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -110,6 +111,27 @@ export default function Demo11Jewelry({ onNavigatePath }) {
           </div>
         </div>
       </section>
+
+      {/* Reference Video 4: Spherical Jeweler's Loupe Vault Explorer */}
+      <FisheyeLensGrid
+        title="Maison Vault Loupe Sphere"
+        subtitle="Glide over the curved jeweler's lens to magnify haute-joaillerie pieces. Click any piece to reserve in your Vault Bag."
+        accent="#064E3B"
+        bg="#F4FAF8"
+        categories={['All', 'Solitaires', 'Bracelets', 'Necklaces']}
+        items={[
+          { id: 'j1', title: 'Solitaire Lumière Ring', category: 'Solitaires', image: '/media/demos/diamond-solitaire.jpg', priceLabel: inr(485000 + alloy.add), raw: PIECES[0] },
+          { id: 'j2', title: 'Chandra Pavé Bracelet', category: 'Bracelets', image: '/media/demos/prod-bracelet.jpg', priceLabel: inr(640000 + alloy.add), raw: PIECES[1] },
+          { id: 'j3', title: 'Noor Emerald Necklace', category: 'Necklaces', image: '/media/demos/prod-necklace.jpg', priceLabel: inr(1280000 + alloy.add), raw: PIECES[2] },
+          { id: 'j4', title: 'Atelier Fragrance Chest', category: 'Solitaires', image: '/media/demos/prod-perfume.jpg', priceLabel: inr(145000), raw: { name: 'Atelier Fragrance Chest', base: 145000 } },
+        ]}
+        onSelectItem={(item) => {
+          setReserved(false)
+          setBag((prev) => [...prev, { name: `${item.title} (${alloy.name})`, price: item.raw.base + alloy.add }])
+          const el = document.getElementById('s11-bag')
+          if (el) el.scrollIntoView({ behavior: 'smooth' })
+        }}
+      />
 
       {/* Heritage Celadon Mint & Emerald Bespoke Customizer with 3D Cursor-Rotating Solitaire */}
       <header id="s11-bespoke" className="mxd-sec">

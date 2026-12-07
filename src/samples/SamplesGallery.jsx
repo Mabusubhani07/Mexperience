@@ -5,6 +5,7 @@ import { BRAND_WORLDS } from './samplesData'
 import { STUDIO_DESIGNS } from './designs/designsData'
 import { INDUSTRY_DEMOS } from './demos/demosData'
 import LiveMiniPreview from './demos/LiveMiniPreview'
+import FisheyeLensGrid from './demos/FisheyeLensGrid'
 import MagneticButton from './components/MagneticButton'
 
 const DEMO_ID_SET = new Set(INDUSTRY_DEMOS.map((d) => d.id))
@@ -13,6 +14,7 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
   const [hoveredItem, setHoveredItem] = useState(INDUSTRY_DEMOS[0])
   const [previewWorld, setPreviewWorld] = useState(null)
   const [activeTab, setActiveTab] = useState('demos')
+  const [sphereExplorer, setSphereExplorer] = useState(false)
 
   return (
     <div
@@ -175,13 +177,55 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
         <div className="mxs-container">
           {activeTab === 'all' || activeTab === 'demos' ? (
             <>
-              <div className="mxs-section-divider" style={{ marginTop: 0, paddingTop: 0, borderTop: 'none' }}>
-                <span className="mxs-kicker" style={{ color: '#D9A773' }}>
-                  01–12 · INDEPENDENT FULL-FUNCTION INDUSTRY WEBSITES
-                </span>
-                <h2>Twelve Premium Website Demonstrations</h2>
+              <div className="mxs-section-divider" style={{ marginTop: 0, paddingTop: 0, borderTop: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
+                <div>
+                  <span className="mxs-kicker" style={{ color: '#D9A773' }}>
+                    01–12 · INDEPENDENT FULL-FUNCTION INDUSTRY WEBSITES
+                  </span>
+                  <h2>Twelve Premium Website Demonstrations</h2>
+                </div>
+                <div className="mxs-gallery__tabs" style={{ marginTop: 0 }}>
+                  <button
+                    type="button"
+                    className={`mxs-gallery__tab ${!sphereExplorer ? 'is-active' : ''}`}
+                    onClick={() => setSphereExplorer(false)}
+                  >
+                    Editorial Grid
+                  </button>
+                  <button
+                    type="button"
+                    className={`mxs-gallery__tab ${sphereExplorer ? 'is-active' : ''}`}
+                    onClick={() => setSphereExplorer(true)}
+                  >
+                    3D Fisheye Sphere
+                  </button>
+                </div>
               </div>
 
+              {sphereExplorer ? (
+                <div style={{ borderRadius: '24px', overflow: 'hidden', marginBottom: '2rem' }}>
+                  <FisheyeLensGrid
+                    title="M Experience Studio · 12 Website Sphere"
+                    subtitle="Drag or glide across all 12 independent websites. Click any magnified website to launch it immediately."
+                    accent="#1D4ED8"
+                    bg="#F8FAFC"
+                    categories={['All', 'Commerce', 'Hospitality', 'Lifestyle']}
+                    items={INDUSTRY_DEMOS.map((d) => ({
+                      id: d.id,
+                      title: `${d.number} · ${d.brand}`,
+                      category: ['ecommerce', 'jewelry', 'automotive', 'real-estate'].includes(d.id)
+                        ? 'Commerce'
+                        : ['resort-booking', 'restaurant', 'travel', 'events'].includes(d.id)
+                          ? 'Hospitality'
+                          : 'Lifestyle',
+                      image: d.previewImage,
+                      priceLabel: d.priceRange,
+                      path: d.path,
+                    }))}
+                    onSelectItem={(item) => onNavigatePath(item.path)}
+                  />
+                </div>
+              ) : (
               <div className="mxs-showcase-grid">
                 {INDUSTRY_DEMOS.map((demo) => (
                   <article
@@ -257,6 +301,7 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
                   </article>
                 ))}
               </div>
+              )}
             </>
           ) : null}
 
