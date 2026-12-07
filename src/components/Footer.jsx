@@ -10,7 +10,7 @@ const FOOTER_NAV = [
   { id: 'contact', label: 'Contact', href: '#contact' },
 ]
 
-export default function Footer({ onNavigate }) {
+export default function Footer({ onNavigate, onOpenSamples }) {
   return (
     <footer className="mx-footer" role="contentinfo">
       <div className="mx-container">
@@ -72,6 +72,20 @@ export default function Footer({ onNavigate }) {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/samples"
+                  className="mx-footer__link"
+                  style={{ color: 'var(--accent)', fontWeight: 600 }}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onOpenSamples?.()
+                  }}
+                >
+                  <span>Samples (10 Experiences)</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </li>
             </ul>
           </div>
 
