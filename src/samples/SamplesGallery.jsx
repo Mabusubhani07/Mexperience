@@ -3,30 +3,31 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, Eye, RotateCcw, Sparkles, X } from 'lucide-react'
 import { BRAND_WORLDS } from './samplesData'
 import { STUDIO_DESIGNS } from './designs/designsData'
+import { INDUSTRY_DEMOS } from './demos/demosData'
 import MagneticButton from './components/MagneticButton'
 
 export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
-  const [hoveredWorld, setHoveredWorld] = useState(BRAND_WORLDS[0])
+  const [hoveredItem, setHoveredItem] = useState(INDUSTRY_DEMOS[0])
   const [previewWorld, setPreviewWorld] = useState(null)
-  const [activeTab, setActiveTab] = useState('all')
+  const [activeTab, setActiveTab] = useState('demos')
 
   return (
     <div
       className="mxs-gallery"
-      style={{ '--mxs-active-accent': hoveredWorld.accent }}
+      style={{ '--mxs-active-accent': hoveredItem.accent }}
     >
-      {/* Dynamic Ambient Preview Backdrop reacting to hovered world */}
+      {/* Dynamic Ambient Preview Backdrop reacting to hovered item */}
       <div className="mxs-gallery__ambient" aria-hidden="true">
         <AnimatePresence mode="wait">
           <motion.div
-            key={hoveredWorld.id}
+            key={hoveredItem.id}
             className="mxs-gallery__ambient-layer"
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.24 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.75, ease: [0.19, 1, 0.22, 1] }}
             style={{
-              background: `radial-gradient(circle at 75% 28%, ${hoveredWorld.accent}55, transparent 52%), radial-gradient(circle at 18% 82%, ${hoveredWorld.palette[1]}88, transparent 58%)`,
+              background: `radial-gradient(circle at 75% 28%, ${hoveredItem.accent}55, transparent 52%), radial-gradient(circle at 18% 82%, ${hoveredItem.palette[1]}88, transparent 58%)`,
             }}
           />
         </AnimatePresence>
@@ -80,14 +81,19 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
                 </span>
               </h1>
               <p className="mxs-gallery__sub">
-                Discover <strong>M Experience Studio</strong> through <strong>6 editable studio design formats</strong> (16:9 Print-Ready Portfolio Deck, App Motion Reel Studio, Editorial Dossier, Brand Guidelines, Client Proposal &amp; Cinema Storyboard) plus <strong>12 interactive brand worlds</strong>.
+                Explore <strong>12 independent industry website demonstrations</strong> (Ticketing,
+                Luxury Resort, Portfolio Builder, 3D E-Commerce, Real Estate, Fine Dining, 3D Travel
+                Globe, 3D Campus, Automotive, Events, 3D Jewelry &amp; Fitness), plus{' '}
+                <strong>6 editable studio design formats</strong> and{' '}
+                <strong>12 brand worlds</strong>.
               </p>
 
               <div className="mxs-gallery__tabs" role="tablist" aria-label="Filter gallery collection">
                 {[
-                  { id: 'all', label: 'All Samples (18)' },
+                  { id: 'demos', label: '12 Industry Websites' },
                   { id: 'designs', label: '6 Studio Designs' },
                   { id: 'worlds', label: '12 Brand Worlds' },
+                  { id: 'all', label: 'View All (30)' },
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -108,9 +114,9 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
               <div className="mxs-stage-monitor__frame">
                 <AnimatePresence mode="wait">
                   <motion.img
-                    key={hoveredWorld.id}
-                    src={hoveredWorld.previewImage}
-                    alt={`${hoveredWorld.title} — ${hoveredWorld.theme}`}
+                    key={hoveredItem.id}
+                    src={hoveredItem.previewImage}
+                    alt={hoveredItem.title}
                     initial={{ opacity: 0, scale: 1.07 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
@@ -120,23 +126,23 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
                 <div
                   className="mxs-stage-monitor__veil"
                   style={{
-                    background: `linear-gradient(180deg, transparent 18%, ${hoveredWorld.surface}f2 100%)`,
+                    background: `linear-gradient(180deg, transparent 18%, ${hoveredItem.surface}f2 100%)`,
                   }}
                 />
                 <div
                   className="mxs-stage-monitor__info"
-                  style={{ color: hoveredWorld.textColor }}
+                  style={{ color: hoveredItem.textColor }}
                 >
                   <div className="mxs-stage-monitor__meta">
-                    <span>WORLD {hoveredWorld.number} / 12</span>
-                    <span>{hoveredWorld.theme}</span>
+                    <span>SAMPLE {hoveredItem.number}</span>
+                    <span>{hoveredItem.category || hoveredItem.theme}</span>
                   </div>
-                  <h3 style={{ color: hoveredWorld.textColor }}>{hoveredWorld.title}</h3>
-                  <p style={{ color: hoveredWorld.textColor, opacity: 0.84 }}>
-                    &ldquo;{hoveredWorld.headline}&rdquo;
+                  <h3 style={{ color: hoveredItem.textColor }}>{hoveredItem.title}</h3>
+                  <p style={{ color: hoveredItem.textColor, opacity: 0.84 }}>
+                    {hoveredItem.description || hoveredItem.headline}
                   </p>
                   <div className="mxs-stage-monitor__swatches">
-                    {hoveredWorld.palette.map((hex) => (
+                    {hoveredItem.palette.map((hex) => (
                       <span
                         key={hex}
                         className="mxs-swatch"
@@ -144,8 +150,8 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
                         title={hex}
                       />
                     ))}
-                    <span className="mxs-stage-monitor__font" style={{ color: hoveredWorld.textColor, opacity: 0.72 }}>
-                      M Experience Studio
+                    <span className="mxs-stage-monitor__font" style={{ color: hoveredItem.textColor, opacity: 0.72 }}>
+                      {hoveredItem.brand || 'M Experience Studio'}
                     </span>
                   </div>
                 </div>
@@ -155,9 +161,99 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
         </div>
       </section>
 
-      {/* Curated Exhibition Index — 6 Interactive Studio Design Formats + 12 Brand Worlds */}
-      <section className="mxs-gallery__exhibition" aria-label="Interactive Studio Designs and Brand Worlds">
+      {/* Curated Exhibition Index */}
+      <section className="mxs-gallery__exhibition" aria-label="Interactive Website Samples">
         <div className="mxs-container">
+          {activeTab === 'all' || activeTab === 'demos' ? (
+            <>
+              <div className="mxs-section-divider" style={{ marginTop: 0, paddingTop: 0, borderTop: 'none' }}>
+                <span className="mxs-kicker" style={{ color: '#D9A773' }}>
+                  01–12 · INDEPENDENT FULL-FUNCTION INDUSTRY WEBSITES
+                </span>
+                <h2>Twelve Premium Website Demonstrations</h2>
+              </div>
+
+              <div className="mxs-exhibition-list">
+                {INDUSTRY_DEMOS.map((demo, idx) => (
+                  <article
+                    key={demo.id}
+                    className={`mxs-ex-card ${idx % 4 === 0 ? 'mxs-ex-card--wide' : ''} ${
+                      hoveredItem.id === demo.id ? 'is-focused' : ''
+                    }`}
+                    style={{
+                      '--card-bg': demo.surface,
+                      '--card-ink': demo.textColor,
+                      '--card-accent': demo.accent,
+                    }}
+                    onMouseEnter={() => setHoveredItem(demo)}
+                    onFocus={() => setHoveredItem(demo)}
+                  >
+                    <div className="mxs-ex-card__media">
+                      <img src={demo.previewImage} alt={demo.title} loading="lazy" decoding="async" />
+                      <div
+                        className="mxs-ex-card__tint"
+                        style={{
+                          background: `linear-gradient(155deg, ${demo.surface}99 0%, ${demo.surface}f2 88%)`,
+                        }}
+                      />
+                    </div>
+
+                    <div className="mxs-ex-card__content">
+                      <div className="mxs-ex-card__top">
+                        <span className="mxs-ex-card__num">{demo.number} · {demo.brand}</span>
+                        <span className="mxs-ex-card__cat">{demo.category}</span>
+                      </div>
+
+                      <div className="mxs-ex-card__mid">
+                        <h3 className="mxs-ex-card__title">{demo.title}</h3>
+                        <p className="mxs-ex-card__desc">{demo.description}</p>
+                        <div className="mxs-ex-card__tags">
+                          {demo.highlights.map((h) => (
+                            <span key={h} className="mxs-ex-tag">
+                              {h}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mxs-ex-card__actions">
+                        <MagneticButton
+                          type="button"
+                          className="mxs-enter-btn"
+                          style={
+                            demo.lightChrome
+                              ? { background: demo.accent, color: '#fbf8f3', borderColor: demo.accent }
+                              : undefined
+                          }
+                          onClick={() => onNavigatePath(demo.path)}
+                        >
+                          <span>Enter Website</span>
+                          <ArrowUpRight size={15} aria-hidden="true" />
+                        </MagneticButton>
+
+                        <button
+                          type="button"
+                          className="mxs-preview-btn"
+                          onClick={() =>
+                            setPreviewWorld({
+                              ...demo,
+                              theme: demo.category,
+                              headline: `${demo.brand} — ${demo.category}`,
+                              tagline: demo.description,
+                            })
+                          }
+                        >
+                          <Eye size={14} aria-hidden="true" />
+                          <span>Interactive Preview</span>
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </>
+          ) : null}
+
           {activeTab === 'all' || activeTab === 'designs' ? (
             <>
               <div className="mxs-section-divider" style={{ marginTop: 0, paddingTop: 0, borderTop: 'none' }}>
@@ -226,21 +322,21 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
               </div>
               <div className="mxs-exhibition-list">
             {BRAND_WORLDS.map((world, idx) => {
-              const isSelected = hoveredWorld.id === world.id
-              return (
-                <article
-                  key={world.id}
-                  className={`mxs-ex-card ${idx % 4 === 0 ? 'mxs-ex-card--wide' : ''} ${
-                    isSelected ? 'is-focused' : ''
-                  }`}
-                  style={{
-                    '--card-bg': world.surface,
-                    '--card-ink': world.textColor,
-                    '--card-accent': world.accent,
-                  }}
-                  onMouseEnter={() => setHoveredWorld(world)}
-                  onFocus={() => setHoveredWorld(world)}
-                >
+                  const isSelected = hoveredItem.id === world.id
+                  return (
+                    <article
+                      key={world.id}
+                      className={`mxs-ex-card ${idx % 4 === 0 ? 'mxs-ex-card--wide' : ''} ${
+                        isSelected ? 'is-focused' : ''
+                      }`}
+                      style={{
+                        '--card-bg': world.surface,
+                        '--card-ink': world.textColor,
+                        '--card-accent': world.accent,
+                      }}
+                      onMouseEnter={() => setHoveredItem(world)}
+                      onFocus={() => setHoveredItem(world)}
+                    >
                   <div className="mxs-ex-card__media">
                     <img
                       src={world.previewImage}

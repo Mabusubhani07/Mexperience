@@ -29,8 +29,7 @@ const CATEGORY_TO_SERVICE = {
 }
 
 const isSamplesRoute = (path) =>
-  path === '/samples' ||
-  path === '/samples/' ||
+  path.startsWith('/samples') ||
   path.startsWith('/experience/') ||
   path.startsWith('/design/')
 

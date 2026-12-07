@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import Lenis from 'lenis'
 import '../samples.css'
 import '../designs/designs.css'
+import '../demos/demos.css'
 import TheatreOpening from './TheatreOpening'
 import SamplesGallery from '../SamplesGallery'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -26,6 +27,34 @@ const Design03 = lazy(() => import('../designs/Design03EditorialDossier'))
 const Design04 = lazy(() => import('../designs/Design04BrandSystem'))
 const Design05 = lazy(() => import('../designs/Design05ClientProposal'))
 const Design06 = lazy(() => import('../designs/Design06StoryboardStudio'))
+
+const Demo01 = lazy(() => import('../demos/Demo01TicketBooking'))
+const Demo02 = lazy(() => import('../demos/Demo02ResortBooking'))
+const Demo03 = lazy(() => import('../demos/Demo03PortfolioBuilder'))
+const Demo04 = lazy(() => import('../demos/Demo04Ecommerce'))
+const Demo05 = lazy(() => import('../demos/Demo05RealEstate'))
+const Demo06 = lazy(() => import('../demos/Demo06Restaurant'))
+const Demo07 = lazy(() => import('../demos/Demo07Travel'))
+const Demo08 = lazy(() => import('../demos/Demo08Education'))
+const Demo09 = lazy(() => import('../demos/Demo09Automotive'))
+const Demo10 = lazy(() => import('../demos/Demo10Events'))
+const Demo11 = lazy(() => import('../demos/Demo11Jewelry'))
+const Demo12 = lazy(() => import('../demos/Demo12Fitness'))
+
+const DEMO_MAP = {
+  'ticket-booking': Demo01,
+  'resort-booking': Demo02,
+  'portfolio-builder': Demo03,
+  ecommerce: Demo04,
+  'real-estate': Demo05,
+  restaurant: Demo06,
+  travel: Demo07,
+  education: Demo08,
+  automotive: Demo09,
+  events: Demo10,
+  jewelry: Demo11,
+  fitness: Demo12,
+}
 
 const DESIGN_MAP = {
   'portfolio-deck': Design01,
@@ -63,6 +92,10 @@ function ExperienceLoading() {
 export default function SamplesRouter({ pathname, onNavigatePath }) {
   const prefersReduced = useReducedMotion()
   const isGalleryRoot = pathname === '/samples' || pathname === '/samples/'
+  const demoSlug =
+    pathname.startsWith('/samples/') && !isGalleryRoot
+      ? pathname.replace('/samples/', '').replace(/\/+$/, '')
+      : ''
   const slug = pathname.startsWith('/experience/')
     ? pathname.replace('/experience/', '').replace(/\/+$/, '')
     : ''
@@ -117,9 +150,10 @@ export default function SamplesRouter({ pathname, onNavigatePath }) {
     setShowCurtain(true)
   }, [])
 
+  const ActiveDemo = demoSlug ? DEMO_MAP[demoSlug] : null
   const ActiveWorld = slug ? WORLD_MAP[slug] : null
   const ActiveDesign = designSlug ? DESIGN_MAP[designSlug] : null
-  const ActivePage = ActiveDesign || ActiveWorld
+  const ActivePage = ActiveDemo || ActiveDesign || ActiveWorld
 
   return (
     <div className="mxs-root">
