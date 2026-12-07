@@ -4,6 +4,7 @@ import { CheckCircle2, Gem, Plus, RotateCw, ShieldCheck, ShoppingBag, Sparkles }
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 import FisheyeLensGrid from './FisheyeLensGrid'
 import CinematicMediaStage from './CinematicMediaStage'
+import { AurelGoldScrollIntro } from './UniqueIntros'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -81,6 +82,14 @@ export default function Demo11Jewelry({ onNavigatePath }) {
           <ShoppingBag size={14} /> Vault Bag ({bag.length})
         </a>
       </nav>
+
+      {/* Reference Video 3 (Aurel): 6-Chapter Scroll-Pinned Gold Casting Sequence */}
+      <AurelGoldScrollIntro
+        onFindRing={() => {
+          const el = document.getElementById('s11-bespoke')
+          if (el) el.scrollIntoView({ behavior: 'smooth' })
+        }}
+      />
 
       {/* Reference Video 3 (Noème Rosée): Luminous Crystalline Editorial Opening */}
       <section className="mx-noeme">

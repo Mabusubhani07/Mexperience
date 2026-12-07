@@ -1,16 +1,22 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CheckCircle2, Flame, Plus, ShoppingBag, Sparkles } from 'lucide-react'
+import { CheckCircle2, Flame, Plus, ShoppingBag, Sparkles, Volume2 } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 import CinematicMediaStage from './CinematicMediaStage'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
+const CRUNCH_STEPS = [
+  { num: '01', tag: 'TEAR THE FOIL', title: 'RIP THE PACK.', copy: 'A sharp metallic foil tear unleashes roasted Guntur chilli and toasted cumin aroma instantly.' },
+  { num: '02', tag: 'SLOW-MO PUFFS', title: 'TOAST THE CORN.', copy: 'Golden rice-and-corn twists extruded at high pressure for jagged ridges that trap maximum masala.' },
+  { num: '03', tag: 'SPICE CYCLONE', title: 'DUST THE TADKA.', copy: 'Black salt, amchoor, red chilli, and roasted jeera tumbled warm in slow-motion spice waves.' },
+]
+
 const FLAVORS = [
   {
     id: 'masala',
-    word: 'MASALA',
-    name: 'Fiery Masala Crunch',
+    word: 'TADKA!',
+    name: 'Fiery Masala Tadka',
     bg: '#FFE4DC',
     accent: '#DC2626',
     spice: 92,
@@ -21,7 +27,7 @@ const FLAVORS = [
   },
   {
     id: 'chatka',
-    word: 'CHATKA',
+    word: 'CHATKA!',
     name: 'Green Chilli Chatka',
     bg: '#E3F8DC',
     accent: '#15803D',
@@ -33,7 +39,7 @@ const FLAVORS = [
   },
   {
     id: 'tandoori',
-    word: 'SMOKE',
+    word: 'SMOKE!',
     name: 'Tandoori Ember Twist',
     bg: '#FEF0D5',
     accent: '#C2410C',
@@ -65,11 +71,61 @@ const PACKS = [
 
 export default function Campaign03Snacks({ onNavigatePath }) {
   const [flavorIdx, setFlavorIdx] = useState(0)
+  const [stepIdx, setStepIdx] = useState(0)
+  const [crunchPulse, setCrunchPulse] = useState(false)
   const [pack, setPack] = useState(PACKS[2])
   const [cart, setCart] = useState([])
   const [ordered, setOrdered] = useState(false)
+  const spiceCanvasRef = useRef(null)
 
   const active = FLAVORS[flavorIdx]
+
+  // 60fps Drifting Masala Spice Particle Canvas in Hero
+  useEffect(() => {
+    const canvas = spiceCanvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    let rafId = 0
+    const specks = Array.from({ length: 54 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 1.5 + Math.random() * 3.5,
+      vx: (Math.random() - 0.5) * 0.0014,
+      vy: -0.001 - Math.random() * 0.0022,
+      color: ['#DC2626', '#EA580C', '#CA8A04', '#15803D'][Math.floor(Math.random() * 4)],
+    }))
+    const resize = () => {
+      canvas.width = canvas.clientWidth * Math.min(window.devicePixelRatio || 1, 2)
+      canvas.height = canvas.clientHeight * Math.min(window.devicePixelRatio || 1, 2)
+    }
+    resize()
+    window.addEventListener('resize', resize)
+
+    const tick = () => {
+      rafId = requestAnimationFrame(tick)
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      for (const s of specks) {
+        s.x += s.vx
+        s.y += s.vy
+        if (s.y < -0.05) {
+          s.y = 1.05
+          s.x = Math.random()
+        }
+        ctx.beginPath()
+        ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2)
+        ctx.fillStyle = s.color
+        ctx.globalAlpha = 0.42
+        ctx.fill()
+      }
+      ctx.globalAlpha = 1
+    }
+    rafId = requestAnimationFrame(tick)
+    return () => {
+      cancelAnimationFrame(rafId)
+      window.removeEventListener('resize', resize)
+    }
+  }, [])
 
   return (
     <div className="mxd" style={{ background: '#FFFDF9', color: '#1F120E' }}>
@@ -78,11 +134,12 @@ export default function Campaign03Snacks({ onNavigatePath }) {
       <nav className="mxd-nav mxd-nav--light" style={{ background: 'rgba(255,253,249,0.92)' }}>
         <div className="mxd-nav__brand">
           <Flame size={18} color="#DC2626" />
-          <span>CRUNCHA! INDIA</span>
+          <span style={{ fontFamily: 'var(--f-anton)', letterSpacing: '0.06em', fontSize: '1.1rem' }}>TADKA POP! INDIA</span>
         </div>
         <div className="mxd-nav__links">
           <a href="#c03-burst">Flavor Burst</a>
-          <a href="#c03-film">Slow-Mo Commercial</a>
+          <a href="#c03-story">3-Step Crunch</a>
+          <a href="#c03-film">Commercial Film</a>
           <a href="#c03-packs">Order Packs</a>
         </div>
         <a href="#c03-packs" className="mxd-btn" style={{ background: active.accent, color: '#FFFFFF' }}>
@@ -90,8 +147,10 @@ export default function Campaign03Snacks({ onNavigatePath }) {
         </a>
       </nav>
 
-      {/* Kurkure-Style Vibrant Color-Morphing Flavor Burst Opening */}
+      {/* Kurkure-Style Color-Morphing Flavor Burst Hero with 60fps Flying Spice Canvas */}
       <header id="c03-burst" className="mx-blendy" style={{ backgroundColor: active.bg }}>
+        <canvas ref={spiceCanvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 1 }} />
+
         <div className="mx-blendy__tabs">
           {FLAVORS.map((f, idx) => (
             <button
@@ -121,7 +180,7 @@ export default function Campaign03Snacks({ onNavigatePath }) {
             </motion.div>
           </AnimatePresence>
 
-          <div className="mx-blendy__orb mx-blendy__orb--1" style={{ background: active.accent }}>CRUNCH</div>
+          <div className="mx-blendy__orb mx-blendy__orb--1" style={{ background: active.accent }}>98 dB</div>
           <div className="mx-blendy__orb mx-blendy__orb--2" style={{ background: active.accent }} />
           <div className="mx-blendy__orb mx-blendy__orb--3" style={{ background: active.accent }}>₹20+</div>
           <div className="mx-blendy__orb mx-blendy__orb--4" style={{ background: active.accent }} />
@@ -131,7 +190,7 @@ export default function Campaign03Snacks({ onNavigatePath }) {
               key={active.id}
               className="mx-blendy__center"
               initial={{ opacity: 0, rotate: -14, scale: 0.84 }}
-              animate={{ opacity: 1, rotate: 0, scale: 1 }}
+              animate={{ opacity: 1, rotate: crunchPulse ? [0, -8, 8, -4, 0] : 0, scale: crunchPulse ? 1.08 : 1 }}
               exit={{ opacity: 0, rotate: 14, scale: 0.86 }}
               transition={{ duration: 0.45 }}
             >
@@ -140,16 +199,52 @@ export default function Campaign03Snacks({ onNavigatePath }) {
           </AnimatePresence>
         </div>
 
-        <div style={{ position: 'relative', zIndex: 6, textAlign: 'center', maxWidth: '58ch' }}>
+        <div style={{ position: 'relative', zIndex: 6, textAlign: 'center', maxWidth: '60ch' }}>
           <span className="mxd-kicker" style={{ color: active.accent }}>
-            <Sparkles size={13} /> 100% RICE &amp; CORN PUFFS · ZERO TRANS FAT
+            <Sparkles size={13} /> 100% RICE &amp; CORN TWISTS · ROASTED IN RICE BRAN OIL
           </span>
           <h1 style={{ fontFamily: 'var(--f-anton)', fontSize: 'clamp(2.2rem, 4.6vw, 3.6rem)', marginTop: '0.35rem', color: '#1F120E' }}>
             {active.name}
           </h1>
           <p style={{ marginTop: '0.45rem', opacity: 0.8 }}>{active.notes}</p>
+          <button
+            type="button"
+            className="mxd-btn"
+            style={{ marginTop: '1rem', background: active.accent, color: '#FFFFFF' }}
+            onClick={() => {
+              setCrunchPulse(true)
+              window.setTimeout(() => setCrunchPulse(false), 550)
+            }}
+          >
+            <Volume2 size={14} /> {crunchPulse ? 'CRUNCH!! 98 dB SNAP!' : 'Trigger Crunch Shake'}
+          </button>
         </div>
       </header>
+
+      {/* 3-Chapter Interactive Crunch Process */}
+      <section id="c03-story" className="mxd-sec" style={{ background: '#FFFFFF' }}>
+        <div className="mxd-wrap">
+          <span className="mxd-kicker" style={{ color: active.accent }}>FROM CORN TO CRUNCH</span>
+          <h2 style={{ fontFamily: 'var(--f-anton)', fontSize: 'clamp(2.2rem, 4.5vw, 3.6rem)', marginTop: '0.35rem', marginBottom: '2rem' }}>
+            HOW TADKA POP! IS MADE
+          </h2>
+          <div className="mxd-3col">
+            {CRUNCH_STEPS.map((st, idx) => (
+              <article
+                key={st.num}
+                onClick={() => setStepIdx(idx)}
+                className="mxd-card mxd-card--light"
+                style={{ cursor: 'pointer', borderColor: stepIdx === idx ? active.accent : undefined, background: stepIdx === idx ? active.bg : '#FFFFFF' }}
+              >
+                <strong style={{ fontFamily: 'var(--f-anton)', fontSize: '2.4rem', color: active.accent }}>{st.num}</strong>
+                <span className="mxd-kicker" style={{ display: 'block', marginTop: '0.35rem', opacity: 0.65 }}>{st.tag}</span>
+                <h3 style={{ fontFamily: 'var(--f-anton)', fontSize: '1.65rem', marginTop: '0.35rem' }}>{st.title}</h3>
+                <p style={{ marginTop: '0.5rem', opacity: 0.78, fontSize: '0.92rem', lineHeight: 1.65 }}>{st.copy}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Scroll-Scrubbed Slow-Mo Snack Burst Commercial Film */}
       <section id="c03-film" className="mxd-sec">
@@ -158,7 +253,7 @@ export default function Campaign03Snacks({ onNavigatePath }) {
             videoSrc="/media/commercials/03-snacks.mp4"
             expectedFile="03-snacks.mp4"
             poster="/media/demos/gourmet-dining.jpg"
-            alt="Cruncha slow-motion masala burst commercial"
+            alt="Tadka Pop slow-motion masala burst commercial"
             badge="03-SNACKS.MP4 · SLOW-MO BURST SLOT"
             aspect="16/10"
             scrollScrub
@@ -167,13 +262,8 @@ export default function Campaign03Snacks({ onNavigatePath }) {
           <div>
             <span className="mxd-kicker" style={{ color: active.accent }}>TASTE TELEMETRY</span>
             <h2 style={{ fontFamily: 'var(--f-anton)', fontSize: 'clamp(2.2rem, 4.5vw, 3.6rem)', marginTop: '0.35rem' }}>
-              CRUNCH METER: {active.name.toUpperCase()}
+              SPICE PROFILE: {active.name.toUpperCase()}
             </h2>
-            <p style={{ marginTop: '0.75rem', opacity: 0.78, lineHeight: 1.7 }}>
-              Drop <code>03-snacks.mp4</code> into <code>public/media/commercials/</code> to drive
-              slow-motion packet-burst frames directly as visitors scroll past the flavor gauges.
-            </p>
-
             <div style={{ display: 'grid', gap: '1rem', marginTop: '1.5rem' }}>
               {[
                 ['Chilli Heat', active.spice],
@@ -200,17 +290,12 @@ export default function Campaign03Snacks({ onNavigatePath }) {
         <div className="mxd-wrap">
           <span className="mxd-kicker" style={{ color: active.accent }}>CHOOSE YOUR PACK</span>
           <h2 style={{ fontFamily: 'var(--f-anton)', fontSize: 'clamp(2.2rem, 4.6vw, 3.6rem)', marginTop: '0.35rem', marginBottom: '2rem' }}>
-            ORDER CRUNCHA! PACKS
+            ORDER TADKA POP! PACKS
           </h2>
 
           <div className="mxd-3col">
             {PACKS.map((pk) => (
-              <div
-                key={pk.id}
-                onClick={() => setPack(pk)}
-                className="mxd-card mxd-card--light"
-                style={{ cursor: 'pointer', borderColor: pack.id === pk.id ? active.accent : undefined }}
-              >
+              <div key={pk.id} onClick={() => setPack(pk)} className="mxd-card mxd-card--light" style={{ cursor: 'pointer', borderColor: pack.id === pk.id ? active.accent : undefined }}>
                 <span className="mxd-kicker" style={{ color: active.accent }}>{active.name}</span>
                 <h3 style={{ fontSize: '1.25rem', marginTop: '0.45rem' }}>{pk.label}</h3>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1.25rem' }}>
@@ -256,7 +341,7 @@ export default function Campaign03Snacks({ onNavigatePath }) {
         </div>
       </section>
 
-      <DemoStudioCredit brandName="Cruncha! Foods India" onNavigatePath={onNavigatePath} light />
+      <DemoStudioCredit brandName="Tadka Pop! India" onNavigatePath={onNavigatePath} light />
     </div>
   )
 }

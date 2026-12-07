@@ -4,6 +4,7 @@ import { CheckCircle2, Plus, ShoppingBag, Sparkles } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 import CinematicMediaStage from './CinematicMediaStage'
 import FisheyeLensGrid from './FisheyeLensGrid'
+import { EditorialNotesIntro } from './UniqueIntros'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -27,6 +28,7 @@ export default function Campaign12Fashion({ onNavigatePath }) {
 
   return (
     <div className="mxd" style={{ background: '#FBFBF9', color: '#1F1815' }}>
+      <EditorialNotesIntro />
       <DemoBackPill onNavigatePath={onNavigatePath} light />
 
       <nav className="mxd-nav mxd-nav--light" style={{ background: 'rgba(251,251,249,0.92)' }}>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Building2, CheckCircle2, Compass, Home, MapPin, Sparkles } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 import CinematicMediaStage from './CinematicMediaStage'
+import { CadBlueprintIntro } from './UniqueIntros'
 
 const PROPERTIES = [
   {
@@ -79,6 +80,7 @@ export default function Demo05RealEstate({ onNavigatePath }) {
 
   return (
     <div className="mxd site05">
+      <CadBlueprintIntro />
       <DemoBackPill onNavigatePath={onNavigatePath} light />
 
       <nav className="mxd-nav mxd-nav--light" style={{ background: 'rgba(239,242,245,0.92)', color: '#1E293B' }}>

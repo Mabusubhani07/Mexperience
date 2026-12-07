@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2, Droplets, Plus, ShoppingBag, Sparkles } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 import CinematicMediaStage from './CinematicMediaStage'
+import { MistBokehIntro } from './UniqueIntros'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -59,6 +60,7 @@ export default function Campaign06Perfume({ onNavigatePath }) {
 
   return (
     <div className="mxd" style={{ background: active.bg, color: '#24141C', transition: 'background-color 0.7s ease' }}>
+      <MistBokehIntro />
       <DemoBackPill onNavigatePath={onNavigatePath} light />
 
       <nav className="mxd-nav mxd-nav--light" style={{ background: 'rgba(255,255,255,0.88)' }}>

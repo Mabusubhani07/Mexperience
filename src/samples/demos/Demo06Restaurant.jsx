@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Calendar, CheckCircle2, Flame, Sparkles, UtensilsCrossed } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 import CinematicMediaStage from './CinematicMediaStage'
+import { HearthEmberIntro } from './UniqueIntros'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -43,6 +44,7 @@ export default function Demo06Restaurant({ onNavigatePath }) {
 
   return (
     <div className="mxd site06">
+      <HearthEmberIntro />
       <DemoBackPill onNavigatePath={onNavigatePath} />
 
       <nav className="mxd-nav" style={{ background: 'rgba(45,14,22,0.9)' }}>

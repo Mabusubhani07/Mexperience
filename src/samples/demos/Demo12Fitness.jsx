@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Activity, CheckCircle2, Dumbbell, Flame, Pause, Play, RotateCcw, Sparkles } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 import CinematicMediaStage from './CinematicMediaStage'
+import { EcgPulseIntro } from './UniqueIntros'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -71,6 +72,7 @@ export default function Demo12Fitness({ onNavigatePath }) {
 
   return (
     <div className="mxd site12">
+      <EcgPulseIntro />
       <DemoBackPill onNavigatePath={onNavigatePath} light />
 
       <nav className="mxd-nav mxd-nav--light">

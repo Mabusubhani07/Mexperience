@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { CheckCircle2, Cpu, Layers, ShieldCheck, Sparkles } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 import CinematicMediaStage from './CinematicMediaStage'
+import { LaserMonolithIntro } from './UniqueIntros'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -35,6 +36,7 @@ export default function Campaign11Technology({ onNavigatePath }) {
 
   return (
     <div className="mxd" style={{ background: '#F5F5F7', color: '#111113', fontFamily: 'var(--f-grotesk)' }}>
+      <LaserMonolithIntro />
       <DemoBackPill onNavigatePath={onNavigatePath} light />
 
       <nav className="mxd-nav mxd-nav--light" style={{ background: 'rgba(245,245,247,0.9)' }}>

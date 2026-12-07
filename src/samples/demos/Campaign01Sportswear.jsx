@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { CheckCircle2, Flame, Plus, ShoppingBag, Sparkles, Zap } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 import CinematicMediaStage from './CinematicMediaStage'
+import { TrackStopwatchIntro } from './UniqueIntros'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -52,6 +53,7 @@ export default function Campaign01Sportswear({ onNavigatePath }) {
 
   return (
     <div className="mxd" style={{ background: '#FFFFFF', color: '#0F172A', fontFamily: 'var(--f-grotesk)' }}>
+      <TrackStopwatchIntro />
       <DemoBackPill onNavigatePath={onNavigatePath} light />
 
       <nav className="mxd-nav mxd-nav--light">
