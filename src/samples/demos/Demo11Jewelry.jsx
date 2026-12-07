@@ -45,6 +45,8 @@ const PIECES = [
 export default function Demo11Jewelry({ onNavigatePath }) {
   const [alloy, setAlloy] = useState(ALLOYS[0])
   const [carat, setCarat] = useState(CARATS[0])
+  const [ringSize, setRingSize] = useState('IN 14')
+  const [engraving, setEngraving] = useState('Forever · 2026')
   const [glint, setGlint] = useState({ x: 50, y: 45, active: false })
   const [rot, setRot] = useState({ x: 0, y: 0 })
   const [bag, setBag] = useState([])
@@ -108,6 +110,20 @@ export default function Demo11Jewelry({ onNavigatePath }) {
             <a href="#s11-bespoke" className="mxd-btn" style={{ marginTop: '1.75rem', background: '#3B0E26', color: '#FFFFFF' }}>
               Discover Bespoke Studio
             </a>
+
+            <div className="mxd-4col" style={{ marginTop: '2.25rem', gap: '0.75rem' }}>
+              {[
+                ['CUT', 'Ideal 58-Facet'],
+                ['CLARITY', 'GIA VVS1'],
+                ['COLOR', 'D Colorless'],
+                ['PURITY', 'BIS HUID 18K'],
+              ].map(([k, v]) => (
+                <div key={k} style={{ padding: '0.8rem', borderRadius: '14px', background: '#FFFFFF', border: '1px solid rgba(31,22,27,0.08)' }}>
+                  <small style={{ display: 'block', fontSize: '0.62rem', letterSpacing: '0.16em', color: '#B8860B', fontWeight: 700 }}>{k}</small>
+                  <strong style={{ fontSize: '0.84rem', color: '#1F161B' }}>{v}</strong>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -189,6 +205,27 @@ export default function Demo11Jewelry({ onNavigatePath }) {
               </div>
             </div>
 
+            <div style={{ marginTop: '1.25rem' }}>
+              <span className="mxd-kicker" style={{ color: '#064E3B', marginBottom: '0.6rem' }}>INDIAN RING SIZE &amp; BESPOKE ENGRAVING</span>
+              <div className="mxd-size-grid" style={{ marginBottom: '0.85rem' }}>
+                {['IN 10', 'IN 12', 'IN 14', 'IN 16', 'IN 18', 'IN 20'].map((sz) => (
+                  <button key={sz} type="button" className={`mxd-size-btn ${ringSize === sz ? 'is-active' : ''}`} onClick={() => setRingSize(sz)}>
+                    {sz}
+                  </button>
+                ))}
+              </div>
+              <input
+                className="mxd-input mxd-input--light"
+                maxLength={24}
+                value={engraving}
+                onChange={(e) => setEngraving(e.target.value)}
+                placeholder="Type custom inner-band engraving..."
+              />
+              <div className="s11-engraving-band">
+                {engraving.trim() || 'ZAVERI ATELIER'}
+              </div>
+            </div>
+
             <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap', marginTop: '2rem' }}>
               <div>
                 <small style={{ display: 'block', opacity: 0.65, fontSize: '0.7rem', letterSpacing: '0.14em' }}>ATELIER VALUATION</small>
@@ -200,7 +237,7 @@ export default function Demo11Jewelry({ onNavigatePath }) {
                 style={{ background: '#064E3B', color: '#FFFFFF' }}
                 onClick={() => {
                   setReserved(false)
-                  setBag((prev) => [...prev, { name: `Bespoke Solitaire (${carat.label}, ${alloy.name})`, price: bespokePrice }])
+                  setBag((prev) => [...prev, { name: `Bespoke Solitaire (${carat.label}, ${alloy.name}, ${ringSize}, "${engraving.trim() || 'Plain'}")`, price: bespokePrice }])
                 }}
               >
                 <Plus size={14} /> Add Bespoke Ring

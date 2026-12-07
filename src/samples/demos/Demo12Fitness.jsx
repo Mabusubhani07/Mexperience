@@ -18,6 +18,13 @@ const CLASSES = [
   { id: 'c4', time: '07:15 PM', name: 'Cold Plunge & Breath Recovery', coach: 'Rohan Shetty', spots: 5 },
 ]
 
+const CLUB_ZONES = [
+  { id: 'run', name: 'Biometric Run Lab', metric: '18 Woodway Curve Bays', detail: 'Stride-force telemetry, VO2 max pacing screens, and live sprint coaching.' },
+  { id: 'turf', name: 'Olympic Lifting & Turf', metric: '40m Sled Track · Eleiko', detail: 'Competition calibrated bumper plates, power racks, and explosive prowler lanes.' },
+  { id: 'cold', name: '4°C Cold Plunge & Sauna', metric: 'Contrast Recovery Suite', detail: 'Dual cedar infrared saunas paired with chilled ozone-filtered recovery tubs.' },
+  { id: 'physio', name: 'Sports Physio Clinic', metric: 'On-Site Mobility Doctors', detail: 'Percussion recovery, gait analysis, and return-to-sport strength protocols.' },
+]
+
 const TRAINERS = [
   { name: 'Vikram Nair', role: 'Strength & Conditioning Head', exp: '11 yrs · CSCS Certified', spec: 'Barbell Mechanics & Hypertrophy' },
   { name: 'Meera Menon', role: 'HIIT & Running Performance', exp: '8 yrs · National Track', spec: 'Sprint Mechanics & Endurance' },
@@ -26,6 +33,7 @@ const TRAINERS = [
 
 export default function Demo12Fitness({ onNavigatePath }) {
   const [workout, setWorkout] = useState(WORKOUTS[0])
+  const [activeZone, setActiveZone] = useState(CLUB_ZONES[0])
   const [secsLeft, setSecsLeft] = useState(WORKOUTS[0].secs)
   const [running, setRunning] = useState(false)
   const [bookedClasses, setBookedClasses] = useState(['c1'])
@@ -112,21 +120,51 @@ export default function Demo12Fitness({ onNavigatePath }) {
             </div>
           </div>
 
-          {/* Live Auto-Playing Athlete Running Video */}
+          {/* Live Auto-Playing Athlete Running Video + Real-Time Telemetry HUD */}
           <div className="mxd-video-stage" style={{ aspectRatio: '16/10' }}>
             <span className="mxd-video-badge"><i /> LIVE TREADMILL LAB</span>
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              poster="/media/demos/fitness-athlete.jpg"
-            >
+            <video autoPlay loop muted playsInline poster="/media/demos/fitness-athlete.jpg">
               <source src="/media/videos/gym-running.webm" type="video/webm" />
             </video>
+            <div style={{ position: 'absolute', bottom: '1rem', left: '1rem', right: '1rem', display: 'flex', justifyContent: 'space-between', gap: '0.6rem', padding: '0.75rem 1rem', borderRadius: '14px', background: 'rgba(15,23,42,0.78)', backdropFilter: 'blur(10px)', color: '#FFFFFF', fontSize: '0.76rem', fontWeight: 700 }}>
+              <span><Activity size={13} color="#FB7185" style={{ display: 'inline', marginRight: 5 }} /> 168 BPM · ZONE 4</span>
+              <span>PACE 3:52 /KM</span>
+              <span style={{ color: '#4ADE80' }}>LIVE TELEMETRY</span>
+            </div>
           </div>
         </div>
       </header>
+
+      {/* Interactive 4-Zone Performance Club Explorer */}
+      <section className="mxd-sec" style={{ background: '#F8FAFC', paddingBlock: '3.5rem' }}>
+        <div className="mxd-wrap">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
+            <div>
+              <span className="mxd-kicker" style={{ color: '#E11D48' }}>18,000 SQ.FT ATHLETIC FACILITY</span>
+              <h2 className="site12__display" style={{ fontSize: 'clamp(2rem, 4.2vw, 3.2rem)', marginTop: '0.3rem', color: '#0F172A' }}>
+                FOUR PERFORMANCE ZONES
+              </h2>
+            </div>
+            <div className="mxd-pills">
+              {CLUB_ZONES.map((z) => (
+                <button key={z.id} type="button" className="mxd-pill mxd-pill--light" style={activeZone.id === z.id ? { background: '#E11D48', color: '#FFFFFF', borderColor: '#E11D48' } : undefined} onClick={() => setActiveZone(z)}>
+                  {z.name}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="mxd-card mxd-card--light" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem' }}>
+            <div>
+              <span className="mxd-kicker" style={{ color: '#E11D48' }}>{activeZone.metric}</span>
+              <h3 style={{ fontSize: '1.65rem', marginTop: '0.3rem' }}>{activeZone.name}</h3>
+              <p style={{ marginTop: '0.45rem', opacity: 0.76, maxWidth: '58ch', lineHeight: 1.65 }}>{activeZone.detail}</p>
+            </div>
+            <a href="#s12-plans" className="mxd-btn" style={{ background: '#0F172A', color: '#FFFFFF' }}>
+              Tour This Zone Free
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* Moving Kinetic Ticker */}
       <div className="mxd-marquee" style={{ background: '#E11D48', color: '#FFFFFF' }}>
