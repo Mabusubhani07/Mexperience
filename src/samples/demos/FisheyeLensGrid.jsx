@@ -72,9 +72,9 @@ export default function FisheyeLensGrid({
       const focusX = mouseRef.current.active ? cx + (mouseRef.current.x - cx) * 0.42 : cx
       const focusY = mouseRef.current.active ? cy + (mouseRef.current.y - cy) * 0.42 : cy
 
-      const spacingX = sphereMode ? Math.min(132, rect.width / 5.4) : Math.min(235, rect.width / 4.2)
-      const spacingY = sphereMode ? Math.min(108, rect.height / 5.2) : Math.min(205, rect.height / 2.8)
-      const maxRadius = sphereMode ? Math.min(rect.width, rect.height) * 0.47 : Math.max(rect.width, rect.height) * 0.8
+      const spacingX = sphereMode ? Math.min(168, rect.width / 4.4) : Math.min(245, rect.width / 4.1)
+      const spacingY = sphereMode ? Math.min(138, rect.height / 4.3) : Math.min(215, rect.height / 2.7)
+      const maxRadius = sphereMode ? Math.min(rect.width, rect.height) * 0.5 : Math.max(rect.width, rect.height) * 0.8
 
       const nodes = cardRefs.current
       for (let i = 0; i < tiledItems.length; i += 1) {
@@ -92,13 +92,13 @@ export default function FisheyeLensGrid({
         const norm = Math.min(1.25, dist / Math.max(1, maxRadius))
 
         if (sphereMode) {
-          // Spherical fisheye curve: center bulges forward, outer rim curves smoothly inward & shrinks
+          // Spherical fisheye curve with generous non-overlapping spacing
           const bulge = Math.cos(Math.min(1, norm) * (Math.PI / 2))
-          const scale = 0.28 + bulge * 0.98
-          const pull = 1 - Math.pow(Math.min(1, norm), 2.1) * 0.28
+          const scale = 0.32 + bulge * 0.78
+          const pull = 1 - Math.pow(Math.min(1, norm), 2.2) * 0.16
           const finalX = rawX * pull
           const finalY = rawY * pull
-          const opacity = norm > 1.06 ? 0 : Math.max(0.08, Math.pow(bulge, 0.72))
+          const opacity = norm > 1.06 ? 0 : Math.max(0.12, Math.pow(bulge, 0.75))
           const zIdx = Math.round(bulge * 40)
 
           el.style.transform = `translate3d(${finalX}px, ${finalY}px, 0) scale(${scale.toFixed(3)})`

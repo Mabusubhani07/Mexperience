@@ -1718,9 +1718,9 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 146px;
-  margin-left: -73px;
-  margin-top: -72px;
+  width: 122px;
+  margin-left: -61px;
+  margin-top: -64px;
   padding: 0;
   border: none;
   background: transparent;
@@ -1731,6 +1731,10 @@
   cursor: pointer;
   will-change: transform, opacity;
   text-align: center;
+}
+
+.mx-fisheye__node.is-hovered {
+  z-index: 65 !important;
 }
 
 .mx-fisheye__stage.is-grid .mx-fisheye__node {

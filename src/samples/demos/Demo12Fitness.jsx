@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Activity, CheckCircle2, Dumbbell, Flame, Pause, Play, RotateCcw, Sparkles } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import CinematicMediaStage from './CinematicMediaStage'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -120,18 +121,19 @@ export default function Demo12Fitness({ onNavigatePath }) {
             </div>
           </div>
 
-          {/* Live Auto-Playing Athlete Running Video + Real-Time Telemetry HUD */}
-          <div className="mxd-video-stage" style={{ aspectRatio: '16/10' }}>
-            <span className="mxd-video-badge"><i /> LIVE TREADMILL LAB</span>
-            <video autoPlay loop muted playsInline poster="/media/demos/fitness-athlete.jpg">
-              <source src="/media/videos/gym-running.webm" type="video/webm" />
-            </video>
-            <div style={{ position: 'absolute', bottom: '1rem', left: '1rem', right: '1rem', display: 'flex', justifyContent: 'space-between', gap: '0.6rem', padding: '0.75rem 1rem', borderRadius: '14px', background: 'rgba(15,23,42,0.78)', backdropFilter: 'blur(10px)', color: '#FFFFFF', fontSize: '0.76rem', fontWeight: 700 }}>
+          {/* Photorealistic Studio Athlete Stage + Instant .mp4 Commercial Reel Loader */}
+          <CinematicMediaStage
+            poster="/media/demos/fitness-athlete.jpg"
+            alt="Kinetic Lab sprinter in dramatic studio gym lighting"
+            badge="ATHLETIC PERFORMANCE CAMPAIGN"
+            aspect="16/10"
+          >
+            <div style={{ position: 'absolute', bottom: '1rem', left: '1rem', right: '1rem', display: 'flex', justifyContent: 'space-between', gap: '0.6rem', padding: '0.75rem 1rem', borderRadius: '14px', background: 'rgba(15,23,42,0.8)', backdropFilter: 'blur(10px)', color: '#FFFFFF', fontSize: '0.76rem', fontWeight: 700, zIndex: 3 }}>
               <span><Activity size={13} color="#FB7185" style={{ display: 'inline', marginRight: 5 }} /> 168 BPM · ZONE 4</span>
               <span>PACE 3:52 /KM</span>
               <span style={{ color: '#4ADE80' }}>LIVE TELEMETRY</span>
             </div>
-          </div>
+          </CinematicMediaStage>
         </div>
       </header>
 
@@ -208,11 +210,13 @@ export default function Demo12Fitness({ onNavigatePath }) {
               ))}
             </div>
 
-            <div className="mxd-video-stage" style={{ aspectRatio: '16/8', marginTop: '1.5rem' }}>
-              <span className="mxd-video-badge"><i /> STRENGTH FLOOR</span>
-              <video autoPlay loop muted playsInline poster="/media/demos/fitness-athlete.jpg">
-                <source src="/media/videos/gym-workout.webm" type="video/webm" />
-              </video>
+            <div style={{ marginTop: '1.5rem' }}>
+              <CinematicMediaStage
+                poster="/media/demos/fitness-athlete.jpg"
+                alt="Strength conditioning training floor"
+                badge="STRENGTH FLOOR REEL SLOT"
+                aspect="16/8"
+              />
             </div>
           </div>
 

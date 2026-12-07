@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { CheckCircle2, ChevronDown, Gauge, Play, Sparkles, Zap } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import CinematicMediaStage from './CinematicMediaStage'
 
 const PAINTS = [
   { id: 'crimson', name: 'Rosso Corsa Crimson', swatch: '#DC2626', filter: 'hue-rotate(0deg) saturate(1.12) contrast(1.06)', delta: 0 },
@@ -268,12 +269,13 @@ export default function Demo09Automotive({ onNavigatePath }) {
             </div>
           </div>
 
-          <div className="mxd-video-stage" style={{ aspectRatio: '16/9' }}>
-            <span className="mxd-video-badge"><i /> ON-TRACK MOTION REEL</span>
-            <video autoPlay loop muted playsInline poster="/media/demos/hypercar-studio.jpg">
-              <source src="/media/videos/car-drive.webm" type="video/webm" />
-            </video>
-          </div>
+          <CinematicMediaStage
+            poster="/media/demos/hypercar-studio.jpg"
+            alt="Valkyrie GT-09 studio hypercar"
+            badge="ON-TRACK FILM SLOT"
+            aspect="16/9"
+            scrollScrub
+          />
         </div>
       </section>
 

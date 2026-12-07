@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Calendar, CheckCircle2, Flame, Sparkles, UtensilsCrossed } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import CinematicMediaStage from './CinematicMediaStage'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -160,12 +161,12 @@ export default function Demo06Restaurant({ onNavigatePath }) {
       {/* Real Moving Fire & Roasting Video Inside Warm Porcelain Section */}
       <section id="s06-fire" className="mxd-sec" style={{ background: '#F7EFE4', color: '#2D0E16' }}>
         <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
-          <div className="mxd-video-stage" style={{ aspectRatio: '16/10' }}>
-            <span className="mxd-video-badge"><i /> LIVE HEARTH ROASTING</span>
-            <video autoPlay loop muted playsInline poster="/media/demos/gourmet-dining.jpg">
-              <source src="/media/videos/chef-flames.webm" type="video/webm" />
-            </video>
-          </div>
+          <CinematicMediaStage
+            poster="/media/demos/gourmet-dining.jpg"
+            alt="Saffron & Ash wood-fired tasting course over glowing embers"
+            badge="OPEN HEARTH FILM SLOT"
+            aspect="16/10"
+          />
           <div>
             <span className="mxd-kicker" style={{ color: '#B45309' }}>ZERO GAS BURNERS · PURE EMBER</span>
             <h2 style={{ fontFamily: 'var(--f-cormorant)', fontSize: 'clamp(2.4rem, 4.8vw, 3.8rem)', fontWeight: 500, marginTop: '0.4rem' }}>
