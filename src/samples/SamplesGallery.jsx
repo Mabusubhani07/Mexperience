@@ -4,17 +4,20 @@ import { ArrowLeft, ArrowUpRight, Eye, RotateCcw, Sparkles, X } from 'lucide-rea
 import { BRAND_WORLDS } from './samplesData'
 import { STUDIO_DESIGNS } from './designs/designsData'
 import { COMMERCIAL_CAMPAIGNS, INDUSTRY_DEMOS } from './demos/demosData'
+import { MOTION_FILMS } from './films/filmsData'
+import FilmPreviewThumb from './films/FilmPreviewThumb'
 import LiveMiniPreview from './demos/LiveMiniPreview'
 import FisheyeLensGrid from './demos/FisheyeLensGrid'
 import MagneticButton from './components/MagneticButton'
 
 const ALL_DEMO_ITEMS = [...COMMERCIAL_CAMPAIGNS, ...INDUSTRY_DEMOS]
 const DEMO_ID_SET = new Set(ALL_DEMO_ITEMS.map((d) => d.id))
+const FILM_BY_ID = Object.fromEntries(MOTION_FILMS.map((f) => [f.id, f]))
 
 export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
-  const [hoveredItem, setHoveredItem] = useState(COMMERCIAL_CAMPAIGNS[0])
+  const [hoveredItem, setHoveredItem] = useState(MOTION_FILMS[0])
   const [previewWorld, setPreviewWorld] = useState(null)
-  const [activeTab, setActiveTab] = useState('campaigns')
+  const [activeTab, setActiveTab] = useState('films')
   const [sphereExplorer, setSphereExplorer] = useState(false)
 
   return (
@@ -96,6 +99,7 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
 
               <div className="mxs-gallery__tabs" role="tablist" aria-label="Filter gallery collection">
                 {[
+                  { id: 'films', label: '7 Cinema Motion Films' },
                   { id: 'campaigns', label: '12 Commercial Campaigns' },
                   { id: 'demos', label: '12 Industry Websites' },
                   { id: 'designs', label: '6 Studio Designs' },
@@ -118,7 +122,11 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
             {/* Live Stage Preview Monitor */}
             <aside className="mxs-stage-monitor" aria-live="polite">
               <div className="mxs-stage-monitor__frame">
-                {DEMO_ID_SET.has(hoveredItem.id) ? (
+                {FILM_BY_ID[hoveredItem.id] ? (
+                  <div style={{ position: 'absolute', inset: 0 }}>
+                    <FilmPreviewThumb film={FILM_BY_ID[hoveredItem.id]} active />
+                  </div>
+                ) : DEMO_ID_SET.has(hoveredItem.id) ? (
                   <div style={{ position: 'absolute', inset: 0 }}>
                     <LiveMiniPreview id={hoveredItem.id} previewImage={hoveredItem.previewImage} />
                   </div>
@@ -138,19 +146,19 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
                 <div
                   className="mxs-stage-monitor__veil"
                   style={{
-                    background: `linear-gradient(180deg, transparent 36%, ${hoveredItem.surface}f2 100%)`,
+                    background: `linear-gradient(180deg, transparent 36%, ${hoveredItem.surface || '#090b10'}f2 100%)`,
                   }}
                 />
                 <div
                   className="mxs-stage-monitor__info"
-                  style={{ color: hoveredItem.textColor }}
+                  style={{ color: FILM_BY_ID[hoveredItem.id] ? '#f8fafc' : hoveredItem.textColor }}
                 >
                   <div className="mxs-stage-monitor__meta">
-                    <span>SAMPLE {hoveredItem.number}</span>
+                    <span>{FILM_BY_ID[hoveredItem.id] ? `FILM ${hoveredItem.number}` : `SAMPLE ${hoveredItem.number}`}</span>
                     <span>{hoveredItem.category || hoveredItem.theme}</span>
                   </div>
-                  <h3 style={{ color: hoveredItem.textColor }}>{hoveredItem.title}</h3>
-                  <p style={{ color: hoveredItem.textColor, opacity: 0.84 }}>
+                  <h3 style={{ color: FILM_BY_ID[hoveredItem.id] ? '#f8fafc' : hoveredItem.textColor }}>{hoveredItem.title}</h3>
+                  <p style={{ color: FILM_BY_ID[hoveredItem.id] ? '#e2e8f0' : hoveredItem.textColor, opacity: 0.84 }}>
                     {hoveredItem.description || hoveredItem.headline}
                   </p>
                   <div className="mxs-stage-monitor__swatches">
@@ -176,6 +184,79 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
       {/* Curated Exhibition Index */}
       <section className="mxs-gallery__exhibition" aria-label="Interactive Website Samples">
         <div className="mxs-container">
+          {activeTab === 'films' ? (
+            <>
+              <div className="mxs-section-divider" style={{ marginTop: 0, paddingTop: 0, borderTop: 'none' }}>
+                <span className="mxs-kicker" style={{ color: '#F59E0B' }}>
+                  01–07 · EDITABLE TIMELINE CINEMATOGRAPHY · POSTER &amp; VIDEO EXPORT
+                </span>
+                <h2>Seven Editable Cinema &amp; Motion Design Films</h2>
+              </div>
+
+              <div className="mxs-showcase-grid">
+                {MOTION_FILMS.map((film) => {
+                  const isFocused = hoveredItem.id === film.id
+                  return (
+                    <article
+                      key={film.id}
+                      className={`mxs-card ${isFocused ? 'is-focused' : ''}`}
+                      style={{ '--card-accent': film.accent }}
+                      onMouseEnter={() => setHoveredItem(film)}
+                      onFocus={() => setHoveredItem(film)}
+                    >
+                      <div
+                        className="mxs-card__viewport"
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => onNavigatePath(film.path)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault()
+                            onNavigatePath(film.path)
+                          }
+                        }}
+                        aria-label={`Open ${film.title} editable motion film`}
+                      >
+                        <FilmPreviewThumb film={film} active={isFocused} />
+                      </div>
+
+                      <div className="mxs-card__bar">
+                        <div className="mxs-card__title-row">
+                          <div>
+                            <h3 className="mxs-card__name">
+                              <span>{film.title}</span>
+                              <small>{film.category}</small>
+                            </h3>
+                            <p className="mxs-card__desc">{film.description}</p>
+                          </div>
+                          <span className="mxs-card__num">{film.number}</span>
+                        </div>
+
+                        <div className="mxs-card__tags">
+                          {film.highlights.map((h) => (
+                            <span key={h}>{h}</span>
+                          ))}
+                        </div>
+
+                        <div className="mxs-card__actions">
+                          <MagneticButton
+                            type="button"
+                            className="mxs-enter-btn"
+                            style={{ background: film.accent, color: '#ffffff', borderColor: film.accent }}
+                            onClick={() => onNavigatePath(film.path)}
+                          >
+                            <span>Open Film Studio</span>
+                            <ArrowUpRight size={15} aria-hidden="true" />
+                          </MagneticButton>
+                        </div>
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
+            </>
+          ) : null}
+
           {activeTab === 'campaigns' || activeTab === 'demos' ? (
             <>
               <div className="mxs-section-divider" style={{ marginTop: 0, paddingTop: 0, borderTop: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>

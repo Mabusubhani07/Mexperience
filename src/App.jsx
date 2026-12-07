@@ -31,7 +31,8 @@ const CATEGORY_TO_SERVICE = {
 const isSamplesRoute = (path) =>
   path.startsWith('/samples') ||
   path.startsWith('/experience/') ||
-  path.startsWith('/design/')
+  path.startsWith('/design/') ||
+  path.startsWith('/film/')
 
 export default function App() {
   const [pathname, setPathname] = useState(() =>

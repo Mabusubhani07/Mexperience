@@ -46,6 +46,7 @@ const Camp03 = lazy(() => import('../demos/Campaign03Snacks'))
 const Camp06 = lazy(() => import('../demos/Campaign06Perfume'))
 const Camp11 = lazy(() => import('../demos/Campaign11Technology'))
 const Camp12 = lazy(() => import('../demos/Campaign12Fashion'))
+const MotionFilmStudio = lazy(() => import('../films/MotionFilmStudio'))
 
 const DEMO_MAP = {
   sportswear: Camp01,
@@ -114,6 +115,9 @@ export default function SamplesRouter({ pathname, onNavigatePath }) {
   const designSlug = pathname.startsWith('/design/')
     ? pathname.replace('/design/', '').replace(/\/+$/, '')
     : ''
+  const filmSlug = pathname.startsWith('/film/')
+    ? pathname.replace('/film/', '').replace(/\/+$/, '')
+    : ''
 
   const [showCurtain, setShowCurtain] = useState(() => {
     if (!isGalleryRoot) return false
@@ -181,7 +185,11 @@ export default function SamplesRouter({ pathname, onNavigatePath }) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
         >
-          {ActivePage ? (
+          {filmSlug ? (
+            <Suspense fallback={<ExperienceLoading />}>
+              <MotionFilmStudio key={filmSlug} slug={filmSlug} onNavigatePath={onNavigatePath} />
+            </Suspense>
+          ) : ActivePage ? (
             <Suspense fallback={<ExperienceLoading />}>
               <ActivePage onNavigatePath={onNavigatePath} />
             </Suspense>
