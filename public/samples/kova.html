@@ -1002,7 +1002,7 @@
         requestAnimationFrame(tick);
       }
 
-      window.__olla = { get p() { return clamp(sp, 0, 1); }, get ready() { return frames.length; }, measure };
+      window.__kova = { get p() { return clamp(sp, 0, 1); }, get ready() { return frames.length; }, measure };
       window.addEventListener('resize', measure);
       measure();
       cacheGrillFrames();

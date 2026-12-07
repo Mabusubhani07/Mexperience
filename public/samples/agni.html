@@ -971,11 +971,85 @@
     });
     const waxMesh = new THREE.Mesh(waxGeo, waxMat);
 
-    // 4. Curved Label Alpha Maps (SOLAR + FLARE)
+    // 4. Curved Label Alpha Maps (AGNI & CO — SOLAR + FLARE)
     let solarAlphaTex = null;
     let flareAlphaTex = null;
     if (labelImg) {
-      solarAlphaTex = new THREE.Texture(labelImg);
+      // Base AGNI & CO label: replace "HELIO & CO" header and "H&Co." signature on the 2048x1360 alpha map
+      const baseLabelCanvas = document.createElement('canvas');
+      baseLabelCanvas.width = 2048;
+      baseLabelCanvas.height = 1360;
+      const bCtx = baseLabelCanvas.getContext('2d');
+      bCtx.drawImage(labelImg, 0, 0, 2048, 1360);
+
+      // Mask out original "HELIO & CO" (y=149..254, x=798..1254) and draw "AGNI & CO" in crisp Anton
+      bCtx.fillStyle = '#000000';
+      bCtx.fillRect(776, 132, 496, 136);
+      bCtx.save();
+      const brandCapH = 104;
+      const brandFontSize = brandCapH / capRatio;
+      bCtx.font = `400 ${brandFontSize}px Anton, Impact, sans-serif`;
+      const brandText = 'AGNI & CO';
+      const brandW = bCtx.measureText(brandText).width;
+      const targetBrandW = 428;
+      bCtx.translate(1024 - targetBrandW / 2, 253);
+      bCtx.scale(targetBrandW / Math.max(1, brandW), 1);
+      bCtx.fillStyle = '#ffffff';
+      bCtx.fillText(brandText, 0, 0);
+      bCtx.restore();
+
+      // Mask out original "H&Co." script signature (y=1138..1227, x=915..1145) and draw "A&Co." brush mark
+      bCtx.fillStyle = '#000000';
+      bCtx.fillRect(900, 1122, 268, 122);
+      bCtx.save();
+      bCtx.strokeStyle = '#ffffff';
+      bCtx.fillStyle = '#ffffff';
+      bCtx.lineCap = 'round';
+      bCtx.lineJoin = 'round';
+      // Expressive tilted "A"
+      bCtx.lineWidth = 6.5;
+      bCtx.beginPath();
+      bCtx.moveTo(932, 1212);
+      bCtx.quadraticCurveTo(952, 1172, 976, 1142);
+      bCtx.quadraticCurveTo(973, 1178, 972, 1206);
+      bCtx.stroke();
+      // Crossbar flourish of "A" sweeping through
+      bCtx.lineWidth = 5;
+      bCtx.beginPath();
+      bCtx.moveTo(926, 1192);
+      bCtx.quadraticCurveTo(958, 1180, 990, 1176);
+      bCtx.stroke();
+      // Stylized "&"
+      bCtx.lineWidth = 5.2;
+      bCtx.beginPath();
+      bCtx.moveTo(1018, 1198);
+      bCtx.bezierCurveTo(996, 1196, 996, 1178, 1012, 1168);
+      bCtx.bezierCurveTo(1022, 1162, 1020, 1152, 1012, 1154);
+      bCtx.bezierCurveTo(1002, 1157, 1004, 1178, 1024, 1196);
+      bCtx.stroke();
+      // "Co." + sweeping underline tail
+      bCtx.lineWidth = 5.5;
+      bCtx.beginPath();
+      bCtx.moveTo(1062, 1158);
+      bCtx.bezierCurveTo(1042, 1156, 1030, 1186, 1044, 1196);
+      bCtx.bezierCurveTo(1054, 1202, 1068, 1192, 1076, 1180);
+      bCtx.stroke();
+      bCtx.lineWidth = 4.8;
+      bCtx.beginPath();
+      bCtx.ellipse(1086, 1182, 9, 7, -0.35, 0, Math.PI * 2);
+      bCtx.stroke();
+      bCtx.beginPath();
+      bCtx.arc(1104, 1183, 3.2, 0, Math.PI * 2);
+      bCtx.fill();
+      // Signature underline swoosh
+      bCtx.lineWidth = 4.2;
+      bCtx.beginPath();
+      bCtx.moveTo(962, 1208);
+      bCtx.quadraticCurveTo(1044, 1182, 1134, 1174);
+      bCtx.stroke();
+      bCtx.restore();
+
+      solarAlphaTex = new THREE.CanvasTexture(baseLabelCanvas);
       solarAlphaTex.colorSpace = THREE.NoColorSpace;
       solarAlphaTex.needsUpdate = true;
 
@@ -983,7 +1057,7 @@
       flareLabelCanvas.width = 2048;
       flareLabelCanvas.height = 1360;
       const flCtx = flareLabelCanvas.getContext('2d');
-      flCtx.drawImage(labelImg, 0, 0, 2048, 1360);
+      flCtx.drawImage(baseLabelCanvas, 0, 0, 2048, 1360);
       flCtx.fillStyle = '#000000';
       flCtx.fillRect(655, 274, 736, 392);
       flCtx.save();
