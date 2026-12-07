@@ -1,30 +1,19 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
-import { Pause, Play, RotateCcw, Sliders, Sparkles, VolumeX } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Check, Globe, Sparkles } from 'lucide-react'
 import ShowcaseHud from '../ShowcaseHud'
 
-const TOTAL_DURATION = 45.0
-
-const ACTS = [
-  { id: 'peaks', label: '01 Peaks', start: 0, end: 9 },
-  { id: 'forge', label: '02 Forge', start: 9, end: 17 },
-  { id: 'bento', label: '03 Home', start: 17, end: 24 },
-  { id: 'corridor', label: '04 Corridor', start: 24, end: 29.5 },
-  { id: 'globe', label: '05 Reach', start: 29.5, end: 34.5 },
-  { id: 'dawn', label: '06 Dawn', start: 34.5, end: 45 },
-]
-
 const SCATTERED_NODES = [
-  { id: 'ig', label: 'IG', x: 14, y: 20, color: '#E1306C' },
-  { id: 'yt', label: 'YT', x: 24, y: 31, color: '#FF0000' },
-  { id: 'gh', label: 'GH', x: 35, y: 18, color: '#94A3B8' },
-  { id: 'be', label: 'Bē', x: 46, y: 27, color: '#2563EB' },
-  { id: 'wa', label: 'WA', x: 55, y: 22, color: '#22C55E' },
-  { id: 'in', label: 'in', x: 67, y: 19, color: '#0A66C2' },
-  { id: 'x', label: '𝕏', x: 76, y: 31, color: '#E2E8F0' },
-  { id: 'sp', label: '♪', x: 86, y: 23, color: '#1DB954' },
-  { id: 'fg', label: 'Fi', x: 20, y: 39, color: '#A855F7' },
-  { id: 'dr', label: 'Dr', x: 61, y: 36, color: '#EC4899' },
+  { id: 'ig', label: 'IG', name: 'Instagram', x: 14, y: 20, color: '#E1306C' },
+  { id: 'yt', label: 'YT', name: 'YouTube', x: 24, y: 31, color: '#FF0000' },
+  { id: 'gh', label: 'GH', name: 'GitHub', x: 35, y: 17, color: '#94A3B8' },
+  { id: 'be', label: 'Bē', name: 'Behance', x: 46, y: 26, color: '#2563EB' },
+  { id: 'wa', label: 'WA', name: 'WhatsApp', x: 56, y: 21, color: '#22C55E' },
+  { id: 'in', label: 'in', name: 'LinkedIn', x: 67, y: 18, color: '#0A66C2' },
+  { id: 'x', label: '𝕏', name: 'X / Twitter', x: 77, y: 30, color: '#E2E8F0' },
+  { id: 'sp', label: '♪', name: 'Spotify', x: 86, y: 22, color: '#1DB954' },
+  { id: 'fg', label: 'Fi', name: 'Figma', x: 19, y: 39, color: '#A855F7' },
+  { id: 'dr', label: 'Dr', name: 'Dribbble', x: 62, y: 36, color: '#EC4899' },
 ]
 
 const CONSTELLATION_EDGES = [
@@ -40,42 +29,62 @@ const CONSTELLATION_EDGES = [
   [9, 6],
 ]
 
-const CORRIDOR_CARDS = [
-  { title: 'Varanasi Dawn', tag: 'CINEMATOGRAPHY', img: '/media/india-varanasi-ghat.webp', side: 'left', delay: 0 },
-  { title: 'Udaipur Twilight', tag: 'BRAND FILM', img: '/media/india-udaipur-pichola.webp', side: 'right', delay: 0.45 },
-  { title: 'Jaisalmer Gold', tag: 'DIRECTION', img: '/media/india-jaisalmer-cinema.webp', side: 'left', delay: 0.9 },
-  { title: 'Kolkata Monsoon', tag: 'NOIR STORY', img: '/media/india-kolkata-rain.webp', side: 'right', delay: 1.35 },
-  { title: 'Alleppey Drift', tag: 'DOCUMENTARY', img: '/media/india-alleppey-sunset.webp', side: 'left', delay: 1.8 },
-  { title: 'Darjeeling Mist', tag: 'LANDSCAPE', img: '/media/india-darjeeling-mist.webp', side: 'right', delay: 2.25 },
-  { title: 'Taj Mist Archive', tag: 'EDITORIAL', img: '/media/india-taj-mist.webp', side: 'left', delay: 2.7 },
-  { title: 'Mumbai Evening', tag: 'COMMERCIAL', img: '/media/india-mumbai-evening.webp', side: 'right', delay: 3.15 },
+const FAN_CARDS = [
+  { title: 'Editorial', img: '/media/writing-fountain-pen.webp', rot: -16, y: 24 },
+  { title: 'Cinema', img: '/media/india-jaisalmer-cinema.webp', rot: -9, y: -6 },
+  { title: 'Heritage', img: '/media/india-varanasi-ghat.webp', rot: -3, y: -18 },
+  { title: 'Monsoon', img: '/media/india-kolkata-rain.webp', rot: 3, y: -18 },
+  { title: 'Twilight', img: '/media/india-udaipur-pichola.webp', rot: 9, y: -6 },
+  { title: 'Mist', img: '/media/india-darjeeling-mist.webp', rot: 16, y: 24 },
 ]
 
-const FAN_CARDS = [
-  { title: 'Editorial', img: '/media/writing-fountain-pen.webp', angle: -34, tx: -340, ty: 38, z: -180 },
-  { title: 'Cinema', img: '/media/india-jaisalmer-cinema.webp', angle: -20, tx: -210, ty: -18, z: -90 },
-  { title: 'Heritage', img: '/media/india-varanasi-ghat.webp', angle: -8, tx: -88, ty: -48, z: -20 },
-  { title: 'Monsoon', img: '/media/india-kolkata-rain.webp', angle: 9, tx: 92, ty: -42, z: -20 },
-  { title: 'Dusk', img: '/media/india-udaipur-pichola.webp', angle: 22, tx: 218, ty: -14, z: -90 },
-  { title: 'Mist', img: '/media/india-darjeeling-mist.webp', angle: 34, tx: 346, ty: 36, z: -180 },
+const CORRIDOR_CARDS = [
+  { title: 'Varanasi Dawn', tag: 'CINEMATOGRAPHY', img: '/media/india-varanasi-ghat.webp', side: 'left', offset: 0 },
+  { title: 'Udaipur Twilight', tag: 'BRAND STUDIO', img: '/media/india-udaipur-pichola.webp', side: 'right', offset: 0.14 },
+  { title: 'Jaisalmer Gold', tag: 'DIRECTION', img: '/media/india-jaisalmer-cinema.webp', side: 'left', offset: 0.28 },
+  { title: 'Kolkata Monsoon', tag: 'PHOTOGRAPHY', img: '/media/india-kolkata-rain.webp', side: 'right', offset: 0.42 },
+  { title: 'Alleppey Drift', tag: 'HOSPITALITY', img: '/media/india-alleppey-sunset.webp', side: 'left', offset: 0.56 },
+  { title: 'Darjeeling Mist', tag: 'ARCHITECTURE', img: '/media/india-darjeeling-mist.webp', side: 'right', offset: 0.7 },
+  { title: 'Taj Mist Archive', tag: 'EDITORIAL', img: '/media/india-taj-mist.webp', side: 'left', offset: 0.84 },
+  { title: 'Mumbai Evening', tag: 'CAMPAIGNS', img: '/media/india-mumbai-evening.webp', side: 'right', offset: 0.94 },
 ]
 
 const WORLD_BEACONS = [
-  { name: 'Bengaluru', x: 67.5, y: 54 },
-  { name: 'Mumbai', x: 65.5, y: 50 },
-  { name: 'London', x: 47.5, y: 31 },
-  { name: 'New York', x: 28, y: 37 },
-  { name: 'Tokyo', x: 83, y: 39 },
-  { name: 'Sydney', x: 86, y: 74 },
-  { name: 'Dubai', x: 60.5, y: 46 },
+  { name: 'Bengaluru', region: 'India · HQ Hub', visits: '14,820', share: '34.2%', x: 67.5, y: 54 },
+  { name: 'Mumbai', region: 'India · West', visits: '9,410', share: '21.8%', x: 65.2, y: 49.5 },
+  { name: 'London', region: 'United Kingdom', visits: '6,190', share: '14.3%', x: 47.5, y: 31 },
+  { name: 'New York', region: 'United States', visits: '5,340', share: '12.4%', x: 28, y: 37 },
+  { name: 'Dubai', region: 'UAE', visits: '3,120', share: '7.2%', x: 60.5, y: 46 },
+  { name: 'Tokyo', region: 'Japan', visits: '2,480', share: '5.7%', x: 83, y: 39 },
+  { name: 'Sydney', region: 'Australia', visits: '1,910', share: '4.4%', x: 86, y: 74 },
 ]
 
-const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
-const invLerp = (a, b, v) => clamp((v - a) / Math.max(0.0001, b - a))
-const easeOut = (t) => 1 - (1 - clamp(t)) ** 3
+const PLANS = [
+  {
+    name: 'Starter',
+    price: '₹0',
+    cadence: 'forever',
+    desc: 'Your clean unified identity page with custom domain-ready layout.',
+    features: ['Up to 12 curated bento blocks', 'Obsidian & Khadi visual themes', 'Mobile-first responsive page'],
+  },
+  {
+    name: 'Creator Pro',
+    price: '₹799',
+    cadence: '/ month',
+    highlight: true,
+    desc: 'Full visual customization, global visitor analytics, and custom handle.',
+    features: ['Unlimited bento cards & galleries', 'All 3D motion themes & glass effects', 'Live city-level visitor radar map', 'Custom domain & zero branding'],
+  },
+  {
+    name: 'Studio Atelier',
+    price: '₹2,499',
+    cadence: '/ month',
+    desc: 'Built for creative studios, agencies, and multidisciplinary teams.',
+    features: ['Up to 10 team pages under one hub', 'Priority WebGL showcase templates', 'Dedicated enquiry & booking router', 'Bespoke onboarding support'],
+  },
+]
 
-// Full-screen Three.js WebGL starfield + volcanic molten ember vortex layer
-function ThreeEmberCanvas({ timeRef }) {
+function AmbientEmberWebGL() {
   const mountRef = useRef(null)
 
   useEffect(() => {
@@ -91,21 +100,20 @@ function ThreeEmberCanvas({ timeRef }) {
     renderer.setSize(container.clientWidth, container.clientHeight)
     container.appendChild(renderer.domElement)
 
-    // 750 glowing volumetric golden-amber sparks / stars
-    const count = 750
+    const count = 680
     const positions = new Float32Array(count * 3)
     const speeds = new Float32Array(count)
     const colors = new Float32Array(count * 3)
 
     const cGold = new THREE.Color('#ffd479')
-    const cEmber = new THREE.Color('#ff6a1a')
+    const cEmber = new THREE.Color('#ff7a24')
     const cStar = new THREE.Color('#e2e8f0')
 
     for (let i = 0; i < count; i += 1) {
       positions[i * 3] = (Math.random() - 0.5) * 140
       positions[i * 3 + 1] = (Math.random() - 0.5) * 90
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 90
-      speeds[i] = 0.4 + Math.random() * 1.4
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 80
+      speeds[i] = 0.25 + Math.random() * 0.9
       const pick = i % 3 === 0 ? cEmber : i % 3 === 1 ? cGold : cStar
       colors[i * 3] = pick.r
       colors[i * 3 + 1] = pick.g
@@ -117,32 +125,15 @@ function ThreeEmberCanvas({ timeRef }) {
     geo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
 
     const mat = new THREE.PointsMaterial({
-      size: 0.72,
+      size: 0.65,
       vertexColors: true,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.78,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
     const points = new THREE.Points(geo, mat)
     scene.add(points)
-
-    // Sculpted 3D metallic-gold orbital ring visible during the Forge act (9s..17s)
-    const ringGeo = new THREE.TorusGeometry(11.5, 0.14, 16, 120)
-    const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xf5c869,
-      transparent: true,
-      opacity: 0,
-      blending: THREE.AdditiveBlending,
-    })
-    const ring1 = new THREE.Mesh(ringGeo, ringMat)
-    ring1.rotation.x = Math.PI * 0.38
-    scene.add(ring1)
-
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(14.5, 0.08, 12, 120), ringMat.clone())
-    ring2.rotation.x = Math.PI * 0.42
-    ring2.rotation.y = 0.45
-    scene.add(ring2)
 
     const onResize = () => {
       if (!container) return
@@ -153,44 +144,18 @@ function ThreeEmberCanvas({ timeRef }) {
     window.addEventListener('resize', onResize)
 
     let rafId = 0
-    const animate = () => {
-      const t = timeRef.current
-      const posAttr = geo.attributes.position
-      const inForge = t >= 8.6 && t <= 17.5
-      const inCorridor = t >= 23.5 && t <= 30
-
+    const startMs = performance.now()
+    const animate = (now) => {
+      const t = (now - startMs) / 1000
+      const attr = geo.attributes.position
       for (let i = 0; i < count; i += 1) {
-        let x = posAttr.getX(i)
-        let y = posAttr.getY(i)
-        let z = posAttr.getZ(i)
-
-        if (inCorridor) {
-          z += speeds[i] * 1.15
-          if (z > 48) z = -48
-        } else if (inForge) {
-          y += speeds[i] * 0.24
-          x += Math.sin(t * 2 + i) * 0.05
-          if (y > 46) y = -46
-        } else {
-          y += speeds[i] * 0.045
-          if (y > 46) y = -46
-        }
-
-        posAttr.setXYZ(i, x, y, z)
+        let y = attr.getY(i) + speeds[i] * 0.08
+        const x = attr.getX(i) + Math.sin(t * 0.9 + i) * 0.015
+        if (y > 46) y = -46
+        attr.setXY(i, x, y)
       }
-      posAttr.needsUpdate = true
-
-      points.rotation.y = t * 0.035
-
-      const forgeOp = inForge ? Math.sin(invLerp(8.6, 17.2, t) * Math.PI) * 0.72 : 0
-      ring1.material.opacity = forgeOp
-      ring2.material.opacity = forgeOp * 0.65
-      ring1.rotation.z = t * 0.9
-      ring2.rotation.z = -t * 0.65
-      const ringScale = inForge ? 0.85 + invLerp(9, 16.5, t) * 0.65 : 0.7
-      ring1.scale.setScalar(ringScale)
-      ring2.scale.setScalar(ringScale * 1.12)
-
+      attr.needsUpdate = true
+      points.rotation.y = t * 0.025
       renderer.render(scene, camera)
       rafId = requestAnimationFrame(animate)
     }
@@ -201,558 +166,270 @@ function ThreeEmberCanvas({ timeRef }) {
       window.removeEventListener('resize', onResize)
       geo.dispose()
       mat.dispose()
-      ringGeo.dispose()
-      ringMat.dispose()
       renderer.dispose()
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement)
       }
     }
-  }, [timeRef])
+  }, [])
 
   return (
     <div
       ref={mountRef}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 12,
-        pointerEvents: 'none',
-      }}
+      style={{ position: 'fixed', inset: 0, zIndex: 2, pointerEvents: 'none' }}
       aria-hidden="true"
     />
   )
 }
 
-function GoldBrandMark({ size = 128, molten = 0 }) {
-  const gradId = molten > 0.4 ? 'mxv-molten-grad' : 'mxv-gold-grad'
+function GoldBrandMark({ size = 84 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 120 120" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="mxv-molten-grad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFF0B8" />
-          <stop offset="42%" stopColor="#FF7A1A" />
-          <stop offset="100%" stopColor="#B93800" />
-        </linearGradient>
-        <linearGradient id="mxv-gold-grad" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+        <linearGradient id="mxv-site01-gold" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FFF7DB" />
           <stop offset="38%" stopColor="#F5C869" />
           <stop offset="72%" stopColor="#C98D32" />
           <stop offset="100%" stopColor="#7C4E12" />
         </linearGradient>
       </defs>
-      <circle cx="60" cy="24" r="15" fill={`url(#${gradId})`} />
+      <circle cx="60" cy="24" r="15" fill="url(#mxv-site01-gold)" />
       <path
         d="M28 96V64C28 46.3269 42.3269 32 60 32C77.6731 32 92 46.3269 92 64C92 81.6731 77.6731 96 60 96H50V76H60C66.6274 76 72 70.6274 72 64C72 57.3726 66.6274 52 60 52C53.3726 52 48 57.3726 48 64V96H28Z"
-        fill={`url(#${gradId})`}
+        fill="url(#mxv-site01-gold)"
       />
     </svg>
   )
 }
 
 export default function Site01MountainForge({ onNavigatePath }) {
-  const [time, setTime] = useState(0)
-  const [playing, setPlaying] = useState(true)
-  const [editOpen, setEditOpen] = useState(false)
-  const [brandName, setBrandName] = useState('mexperience.studio')
-  const [tagline, setTagline] = useState('MORE THAN A DIGITAL PRESENCE')
-  const [claimHandle, setClaimHandle] = useState('yourbrand')
+  const [bentoTheme, setBentoTheme] = useState('dark')
+  const [creatorName, setCreatorName] = useState('Aanya Verma · Visual Director')
+  const [handle, setHandle] = useState('yourbrand')
+  const [claimed, setClaimed] = useState(false)
+  const [activeBeacon, setActiveBeacon] = useState(WORLD_BEACONS[0])
+  const [corridorTick, setCorridorTick] = useState(0)
 
-  const timeRef = useRef(0)
-  const lastTickRef = useRef(null)
-
+  // Smooth continuous 3D corridor glide inside the Showcase section
   useEffect(() => {
-    timeRef.current = time
-  }, [time])
-
-  useEffect(() => {
-    if (!playing) {
-      lastTickRef.current = null
-      return
-    }
     let rafId = 0
-    const tick = (now) => {
-      if (lastTickRef.current === null) lastTickRef.current = now
-      const dt = (now - lastTickRef.current) / 1000
-      lastTickRef.current = now
-      setTime((prev) => {
-        const next = prev + dt
-        return next >= TOTAL_DURATION ? 0 : next
-      })
-      rafId = requestAnimationFrame(tick)
+    const startMs = performance.now()
+    const step = (now) => {
+      setCorridorTick(((now - startMs) / 1000) * 0.14)
+      rafId = requestAnimationFrame(step)
     }
-    rafId = requestAnimationFrame(tick)
+    rafId = requestAnimationFrame(step)
     return () => cancelAnimationFrame(rafId)
-  }, [playing])
+  }, [])
 
-  const activeAct = useMemo(
-    () => ACTS.find((a) => time >= a.start && time < a.end) || ACTS[ACTS.length - 1],
-    [time]
-  )
-
-  // Phase opacities & transforms matching higgs.mp4 pacing
-  const act1Op = time < 9.2 ? 1 - invLerp(8.3, 9.2, time) : 0
-  const act2Op = time >= 8.6 && time < 17.4 ? invLerp(8.6, 9.5, time) * (1 - invLerp(16.5, 17.4, time)) : 0
-  const act3Op = time >= 16.8 && time < 24.4 ? invLerp(16.8, 17.6, time) * (1 - invLerp(23.6, 24.4, time)) : 0
-  const act4Op = time >= 23.8 && time < 30.0 ? invLerp(23.8, 24.5, time) * (1 - invLerp(29.2, 30.0, time)) : 0
-  const act5Op = time >= 29.4 && time < 35.0 ? invLerp(29.4, 30.1, time) * (1 - invLerp(34.1, 35.0, time)) : 0
-  const act6Op = time >= 34.2 ? invLerp(34.2, 35.4, time) * (1 - invLerp(43.8, 45.0, time)) : 0
-
-  // Bento theme morph inside Act 3 (17..24s)
-  const bentoPhase = time < 19.6 ? 'dark' : time < 22.0 ? 'aurora' : 'cream'
-
-  // Typing animation for closing claim bar (40.5..43.2s)
-  const typedLen = Math.floor(invLerp(40.4, 42.6, time) * claimHandle.length)
-  const typedHandle = claimHandle.slice(0, typedLen)
-
-  // Dive-through portal scale at end of Act 2 (15.4..17.2s)
-  const diveScale = 1 + easeOut(invLerp(15.5, 17.2, time)) * 12
+  const scrollTo = (id) => {
+    const el = document.getElementById(id)
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   return (
-    <div className="mxv-root" style={{ height: '100vh', overflow: 'hidden' }}>
-      <div className="mxv-scope-bar mxv-scope-bar--top" />
-      <div className="mxv-scope-bar mxv-scope-bar--bottom" />
+    <div className="mxv-root">
+      <AmbientEmberWebGL />
 
       <ShowcaseHud
-        activeSlug="mountain-forge"
+        activeSlug="summit"
         onNavigatePath={onNavigatePath}
         extraRight={
           <button
             type="button"
-            className="mxv-pill"
-            onClick={() => setEditOpen((v) => !v)}
+            className="mxv-pill mxv-pill--gold"
+            onClick={() => scrollTo('summit-claim')}
           >
-            <Sliders size={13} aria-hidden="true" />
-            <span>{editOpen ? 'Close Script' : 'Edit Film'}</span>
+            <Sparkles size={13} aria-hidden="true" />
+            <span>Claim Handle</span>
           </button>
         }
       />
 
-      {/* Real-time 3D Three.js Starfield & Molten Embers Layer */}
-      <ThreeEmberCanvas timeRef={timeRef} />
-
       {/* =================================================================== */}
-      {/* ACT 01 (00:00 – 00:09): STARLIT MOUNTAIN PEAKS & SCATTERED LINKS    */}
+      {/* SECTION 01: STARLIT MOUNTAIN RIDGE & CONSTELLATION HERO             */}
       {/* =================================================================== */}
-      {act1Op > 0.005 ? (
-        <section
+      <section
+        style={{
+          position: 'relative',
+          minHeight: '100vh',
+          display: 'grid',
+          placeItems: 'center',
+          overflow: 'hidden',
+          zIndex: 5,
+        }}
+      >
+        <img
+          src="/media/india-kerala-mist.webp"
+          alt="Moonlit mountain peaks"
           style={{
-            position: 'fixed',
+            position: 'absolute',
             inset: 0,
-            opacity: act1Op,
-            zIndex: 10,
-            overflow: 'hidden',
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: '50% 62%',
+            filter: 'brightness(0.42) contrast(1.38) saturate(0.35) hue-rotate(192deg)',
           }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(180deg, rgba(3,5,10,0.92) 0%, rgba(5,9,18,0.58) 52%, #050609 100%)',
+          }}
+        />
+
+        {/* Constellation Network behind Hero */}
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', opacity: 0.7 }}
         >
-          {/* Real Mountain Photo graded to Starlit Midnight */}
-          <img
-            src="/media/india-kerala-mist.webp"
-            alt="Moonlit mountain peaks"
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: '50% 62%',
-              transform: `scale(${1.04 + invLerp(0, 9, time) * 0.14})`,
-              filter: 'brightness(0.42) contrast(1.38) saturate(0.35) hue-rotate(192deg)',
-              transition: 'transform 0.1s linear',
-            }}
-          />
+          {CONSTELLATION_EDGES.map(([a, b], idx) => (
+            <line
+              key={idx}
+              x1={SCATTERED_NODES[a].x}
+              y1={SCATTERED_NODES[a].y}
+              x2={SCATTERED_NODES[b].x}
+              y2={SCATTERED_NODES[b].y}
+              stroke="rgba(245, 200, 105, 0.36)"
+              strokeWidth="0.16"
+            />
+          ))}
+        </svg>
+
+        {SCATTERED_NODES.map((node) => (
           <div
+            key={node.id}
+            title={node.name}
             style={{
               position: 'absolute',
-              inset: 0,
-              background:
-                'linear-gradient(180deg, rgba(3,5,10,0.95) 0%, rgba(5,9,18,0.62) 48%, rgba(3,5,10,0.88) 100%)',
-            }}
-          />
-
-          {/* Constellation Lines + Scattered Floating Social Nodes */}
-          <svg
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              opacity: 1 - invLerp(4.2, 6.0, time),
-              pointerEvents: 'none',
-            }}
-          >
-            {CONSTELLATION_EDGES.map(([a, b], idx) => (
-              <line
-                key={idx}
-                x1={SCATTERED_NODES[a].x}
-                y1={SCATTERED_NODES[a].y}
-                x2={SCATTERED_NODES[b].x}
-                y2={SCATTERED_NODES[b].y}
-                stroke="rgba(245, 200, 105, 0.34)"
-                strokeWidth="0.16"
-              />
-            ))}
-          </svg>
-
-          {SCATTERED_NODES.map((node, i) => {
-            const scatterFade = 1 - invLerp(4.6, 8.2, time) * 0.78
-            const driftY = Math.sin(time * 1.4 + i) * 7 - invLerp(4.5, 9, time) * 44
-            return (
-              <div
-                key={node.id}
-                style={{
-                  position: 'absolute',
-                  left: `${node.x}%`,
-                  top: `${node.y}%`,
-                  transform: `translate(-50%, calc(-50% + ${driftY}px))`,
-                  width: 44,
-                  height: 44,
-                  borderRadius: 12,
-                  background: 'rgba(12, 16, 26, 0.86)',
-                  border: `1px solid ${node.color}88`,
-                  boxShadow: `0 0 26px ${node.color}55`,
-                  display: 'grid',
-                  placeItems: 'center',
-                  fontFamily: '"Space Grotesk", sans-serif',
-                  fontWeight: 700,
-                  fontSize: '0.88rem',
-                  color: '#fff',
-                  opacity: easeOut(invLerp(0.4 + i * 0.08, 1.4 + i * 0.08, time)) * scatterFade,
-                }}
-              >
-                {node.label}
-              </div>
-            )
-          })}
-
-          {/* Tracked Gold Serif Opening Lines above Mountain Peaks */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
+              left: `${node.x}%`,
+              top: `${node.y}%`,
+              transform: 'translate(-50%, -50%)',
+              width: 44,
+              height: 44,
+              borderRadius: 12,
+              background: 'rgba(12, 16, 26, 0.85)',
+              border: `1px solid ${node.color}88`,
+              boxShadow: `0 0 26px ${node.color}55`,
               display: 'grid',
               placeItems: 'center',
-              textAlign: 'center',
-              padding: '0 2rem',
+              fontFamily: '"Space Grotesk", sans-serif',
+              fontWeight: 700,
+              fontSize: '0.86rem',
+              color: '#fff',
             }}
           >
-            {time < 5.0 ? (
-              <h1
-                className="mxv-serif-gold"
-                style={{
-                  fontSize: 'clamp(1.6rem, 3.6vw, 3.3rem)',
-                  opacity: easeOut(invLerp(0.8, 2.0, time)) * (1 - invLerp(4.1, 4.9, time)),
-                  transform: `translateY(${(1 - easeOut(invLerp(0.8, 2.0, time))) * 18}px)`,
-                }}
-              >
-                IN AN AGE OF SCATTERED LINKS
-              </h1>
-            ) : (
-              <div
-                style={{
-                  opacity: easeOut(invLerp(5.1, 6.2, time)) * (1 - invLerp(8.1, 8.9, time)),
-                }}
-              >
-                <h1 className="mxv-serif-gold" style={{ fontSize: 'clamp(1.6rem, 3.6vw, 3.3rem)', margin: 0 }}>
-                  EVERY STORY LAY BROKEN
-                </h1>
-                <p
-                  className="mxv-serif-gold"
-                  style={{ fontSize: 'clamp(0.95rem, 1.8vw, 1.45rem)', marginTop: '0.75rem', opacity: 0.9 }}
-                >
-                  ACROSS THE REALMS
-                </p>
-              </div>
-            )}
+            {node.label}
           </div>
-        </section>
-      ) : null}
+        ))}
 
-      {/* =================================================================== */}
-      {/* ACT 02 (00:09 – 00:17): MOLTEN FORGE & 3D CARD FAN DIVE-THROUGH     */}
-      {/* =================================================================== */}
-      {act2Op > 0.005 ? (
-        <section
-          style={{
-            position: 'fixed',
-            inset: 0,
-            opacity: act2Op,
-            zIndex: 14,
-            display: 'grid',
-            placeItems: 'center',
-            background:
-              'radial-gradient(circle at 50% 48%, rgba(217, 119, 6, 0.24) 0%, rgba(12, 8, 5, 0.96) 52%, #040406 100%)',
-            perspective: '1200px',
-          }}
-        >
-          {/* 3D Curved Card Fan emerging behind the Golden Mark (13.2s..17s) */}
-          {time >= 13.0 ? (
-            <div
-              style={{
-                position: 'absolute',
-                inset: 0,
-                display: 'grid',
-                placeItems: 'center',
-                transformStyle: 'preserve-3d',
-                opacity: easeOut(invLerp(13.0, 14.3, time)) * (1 - invLerp(15.9, 16.9, time)),
-              }}
-            >
-              {FAN_CARDS.map((card, i) => {
-                const fanP = easeOut(invLerp(13.1 + i * 0.08, 14.4 + i * 0.08, time))
-                return (
-                  <div
-                    key={card.title}
-                    style={{
-                      position: 'absolute',
-                      width: 'clamp(150px, 16vw, 225px)',
-                      aspectRatio: '16 / 10',
-                      borderRadius: 16,
-                      overflow: 'hidden',
-                      border: '1px solid rgba(245, 200, 105, 0.35)',
-                      boxShadow: '0 24px 60px rgba(0,0,0,0.72)',
-                      transform: `translate3d(${card.tx * fanP}px, ${card.ty * fanP}px, ${card.z}px) rotateY(${card.angle}deg) scale(${0.65 + fanP * 0.35})`,
-                    }}
-                  >
-                    <img
-                      src={card.img}
-                      alt={card.title}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                    />
-                    <div
-                      style={{
-                        position: 'absolute',
-                        inset: 0,
-                        background: 'linear-gradient(180deg, transparent 40%, rgba(5,6,9,0.88) 100%)',
-                        display: 'flex',
-                        alignItems: 'flex-end',
-                        padding: '0.6rem 0.75rem',
-                        fontFamily: '"Space Grotesk", sans-serif',
-                        fontSize: '0.72rem',
-                        fontWeight: 700,
-                        letterSpacing: '0.1em',
-                        color: '#fde68a',
-                      }}
-                    >
-                      {card.title.toUpperCase()}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          ) : null}
-
-          {/* Forging Brand Mark cooling from molten orange → brushed gold, then diving through! */}
-          <div
+        {/* Hero Copy & CTA */}
+        <div style={{ position: 'relative', zIndex: 10, textAlign: 'center', padding: '7rem 1.5rem 4rem', maxWidth: 960 }}>
+          <span
             style={{
-              position: 'relative',
-              zIndex: 5,
-              display: 'flex',
-              flexDirection: 'column',
+              display: 'inline-flex',
               alignItems: 'center',
-              gap: '2.2rem',
-              transform: `scale(${diveScale})`,
-              filter: `drop-shadow(0 0 ${time < 12.5 ? 48 : 32}px ${time < 12.5 ? 'rgba(255,115,29,0.85)' : 'rgba(245,200,105,0.68)'})`,
+              gap: '0.5rem',
+              padding: '0.4rem 0.95rem',
+              borderRadius: 999,
+              border: '1px solid rgba(245,200,105,0.35)',
+              background: 'rgba(8,10,16,0.72)',
+              fontFamily: '"Space Grotesk", sans-serif',
+              fontSize: '0.72rem',
+              letterSpacing: '0.18em',
+              color: '#fde68a',
+              marginBottom: '1.4rem',
             }}
           >
-            <GoldBrandMark size={144} molten={1 - invLerp(10.5, 13.0, time)} />
-          </div>
-
-          <h2
+            SUMMIT · ONE LIVING HOME FOR YOUR WORK
+          </span>
+          <h1
             className="mxv-serif-gold"
+            style={{ margin: 0, fontSize: 'clamp(2.2rem, 5.4vw, 4.8rem)', lineHeight: 1.08 }}
+          >
+            IN AN AGE OF SCATTERED LINKS
+          </h1>
+          <p
             style={{
-              position: 'absolute',
-              bottom: '16vh',
-              fontSize: 'clamp(1.25rem, 2.7vw, 2.4rem)',
-              margin: 0,
-              textAlign: 'center',
-              padding: '0 1.5rem',
-              opacity: 1 - invLerp(15.6, 16.5, time),
+              margin: '1.25rem auto 2.2rem',
+              maxWidth: '58ch',
+              color: 'rgba(226, 232, 240, 0.86)',
+              fontSize: '1.08rem',
+              lineHeight: 1.65,
             }}
           >
-            {time < 13.6 ? 'UNTIL ONE PLACE WAS FORGED' : 'TO HOLD EVERYTHING YOU ARE'}
-          </h2>
-        </section>
-      ) : null}
+            Unite your films, portfolios, social channels, and client bookings into one atmospheric, museum-grade digital flagship.
+          </p>
+
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+            <button type="button" className="mxv-pill mxv-pill--gold" onClick={() => scrollTo('summit-themes')}>
+              <span>Try Live Page Builder</span>
+              <ArrowUpRight size={14} />
+            </button>
+            <button type="button" className="mxv-pill" onClick={() => scrollTo('summit-forge')}>
+              <span>Explore Platform</span>
+              <ArrowDown size={14} />
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* =================================================================== */}
-      {/* ACT 03 (00:17 – 00:24): 3D BENTO GLASS & LIVE THEME MORPH           */}
+      {/* SECTION 02: THE GOLDEN FORGE & 3D FANNED WORK SHOWCASE              */}
       {/* =================================================================== */}
-      {act3Op > 0.005 ? (
-        <section
-          style={{
-            position: 'fixed',
-            inset: 0,
-            opacity: act3Op,
-            zIndex: 15,
-            display: 'grid',
-            placeItems: 'center',
-            background: 'radial-gradient(circle at 50% 45%, rgba(245,185,66,0.14) 0%, #050609 62%)',
-            perspective: '1300px',
-          }}
-        >
+      <section
+        id="summit-forge"
+        style={{
+          position: 'relative',
+          zIndex: 5,
+          padding: '6.5rem 1.75rem',
+          background: 'radial-gradient(circle at 50% 35%, rgba(217, 119, 6, 0.2) 0%, #050609 62%)',
+          textAlign: 'center',
+        }}
+      >
+        <div style={{ maxWidth: 1220, margin: '0 auto' }}>
+          <div style={{ display: 'inline-flex', filter: 'drop-shadow(0 0 38px rgba(245,185,66,0.65))', marginBottom: '1.4rem' }}>
+            <GoldBrandMark size={96} />
+          </div>
+          <h2 className="mxv-serif-gold" style={{ margin: 0, fontSize: 'clamp(1.8rem, 3.8vw, 3.3rem)' }}>
+            UNTIL ONE PLACE WAS FORGED
+          </h2>
+          <p style={{ margin: '1rem auto 3.5rem', maxWidth: '56ch', color: 'rgba(203,213,225,0.8)', lineHeight: 1.65 }}>
+            Every discipline, gallery, reel, and story arranged in balanced depth—never buried inside a generic list of buttons.
+          </p>
+
           <div
             style={{
-              width: 'min(92vw, 960px)',
-              borderRadius: 28,
-              padding: '1.6rem',
-              border: '1px solid rgba(245, 200, 105, 0.48)',
-              boxShadow: '0 40px 110px rgba(0,0,0,0.82), 0 0 60px rgba(245,185,66,0.18)',
-              background:
-                bentoPhase === 'dark'
-                  ? 'linear-gradient(145deg, #12151e 0%, #0a0c11 100%)'
-                  : bentoPhase === 'aurora'
-                    ? 'linear-gradient(135deg, #e0f2fe 0%, #ede9fe 52%, #fce7f3 100%)'
-                    : 'linear-gradient(145deg, #fbf7f0 0%, #f1e6d6 100%)',
-              color: bentoPhase === 'dark' ? '#f8fafc' : '#181411',
-              transform: `rotateX(${bentoPhase === 'dark' ? 11 : bentoPhase === 'aurora' ? 4 : 0}deg) rotateY(${bentoPhase === 'dark' ? -10 : bentoPhase === 'aurora' ? 5 : 0}deg)`,
-              transition: 'background 0.8s ease, color 0.5s ease, transform 0.9s cubic-bezier(0.19,1,0.22,1)',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
+              gap: '1.15rem',
+              perspective: '1000px',
             }}
           >
-            <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr 1fr', gap: '1rem' }}>
-              <div style={{ borderRadius: 18, overflow: 'hidden', position: 'relative', minHeight: 240 }}>
-                <img
-                  src="/media/india-udaipur-pichola.webp"
-                  alt="Flagship story frame"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: 'linear-gradient(180deg, transparent 40%, rgba(5,6,9,0.85) 100%)',
-                    padding: '1.1rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'flex-end',
-                    color: '#fff',
-                  }}
-                >
-                  <span style={{ fontSize: '0.68rem', letterSpacing: '0.14em', color: '#f5c869' }}>FLAGSHIP REEL</span>
-                  <strong style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.35rem' }}>
-                    {brandName}
-                  </strong>
-                </div>
-              </div>
-
+            {FAN_CARDS.map((card) => (
               <div
+                key={card.title}
                 style={{
-                  borderRadius: 18,
-                  padding: '1.15rem',
-                  background: bentoPhase === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.78)',
-                  border: '1px solid rgba(128,128,128,0.18)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                }}
-              >
-                <span style={{ fontSize: '0.7rem', letterSpacing: '0.12em', opacity: 0.72 }}>DISCIPLINES</span>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontWeight: 600, fontSize: '0.9rem' }}>
-                  <span>● Brand Cinematography</span>
-                  <span>● Interactive Web Worlds</span>
-                  <span>● Literary &amp; Editorial</span>
-                  <span>● Short Films &amp; VFX</span>
-                </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateRows: '1fr 1fr', gap: '0.85rem' }}>
-                <div style={{ borderRadius: 16, overflow: 'hidden' }}>
-                  <img
-                    src="/media/india-jaisalmer-cinema.webp"
-                    alt="Desert cinema"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                  />
-                </div>
-                <div
-                  style={{
-                    borderRadius: 16,
-                    padding: '0.9rem',
-                    background: 'linear-gradient(135deg, #f5c663 0%, #c88a2e 100%)',
-                    color: '#0b0907',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <span style={{ fontSize: '0.66rem', fontWeight: 700, letterSpacing: '0.12em' }}>LIVE THEME ENGINE</span>
-                  <strong style={{ fontSize: '1.15rem', fontFamily: '"Space Grotesk", sans-serif' }}>
-                    {bentoPhase === 'dark' ? 'Obsidian Noir' : bentoPhase === 'aurora' ? 'Iridescent Prism' : 'Warm Khadi'}
-                  </strong>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <h2
-            className="mxv-serif-gold"
-            style={{
-              position: 'absolute',
-              bottom: '11vh',
-              fontSize: 'clamp(1.4rem, 3vw, 2.6rem)',
-              margin: 0,
-            }}
-          >
-            {bentoPhase === 'dark' ? 'YOUR PAGE.' : bentoPhase === 'aurora' ? 'YOUR RULES.' : 'BRING IT TO LIFE.'}
-          </h2>
-        </section>
-      ) : null}
-
-      {/* =================================================================== */}
-      {/* ACT 04 (00:24 – 00:29.5): 3D INFINITE DUAL-WALL CORRIDOR FLY-THROUGH*/}
-      {/* =================================================================== */}
-      {act4Op > 0.005 ? (
-        <section
-          style={{
-            position: 'fixed',
-            inset: 0,
-            opacity: act4Op,
-            zIndex: 16,
-            overflow: 'hidden',
-            background: 'radial-gradient(circle at 50% 50%, rgba(245, 185, 66, 0.34) 0%, rgba(28, 18, 8, 0.85) 36%, #040508 74%)',
-            perspective: '980px',
-            transformStyle: 'preserve-3d',
-          }}
-        >
-          {/* Radiant golden vanishing sun at center of corridor */}
-          <div
-            style={{
-              position: 'absolute',
-              left: '50%',
-              top: '50%',
-              width: 340,
-              height: 340,
-              transform: 'translate(-50%, -50%)',
-              borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(255,244,210,0.85) 0%, rgba(245,185,66,0.28) 45%, transparent 72%)',
-              filter: 'blur(18px)',
-            }}
-          />
-
-          {/* 3D Left & Right Walls streaming past camera deterministically with `time` */}
-          {CORRIDOR_CARDS.map((card, idx) => {
-            const localT = ((time - 23.6 + card.delay) % 4.4) / 4.4
-            const z = -2200 + localT * 2850
-            const xBase = card.side === 'left' ? -430 : 430
-            const rotY = card.side === 'left' ? 52 : -52
-            const op = localT < 0.12 ? localT / 0.12 : localT > 0.85 ? (1 - localT) / 0.15 : 1
-
-            return (
-              <div
-                key={`${card.title}-${idx}`}
-                style={{
-                  position: 'absolute',
-                  left: '50%',
-                  top: '50%',
-                  width: 380,
-                  height: 240,
-                  marginLeft: -190,
-                  marginTop: -120,
                   borderRadius: 18,
                   overflow: 'hidden',
-                  border: '1px solid rgba(255, 224, 150, 0.45)',
-                  boxShadow: '0 22px 60px rgba(0,0,0,0.75)',
-                  opacity: clamp(op),
-                  transform: `translate3d(${xBase}px, 0, ${z}px) rotateY(${rotY}deg)`,
+                  aspectRatio: '4 / 5',
+                  position: 'relative',
+                  border: '1px solid rgba(245, 200, 105, 0.34)',
+                  boxShadow: '0 24px 60px rgba(0,0,0,0.65)',
+                  transform: `translateY(${card.y}px) rotateY(${card.rot}deg)`,
+                  transition: 'transform 0.45s cubic-bezier(0.19,1,0.22,1), border-color 0.3s',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-12px) rotateY(0deg) scale(1.04)'
+                  e.currentTarget.style.borderColor = '#fde68a'
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = `translateY(${card.y}px) rotateY(${card.rot}deg)`
+                  e.currentTarget.style.borderColor = 'rgba(245, 200, 105, 0.34)'
                 }}
               >
                 <img src={card.img} alt={card.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -760,374 +437,545 @@ export default function Site01MountainForge({ onNavigatePath }) {
                   style={{
                     position: 'absolute',
                     inset: 0,
-                    background: 'linear-gradient(180deg, transparent 42%, rgba(5,6,9,0.88) 100%)',
+                    background: 'linear-gradient(180deg, transparent 48%, rgba(5,6,9,0.9) 100%)',
+                    display: 'flex',
+                    alignItems: 'flex-end',
                     padding: '1rem',
+                    fontFamily: '"Space Grotesk", sans-serif',
+                    fontWeight: 700,
+                    fontSize: '0.82rem',
+                    letterSpacing: '0.14em',
+                    color: '#fde68a',
+                  }}
+                >
+                  {card.title.toUpperCase()}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================================== */}
+      {/* SECTION 03: INTERACTIVE LIVE BENTO THEME BUILDER                    */}
+      {/* =================================================================== */}
+      <section id="summit-themes" style={{ position: 'relative', zIndex: 5, padding: '6rem 1.75rem', background: '#07090f' }}>
+        <div style={{ maxWidth: 1120, margin: '0 auto' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '2.25rem' }}>
+            <div>
+              <span style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: '0.74rem', letterSpacing: '0.18em', color: '#f5c869' }}>
+                INTERACTIVE LIVE PREVIEW
+              </span>
+              <h2 className="mxv-serif-gold" style={{ margin: '0.35rem 0 0', fontSize: 'clamp(1.75rem, 3.6vw, 3rem)' }}>
+                YOUR PAGE. YOUR RULES.
+              </h2>
+            </div>
+
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+              {[
+                { id: 'dark', label: 'Obsidian Noir' },
+                { id: 'aurora', label: 'Iridescent Prism' },
+                { id: 'cream', label: 'Warm Khadi' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  className={`mxv-pill ${bentoTheme === t.id ? 'mxv-pill--gold' : ''}`}
+                  onClick={() => setBentoTheme(t.id)}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            style={{
+              borderRadius: 28,
+              padding: '1.75rem',
+              border: '1px solid rgba(245, 200, 105, 0.42)',
+              boxShadow: '0 36px 100px rgba(0,0,0,0.75)',
+              background:
+                bentoTheme === 'dark'
+                  ? 'linear-gradient(145deg, #12151e 0%, #0a0c11 100%)'
+                  : bentoTheme === 'aurora'
+                    ? 'linear-gradient(135deg, #e0f2fe 0%, #ede9fe 52%, #fce7f3 100%)'
+                    : 'linear-gradient(145deg, #fbf7f0 0%, #f1e6d6 100%)',
+              color: bentoTheme === 'dark' ? '#f8fafc' : '#181411',
+              transition: 'background 0.6s ease, color 0.4s ease',
+            }}
+          >
+            <div style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.8rem', fontWeight: 600 }}>
+                <span>Live Title:</span>
+                <input
+                  value={creatorName}
+                  onChange={(e) => setCreatorName(e.target.value)}
+                  style={{
+                    padding: '0.45rem 0.85rem',
+                    borderRadius: 10,
+                    border: '1px solid rgba(128,128,128,0.3)',
+                    background: bentoTheme === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.8)',
+                    color: 'inherit',
+                    fontFamily: '"Space Grotesk", sans-serif',
+                    minWidth: 240,
+                  }}
+                />
+              </label>
+              <span style={{ fontSize: '0.74rem', opacity: 0.72, fontFamily: '"Space Grotesk", sans-serif' }}>
+                summit.studio/{handle}
+              </span>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.1rem' }}>
+              <div style={{ borderRadius: 20, overflow: 'hidden', position: 'relative', minHeight: 260 }}>
+                <img src="/media/india-udaipur-pichola.webp" alt="Featured portfolio" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(180deg, transparent 42%, rgba(5,6,9,0.88) 100%)',
+                    padding: '1.2rem',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'flex-end',
+                    color: '#fff',
                   }}
                 >
-                  <span style={{ fontSize: '0.68rem', letterSpacing: '0.14em', color: '#f5c869' }}>{card.tag}</span>
-                  <strong style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.2rem', color: '#fff' }}>
-                    {card.title}
+                  <span style={{ fontSize: '0.68rem', letterSpacing: '0.14em', color: '#f5c869' }}>FEATURED PROFILE</span>
+                  <strong style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.35rem' }}>{creatorName}</strong>
+                </div>
+              </div>
+
+              <div
+                style={{
+                  borderRadius: 20,
+                  padding: '1.35rem',
+                  background: bentoTheme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.76)',
+                  border: '1px solid rgba(128,128,128,0.18)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <span style={{ fontSize: '0.7rem', letterSpacing: '0.14em', opacity: 0.72 }}>CAPABILITIES</span>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', fontWeight: 600, fontSize: '0.94rem' }}>
+                  <span>● Editorial &amp; Brand Narratives</span>
+                  <span>● 3D WebGL &amp; Interactive Sites</span>
+                  <span>● Commercial Cinematography</span>
+                  <span>● Instant Client Booking (₹)</span>
+                </div>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateRows: '1fr 1fr', gap: '0.9rem' }}>
+                <div style={{ borderRadius: 16, overflow: 'hidden' }}>
+                  <img src="/media/india-jaisalmer-cinema.webp" alt="Cinema archive" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                </div>
+                <div
+                  style={{
+                    borderRadius: 16,
+                    padding: '1rem 1.15rem',
+                    background: 'linear-gradient(135deg, #f5c663 0%, #c88a2e 100%)',
+                    color: '#0b0907',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <span style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.12em' }}>ACTIVE THEME</span>
+                  <strong style={{ fontSize: '1.2rem', fontFamily: '"Space Grotesk", sans-serif' }}>
+                    {bentoTheme === 'dark' ? 'Obsidian Noir' : bentoTheme === 'aurora' ? 'Iridescent Prism' : 'Warm Khadi'}
                   </strong>
                 </div>
               </div>
-            )
-          })}
-
-          <h2
-            className="mxv-serif-gold"
-            style={{
-              position: 'absolute',
-              left: 0,
-              right: 0,
-              bottom: '13vh',
-              textAlign: 'center',
-              fontSize: 'clamp(1.4rem, 3.2vw, 2.8rem)',
-              margin: 0,
-            }}
-          >
-            {time < 26.8 ? 'FOR EVERY CRAFT' : 'AND EVERY CALLING'}
-          </h2>
-        </section>
-      ) : null}
-
-      {/* =================================================================== */}
-      {/* ACT 05 (00:29.5 – 00:34.5): GOLDEN ILLUMINATED WORLD PULSE MAP      */}
-      {/* =================================================================== */}
-      {act5Op > 0.005 ? (
-        <section
-          style={{
-            position: 'fixed',
-            inset: 0,
-            opacity: act5Op,
-            zIndex: 17,
-            display: 'grid',
-            placeItems: 'center',
-            background: 'radial-gradient(circle at 50% 48%, rgba(217,153,56,0.16) 0%, #040508 66%)',
-            perspective: '1200px',
-          }}
-        >
-          <div
-            style={{
-              width: 'min(90vw, 940px)',
-              aspectRatio: '16 / 9',
-              borderRadius: 26,
-              background: 'rgba(10, 12, 18, 0.88)',
-              border: '1px solid rgba(245, 200, 105, 0.32)',
-              boxShadow: '0 36px 100px rgba(0,0,0,0.85)',
-              position: 'relative',
-              overflow: 'hidden',
-              transform: `rotateX(24deg) rotateZ(${(invLerp(29.5, 34.5, time) - 0.5) * 6}deg)`,
-            }}
-          >
-            {/* Stylized dotted gold continent grid */}
-            <svg viewBox="0 0 1000 560" style={{ width: '100%', height: '100%', opacity: 0.9 }}>
-              <defs>
-                <radialGradient id="mxv-map-glow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#fde68a" stopOpacity="0.95" />
-                  <stop offset="100%" stopColor="#b45309" stopOpacity="0.18" />
-                </radialGradient>
-              </defs>
-              {/* Stylized continental silhouettes */}
-              <path
-                d="M110,130 L260,115 L315,215 L255,270 L180,255 Z M245,290 L330,310 L315,470 L265,490 L235,380 Z M440,120 L565,115 L595,210 L460,225 Z M455,245 L580,255 L560,440 L485,435 Z M610,125 L865,140 L840,295 L695,335 L625,240 Z M780,375 L905,390 L885,475 L790,460 Z"
-                fill="url(#mxv-map-glow)"
-                stroke="rgba(255, 232, 168, 0.45)"
-                strokeWidth="2"
-              />
-            </svg>
-
-            {/* Pulsing Golden Audience Beacons */}
-            {WORLD_BEACONS.map((b, idx) => {
-              const lit = time >= 29.8 + idx * 0.42
-              return lit ? (
-                <div
-                  key={b.name}
-                  style={{
-                    position: 'absolute',
-                    left: `${b.x}%`,
-                    top: `${b.y}%`,
-                    transform: 'translate(-50%, -50%)',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: 12,
-                      height: 12,
-                      borderRadius: '50%',
-                      background: '#fff6d6',
-                      boxShadow: '0 0 24px 6px rgba(245, 185, 66, 0.95)',
-                    }}
-                  />
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '50%',
-                      left: '50%',
-                      width: 44,
-                      height: 44,
-                      borderRadius: '50%',
-                      border: '1.5px solid rgba(253, 230, 138, 0.8)',
-                      animation: 'mxv-pulse-ring 1.8s ease-out infinite',
-                    }}
-                  />
-                </div>
-              ) : null
-            })}
-          </div>
-
-          <h2
-            className="mxv-serif-gold"
-            style={{
-              position: 'absolute',
-              bottom: '12vh',
-              fontSize: 'clamp(1.25rem, 2.8vw, 2.45rem)',
-              margin: 0,
-            }}
-          >
-            KNOW WHO ANSWERS YOUR CALL
-          </h2>
-        </section>
-      ) : null}
-
-      {/* =================================================================== */}
-      {/* ACT 06 (00:34.5 – 00:45): GOLDEN DAWN MOUNTAIN GOD-RAY LOCKUP       */}
-      {/* =================================================================== */}
-      {act6Op > 0.005 ? (
-        <section
-          style={{
-            position: 'fixed',
-            inset: 0,
-            opacity: act6Op,
-            zIndex: 18,
-            overflow: 'hidden',
-          }}
-        >
-          {/* Exact same opening mountain range, now radiant in golden sunrise! */}
-          <img
-            src="/media/india-kerala-mist.webp"
-            alt="Golden sunrise illuminating mountain peaks"
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: '50% 60%',
-              transform: `scale(${1.12 - invLerp(34.5, 45, time) * 0.08})`,
-              filter: 'brightness(1.06) contrast(1.16) saturate(1.28) sepia(0.18)',
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background:
-                'linear-gradient(180deg, rgba(18, 22, 42, 0.72) 0%, rgba(180, 92, 24, 0.24) 48%, rgba(8, 7, 6, 0.78) 100%)',
-            }}
-          />
-
-          {/* Volumetric Rotating Golden Sunrise God-Rays */}
-          <div className="mxv-godrays" />
-
-          {/* Horizontal Anamorphic Golden Lens Flare */}
-          <div
-            className="mxv-anamorphic-flare"
-            style={{
-              top: time > 39.8 ? '34%' : '42%',
-              opacity: 0.85,
-              transition: 'top 1s cubic-bezier(0.19, 1, 0.22, 1)',
-            }}
-          />
-
-          {/* Brushed-Gold Brand Mark + Wordmark Lockup */}
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              textAlign: 'center',
-              padding: '0 1.5rem',
-              transform: `translateY(${time > 39.8 ? '-36px' : '0px'})`,
-              transition: 'transform 1s cubic-bezier(0.19, 1, 0.22, 1)',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1.15rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-              <GoldBrandMark size={78} molten={0} />
-              <h1
-                style={{
-                  margin: 0,
-                  fontFamily: '"Space Grotesk", sans-serif',
-                  fontSize: 'clamp(2.2rem, 5.4vw, 4.6rem)',
-                  fontWeight: 700,
-                  letterSpacing: '-0.02em',
-                  background: 'linear-gradient(180deg, #fff9e6 0%, #f5c869 55%, #b57b28 100%)',
-                  WebkitBackgroundClip: 'text',
-                  backgroundClip: 'text',
-                  color: 'transparent',
-                  filter: 'drop-shadow(0 8px 32px rgba(0,0,0,0.75))',
-                }}
-              >
-                {brandName}
-              </h1>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <p
-              className="mxv-serif-gold"
+      {/* =================================================================== */}
+      {/* SECTION 04: 3D INFINITE DUAL-WALL CORRIDOR                          */}
+      {/* =================================================================== */}
+      <section
+        style={{
+          position: 'relative',
+          zIndex: 5,
+          height: '78vh',
+          minHeight: 540,
+          overflow: 'hidden',
+          background: 'radial-gradient(circle at 50% 50%, rgba(245, 185, 66, 0.3) 0%, rgba(26, 17, 7, 0.85) 36%, #050609 75%)',
+          perspective: '980px',
+        }}
+      >
+        <div
+          style={{
+            position: 'absolute',
+            left: '50%',
+            top: '50%',
+            width: 300,
+            height: 300,
+            transform: 'translate(-50%, -50%)',
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(255,244,210,0.82) 0%, rgba(245,185,66,0.25) 45%, transparent 72%)',
+            filter: 'blur(18px)',
+          }}
+        />
+
+        {CORRIDOR_CARDS.map((card, idx) => {
+          const p = (corridorTick + card.offset) % 1
+          const z = -2000 + p * 2600
+          const xBase = card.side === 'left' ? -410 : 410
+          const rotY = card.side === 'left' ? 52 : -52
+          const op = p < 0.14 ? p / 0.14 : p > 0.84 ? (1 - p) / 0.16 : 1
+
+          return (
+            <div
+              key={`${card.title}-${idx}`}
               style={{
-                fontSize: 'clamp(0.85rem, 1.55vw, 1.25rem)',
-                marginTop: '1.1rem',
-                opacity: easeOut(invLerp(36.0, 37.5, time)),
+                position: 'absolute',
+                left: '50%',
+                top: '50%',
+                width: 360,
+                height: 225,
+                marginLeft: -180,
+                marginTop: -112,
+                borderRadius: 18,
+                overflow: 'hidden',
+                border: '1px solid rgba(255, 224, 150, 0.45)',
+                boxShadow: '0 22px 60px rgba(0,0,0,0.75)',
+                opacity: Math.max(0, Math.min(1, op)),
+                transform: `translate3d(${xBase}px, 0, ${z}px) rotateY(${rotY}deg)`,
               }}
             >
-              {tagline}
-            </p>
-
-            {/* Clean Closing Interactive Claim Bar (40s..45s) */}
-            {time >= 39.8 ? (
+              <img src={card.img} alt={card.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               <div
                 style={{
-                  marginTop: '2.1rem',
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(180deg, transparent 45%, rgba(5,6,9,0.88) 100%)',
+                  padding: '0.9rem 1rem',
                   display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.6rem',
-                  padding: '0.45rem 0.5rem 0.45rem 1.35rem',
-                  borderRadius: 999,
-                  background: 'rgba(10, 12, 18, 0.78)',
-                  backdropFilter: 'blur(18px)',
-                  border: '1px solid rgba(245, 200, 105, 0.5)',
-                  boxShadow: '0 24px 70px rgba(0,0,0,0.7)',
-                  opacity: easeOut(invLerp(39.8, 40.6, time)),
+                  flexDirection: 'column',
+                  justifyContent: 'flex-end',
                 }}
               >
-                <span style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: '0.96rem', color: 'rgba(248,250,252,0.7)' }}>
-                  {brandName}/
+                <span style={{ fontSize: '0.66rem', letterSpacing: '0.14em', color: '#f5c869' }}>{card.tag}</span>
+                <strong style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.15rem', color: '#fff' }}>{card.title}</strong>
+              </div>
+            </div>
+          )
+        })}
+
+        <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center', paddingBottom: '2.5rem', pointerEvents: 'none' }}>
+          <h2 className="mxv-serif-gold" style={{ margin: 0, fontSize: 'clamp(1.5rem, 3.2vw, 2.7rem)', textAlign: 'center' }}>
+            FOR EVERY CRAFT &amp; EVERY CALLING
+          </h2>
+        </div>
+      </section>
+
+      {/* =================================================================== */}
+      {/* SECTION 05: INTERACTIVE GOLDEN WORLD ANALYTICS MAP                  */}
+      {/* =================================================================== */}
+      <section style={{ position: 'relative', zIndex: 5, padding: '6rem 1.75rem', background: '#050609' }}>
+        <div style={{ maxWidth: 1120, margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontFamily: '"Space Grotesk", sans-serif', fontSize: '0.74rem', letterSpacing: '0.18em', color: '#f5c869' }}>
+              <Globe size={14} />
+              <span>CLICK ANY CITY BEACON TO INSPECT LIVE REACH (DEMO DATA)</span>
+            </span>
+            <h2 className="mxv-serif-gold" style={{ margin: '0.45rem 0 0', fontSize: 'clamp(1.7rem, 3.4vw, 2.9rem)' }}>
+              KNOW WHO ANSWERS YOUR CALL
+            </h2>
+          </div>
+
+          <div
+            style={{
+              borderRadius: 26,
+              background: 'rgba(11, 13, 20, 0.92)',
+              border: '1px solid rgba(245, 200, 105, 0.3)',
+              padding: '1.5rem',
+            }}
+          >
+            <div style={{ position: 'relative', aspectRatio: '16 / 8', overflow: 'hidden', borderRadius: 18 }}>
+              <svg viewBox="0 0 1000 560" style={{ width: '100%', height: '100%' }}>
+                <defs>
+                  <radialGradient id="mxv-site01-map" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#fde68a" stopOpacity="0.88" />
+                    <stop offset="100%" stopColor="#b45309" stopOpacity="0.16" />
+                  </radialGradient>
+                </defs>
+                <path
+                  d="M110,130 L260,115 L315,215 L255,270 L180,255 Z M245,290 L330,310 L315,470 L265,490 L235,380 Z M440,120 L565,115 L595,210 L460,225 Z M455,245 L580,255 L560,440 L485,435 Z M610,125 L865,140 L840,295 L695,335 L625,240 Z M780,375 L905,390 L885,475 L790,460 Z"
+                  fill="url(#mxv-site01-map)"
+                  stroke="rgba(255, 232, 168, 0.45)"
+                  strokeWidth="2"
+                />
+              </svg>
+
+              {WORLD_BEACONS.map((b) => {
+                const isAct = activeBeacon.name === b.name
+                return (
+                  <button
+                    key={b.name}
+                    type="button"
+                    onClick={() => setActiveBeacon(b)}
+                    style={{
+                      position: 'absolute',
+                      left: `${b.x}%`,
+                      top: `${b.y}%`,
+                      transform: 'translate(-50%, -50%)',
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: 12,
+                    }}
+                    aria-label={`Inspect ${b.name} visits`}
+                  >
+                    <span
+                      style={{
+                        display: 'block',
+                        width: isAct ? 16 : 11,
+                        height: isAct ? 16 : 11,
+                        borderRadius: '50%',
+                        background: isAct ? '#fff' : '#f5c869',
+                        boxShadow: '0 0 24px 6px rgba(245, 185, 66, 0.9)',
+                      }}
+                    />
+                  </button>
+                )
+              })}
+            </div>
+
+            <div
+              style={{
+                marginTop: '1.25rem',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '1rem',
+                padding: '1rem 1.25rem',
+                borderRadius: 16,
+                background: 'rgba(255,255,255,0.04)',
+                border: '1px solid rgba(255,255,255,0.08)',
+              }}
+            >
+              <div>
+                <span style={{ fontSize: '0.72rem', letterSpacing: '0.14em', color: '#f5c869', fontFamily: '"Space Grotesk", sans-serif' }}>
+                  {activeBeacon.region.toUpperCase()}
                 </span>
-                <span style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: '0.96rem', fontWeight: 700, color: '#fff', minWidth: 96, textAlign: 'left' }}>
-                  {typedHandle}
-                  <span style={{ color: '#f5c869' }}>|</span>
+                <h3 style={{ margin: '0.2rem 0 0', fontFamily: '"Playfair Display", serif', fontSize: '1.5rem' }}>
+                  {activeBeacon.name}
+                </h3>
+              </div>
+              <div style={{ display: 'flex', gap: '2rem' }}>
+                <div>
+                  <span style={{ display: 'block', fontSize: '0.7rem', opacity: 0.65 }}>MONTHLY SESSIONS</span>
+                  <strong style={{ fontSize: '1.35rem', fontFamily: '"Space Grotesk", sans-serif', color: '#fde68a' }}>
+                    {activeBeacon.visits}
+                  </strong>
+                </div>
+                <div>
+                  <span style={{ display: 'block', fontSize: '0.7rem', opacity: 0.65 }}>SHARE</span>
+                  <strong style={{ fontSize: '1.35rem', fontFamily: '"Space Grotesk", sans-serif' }}>
+                    {activeBeacon.share}
+                  </strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================================== */}
+      {/* SECTION 06: INDIAN RUPEE PRICING & GOLDEN DAWN CLAIM SECTION        */}
+      {/* =================================================================== */}
+      <section style={{ position: 'relative', zIndex: 5, padding: '5rem 1.75rem', background: '#07090f' }}>
+        <div style={{ maxWidth: 1120, margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+            <span style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: '0.74rem', letterSpacing: '0.18em', color: '#f5c869' }}>
+              TRANSPARENT PLANS IN INDIAN RUPEES (₹)
+            </span>
+            <h2 className="mxv-serif-gold" style={{ margin: '0.4rem 0 0', fontSize: 'clamp(1.8rem, 3.4vw, 2.9rem)' }}>
+              CHOOSE YOUR STUDIO TIER
+            </h2>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.4rem' }}>
+            {PLANS.map((plan) => (
+              <div
+                key={plan.name}
+                style={{
+                  borderRadius: 24,
+                  padding: '2rem 1.75rem',
+                  background: plan.highlight ? 'linear-gradient(155deg, rgba(245,185,66,0.16) 0%, #10131c 65%)' : '#0d1018',
+                  border: plan.highlight ? '1px solid rgba(245, 200, 105, 0.58)' : '1px solid rgba(255, 255, 255, 0.1)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '1rem',
+                }}
+              >
+                <span style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: '0.76rem', letterSpacing: '0.14em', color: '#f5c869' }}>
+                  {plan.name.toUpperCase()}
                 </span>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem' }}>
+                  <strong style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: '2.4rem' }}>{plan.price}</strong>
+                  <span style={{ opacity: 0.65, fontSize: '0.88rem' }}>{plan.cadence}</span>
+                </div>
+                <p style={{ margin: 0, fontSize: '0.9rem', color: 'rgba(203,213,225,0.78)', lineHeight: 1.55 }}>
+                  {plan.desc}
+                </p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: '0.5rem 0 auto', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.86rem' }}>
+                  {plan.features.map((f) => (
+                    <li key={f} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <Check size={15} color="#f5c869" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
                 <button
                   type="button"
-                  className="mxv-pill mxv-pill--gold"
-                  onClick={() => onNavigatePath('/')}
+                  className={`mxv-pill ${plan.highlight ? 'mxv-pill--gold' : ''}`}
+                  style={{ justifyContent: 'center', marginTop: '1rem' }}
+                  onClick={() => scrollTo('summit-claim')}
                 >
-                  <Sparkles size={13} aria-hidden="true" />
-                  <span>Start Project</span>
+                  <span>Select {plan.name}</span>
                 </button>
               </div>
-            ) : null}
+            ))}
           </div>
-        </section>
-      ) : null}
-
-      {/* Minimal Collapsible Edit Overlay (Zero Clutter by Default) */}
-      {editOpen ? (
-        <aside
-          style={{
-            position: 'fixed',
-            top: '4.5rem',
-            right: '1.5rem',
-            zIndex: 70,
-            width: 310,
-            borderRadius: 20,
-            padding: '1.15rem',
-            background: 'rgba(8, 10, 16, 0.92)',
-            backdropFilter: 'blur(20px)',
-            border: '1px solid rgba(245, 185, 66, 0.35)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '0.75rem',
-          }}
-        >
-          <strong style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: '0.86rem', color: '#fde68a' }}>
-            LIVE FILM OVERRIDES
-          </strong>
-          <label style={{ fontSize: '0.72rem', color: '#cbd5e1' }}>
-            Brand Wordmark
-            <input
-              value={brandName}
-              onChange={(e) => setBrandName(e.target.value)}
-              style={{ width: '100%', marginTop: 4, padding: '0.45rem 0.65rem', borderRadius: 8, border: '1px solid rgba(255,255,255,0.16)', background: 'rgba(255,255,255,0.06)', color: '#fff' }}
-            />
-          </label>
-          <label style={{ fontSize: '0.72rem', color: '#cbd5e1' }}>
-            Dawn Lockup Tagline
-            <input
-              value={tagline}
-              onChange={(e) => setTagline(e.target.value)}
-              style={{ width: '100%', marginTop: 4, padding: '0.45rem 0.65rem', borderRadius: 8, border: '1px solid rgba(255,255,255,0.16)', background: 'rgba(255,255,255,0.06)', color: '#fff' }}
-            />
-          </label>
-          <label style={{ fontSize: '0.72rem', color: '#cbd5e1' }}>
-            Closing URL Handle
-            <input
-              value={claimHandle}
-              onChange={(e) => setClaimHandle(e.target.value)}
-              style={{ width: '100%', marginTop: 4, padding: '0.45rem 0.65rem', borderRadius: 8, border: '1px solid rgba(255,255,255,0.16)', background: 'rgba(255,255,255,0.06)', color: '#fff' }}
-            />
-          </label>
-        </aside>
-      ) : null}
-
-      {/* Sleek Bottom Cinema Transport Dock */}
-      <div className="mxv-dock" role="region" aria-label="45-second film playback controls">
-        <button
-          type="button"
-          className="mxv-dock__btn mxv-dock__btn--primary"
-          onClick={() => setPlaying((p) => !p)}
-          aria-label={playing ? 'Pause film' : 'Play film'}
-        >
-          {playing ? <Pause size={15} /> : <Play size={15} />}
-        </button>
-        <button
-          type="button"
-          className="mxv-dock__btn"
-          onClick={() => {
-            setTime(0)
-            setPlaying(true)
-          }}
-          aria-label="Restart film"
-        >
-          <RotateCcw size={14} />
-        </button>
-        <input
-          type="range"
-          min={0}
-          max={TOTAL_DURATION}
-          step={0.05}
-          value={time}
-          onChange={(e) => {
-            setPlaying(false)
-            setTime(Number(e.target.value))
-          }}
-          className="mxv-dock__range"
-          aria-label="Scrub 45s timeline"
-        />
-        <span className="mxv-dock__time">
-          {time.toFixed(1)}s / 45.0s
-        </span>
-        <div className="mxv-dock__acts">
-          {ACTS.map((act) => (
-            <button
-              key={act.id}
-              type="button"
-              className={`mxv-dock__act ${activeAct.id === act.id ? 'is-active' : ''}`}
-              onClick={() => setTime(act.start + 0.15)}
-            >
-              {act.label}
-            </button>
-          ))}
         </div>
-        <span title="Silent timing preview" style={{ display: 'inline-flex', opacity: 0.6 }}>
-          <VolumeX size={14} />
-        </span>
-      </div>
+      </section>
+
+      {/* GOLDEN SUNRISE MOUNTAIN FINALE + HANDLE CLAIM */}
+      <section
+        id="summit-claim"
+        style={{
+          position: 'relative',
+          zIndex: 5,
+          minHeight: '86vh',
+          display: 'grid',
+          placeItems: 'center',
+          overflow: 'hidden',
+          textAlign: 'center',
+          padding: '6rem 1.5rem',
+        }}
+      >
+        <img
+          src="/media/india-kerala-mist.webp"
+          alt="Golden sunrise mountain ridge"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: '50% 60%',
+            filter: 'brightness(1.04) contrast(1.16) saturate(1.26) sepia(0.18)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(180deg, rgba(7,9,15,0.88) 0%, rgba(180,92,24,0.22) 48%, rgba(5,6,9,0.92) 100%)',
+          }}
+        />
+        <div className="mxv-godrays" />
+        <div className="mxv-anamorphic-flare" style={{ top: '42%' }} />
+
+        <div style={{ position: 'relative', zIndex: 10, maxWidth: 780 }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <GoldBrandMark size={68} />
+            <h2
+              style={{
+                margin: 0,
+                fontFamily: '"Space Grotesk", sans-serif',
+                fontSize: 'clamp(2.1rem, 5vw, 4.2rem)',
+                fontWeight: 700,
+                background: 'linear-gradient(180deg, #fff9e6 0%, #f5c869 55%, #b57b28 100%)',
+                WebkitBackgroundClip: 'text',
+                backgroundClip: 'text',
+                color: 'transparent',
+              }}
+            >
+              summit.studio
+            </h2>
+          </div>
+
+          <p className="mxv-serif-gold" style={{ fontSize: 'clamp(0.9rem, 1.5vw, 1.2rem)', marginTop: '0.9rem' }}>
+            CLAIM YOUR PAGE ABOVE THE NOISE
+          </p>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              setClaimed(true)
+            }}
+            style={{
+              marginTop: '2rem',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              padding: '0.45rem 0.5rem 0.45rem 1.25rem',
+              borderRadius: 999,
+              background: 'rgba(10, 12, 18, 0.84)',
+              backdropFilter: 'blur(18px)',
+              border: '1px solid rgba(245, 200, 105, 0.5)',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+            }}
+          >
+            <span style={{ fontFamily: '"Space Grotesk", sans-serif', color: 'rgba(248,250,252,0.7)', fontSize: '0.95rem' }}>
+              summit.studio/
+            </span>
+            <input
+              value={handle}
+              onChange={(e) => {
+                setClaimed(false)
+                setHandle(e.target.value.replace(/[^a-zA-Z0-9._-]/g, ''))
+              }}
+              aria-label="Choose your page handle"
+              style={{
+                background: 'transparent',
+                border: 'none',
+                outline: 'none',
+                color: '#fff',
+                fontFamily: '"Space Grotesk", sans-serif',
+                fontWeight: 700,
+                fontSize: '0.95rem',
+                width: 140,
+              }}
+            />
+            <button type="submit" className="mxv-pill mxv-pill--gold">
+              <span>{claimed ? 'Reserved (Demo) ✓' : 'Claim It'}</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <footer
+        style={{
+          position: 'relative',
+          zIndex: 5,
+          padding: '2rem 1.75rem',
+          borderTop: '1px solid rgba(255,255,255,0.08)',
+          background: '#050609',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '1rem',
+          fontSize: '0.8rem',
+          color: 'rgba(203,213,225,0.68)',
+        }}
+      >
+        <span>SUMMIT PLATFORM · Interactive Website Sample 01 by M Experience Studio</span>
+        <button type="button" className="mxv-pill" onClick={() => onNavigatePath('/samples')}>
+          <span>Browse All 6 Samples</span>
+        </button>
+      </footer>
     </div>
   )
 }

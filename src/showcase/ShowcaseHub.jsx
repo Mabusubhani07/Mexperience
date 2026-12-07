@@ -1,4 +1,4 @@
-import { ArrowLeft, Play, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Sparkles } from 'lucide-react'
 import { SHOWCASE_SITES } from './showcaseData'
 
 export default function ShowcaseHub({ onNavigatePath }) {
@@ -20,10 +20,10 @@ export default function ShowcaseHub({ onNavigatePath }) {
           <button
             type="button"
             className="mxv-pill mxv-pill--gold"
-            onClick={() => onNavigatePath('/showcase/mountain-forge')}
+            onClick={() => onNavigatePath('/samples/summit')}
           >
-            <Play size={13} aria-hidden="true" />
-            <span>Play 01 · Mountain Forge Film</span>
+            <span>Open Sample 01</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
           </button>
         </div>
       </header>
@@ -32,13 +32,13 @@ export default function ShowcaseHub({ onNavigatePath }) {
         <div className="mxv-hub__hero">
           <span className="mxv-hub__kicker">
             <Sparkles size={13} aria-hidden="true" />
-            M Experience Studio · 6 High-VFX Cinema Websites
+            M Experience Studio · 5 Curated Interactive Website Samples
           </span>
           <h1 className="mxv-hub__title">
-            Motion, Shaders &amp; Cinema Craft.
+            Five Crafted Website Samples.
           </h1>
           <p className="mxv-hub__sub">
-            Six full-screen, GPU-accelerated interactive websites built with Three.js WebGL particles, custom GLSL caustics, 3D corridors, volumetric god-rays, and Indian cinema photography. Click any experience to enter full screen.
+            Explore five independent, high-motion interactive websites—from WebGL mountain forge choreography and measured smoothie flavour wipes to balloon-drop chroma-key kitchenware, 12-theme sneaker selection, and real-time 3D glass refraction.
           </p>
         </div>
 
@@ -62,11 +62,11 @@ export default function ShowcaseHub({ onNavigatePath }) {
                 <img src={site.image} alt={site.title} loading="lazy" />
                 <div className="mxv-card__flare" />
                 <span className="mxv-card__badge">
-                  EXPERIENCE {site.number} · {site.category}
+                  SAMPLE {site.number} · {site.category}
                 </span>
                 <div className="mxv-card__play-hint">
                   <div className="mxv-card__play-orb">
-                    <Play size={22} aria-hidden="true" />
+                    <ArrowUpRight size={22} aria-hidden="true" />
                   </div>
                 </div>
               </div>
@@ -74,7 +74,7 @@ export default function ShowcaseHub({ onNavigatePath }) {
               <div className="mxv-card__body">
                 <div className="mxv-card__top">
                   <h2 className="mxv-card__title">{site.title}</h2>
-                  <span className="mxv-card__cat">Enter Fullscreen →</span>
+                  <span className="mxv-card__cat">Visit Website →</span>
                 </div>
                 <p className="mxv-card__desc">{site.summary}</p>
                 <div className="mxv-card__tags">

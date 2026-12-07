@@ -8,10 +8,10 @@ export default function ShowcaseHud({ activeSlug, onNavigatePath, extraRight }) 
         <button
           type="button"
           className="mxv-pill"
-          onClick={() => onNavigatePath('/showcase')}
+          onClick={() => onNavigatePath('/samples')}
         >
           <ArrowLeft size={13} aria-hidden="true" />
-          <span>6 VFX Showcase</span>
+          <span>All Samples</span>
         </button>
         <button
           type="button"
@@ -22,7 +22,7 @@ export default function ShowcaseHud({ activeSlug, onNavigatePath, extraRight }) 
         </button>
       </div>
 
-      <nav className="mxv-hud__group mxv-hud-switcher" aria-label="Switch VFX site">
+      <nav className="mxv-hud__group mxv-hud-switcher" aria-label="Switch website sample">
         {SHOWCASE_SITES.map((s) => (
           <button
             key={s.slug}

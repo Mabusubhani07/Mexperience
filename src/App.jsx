@@ -18,7 +18,7 @@ import { NAV_LINKS, SERVICES_DATA } from './data/studioData'
 
 const ShowcaseRouter = lazy(() => import('./showcase/ShowcaseRouter'))
 
-const isShowcaseRoute = (path) => path.startsWith('/showcase')
+const isShowcaseRoute = (path) => path.startsWith('/samples')
 
 const CATEGORY_TO_SERVICE = {
   'Writing & Editorial': SERVICES_DATA[2].title,
@@ -121,7 +121,7 @@ export default function App() {
                 letterSpacing: '0.2em',
               }}
             >
-              LOADING VFX SHOWCASE...
+              LOADING SAMPLES...
             </div>
           }
         >
@@ -134,7 +134,7 @@ export default function App() {
           <Navbar
             activeSection={activeSection}
             onNavigate={handleNavigate}
-            onOpenShowcase={() => navigatePath('/showcase')}
+            onOpenShowcase={() => navigatePath('/samples')}
           />
 
           <main id="main-content">
@@ -153,7 +153,7 @@ export default function App() {
 
           <Footer
             onNavigate={handleNavigate}
-            onOpenShowcase={() => navigatePath('/showcase')}
+            onOpenShowcase={() => navigatePath('/samples')}
           />
 
           <ServiceModal

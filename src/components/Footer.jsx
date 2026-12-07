@@ -74,7 +74,7 @@ export default function Footer({ onNavigate, onOpenShowcase }) {
               ))}
               <li>
                 <a
-                  href="/showcase"
+                  href="/samples"
                   className="mx-footer__link"
                   style={{ color: 'var(--accent)', fontWeight: 600 }}
                   onClick={(e) => {
@@ -82,7 +82,7 @@ export default function Footer({ onNavigate, onOpenShowcase }) {
                     onOpenShowcase?.()
                   }}
                 >
-                  <span>VFX Showcase (6 Sites)</span>
+                  <span>Samples</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </li>
@@ -107,7 +107,7 @@ export default function Footer({ onNavigate, onOpenShowcase }) {
               ))}
               <li>
                 <a
-                  href="/showcase"
+                  href="/samples"
                   className="mx-footer__link"
                   style={{ color: 'var(--accent)', fontWeight: 600 }}
                   onClick={(e) => {
@@ -115,7 +115,7 @@ export default function Footer({ onNavigate, onOpenShowcase }) {
                     onOpenShowcase?.()
                   }}
                 >
-                  <span>VFX Showcase (6 Sites)</span>
+                  <span>Samples</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </li>

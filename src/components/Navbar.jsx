@@ -98,7 +98,7 @@ export default function Navbar({ activeSection, onNavigate, onOpenShowcase }) {
             ))}
             <li>
               <a
-                href="/showcase"
+                href="/samples"
                 className="mx-nav__link"
                 style={{ color: 'var(--accent)', opacity: 1, fontWeight: 600 }}
                 onClick={(e) => {
@@ -106,7 +106,7 @@ export default function Navbar({ activeSection, onNavigate, onOpenShowcase }) {
                   onOpenShowcase?.()
                 }}
               >
-                VFX Showcase
+                Samples
               </a>
             </li>
           </ul>
@@ -197,7 +197,7 @@ export default function Navbar({ activeSection, onNavigate, onOpenShowcase }) {
                 ))}
                 <motion.li className="mx-overlay__item" variants={itemVariants}>
                   <a
-                    href="/showcase"
+                    href="/samples"
                     className="mx-overlay__link"
                     onClick={(e) => {
                       e.preventDefault()
@@ -208,7 +208,7 @@ export default function Navbar({ activeSection, onNavigate, onOpenShowcase }) {
                     <span className="mx-overlay__link-left">
                       <span className="mx-overlay__num">07</span>
                       <span className="mx-overlay__label" style={{ color: 'var(--accent)' }}>
-                        VFX Showcase (6 Sites)
+                        Samples
                       </span>
                     </span>
                     <ArrowUpRight size={24} color="var(--accent)" aria-hidden="true" />
