@@ -34,7 +34,7 @@ const itemVariants = {
   },
 }
 
-export default function Navbar({ activeSection, onNavigate, onOpenSamples }) {
+export default function Navbar({ activeSection, onNavigate }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [hoveredPreview, setHoveredPreview] = useState(0)
@@ -96,19 +96,6 @@ export default function Navbar({ activeSection, onNavigate, onOpenSamples }) {
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href="/samples"
-                className="mx-nav__link"
-                style={{ color: 'var(--accent)', opacity: 1, fontWeight: 600 }}
-                onClick={(e) => {
-                  e.preventDefault()
-                  onOpenSamples?.()
-                }}
-              >
-                Samples
-              </a>
-            </li>
           </ul>
         </nav>
 
@@ -195,25 +182,6 @@ export default function Navbar({ activeSection, onNavigate, onOpenSamples }) {
                     </a>
                   </motion.li>
                 ))}
-                <motion.li className="mx-overlay__item" variants={itemVariants}>
-                  <a
-                    href="/samples"
-                    className="mx-overlay__link"
-                    onClick={(e) => {
-                      e.preventDefault()
-                      setMenuOpen(false)
-                      onOpenSamples?.()
-                    }}
-                  >
-                    <span className="mx-overlay__link-left">
-                      <span className="mx-overlay__num">07</span>
-                      <span className="mx-overlay__label" style={{ color: 'var(--accent)' }}>
-                        Samples Gallery
-                      </span>
-                    </span>
-                    <ArrowUpRight size={24} color="var(--accent)" aria-hidden="true" />
-                  </a>
-                </motion.li>
               </motion.ul>
 
               <motion.aside
