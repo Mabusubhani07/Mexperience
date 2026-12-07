@@ -1330,3 +1330,278 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   REFERENCE VIDEO 3 MOTION SYSTEMS: BLENDY MORPH · NOEME SHIMMER · SUNBREW WHEEL
+   ========================================================================== */
+
+/* 1. Blendy Full-Viewport Color-Morphing Hero + Giant Behind Word + Bokeh Floats */
+.mx-blendy {
+  position: relative;
+  min-height: 92vh;
+  padding: 6.5rem clamp(1.25rem, 4vw, 4rem) 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mx-blendy__tabs {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.mx-blendy__tab {
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(10px);
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mx-blendy__tab.is-active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+  transform: translateY(-2px);
+}
+
+.mx-blendy__stage {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  min-height: 460px;
+  display: grid;
+  place-items: center;
+  margin-block: 1.5rem;
+}
+
+.mx-blendy__word {
+  position: absolute;
+  z-index: 1;
+  font-family: var(--f-syne);
+  font-size: clamp(4.5rem, 16vw, 14rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 0.9;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.mx-blendy__center {
+  position: relative;
+  z-index: 3;
+  width: clamp(240px, 28vw, 340px);
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 38px 80px -24px rgba(15, 23, 42, 0.34);
+  border: 5px solid rgba(255, 255, 255, 0.9);
+  animation: blendyLevitate 5.5s ease-in-out infinite;
+}
+
+.mx-blendy__center img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes blendyLevitate {
+  0%, 100% { transform: translateY(0px) rotate(-1deg); }
+  50% { transform: translateY(-14px) rotate(1.2deg); }
+}
+
+.mx-blendy__orb {
+  position: absolute;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  pointer-events: none;
+  animation: orbBob 6s ease-in-out infinite;
+}
+
+.mx-blendy__orb--1 { width: 96px; height: 96px; top: 8%; left: 12%; z-index: 2; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18); }
+.mx-blendy__orb--2 { width: 130px; height: 130px; bottom: 2%; left: 4%; z-index: 4; filter: blur(4px); opacity: 0.82; animation-delay: -2s; }
+.mx-blendy__orb--3 { width: 82px; height: 82px; top: 14%; right: 14%; z-index: 2; animation-delay: -1.2s; }
+.mx-blendy__orb--4 { width: 120px; height: 120px; bottom: 6%; right: 6%; z-index: 4; filter: blur(3.5px); opacity: 0.78; animation-delay: -3.2s; }
+
+@keyframes orbBob {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-16px) scale(1.05); }
+}
+
+/* 2. SUNBREW Rotating Sunburst Radial Wheel Showcase */
+.mx-sunbrew {
+  position: relative;
+  background: #ffffff;
+  color: #2d0e16;
+  padding: 5.5rem clamp(1.25rem, 4vw, 4rem) 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.mx-sunbrew__title {
+  font-family: var(--f-cormorant);
+  font-size: clamp(3rem, 8.2vw, 7.6rem);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: #d94e1f;
+  text-transform: uppercase;
+}
+
+.mx-sunbrew__wheel-wrap {
+  position: relative;
+  width: min(100%, 960px);
+  height: 410px;
+  margin: 2.5rem auto 0;
+  overflow: hidden;
+}
+
+.mx-sunbrew__disc {
+  position: absolute;
+  left: 50%;
+  top: 64px;
+  width: 780px;
+  height: 780px;
+  margin-left: -390px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 35%, #fef08a, #facc15 72%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 -24px 70px -28px rgba(217, 78, 31, 0.25);
+}
+
+.mx-sunbrew__spoke {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 170px;
+  margin-left: -85px;
+  margin-top: -395px;
+  transform-origin: 85px 395px;
+  cursor: pointer;
+}
+
+.mx-sunbrew__card {
+  width: 170px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 3px solid #ffffff;
+  box-shadow: 0 22px 48px -18px rgba(45, 14, 22, 0.32);
+  transition: transform 0.35s ease;
+}
+
+.mx-sunbrew__spoke.is-active .mx-sunbrew__card {
+  transform: translateY(-18px) scale(1.08);
+  border-color: #d94e1f;
+}
+
+.mx-sunbrew__card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.mx-sunbrew__card span {
+  display: block;
+  padding: 0.65rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2d0e16;
+}
+
+/* 3. Noème Rosée Luminous Crystalline Shimmer Editorial Stage */
+.mx-noeme {
+  position: relative;
+  background: linear-gradient(135deg, #fff9f9 0%, #f4faf8 100%);
+  color: #1f161b;
+  padding: 7.5rem 0 5rem;
+  overflow: hidden;
+}
+
+.mx-noeme__glass {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.4;
+  box-shadow: 0 36px 80px -30px rgba(31, 22, 27, 0.24);
+  animation: blendyLevitate 6.5s ease-in-out infinite;
+}
+
+.mx-noeme__glass img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mx-noeme__sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%);
+  animation: noemeSheen 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes noemeSheen {
+  0% { transform: translateX(-65%) rotate(8deg); }
+  55%, 100% { transform: translateX(65%) rotate(8deg); }
+}
+
+@media (max-width: 768px) {
+  .mx-blendy__orb--2,
+  .mx-blendy__orb--4 {
+    display: none;
+  }
+
+  .mx-sunbrew__wheel-wrap {
+    height: 340px;
+  }
+
+  .mx-sunbrew__disc {
+    width: 560px;
+    height: 560px;
+    margin-left: -280px;
+  }
+
+  .mx-sunbrew__spoke {
+    width: 132px;
+    margin-left: -66px;
+    margin-top: -290px;
+    transform-origin: 66px 290px;
+  }
+
+  .mx-sunbrew__card {
+    width: 132px;
+  }
+
+  .mx-sunbrew__card img {
+    height: 112px;
+  }
+}

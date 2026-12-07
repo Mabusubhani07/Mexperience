@@ -8,63 +8,81 @@ const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 const CATALOG = [
   {
     id: 'ak-knit',
-    name: 'Heavyweight Cashmere-Wool Knit',
+    word: 'Knitwear',
+    name: 'Cloud Cashmere-Wool Sweater',
     cat: 'Knitwear',
     price: 5499,
     img: '/media/demos/prod-sweater.jpg',
-    fabric: '420 GSM Mongolian Wool & Cashmere Blend · Ludhiana Mill',
+    bg: '#DDF2E5',
+    orbColor: '#15803D',
+    fabric: '420 GSM Mongolian Wool & Cashmere · Ludhiana Mill',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
-    note: 'Relaxed dropped-shoulder silhouette engineered to hold structured drape through winter evenings.',
-  },
-  {
-    id: 'ak-denim',
-    name: 'Japanese Selvedge Wide Denim',
-    cat: 'Denim',
-    price: 6999,
-    img: '/media/demos/prod-denim.jpg',
-    fabric: '14.5 oz Rope-Dyed Indigo Shuttle-Loom Selvedge · Ahmedabad',
-    sizes: ['28', '30', '32', '34', '36'],
-    note: 'Unwashed raw indigo selvedge that molds to your stride and develops natural fade lines over time.',
+    note: 'Relaxed sculptural cowl silhouette knit to hold airy structure through crisp winter evenings.',
   },
   {
     id: 'ak-shoe',
+    word: 'Footwear',
     name: 'Minimalist Calfskin Court Trainer',
     cat: 'Footwear',
     price: 9499,
     img: '/media/demos/prod-sneaker.jpg',
-    fabric: 'Full-Grain Italian Calfskin Upper · Margom Stitched Cup Sole',
+    bg: '#E8DDFA',
+    orbColor: '#6D28D9',
+    fabric: 'Full-Grain Italian Calfskin Upper · Stitched Cup Sole',
     sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
-    note: 'Hand-lasted low-profile court sneaker lined in breathable vegetable-tanned leather.',
+    note: 'Hand-lasted low-profile pure white sneaker lined in breathable vegetable-tanned leather.',
   },
   {
-    id: 'ak-coat',
-    name: 'Tailored Wool-Blend Overcoat',
-    cat: 'Outerwear',
-    price: 12499,
-    img: '/media/demos/prod-jacket.jpg',
-    fabric: '560 GSM Brushed Melton Wool · Horn Buttons',
-    sizes: ['S', 'M', 'L', 'XL'],
-    note: 'Architectural lapel line with deep welt pockets and full cupro interior lining.',
-  },
-  {
-    id: 'ak-linen',
-    name: 'Unbleached Belgian Linen Shirt',
-    cat: 'Shirts',
-    price: 4299,
-    img: '/media/demos/prod-linen.jpg',
-    fabric: '190 GSM Pre-Washed European Flax Linen · Mother-of-Pearl Buttons',
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
-    note: 'Breathable coastal cut tailored for humid Indian summers with French interior seams.',
+    id: 'ak-tote',
+    word: 'Leather',
+    name: 'Sculpted Horn-Handle Studio Tote',
+    cat: 'Leather',
+    price: 11900,
+    img: '/media/demos/prod-tote.jpg',
+    bg: '#FDE4D4',
+    orbColor: '#C2410C',
+    fabric: 'Artisanal Textured Hide & Carved Horn Top Handles',
+    sizes: ['One Size'],
+    note: 'Structured everyday atelier tote with brushed brass medallion hardware and suede lining.',
   },
   {
     id: 'ak-lamp',
+    word: 'Lighting',
     name: 'Mid-Century Tripod Atelier Lamp',
-    cat: 'Objects',
+    cat: 'Lighting',
     price: 7850,
     img: '/media/demos/prod-lamp.jpg',
-    fabric: 'Hand-Turned Teak & Brushed Brass · Warm Diffuser Shade',
+    bg: '#FEF3C7',
+    orbColor: '#B45309',
+    fabric: 'Brushed Brass Gooseneck & Matte Pine Shade',
     sizes: ['One Size'],
-    note: 'Numbered studio lighting edition assembled in small batches of fifty in Bengaluru.',
+    note: 'Numbered mid-century desk luminaire assembled in small batches of fifty in Bengaluru.',
+  },
+  {
+    id: 'ak-perfume',
+    word: 'Fragrance',
+    name: 'Botanical Atelier Parfum Coffret',
+    cat: 'Fragrance',
+    price: 8950,
+    img: '/media/demos/prod-perfume.jpg',
+    bg: '#FCE4EC',
+    orbColor: '#BE185D',
+    fabric: 'Four Crystal Flacons in Hand-Polished Burl Wood Chest',
+    sizes: ['4 × 30ml'],
+    note: 'Collector fragrance bar blending vetiver, smoked cedar, wild rose, and Mysore sandalwood.',
+  },
+  {
+    id: 'ak-look',
+    word: 'Tailoring',
+    name: 'The Monochrome Studio Ensemble',
+    cat: 'Apparel',
+    price: 12499,
+    img: '/media/demos/fashion-lookbook.jpg',
+    bg: '#E0F2FE',
+    orbColor: '#0369A1',
+    fabric: 'Heavy Ribbed Knit Crew + Tailored Indigo Denim',
+    sizes: ['S', 'M', 'L', 'XL'],
+    note: 'Complete city silhouette cut for clean movement and effortless daily layering.',
   },
 ]
 
@@ -74,29 +92,29 @@ const LOOKS = [
     name: 'The Bengaluru City Edit',
     image: '/media/demos/fashion-lookbook.jpg',
     items: [
-      { id: 'ak-knit', brand: 'ATELIER KALA', name: 'Heavyweight Cashmere-Wool Knit', price: 5499, x: 48, y: 33 },
-      { id: 'ak-denim', brand: 'ATELIER KALA', name: 'Japanese Selvedge Wide Denim', price: 6999, x: 52, y: 63 },
-      { id: 'ak-shoe', brand: 'KALA FOOTWEAR', name: 'Minimalist Calfskin Court Trainer', price: 9499, x: 46, y: 90 },
+      { id: 'ak-knit', brand: 'ATELIER KALA', name: 'Cloud Cashmere-Wool Sweater', price: 5499, x: 48, y: 33 },
+      { id: 'ak-tote', brand: 'ATELIER KALA', name: 'Sculpted Horn-Handle Studio Tote', price: 11900, x: 64, y: 58 },
+      { id: 'ak-shoe', brand: 'KALA FOOTWEAR', name: 'Minimalist Calfskin Court Trainer', price: 9499, x: 46, y: 88 },
     ],
   },
   {
-    id: 'winter-tailor',
-    name: 'The Heritage Winter Coat Edit',
-    image: '/media/demos/prod-jacket.jpg',
+    id: 'atelier-desk',
+    name: 'The Object & Fragrance Study',
+    image: '/media/demos/prod-perfume.jpg',
     items: [
-      { id: 'ak-coat', brand: 'ATELIER KALA', name: 'Tailored Wool-Blend Overcoat', price: 12499, x: 50, y: 42 },
-      { id: 'ak-knit', brand: 'ATELIER KALA', name: 'Heavyweight Cashmere-Wool Knit', price: 5499, x: 44, y: 26 },
-      { id: 'ak-shoe', brand: 'KALA FOOTWEAR', name: 'Minimalist Calfskin Court Trainer', price: 9499, x: 56, y: 80 },
+      { id: 'ak-perfume', brand: 'KALA APOTHECARY', name: 'Botanical Atelier Parfum Coffret', price: 8950, x: 48, y: 48 },
+      { id: 'ak-lamp', brand: 'KALA OBJECTS', name: 'Mid-Century Tripod Atelier Lamp', price: 7850, x: 72, y: 34 },
+      { id: 'ak-tote', brand: 'ATELIER KALA', name: 'Sculpted Horn-Handle Studio Tote', price: 11900, x: 30, y: 66 },
     ],
   },
   {
-    id: 'coastal-linen',
-    name: 'The Coastal Summer Capsule',
-    image: '/media/demos/prod-linen.jpg',
+    id: 'weekend-craft',
+    name: 'The Gallery Weekend Capsule',
+    image: '/media/demos/prod-tote.jpg',
     items: [
-      { id: 'ak-linen', brand: 'ATELIER KALA', name: 'Unbleached Belgian Linen Shirt', price: 4299, x: 48, y: 38 },
-      { id: 'ak-denim', brand: 'ATELIER KALA', name: 'Japanese Selvedge Wide Denim', price: 6999, x: 54, y: 68 },
-      { id: 'ak-lamp', brand: 'KALA OBJECTS', name: 'Mid-Century Tripod Atelier Lamp', price: 7850, x: 30, y: 58 },
+      { id: 'ak-tote', brand: 'ATELIER KALA', name: 'Sculpted Horn-Handle Studio Tote', price: 11900, x: 50, y: 46 },
+      { id: 'ak-knit', brand: 'ATELIER KALA', name: 'Cloud Cashmere-Wool Sweater', price: 5499, x: 36, y: 70 },
+      { id: 'ak-shoe', brand: 'KALA FOOTWEAR', name: 'Minimalist Calfskin Court Trainer', price: 9499, x: 68, y: 74 },
     ],
   },
 ]
@@ -104,24 +122,26 @@ const LOOKS = [
 const FAQS = [
   ['How fast is delivery across India?', 'Same-day courier dispatch in Bengaluru & Mumbai; 2–4 business days express air shipping pan-India via BlueDart.'],
   ['Can I exchange sizes easily?', 'Yes — complimentary doorstep size pickup and exchange within 14 days on all unworn garments.'],
-  ['Where are Atelier Kala fabrics woven?', 'We partner directly with family-run shuttle-loom mills in Ahmedabad, Ludhiana, and handloom clusters in Karnataka.'],
+  ['Where are Atelier Kala pieces crafted?', 'Partnering directly with family-run knitwear mills in Ludhiana, leather ateliers in Bengaluru, and perfumers in Kannauj.'],
 ]
 
 export default function Demo04Ecommerce({ onNavigatePath }) {
+  const [blendyIdx, setBlendyIdx] = useState(0)
   const [activeLookIdx, setActiveLookIdx] = useState(0)
   const [inspecting, setInspecting] = useState(true)
   const [activePin, setActivePin] = useState('ak-knit')
   const [cat, setCat] = useState('All')
-  const [spinItem, setSpinItem] = useState(CATALOG[0])
-  const [rot, setRot] = useState({ x: 0, y: -14 })
+  const [spinItem, setSpinItem] = useState(CATALOG[2])
+  const [rot, setRot] = useState({ x: 0, y: -12 })
   const [dragging, setDragging] = useState(false)
   const [selectedSize, setSelectedSize] = useState('M')
   const [quickView, setQuickView] = useState(null)
   const [openFaq, setOpenFaq] = useState(0)
   const [bagOpen, setBagOpen] = useState(false)
-  const [bag, setBag] = useState([{ id: 'ak-knit', name: 'Heavyweight Cashmere-Wool Knit (M)', price: 5499, qty: 1 }])
+  const [bag, setBag] = useState([{ id: 'ak-knit', name: 'Cloud Cashmere-Wool Sweater (M)', price: 5499, qty: 1 }])
   const [checkedOut, setCheckedOut] = useState(false)
 
+  const activeHero = CATALOG[blendyIdx]
   const currentLook = LOOKS[activeLookIdx]
   const lookSum = currentLook.items.reduce((s, it) => s + it.price, 0)
   const lookBundle = Math.round(lookSum * 0.9)
@@ -170,32 +190,100 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
           <span>ATELIER KALA</span>
         </div>
         <div className="mxd-nav__links">
+          <a href="#s04-blendy">Color Studio</a>
           <a href="#s04-look">Try the Look</a>
-          <a href="#s04-spin">3D Rotate Studio</a>
+          <a href="#s04-spin">3D Rotate</a>
           <a href="#s04-catalog">Collection ({CATALOG.length})</a>
-          <a href="#s04-craft">Craft &amp; FAQ</a>
         </div>
-        <button
-          type="button"
-          className="mxd-btn"
-          style={{ background: '#143628', color: '#FFFFFF' }}
-          onClick={() => setBagOpen(true)}
-        >
+        <button type="button" className="mxd-btn" style={{ background: '#143628', color: '#FFFFFF' }} onClick={() => setBagOpen(true)}>
           <ShoppingBag size={14} /> Bag ({bagCount})
         </button>
       </nav>
 
-      {/* Section 1: "Try the Look." Studio Interactive Hotspot Stage */}
-      <section id="s04-look" className="site04__look-layout">
+      {/* Reference Video 3 (Blendy): Full-Viewport Color-Morphing Hero + Giant Behind Word + Bokeh Floating Orbs */}
+      <header id="s04-blendy" className="mx-blendy" style={{ backgroundColor: activeHero.bg }}>
+        <div className="mx-blendy__tabs">
+          {CATALOG.slice(0, 5).map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`mx-blendy__tab ${blendyIdx === idx ? 'is-active' : ''}`}
+              onClick={() => setBlendyIdx(idx)}
+            >
+              {item.word}
+            </button>
+          ))}
+        </div>
+
+        <div className="mx-blendy__stage">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeHero.word}
+              className="mx-blendy__word"
+              initial={{ opacity: 0, x: 90 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -90 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {activeHero.word}
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Depth-of-field floating orbs */}
+          <div className="mx-blendy__orb mx-blendy__orb--1" style={{ background: activeHero.orbColor }}>NEW</div>
+          <div className="mx-blendy__orb mx-blendy__orb--2" style={{ background: activeHero.orbColor }} />
+          <div className="mx-blendy__orb mx-blendy__orb--3" style={{ background: activeHero.orbColor }}>{inr(activeHero.price)}</div>
+          <div className="mx-blendy__orb mx-blendy__orb--4" style={{ background: activeHero.orbColor }} />
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeHero.id}
+              className="mx-blendy__center"
+              initial={{ opacity: 0, y: 40, scale: 0.9, rotate: -5 }}
+              animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0, y: -36, scale: 0.92, rotate: 5 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <img src={activeHero.img} alt={activeHero.name} />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div style={{ position: 'relative', zIndex: 6, textAlign: 'center', maxWidth: '58ch' }}>
+          <h1 className="site04__title" style={{ fontSize: 'clamp(1.8rem, 3.6vw, 2.8rem)', color: '#0F172A' }}>
+            {activeHero.name}
+          </h1>
+          <p style={{ marginTop: '0.45rem', opacity: 0.78, fontSize: '0.94rem' }}>{activeHero.fabric}</p>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.8rem', marginTop: '1.25rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="mxd-btn"
+              style={{ background: '#0F172A', color: '#FFFFFF' }}
+              onClick={() => {
+                addToBag(activeHero, activeHero.sizes[0])
+                setBagOpen(true)
+              }}
+            >
+              <Plus size={14} /> Add to Bag — {inr(activeHero.price)}
+            </button>
+            <a href="#s04-look" className="mxd-btn" style={{ background: 'rgba(255,255,255,0.75)', color: '#0F172A' }}>
+              Try the Look ↓
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* Section 2: "Try the Look." Studio Interactive Hotspot Stage (100% Clean Verified Photos) */}
+      <section id="s04-look" className="site04__look-layout" style={{ marginTop: 0 }}>
         <div className="site04__stage">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
             <div>
-              <span className="mxd-kicker" style={{ color: '#E04F33' }}>AUTUMN / WINTER LOOKBOOK</span>
-              <h1 className="site04__title" style={{ fontSize: 'clamp(2.4rem, 4.5vw, 3.8rem)', lineHeight: 1, marginTop: '0.35rem', color: '#143628' }}>
+              <span className="mxd-kicker" style={{ color: '#E04F33' }}>INTERACTIVE LOOKBOOK</span>
+              <h2 className="site04__title" style={{ fontSize: 'clamp(2.2rem, 4.2vw, 3.4rem)', lineHeight: 1, marginTop: '0.35rem', color: '#143628' }}>
                 Try the Look.
-              </h1>
+              </h2>
               <p style={{ marginTop: '0.4rem', fontSize: '0.92rem', opacity: 0.68 }}>
-                Styled head to toe. Tap any numbered pin on the outfit to inspect or add to your bag.
+                Tap any numbered pin to inspect each piece or bundle the full look at 10% savings.
               </p>
             </div>
             <button type="button" className="mxd-pill mxd-pill--light" onClick={() => setInspecting((v) => !v)}>
@@ -253,24 +341,21 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
             })}
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-            <div className="mxd-pills">
-              {LOOKS.map((l, idx) => (
-                <button
-                  key={l.id}
-                  type="button"
-                  className="mxd-pill mxd-pill--light"
-                  style={idx === activeLookIdx ? { background: '#143628', color: '#FFFFFF', borderColor: '#143628' } : undefined}
-                  onClick={() => {
-                    setActiveLookIdx(idx)
-                    setActivePin(l.items[0].id)
-                  }}
-                >
-                  0{idx + 1} · {l.name}
-                </button>
-              ))}
-            </div>
-            <span style={{ fontSize: '0.8rem', color: '#143628', fontWeight: 600 }}>Free Express India Delivery</span>
+          <div className="mxd-pills">
+            {LOOKS.map((l, idx) => (
+              <button
+                key={l.id}
+                type="button"
+                className="mxd-pill mxd-pill--light"
+                style={idx === activeLookIdx ? { background: '#143628', color: '#FFFFFF', borderColor: '#143628' } : undefined}
+                onClick={() => {
+                  setActiveLookIdx(idx)
+                  setActivePin(l.items[0].id)
+                }}
+              >
+                0{idx + 1} · {l.name}
+              </button>
+            ))}
           </div>
         </div>
 
@@ -280,7 +365,6 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
               <span>IN THIS LOOK</span>
               <span>{currentLook.items.length} PIECES</span>
             </div>
-
             <div style={{ display: 'grid', gap: '0.85rem' }}>
               {currentLook.items.map((item, idx) => {
                 const inBag = bagIds.includes(item.id)
@@ -311,7 +395,7 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
                     <button
                       type="button"
                       onClick={() => addToBag(item)}
-                      aria-label={`Add ${item.name} to bag`}
+                      aria-label={`Add ${item.name}`}
                       style={{ width: 36, height: 36, borderRadius: '999px', border: '1px solid rgba(20,54,40,0.25)', background: inBag ? '#143628' : '#FFFFFF', color: inBag ? '#FFFFFF' : '#143628', display: 'grid', placeItems: 'center', cursor: 'pointer' }}
                     >
                       {inBag ? <Check size={14} /> : <Plus size={14} />}
@@ -340,26 +424,7 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
         </aside>
       </section>
 
-      {/* Moving Kinetic Brand Marquee */}
-      <div className="mxd-marquee" style={{ background: '#143628', color: '#EBF5EE' }}>
-        <div className="mxd-marquee__track">
-          <span>HAND-LOOMED INDIAN COTTON</span>
-          <span>✦</span>
-          <span>SMALL-BATCH KNITWEAR</span>
-          <span>✦</span>
-          <span>14-DAY FREE EXCHANGES</span>
-          <span>✦</span>
-          <span>BENGALURU &amp; MUMBAI ATELIERS</span>
-          <span>✦</span>
-          <span>HAND-LOOMED INDIAN COTTON</span>
-          <span>✦</span>
-          <span>SMALL-BATCH KNITWEAR</span>
-          <span>✦</span>
-          <span>14-DAY FREE EXCHANGES</span>
-        </div>
-      </div>
-
-      {/* Section 2: Interactive Drag-to-Rotate 3D Product Inspector */}
+      {/* Section 3: Interactive Drag-to-Rotate 3D Product Viewer */}
       <section id="s04-spin" className="mxd-sec" style={{ background: '#F4F6F5' }}>
         <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
           <div
@@ -382,16 +447,11 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
 
             <div className="mxd-spin-card" style={{ transform: `rotateX(${rot.x}deg) rotateY(${rot.y}deg)` }}>
               <img src={spinItem.img} alt={spinItem.name} draggable={false} />
-              <div
-                className="mxd-spin-glare"
-                style={{
-                  background: `linear-gradient(${110 + rot.y * 2}deg, rgba(255,255,255,0.42), transparent 55%)`,
-                }}
-              />
+              <div className="mxd-spin-glare" style={{ background: `linear-gradient(${110 + rot.y * 2}deg, rgba(255,255,255,0.42), transparent 55%)` }} />
             </div>
 
             <div className="mxd-pills" style={{ justifyContent: 'center', marginTop: '1.25rem' }}>
-              {CATALOG.slice(0, 4).map((p) => (
+              {CATALOG.slice(0, 5).map((p) => (
                 <button
                   key={p.id}
                   type="button"
@@ -399,10 +459,10 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
                   style={spinItem.id === p.id ? { background: '#143628', color: '#FFFFFF', borderColor: '#143628' } : undefined}
                   onClick={() => {
                     setSpinItem(p)
-                    setSelectedSize(p.sizes[1] || p.sizes[0])
+                    setSelectedSize(p.sizes[0])
                   }}
                 >
-                  {p.cat}
+                  {p.word}
                 </button>
               ))}
             </div>
@@ -420,12 +480,7 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
               <span className="mxd-kicker" style={{ opacity: 0.6, marginBottom: '0.5rem' }}>SELECT SIZE</span>
               <div className="mxd-size-grid">
                 {spinItem.sizes.map((sz) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    className={`mxd-size-btn ${selectedSize === sz ? 'is-active' : ''}`}
-                    onClick={() => setSelectedSize(sz)}
-                  >
+                  <button key={sz} type="button" className={`mxd-size-btn ${selectedSize === sz ? 'is-active' : ''}`} onClick={() => setSelectedSize(sz)}>
                     {sz}
                   </button>
                 ))}
@@ -434,41 +489,27 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginTop: '1.75rem', flexWrap: 'wrap' }}>
               <strong style={{ fontSize: '1.75rem', color: '#143628' }}>{inr(spinItem.price)}</strong>
-              <button
-                type="button"
-                className="mxd-btn"
-                style={{ background: '#E04F33', color: '#FFFFFF' }}
-                onClick={() => {
-                  addToBag(spinItem, selectedSize)
-                  setBagOpen(true)
-                }}
-              >
-                <Plus size={15} /> Add Size {selectedSize} to Bag
+              <button type="button" className="mxd-btn" style={{ background: '#E04F33', color: '#FFFFFF' }} onClick={() => { addToBag(spinItem, selectedSize); setBagOpen(true) }}>
+                <Plus size={15} /> Add Size {selectedSize}
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 3: Full 6-Product Collection — EVERY PRODUCT HAS ITS OWN UNIQUE PHOTO */}
+      {/* Section 4: 6 Unique Products — Every Card Verified & Distinct */}
       <section id="s04-catalog" className="mxd-sec">
         <div className="mxd-wrap">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2.25rem' }}>
             <div>
-              <span className="mxd-kicker" style={{ color: '#E04F33' }}>CURATED EDITION · 06 DISTINCT PIECES</span>
+              <span className="mxd-kicker" style={{ color: '#E04F33' }}>CURATED COLLECTION · 06 DISTINCT PIECES</span>
               <h2 className="site04__title" style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)', marginTop: '0.35rem', color: '#143628' }}>
                 Shop Individual Pieces
               </h2>
             </div>
             <div className="mxd-pills">
-              {['All', 'Knitwear', 'Denim', 'Footwear', 'Outerwear', 'Shirts', 'Objects'].map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  className="mxd-pill mxd-pill--light"
-                  style={cat === c ? { background: '#143628', color: '#FFFFFF', borderColor: '#143628' } : undefined}
-                  onClick={() => setCat(c)}
-                >
+              {['All', 'Knitwear', 'Footwear', 'Leather', 'Lighting', 'Fragrance', 'Apparel'].map((c) => (
+                <button key={c} type="button" className="mxd-pill mxd-pill--light" style={cat === c ? { background: '#143628', color: '#FFFFFF', borderColor: '#143628' } : undefined} onClick={() => setCat(c)}>
                   {c}
                 </button>
               ))}
@@ -478,11 +519,8 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
           <div className="mxd-3col">
             {visibleCatalog.map((p) => (
               <article key={p.id} className="mxd-card mxd-card--light">
-                <div
-                  onClick={() => setQuickView(p)}
-                  style={{ aspectRatio: '4/3', borderRadius: '14px', overflow: 'hidden', marginBottom: '1rem', background: '#F2F4F3', cursor: 'pointer' }}
-                >
-                  <img src={p.img} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }} />
+                <div onClick={() => setQuickView(p)} style={{ aspectRatio: '4/3', borderRadius: '14px', overflow: 'hidden', marginBottom: '1rem', background: p.bg, cursor: 'pointer' }}>
+                  <img src={p.img} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <span className="mxd-kicker" style={{ color: '#E04F33', fontSize: '0.66rem' }}>{p.cat}</span>
                 <h3 style={{ marginTop: '0.35rem', fontSize: '1.12rem' }}>{p.name}</h3>
@@ -490,18 +528,8 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1.15rem', paddingTop: '0.9rem', borderTop: '1px solid rgba(15,23,42,0.08)' }}>
                   <strong style={{ fontSize: '1.15rem', color: '#143628' }}>{inr(p.price)}</strong>
                   <div style={{ display: 'flex', gap: '0.5rem' }}>
-                    <button type="button" className="mxd-pill mxd-pill--light" onClick={() => setQuickView(p)}>
-                      Specs
-                    </button>
-                    <button
-                      type="button"
-                      className="mxd-btn"
-                      style={{ background: '#143628', color: '#FFFFFF', padding: '0.55rem 1rem' }}
-                      onClick={() => {
-                        addToBag(p, p.sizes[0])
-                        setBagOpen(true)
-                      }}
-                    >
+                    <button type="button" className="mxd-pill mxd-pill--light" onClick={() => setQuickView(p)}>Specs</button>
+                    <button type="button" className="mxd-btn" style={{ background: '#143628', color: '#FFFFFF', padding: '0.55rem 1rem' }} onClick={() => { addToBag(p, p.sizes[0]); setBagOpen(true) }}>
                       <Plus size={14} /> Add
                     </button>
                   </div>
@@ -512,8 +540,8 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
         </div>
       </section>
 
-      {/* Section 4: Craft Provenance & Interactive Shipping FAQ */}
-      <section id="s04-craft" className="mxd-sec" style={{ background: '#EDF2EF' }}>
+      {/* Craft Provenance & FAQ */}
+      <section className="mxd-sec" style={{ background: '#EDF2EF' }}>
         <div className="mxd-wrap mxd-2col">
           <div>
             <span className="mxd-kicker" style={{ color: '#143628' }}>INDIA MILL PROVENANCE</span>
@@ -523,17 +551,11 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
             <div style={{ display: 'grid', gap: '1rem', marginTop: '1.5rem' }}>
               <div className="mxd-card mxd-card--light" style={{ display: 'flex', gap: '0.9rem', alignItems: 'flex-start', padding: '1.25rem' }}>
                 <Truck size={20} color="#E04F33" />
-                <div>
-                  <strong>Express Pan-India Courier</strong>
-                  <p style={{ fontSize: '0.86rem', opacity: 0.72, marginTop: '0.2rem' }}>Complimentary insured delivery on orders above ₹4,000.</p>
-                </div>
+                <div><strong>Express Pan-India Courier</strong><p style={{ fontSize: '0.86rem', opacity: 0.72, marginTop: '0.2rem' }}>Complimentary insured delivery on orders above ₹4,000.</p></div>
               </div>
               <div className="mxd-card mxd-card--light" style={{ display: 'flex', gap: '0.9rem', alignItems: 'flex-start', padding: '1.25rem' }}>
                 <ShieldCheck size={20} color="#143628" />
-                <div>
-                  <strong>Lifetime Repair Programme</strong>
-                  <p style={{ fontSize: '0.86rem', opacity: 0.72, marginTop: '0.2rem' }}>Bring any Atelier Kala denim or knit to our Bengaluru store for free mending.</p>
-                </div>
+                <div><strong>Lifetime Care &amp; Repair</strong><p style={{ fontSize: '0.86rem', opacity: 0.72, marginTop: '0.2rem' }}>Complimentary mending &amp; leather conditioning at our Bengaluru atelier.</p></div>
               </div>
             </div>
           </div>
@@ -552,25 +574,11 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
         </div>
       </section>
 
-      {/* Product Quick-View Modal */}
+      {/* Quick-View Specs Modal */}
       <AnimatePresence>
         {quickView && (
-          <motion.div
-            className="mxd-drawer-backdrop"
-            style={{ justifyContent: 'center', alignItems: 'center', padding: '1.5rem' }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setQuickView(null)}
-          >
-            <motion.div
-              className="mxd-card mxd-card--light"
-              style={{ width: 'min(100%, 720px)', padding: '2rem' }}
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-            >
+          <motion.div className="mxd-drawer-backdrop" style={{ justifyContent: 'center', alignItems: 'center', padding: '1.5rem' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setQuickView(null)}>
+            <motion.div className="mxd-card mxd-card--light" style={{ width: 'min(100%, 720px)', padding: '2rem' }} initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.94, opacity: 0 }} onClick={(e) => e.stopPropagation()}>
               <div className="mxd-2col" style={{ alignItems: 'center' }}>
                 <img src={quickView.img} alt={quickView.name} style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover', borderRadius: '16px' }} />
                 <div>
@@ -580,18 +588,7 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
                   <p style={{ fontSize: '0.88rem', opacity: 0.74, marginTop: '0.6rem', lineHeight: 1.6 }}>{quickView.note}</p>
                   <strong style={{ display: 'block', fontSize: '1.5rem', color: '#143628', marginTop: '1rem' }}>{inr(quickView.price)}</strong>
                   <div style={{ display: 'flex', gap: '0.6rem', marginTop: '1rem' }}>
-                    <button
-                      type="button"
-                      className="mxd-btn"
-                      style={{ background: '#143628', color: '#FFFFFF', flex: 1 }}
-                      onClick={() => {
-                        addToBag(quickView, quickView.sizes[0])
-                        setQuickView(null)
-                        setBagOpen(true)
-                      }}
-                    >
-                      Add to Bag
-                    </button>
+                    <button type="button" className="mxd-btn" style={{ background: '#143628', color: '#FFFFFF', flex: 1 }} onClick={() => { addToBag(quickView, quickView.sizes[0]); setQuickView(null); setBagOpen(true) }}>Add to Bag</button>
                     <button type="button" className="mxd-pill mxd-pill--light" onClick={() => setQuickView(null)}>Close</button>
                   </div>
                 </div>
@@ -614,26 +611,21 @@ export default function Demo04Ecommerce({ onNavigatePath }) {
                   </button>
                 </div>
                 <div style={{ display: 'grid', gap: '1rem', marginTop: '1.25rem' }}>
-                  {bag.length === 0 ? (
-                    <p style={{ opacity: 0.6 }}>Your bag is empty.</p>
-                  ) : (
-                    bag.map((item) => (
-                      <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', paddingBottom: '0.85rem', borderBottom: '1px solid rgba(17,17,17,0.08)' }}>
-                        <div>
-                          <strong style={{ display: 'block', fontSize: '0.92rem' }}>{item.name}</strong>
-                          <small style={{ opacity: 0.65 }}>{inr(item.price)} each</small>
-                        </div>
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', border: '1px solid rgba(17,17,17,0.2)', borderRadius: '999px', padding: '0.2rem 0.5rem' }}>
-                          <button type="button" onClick={() => updateQty(item.id, -1)} style={{ border: 'none', background: 'transparent', cursor: 'pointer' }}><Minus size={12} /></button>
-                          <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>{item.qty}</span>
-                          <button type="button" onClick={() => updateQty(item.id, 1)} style={{ border: 'none', background: 'transparent', cursor: 'pointer' }}><Plus size={12} /></button>
-                        </div>
+                  {bag.length === 0 ? <p style={{ opacity: 0.6 }}>Your bag is empty.</p> : bag.map((item) => (
+                    <div key={item.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', paddingBottom: '0.85rem', borderBottom: '1px solid rgba(17,17,17,0.08)' }}>
+                      <div>
+                        <strong style={{ display: 'block', fontSize: '0.92rem' }}>{item.name}</strong>
+                        <small style={{ opacity: 0.65 }}>{inr(item.price)} each</small>
                       </div>
-                    ))
-                  )}
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', border: '1px solid rgba(17,17,17,0.2)', borderRadius: '999px', padding: '0.2rem 0.5rem' }}>
+                        <button type="button" onClick={() => updateQty(item.id, -1)} style={{ border: 'none', background: 'transparent', cursor: 'pointer' }}><Minus size={12} /></button>
+                        <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>{item.qty}</span>
+                        <button type="button" onClick={() => updateQty(item.id, 1)} style={{ border: 'none', background: 'transparent', cursor: 'pointer' }}><Plus size={12} /></button>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-
               <div style={{ paddingTop: '1rem', borderTop: '1px solid rgba(17,17,17,0.12)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', fontSize: '1.1rem' }}>
                   <span>Subtotal (incl. GST)</span>

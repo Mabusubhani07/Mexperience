@@ -1,9 +1,16 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Calendar, CheckCircle2, Flame, Sparkles, UtensilsCrossed } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
+
+const WHEEL_ELIXIRS = [
+  { id: 'saffron', name: 'SAFFRON AND HONEY', short: 'Saffron', note: 'Cold-steeped Pampore saffron & wild Nilgiri forest honey', price: 650, img: '/media/demos/gourmet-dining.jpg', angle: 0 },
+  { id: 'kokum', name: 'SMOKED KOKUM FIZZ', short: 'Kokum', note: 'Fermented Konkan kokum berries with charred Gondhoraj lime', price: 580, img: '/media/india-jaisalmer-cinema.webp', angle: -24 },
+  { id: 'tamarind', name: 'TAMARIND & GINGER', short: 'Ginger', note: 'Slow-brewed raw ginger root, tamarind & roasted black pepper', price: 620, img: '/media/india-diya-light.webp', angle: -48 },
+  { id: 'cardamom', name: 'CARDAMOM & CITRUS', short: 'Cardamom', note: 'Crushed Idukki green cardamom, smoked mandarin & botanical tonic', price: 690, img: '/media/india-alleppey-sunset.webp', angle: -72 },
+]
 
 const MENU = [
   { id: 1, name: 'Charred Kashmiri Chilli Consommé', course: 'First Course', diet: 'Vegan', price: 850, note: 'Smoked saffron oil, blistered shallots, slow-roasted ember broth' },
@@ -16,6 +23,7 @@ const MENU = [
 
 export default function Demo06Restaurant({ onNavigatePath }) {
   const [diet, setDiet] = useState('All')
+  const [wheelIdx, setWheelIdx] = useState(0)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const [date, setDate] = useState('2026-11-18')
   const [time, setTime] = useState('8:00 PM')
@@ -106,6 +114,48 @@ export default function Demo06Restaurant({ onNavigatePath }) {
           </div>
         </div>
       </header>
+
+      {/* Reference Video 3 (SUNBREW): Rotating Sunburst Radial Wheel for Artisanal Elixirs */}
+      <section className="mx-sunbrew">
+        <span className="mxd-kicker" style={{ color: '#D94E1F' }}>HOUSE FERMENTED ELIXIR BAR · CLICK TO ROTATE WHEEL</span>
+        <AnimatePresence mode="wait">
+          <motion.h2
+            key={WHEEL_ELIXIRS[wheelIdx].id}
+            className="mx-sunbrew__title"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -18 }}
+            transition={{ duration: 0.45 }}
+            style={{ marginTop: '0.5rem' }}
+          >
+            {WHEEL_ELIXIRS[wheelIdx].name}
+          </motion.h2>
+        </AnimatePresence>
+        <p style={{ maxWidth: '50ch', margin: '0.6rem auto 0', opacity: 0.76 }}>
+          {WHEEL_ELIXIRS[wheelIdx].note} · <strong style={{ color: '#D94E1F' }}>{inr(WHEEL_ELIXIRS[wheelIdx].price)}</strong>
+        </p>
+
+        <div className="mx-sunbrew__wheel-wrap">
+          <div
+            className="mx-sunbrew__disc"
+            style={{ transform: `rotate(${-WHEEL_ELIXIRS[wheelIdx].angle}deg)` }}
+          >
+            {WHEEL_ELIXIRS.map((elx, idx) => (
+              <div
+                key={elx.id}
+                className={`mx-sunbrew__spoke ${wheelIdx === idx ? 'is-active' : ''}`}
+                style={{ transform: `rotate(${elx.angle}deg)` }}
+                onClick={() => setWheelIdx(idx)}
+              >
+                <div className="mx-sunbrew__card">
+                  <img src={elx.img} alt={elx.name} />
+                  <span>{elx.short} · {inr(elx.price)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Real Moving Fire & Roasting Video Inside Warm Porcelain Section */}
       <section id="s06-fire" className="mxd-sec" style={{ background: '#F7EFE4', color: '#2D0E16' }}>

@@ -78,8 +78,41 @@ export default function Demo11Jewelry({ onNavigatePath }) {
         </a>
       </nav>
 
-      {/* Heritage Celadon Mint & Emerald Maison Hero with 3D Cursor-Rotating Solitaire */}
-      <header id="s11-bespoke" className="mxd-sec" style={{ paddingTop: '7.5rem' }}>
+      {/* Reference Video 3 (Noème Rosée): Luminous Crystalline Editorial Opening */}
+      <section className="mx-noeme">
+        <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
+          <div className="mx-noeme__glass">
+            <img src="/media/demos/diamond-solitaire.jpg" alt="Zaveri Lumière brilliant-cut solitaire" />
+            <div className="mx-noeme__sheen" />
+          </div>
+          <div>
+            <span className="mxd-kicker" style={{ color: '#7C2D50', letterSpacing: '0.26em' }}>
+              HAUTE JOAILLERIE · MAISON ZAVERI
+            </span>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              style={{ fontFamily: 'var(--f-bodoni)', fontSize: 'clamp(3.6rem, 8vw, 7rem)', lineHeight: 0.94, fontWeight: 400, marginTop: '0.4rem', color: '#1F161B' }}
+            >
+              Lumière
+            </motion.h1>
+            <p style={{ fontSize: '0.78rem', letterSpacing: '0.24em', color: '#B8860B', fontWeight: 700, marginTop: '0.45rem' }}>
+              FIRST LIGHT · 58-FACET SOLITAIRE
+            </p>
+            <p style={{ marginTop: '1.15rem', maxWidth: '42ch', opacity: 0.78, lineHeight: 1.75 }}>
+              A luminous study of ethically sourced VVS1 diamonds and hand-burnished 18K champagne
+              gold — engineered to capture dawn light from every facet. From {inr(485000)}.
+            </p>
+            <a href="#s11-bespoke" className="mxd-btn" style={{ marginTop: '1.75rem', background: '#3B0E26', color: '#FFFFFF' }}>
+              Discover Bespoke Studio
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Heritage Celadon Mint & Emerald Bespoke Customizer with 3D Cursor-Rotating Solitaire */}
+      <header id="s11-bespoke" className="mxd-sec">
         <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
           <div>
             <span className="mxd-kicker" style={{ color: '#B8860B' }}>
