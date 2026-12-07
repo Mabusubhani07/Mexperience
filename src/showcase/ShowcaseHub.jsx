@@ -38,7 +38,7 @@ export default function ShowcaseHub({ onNavigatePath }) {
             Five Crafted Website Samples.
           </h1>
           <p className="mxv-hub__sub">
-            Explore five independent, high-motion interactive websites—from continuous camera-move fine jewellery cinema and measured smoothie flavour wipes to balloon-drop chroma-key kitchenware, 12-theme sneaker selection, and real-time 3D glass refraction.
+            Explore five independent, high-motion interactive websites—from continuous camera-move fine jewellery cinema and measured smoothie flavour wipes to 3D container-crane studio portfolios, 12-theme sneaker selection, and real-time 3D glass refraction.
           </p>
         </div>
 

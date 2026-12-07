@@ -13,7 +13,12 @@ export default function ShowcaseRouter({ pathname, onNavigatePath }) {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname])
 
-  const resolvedSlug = slug === 'summit' || slug === 'mountain-forge' ? 'thalia' : slug
+  const resolvedSlug =
+    slug === 'summit' || slug === 'mountain-forge'
+      ? 'thalia'
+      : slug === 'kova'
+        ? 'depot'
+        : slug
   const sample = resolvedSlug ? SHOWCASE_BY_SLUG[resolvedSlug] : null
 
   if (sample && sample.standaloneUrl) {

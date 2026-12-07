@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mexperience Studio — Container Depot</title>
+  <meta
+    name="description"
+    content="Mexperience Studio container depot — interactive 3D gantry crane portfolio where corrugated shipping containers hoist open to reveal studio work."
+  />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    @font-face {
+      font-family: 'Archivo X';
+      font-style: normal;
+      font-weight: 800 900;
+      font-stretch: 125%;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q8EsLydOxI.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Manrope';
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2') format('woff2');
+    }
+
+    :root {
+      --page: #E27657;
+      --word: #F6EDE1;
+      --ui: #FFFFFF;
+      --accent: #F0653F;
+      --k: 1px;
+      --n: 1px;
+      --rail: 73px;
+      --wordFS: 220px;
+      --wordX: 0px;
+      --wordB: 0px;
+      --wordH: 220px;
+      --c: 1px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--page);
+      color: var(--ui);
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    html.js .rv { opacity: 0; }
+    html.ready .rv { opacity: 1; }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--page);
+    }
+
+    /* Layer 1: Giant cream PROJECTS word */
+    .word {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--wordH);
+      z-index: 1;
+      pointer-events: none;
+      overflow: visible;
+    }
+    #word {
+      position: absolute;
+      left: var(--wordX);
+      bottom: var(--wordB);
+      font-family: 'Archivo X', sans-serif;
+      font-weight: 900;
+      font-stretch: 125%;
+      font-size: var(--wordFS);
+      letter-spacing: -0.035em;
+      line-height: 1;
+      color: var(--word);
+      white-space: nowrap;
+      display: block;
+    }
+
+    /* Layer 2: Transparent WebGL canvas */
+    #gl {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      touch-action: manipulation;
+    }
+
+    /* Layer 3: Interior content card projected to back wall */
+    .card {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 calc(42 * var(--c));
+      color: var(--ui);
+      pointer-events: none;
+      visibility: hidden;
+      opacity: 0;
+      overflow: hidden;
+      user-select: text;
+    }
+    .card.is-open {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .card > * {
+      opacity: 0;
+      transform: translateY(calc(10 * var(--c)));
+      transition:
+        opacity 0.28s ease-out,
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card.is-shown > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card.is-shown > :nth-child(1) { transition-delay: 0s; }
+    .card.is-shown > :nth-child(2) { transition-delay: 0.06s; }
+    .card.is-shown > :nth-child(3) { transition-delay: 0.12s; }
+    .card.is-shown > :nth-child(4) { transition-delay: 0.18s; }
+
+    .card .eb {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: max(11px, calc(12 * var(--c)));
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--ui);
+      line-height: 1.2;
+    }
+    .card h2 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: max(18px, calc(40 * var(--c)));
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin-top: calc(12 * var(--c));
+      color: var(--ui);
+    }
+    .card h2 em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      font-size: 1.08em;
+      letter-spacing: 0;
+    }
+    .card p {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 500;
+      font-size: max(11px, calc(16 * var(--c)));
+      line-height: 1.5;
+      max-width: calc(440 * var(--c));
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: calc(10 * var(--c));
+    }
+    .card .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(8 * var(--c));
+      margin-top: calc(14 * var(--c));
+    }
+    .card .chip {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: calc(5 * var(--c)) calc(12 * var(--c));
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: max(11px, calc(12.5 * var(--c)));
+      color: var(--ui);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .card .mail {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      margin-top: calc(14 * var(--c));
+      background: var(--accent);
+      color: var(--ui);
+      text-decoration: none;
+      border-radius: 999px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: max(11px, calc(13 * var(--c)));
+      padding: max(5px, calc(7 * var(--c))) calc(16 * var(--c));
+      min-height: 24px;
+      line-height: 1.1;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .card .mail:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Tight mode below 112px card height */
+    .card.tight {
+      padding: 0 calc(26 * var(--c));
+    }
+    .card.tight h2 {
+      font-size: 16px;
+      margin-top: 4px;
+    }
+    .card.tight p {
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+    .card.tight .chips {
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .card.tight .chip {
+      padding: 3px 9px;
+    }
+    .card.tight .mail {
+      margin-top: 6px;
+    }
+
+    /* Layer 5: Top navigation bar */
+    .nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(58 * var(--n));
+      padding: 0 calc(36 * var(--n));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+    }
+    .logo {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: max(22px, calc(30 * var(--n)));
+      letter-spacing: -0.03em;
+      color: var(--ui);
+      text-decoration: none;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .links {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: calc(36 * var(--n));
+    }
+    .links button,
+    .talk {
+      background: none;
+      border: none;
+      color: var(--ui);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: max(12px, calc(15 * var(--n)));
+      padding: 6px 0;
+      min-height: 24px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+      line-height: 1;
+    }
+    .links button:hover,
+    .talk:hover {
+      opacity: 0.75;
+    }
+
+    @media (max-width: 819px) {
+      .links { display: none; }
+    }
+
+    /* Top-right prompt pill */
+    .pill {
+      position: absolute;
+      right: calc(34 * var(--n));
+      top: calc(var(--rail) + 26 * var(--n));
+      height: max(26px, calc(30 * var(--n)));
+      padding: 0 calc(14 * var(--n));
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: max(11px, calc(10 * var(--n)));
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--ui);
+      pointer-events: none;
+      z-index: 4;
+      white-space: nowrap;
+      transition: opacity 0.25s ease;
+    }
+    .pill.is-hidden {
+      opacity: 0 !important;
+    }
+
+    /* Bottom-left eyebrow */
+    .eyebrow {
+      position: absolute;
+      left: calc(35 * var(--n));
+      bottom: calc(14 * var(--n));
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: max(11px, calc(10 * var(--n)));
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--ui);
+      pointer-events: none;
+      z-index: 4;
+      white-space: nowrap;
+    }
+
+    /* Visually hidden accessible container menu */
+    #menu {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card > *,
+      .pill {
+        transition: none !important;
+      }
+      .card.is-open > * {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="word" aria-hidden="true">
+      <span id="word" class="rv">PROJECTS</span>
+    </div>
+
+    <canvas id="gl" aria-label="Interactive 3D shipping container depot"></canvas>
+
+    <article class="card" id="card" aria-live="polite"></article>
+
+    <header class="nav">
+      <a href="#top" class="logo rv" id="logoBtn" aria-label="Mexperience Studio home">mexperience</a>
+      <nav class="links rv" aria-label="Primary">
+        <button type="button" data-pick="work">work</button>
+        <button type="button" data-pick="about">about</button>
+        <button type="button" data-pick="process">process</button>
+        <button type="button" data-pick="hello">contact</button>
+      </nav>
+      <button type="button" class="talk rv" data-pick="hello">Let’s Talk ↗</button>
+    </header>
+
+    <div class="pill rv" id="pill" aria-hidden="true">PICK A CONTAINER ↓</div>
+    <div class="eyebrow rv" id="eyebrow">MEXPERIENCE STUDIO · 7 CONTAINERS · 2026</div>
+
+    <nav id="menu" aria-label="Containers">
+      <button type="button" data-pick="about">Open about me</button>
+      <button type="button" data-pick="do">Open what i do</button>
+      <button type="button" data-pick="work">Open the work</button>
+      <button type="button" data-pick="process">Open process</button>
+      <button type="button" data-pick="kit">Open tool kit</button>
+      <button type="button" data-pick="archive">Open archive</button>
+      <button type="button" data-pick="hello">Open say hello</button>
+    </nav>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const failsafeTimer = window.setTimeout(() => document.documentElement.classList.add('ready'), 2500);
+
+    // =========================================================================
+    // 1. TOKENS & DATA
+    // =========================================================================
+    const COLORS = {
+      navy: 0x1F2E5C,
+      mustard: 0xE0A93B,
+      ivory: 0xF2EBDD,
+      sky: 0x8FC3E6,
+      inside: 0x1A1D2B,
+      steel: 0xE4E1DC,
+      bolts: 0x9b968f,
+      lockRods: 0xd8d3cb,
+      cable: 0xd9d6d0,
+    };
+
+    const SIZES = {
+      std: [252, 104, 104],
+      hero: [430, 158, 140],
+      cube: [142, 96, 112],
+    };
+
+    const T = 4; // wall thickness
+    const F = 7; // frame bar width
+
+    const CONTAINER_SPECS = [
+      { id: 'process', label: ['PROCESS'], color: COLORS.ivory, ink: '#1F2E5C', size: 'std', pos: [352, 575, 34], rot: [0.22, -0.52, 0.27] },
+      { id: 'work',    label: ['THE', 'WORK'], color: COLORS.navy, ink: '#FFFFFF', size: 'hero', pos: [676, 620, 0], rot: [0.14, 0.06, 0] },
+      { id: 'about',   label: ['ABOUT', 'ME'], color: COLORS.mustard, ink: '#FFFFFF', size: 'cube', pos: [560, 500, -6], rot: [0.16, 0.20, 0] },
+      { id: 'kit',     label: ['TOOL', 'KIT'], color: COLORS.sky, ink: '#FFFFFF', size: 'cube', pos: [556, 410, -14], rot: [0.18, 0.14, 0] },
+      { id: 'hello',   label: ['SAY', 'HELLO'], color: COLORS.sky, ink: '#FFFFFF', size: 'std', pos: [792, 474, -40], rot: [0.24, -0.20, -0.40] },
+      { id: 'do',      label: ['WHAT', 'I DO'], color: COLORS.navy, ink: '#FFFFFF', size: 'std', pos: [1000, 592, 28], rot: [0.22, -0.40, -0.40] },
+      { id: 'archive', label: ['ARCHIVE'], color: COLORS.mustard, ink: '#FFFFFF', size: 'std', pos: [1196, 616, 120], rot: [0.20, -0.28, -0.32] },
+    ];
+
+    const CARDS = {
+      about: {
+        eb: '01 / HELLO',
+        title: 'Hi, we’re <em>Mexperience.</em>',
+        body: 'A design studio shaping calm, useful tools. Every container in the pile holds a piece of our work.',
+      },
+      do: {
+        eb: '02 / WHAT I DO',
+        title: 'What we <em>do.</em>',
+        chips: ['Product design', 'Design systems', 'Prototyping', 'UX research'],
+      },
+      work: {
+        eb: '03 / THE WORK',
+        title: 'Selected <em>work.</em>',
+        chips: ['Banking app', 'Health portal', 'Travel booking', 'Design system'],
+      },
+      process: {
+        eb: '04 / PROCESS',
+        title: 'How we <em>work.</em>',
+        body: 'Listen, sketch, prototype, test, repeat. Small steps, shipped often, measured honestly.',
+      },
+      kit: {
+        eb: '05 / TOOL KIT',
+        title: 'Our <em>kit.</em>',
+        chips: ['Sketchbooks', 'Prototypes', 'Design tokens', 'User interviews'],
+      },
+      archive: {
+        eb: '06 / ARCHIVE',
+        title: 'Old <em>boxes.</em>',
+        body: 'Side projects, experiments and small things made for fun since 2016.',
+      },
+      hello: {
+        eb: '07 / SAY HELLO',
+        title: 'Got an <em>idea?</em>',
+        body: 'Send a note, a half-formed idea, or just say hi.',
+        mail: 'hello@mexperience.studio',
+      },
+    };
+
+    // Wait for fonts so canvas stencil labels and word measureText are exact
+    await Promise.all([
+      document.fonts.load('900 40px "Archivo X"').catch(() => {}),
+      document.fonts.load('800 20px Manrope').catch(() => {}),
+      document.fonts.load('italic 400 32px "Instrument Serif"').catch(() => {}),
+    ]);
+
+    // =========================================================================
+    // 2. LAYOUT & PROJECTION SYSTEM (1440 x 900 DESIGN PX)
+    // =========================================================================
+    const rootEl = document.documentElement;
+    const wordEl = document.getElementById('word');
+    const pillEl = document.getElementById('pill');
+    const cardEl = document.getElementById('card');
+    const glCanvas = document.getElementById('gl');
+
+    const measureCanvas = document.createElement('canvas');
+    const measureCtx = measureCanvas.getContext('2d');
+
+    const layout = {
+      vw: window.innerWidth,
+      vh: window.innerHeight,
+      portrait: false,
+      k: 1,
+      n: 1,
+      tx: 0,
+      ty: 0,
+      railScreenY: 73,
+      railY: -73,
+      wordTop: 711,
+      c: new THREE.Vector3(720, -450, 0),
+      D: 2500,
+    };
+
+    function toWorld(sx, sy, z = 0) {
+      return new THREE.Vector3((sx - layout.tx) / layout.k, -(sy - layout.ty) / layout.k, z);
+    }
+
+    function computeWordMetrics(vw, vh, portrait, k, n) {
+      // Measure "PROJECTS" in Archivo X 900 stretched 125%
+      const probeFS = 200;
+      measureCtx.font = `900 ${probeFS}px "Archivo X", sans-serif`;
+      // Account for letter-spacing -0.035em across 7 inter-letter gaps + actual DOM width
+      wordEl.style.fontSize = `${probeFS}px`;
+      const domW = wordEl.getBoundingClientRect().width || measureCtx.measureText('PROJECTS').width;
+      const targetW = vw * 1.005;
+      const fs = probeFS * (targetW / Math.max(1, domW));
+      wordEl.style.fontSize = '';
+
+      measureCtx.font = `900 ${fs}px "Archivo X", sans-serif`;
+      const m = measureCtx.measureText('PROJECTS');
+      const fA = m.fontBoundingBoxAscent || fs * 0.88;
+      const fD = m.fontBoundingBoxDescent || fs * 0.22;
+      const capA = m.actualBoundingBoxAscent || fs * 0.72;
+
+      const baseGap = portrait ? 34 * n : 35 * k;
+      const bottom = baseGap - ((fs - (fA + fD)) / 2 + fD);
+      const wordX = -vw * 0.004;
+      const baselineScreenY = vh - baseGap;
+      const wordTop = baselineScreenY - capA;
+
+      rootEl.style.setProperty('--wordFS', `${fs.toFixed(2)}px`);
+      rootEl.style.setProperty('--wordX', `${wordX.toFixed(2)}px`);
+      rootEl.style.setProperty('--wordB', `${bottom.toFixed(2)}px`);
+      rootEl.style.setProperty('--wordH', `${Math.ceil(capA + baseGap + 40)}px`);
+
+      return { fs, wordTop, baselineScreenY };
+    }
+
+    function computeLayout() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const portrait = vw / vh < 1.05;
+
+      let k, n, tx, ty, wordTop;
+      if (!portrait) {
+        k = Math.min(vw / 1440, vh / 900);
+        n = Math.max(0.62, k);
+        tx = (vw - 1440 * k) / 2;
+        ty = vh - 900 * k;
+        wordTop = computeWordMetrics(vw, vh, false, k, n).wordTop;
+      } else {
+        n = Math.min(1, Math.max(0.62, vw / 560));
+        k = vw / 1130;
+        wordTop = computeWordMetrics(vw, vh, true, k, n).wordTop;
+        tx = vw / 2 - 768 * k;
+        ty = wordTop - 716 * k;
+      }
+
+      const railScreenY = Math.max(73 * k, 73 * n);
+      layout.vw = vw;
+      layout.vh = vh;
+      layout.portrait = portrait;
+      layout.k = k;
+      layout.n = n;
+      layout.tx = tx;
+      layout.ty = ty;
+      layout.railScreenY = railScreenY;
+      layout.wordTop = wordTop;
+      layout.railY = -(railScreenY - ty) / k;
+      layout.c = toWorld(vw / 2, vh / 2, 0);
+      layout.D = (vh / k / 2) / Math.tan((10 * Math.PI) / 180);
+
+      rootEl.style.setProperty('--k', `${k}px`);
+      rootEl.style.setProperty('--n', `${n}px`);
+      rootEl.style.setProperty('--rail', `${railScreenY.toFixed(2)}px`);
+    }
+
+    // =========================================================================
+    // 3. THREE.JS SCENE, CAMERA, RENDERER & LIGHTING
+    // =========================================================================
+    const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(20, 1, 100, 12000);
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 2.2);
+    scene.add(ambientLight);
+
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd27a5e, 0.22);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf4, 0.78);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.radius = 6;
+    keyLight.shadow.bias = -0.0006;
+    keyLight.shadow.normalBias = 0.6;
+    scene.add(keyLight);
+    scene.add(keyLight.target);
+
+    const fillLight = new THREE.DirectionalLight(0xffe6d8, 0.35);
+    scene.add(fillLight);
+    scene.add(fillLight.target);
+
+    // Shadow catcher at world y = -742
+    const floorMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(6000, 3000),
+      new THREE.ShadowMaterial({ opacity: 0.22 })
+    );
+    floorMesh.rotation.x = -Math.PI / 2;
+    floorMesh.position.set(720, -742, 0);
+    floorMesh.receiveShadow = true;
+    scene.add(floorMesh);
+
+    // =========================================================================
+    // 4. PROCEDURAL CORRUGATION NORMAL MAP & MATERIAL CACHE
+    // =========================================================================
+    function createCorrugationNormalCanvas() {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 4;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(64, 4);
+      for (let x = 0; x < 64; x++) {
+        const u = x / 64;
+        const nx = Math.cos(Math.PI * 2 * u) * 0.62;
+        const nz = Math.sqrt(Math.max(0, 1 - nx * nx));
+        const r = Math.round((nx * 0.5 + 0.5) * 255);
+        const g = 128;
+        const b = Math.round((nz * 0.5 + 0.5) * 255);
+        for (let y = 0; y < 4; y++) {
+          const i = (y * 64 + x) * 4;
+          img.data[i] = r;
+          img.data[i + 1] = g;
+          img.data[i + 2] = b;
+          img.data[i + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return c;
+    }
+
+    const baseNormalCanvas = createCorrugationNormalCanvas();
+    const matCache = new Map();
+
+    function getCorrugatedMaterial(colorHex, lengthPx, rotated = false) {
+      const rep = Math.max(1, Math.round(lengthPx / 10));
+      const key = `${colorHex}_${rep}_${rotated ? 1 : 0}`;
+      if (matCache.has(key)) return matCache.get(key);
+
+      const tex = new THREE.CanvasTexture(baseNormalCanvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      if (rotated) {
+        tex.center.set(0.5, 0.5);
+        tex.rotation = Math.PI / 2;
+        tex.repeat.set(rep, 1);
+      } else {
+        tex.repeat.set(rep, 1);
+      }
+      tex.needsUpdate = true;
+
+      const mat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        roughness: 0.6,
+        metalness: 0,
+        normalMap: tex,
+        normalScale: new THREE.Vector2(0.55, 0.55),
+      });
+      matCache.set(key, mat);
+      return mat;
+    }
+
+    function createLabelTexture(lines, inkHex, panelW, panelH) {
+      const cw = 1024;
+      const ch = Math.max(128, Math.round((cw * panelH) / panelW));
+      const c = document.createElement('canvas');
+      c.width = cw;
+      c.height = ch;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, cw, ch);
+
+      const baseRatio = lines.length > 1 ? 0.27 : 0.30;
+      let fs = ch * baseRatio;
+      ctx.font = `900 ${fs}px "Archivo X", sans-serif`;
+      const maxTextW = cw * 0.82;
+      let widest = 0;
+      lines.forEach((line) => {
+        widest = Math.max(widest, ctx.measureText(line).width);
+      });
+      if (widest > maxTextW) {
+        fs *= maxTextW / widest;
+      }
+
+      ctx.font = `900 ${fs}px "Archivo X", sans-serif`;
+      ctx.fillStyle = inkHex;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+
+      const lineH = fs * 0.9;
+      const startX = cw * 0.075;
+      const totalH = (lines.length - 1) * lineH;
+      const startY = ch / 2 - totalH / 2;
+
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, startX, startY + idx * lineH);
+      });
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    // =========================================================================
+    // 5. BUILD THE 7 SHIPPING CONTAINERS
+    // =========================================================================
+    const lockRodMat = new THREE.MeshStandardMaterial({
+      color: COLORS.lockRods,
+      roughness: 0.35,
+      metalness: 0.25,
+    });
+
+    const containers = [];
+    const containersById = new Map();
+    const pickMeshes = [];
+
+    function buildContainer(spec) {
+      const [L, H, D] = SIZES[spec.size];
+      const group = new THREE.Group();
+
+      const frameCol = new THREE.Color(spec.color).multiplyScalar(0.9);
+      const frameMat = new THREE.MeshStandardMaterial({
+        color: frameCol,
+        roughness: 0.45,
+        metalness: 0,
+      });
+
+      const outLong = getCorrugatedMaterial(spec.color, L, false);
+      const inLong = getCorrugatedMaterial(COLORS.inside, L, false);
+      const outShort = getCorrugatedMaterial(spec.color, D, false);
+      const inShort = getCorrugatedMaterial(COLORS.inside, D, false);
+      const outRoof = getCorrugatedMaterial(spec.color, L, true);
+      const inRoof = getCorrugatedMaterial(COLORS.inside, L, true);
+      const outDoor = getCorrugatedMaterial(spec.color, L / 2 - F, false);
+      const inDoor = getCorrugatedMaterial(COLORS.inside, L / 2 - F, false);
+
+      const addBox = (geo, mats, x, y, z, parent = group) => {
+        const mesh = new THREE.Mesh(geo, mats);
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.userData.containerId = spec.id;
+        parent.add(mesh);
+        pickMeshes.push(mesh);
+        return mesh;
+      };
+
+      // Hollow box walls (+x, -x, +y, -y, +z, -z)
+      // Back wall: inner face is +z
+      addBox(
+        new THREE.BoxGeometry(L, H, T),
+        [outLong, outLong, outLong, outLong, inLong, outLong],
+        0, 0, -D / 2 + T / 2
+      );
+      // Roof: inner face is -y
+      addBox(
+        new THREE.BoxGeometry(L, T, D),
+        [outRoof, outRoof, outRoof, inRoof, outRoof, outRoof],
+        0, H / 2 - T / 2, 0
+      );
+      // Floor: inner face is +y
+      addBox(
+        new THREE.BoxGeometry(L, T, D),
+        [outRoof, outRoof, inRoof, outRoof, outRoof, outRoof],
+        0, -H / 2 + T / 2, 0
+      );
+      // Right end wall (+x): inner face is -x
+      addBox(
+        new THREE.BoxGeometry(T, H, D),
+        [outShort, inShort, outShort, outShort, outShort, outShort],
+        L / 2 - T / 2, 0, 0
+      );
+      // Left end wall (-x): inner face is +x
+      addBox(
+        new THREE.BoxGeometry(T, H, D),
+        [inShort, outShort, outShort, outShort, outShort, outShort],
+        -L / 2 + T / 2, 0, 0
+      );
+
+      // 12 Structural Frame Bars sitting 0.5px proud
+      const postGeo = new THREE.BoxGeometry(F, H + 1, F);
+      const longGeo = new THREE.BoxGeometry(L + 1, F, F);
+      const shortGeo = new THREE.BoxGeometry(F, F, D + 1);
+      const px = L / 2 - F / 2 + 0.5;
+      const py = H / 2 - F / 2 + 0.5;
+      const pz = D / 2 - F / 2 + 0.5;
+
+      for (const sx of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+          addBox(postGeo, frameMat, sx * px, 0, sz * pz);
+        }
+        for (const sy of [-1, 1]) {
+          addBox(shortGeo, frameMat, sx * px, sy * py, 0);
+        }
+      }
+      for (const sy of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+          addBox(longGeo, frameMat, 0, sy * py, sz * pz);
+        }
+      }
+
+      // Hinged double front doors
+      const dW = L / 2 - F;
+      const dH = H - 2 * F;
+      const doorZ = D / 2 - F / 2;
+      const doorGeo = new THREE.BoxGeometry(dW, dH, T);
+      const rodGeo = new THREE.CylinderGeometry(1.4, 1.4, dH * 0.92, 10);
+
+      // Left door pivot at (-L/2 + F, 0, doorZ)
+      const leftPivot = new THREE.Group();
+      leftPivot.position.set(-(L / 2 - F), 0, doorZ);
+      group.add(leftPivot);
+      addBox(
+        doorGeo,
+        [outDoor, outDoor, outDoor, outDoor, outDoor, inDoor],
+        dW / 2, 0, 0, leftPivot
+      );
+      [0.32, 0.72].forEach((frac) => {
+        const rod = new THREE.Mesh(rodGeo, lockRodMat);
+        rod.position.set(dW * frac, 0, -T / 2 - 1.5);
+        rod.castShadow = true;
+        rod.receiveShadow = true;
+        rod.userData.containerId = spec.id;
+        leftPivot.add(rod);
+        pickMeshes.push(rod);
+      });
+
+      // Right door pivot at (+L/2 - F, 0, doorZ)
+      const rightPivot = new THREE.Group();
+      rightPivot.position.set(L / 2 - F, 0, doorZ);
+      group.add(rightPivot);
+      addBox(
+        doorGeo,
+        [outDoor, outDoor, outDoor, outDoor, outDoor, inDoor],
+        -dW / 2, 0, 0, rightPivot
+      );
+      [0.32, 0.72].forEach((frac) => {
+        const rod = new THREE.Mesh(rodGeo, lockRodMat);
+        rod.position.set(-dW * frac, 0, -T / 2 - 1.5);
+        rod.castShadow = true;
+        rod.receiveShadow = true;
+        rod.userData.containerId = spec.id;
+        rightPivot.add(rod);
+        pickMeshes.push(rod);
+      });
+
+      // Front stencil label plane
+      const lblW = L - 2 * F;
+      const lblH = H - 2 * F;
+      const lblTex = createLabelTexture(spec.label, spec.ink, lblW, lblH);
+      const lblMat = new THREE.MeshBasicMaterial({
+        map: lblTex,
+        transparent: true,
+        opacity: 1,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
+      });
+      const lblMesh = new THREE.Mesh(new THREE.PlaneGeometry(lblW, lblH), lblMat);
+      lblMesh.position.set(0, 0, D / 2 - F / 2 + T / 2 + 2.2);
+      lblMesh.userData.containerId = spec.id;
+      group.add(lblMesh);
+      pickMeshes.push(lblMesh);
+
+      const homePos = new THREE.Vector3(spec.pos[0], -spec.pos[1], spec.pos[2]);
+      const homeEuler = new THREE.Euler(spec.rot[0], spec.rot[1], spec.rot[2], 'XYZ');
+      const homeQuat = new THREE.Quaternion().setFromEuler(homeEuler);
+
+      group.position.copy(homePos);
+      group.quaternion.copy(homeQuat);
+      scene.add(group);
+
+      const item = {
+        id: spec.id,
+        spec,
+        L,
+        H,
+        D,
+        group,
+        leftPivot,
+        rightPivot,
+        lblMesh,
+        lblMat,
+        homePos,
+        homeEuler,
+        homeQuat,
+        curHomePos: homePos.clone(),
+        curHomeQuat: homeQuat.clone(),
+        doorAngle: 0,
+      };
+      containers.push(item);
+      containersById.set(spec.id, item);
+      return item;
+    }
+
+    CONTAINER_SPECS.forEach(buildContainer);
+
+    function setContainerCastShadow(item, enabled) {
+      item.group.traverse((obj) => {
+        if (obj.isMesh && obj !== item.lblMesh) {
+          obj.castShadow = enabled;
+        }
+      });
+    }
+
+    function getAttachWorld(item) {
+      return new THREE.Vector3(0, item.H / 2 + 2, 0).applyMatrix4(item.group.matrixWorld);
+    }
+
+    // =========================================================================
+    // 6. OVERHEAD GANTRY CRANE
+    // =========================================================================
+    const steelMat = new THREE.MeshStandardMaterial({
+      color: COLORS.steel,
+      roughness: 0.38,
+      metalness: 0.1,
+    });
+    const boltMat = new THREE.MeshStandardMaterial({
+      color: COLORS.bolts,
+      roughness: 0.5,
+      metalness: 0.2,
+    });
+    const cableMat = new THREE.MeshStandardMaterial({
+      color: COLORS.cable,
+      roughness: 0.45,
+      metalness: 0.15,
+    });
+
+    const craneGroup = new THREE.Group();
+    scene.add(craneGroup);
+
+    // Rail
+    const railGeo = new THREE.CylinderGeometry(6.5, 6.5, 9000, 20);
+    railGeo.rotateZ(Math.PI / 2);
+    const railMesh = new THREE.Mesh(railGeo, steelMat);
+    railMesh.position.set(720, -73, -10);
+    railMesh.castShadow = false;
+    railMesh.receiveShadow = true;
+    craneGroup.add(railMesh);
+
+    // 140 Instanced bolts every 72px along rail at z = -3.5
+    const BOLT_COUNT = 140;
+    const boltInst = new THREE.InstancedMesh(new THREE.SphereGeometry(2.2, 10, 8), boltMat, BOLT_COUNT);
+    craneGroup.add(boltInst);
+
+    // Trolley group at (trolleyX, railY - 6, 6)
+    const trolleyGroup = new THREE.Group();
+    craneGroup.add(trolleyGroup);
+
+    const trolleyBody = new THREE.Mesh(new RoundedBoxGeometry(62, 30, 30, 4, 7), steelMat);
+    trolleyBody.castShadow = true;
+    trolleyBody.receiveShadow = true;
+    trolleyGroup.add(trolleyBody);
+
+    const wheelGeo = new THREE.CylinderGeometry(6, 6, 34, 16);
+    wheelGeo.rotateX(Math.PI / 2);
+    for (const wx of [-17, 17]) {
+      const wheel = new THREE.Mesh(wheelGeo, steelMat);
+      wheel.position.set(wx, 7, 0);
+      trolleyGroup.add(wheel);
+    }
+
+    const trolleyHub = new THREE.Mesh(new RoundedBoxGeometry(22, 16, 20, 3, 5), steelMat);
+    trolleyHub.position.set(0, -22, 0);
+    trolleyGroup.add(trolleyHub);
+
+    // Cable (unit cylinder scaled in Y, top anchored at railY - 31)
+    const cableMesh = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 1, 12), cableMat);
+    craneGroup.add(cableMesh);
+
+    // Spreader (height 24: plate + knob + bar, origin at bottom contact)
+    const spreaderGroup = new THREE.Group();
+    craneGroup.add(spreaderGroup);
+
+    const spBar = new THREE.Mesh(new RoundedBoxGeometry(90, 6, 10, 2, 2), steelMat);
+    spBar.position.set(0, 3, 0);
+    spBar.castShadow = true;
+    spreaderGroup.add(spBar);
+
+    const spPlate = new THREE.Mesh(new RoundedBoxGeometry(58, 22, 30, 4, 6), steelMat);
+    spPlate.position.set(0, 13, 0);
+    spPlate.castShadow = true;
+    spreaderGroup.add(spPlate);
+
+    const spKnob = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 8, 16), steelMat);
+    spKnob.position.set(0, 24, 0);
+    spreaderGroup.add(spKnob);
+
+    const REST_CABLE = 118;
+    const SPREADER_H = 24;
+    const craneState = {
+      trolleyX: 720,
+      cableLen: REST_CABLE,
+      spreaderZ: 6,
+    };
+
+    function updateCraneTransforms() {
+      const ry = layout.railY;
+      railMesh.position.set(layout.c.x, ry, -10);
+
+      const dummy = new THREE.Object3D();
+      const startX = Math.round(layout.c.x / 72) * 72 - (BOLT_COUNT / 2) * 72;
+      for (let i = 0; i < BOLT_COUNT; i++) {
+        dummy.position.set(startX + i * 72, ry, -3.5);
+        dummy.updateMatrix();
+        boltInst.setMatrixAt(i, dummy.matrix);
+      }
+      boltInst.instanceMatrix.needsUpdate = true;
+
+      trolleyGroup.position.set(craneState.trolleyX, ry - 6, 6);
+
+      const cableTopY = ry - 31;
+      const len = Math.max(4, craneState.cableLen);
+      const spTopY = cableTopY - len;
+      const spBotY = spTopY - SPREADER_H;
+
+      cableMesh.scale.set(1, len, 1);
+      cableMesh.position.set(craneState.trolleyX, cableTopY - len / 2, (6 + craneState.spreaderZ) / 2);
+      spreaderGroup.position.set(craneState.trolleyX, spBotY, craneState.spreaderZ);
+    }
+
+    function snapCraneToPoint(worldPt) {
+      craneState.trolleyX = worldPt.x;
+      craneState.spreaderZ = worldPt.z;
+      const cableTopY = layout.railY - 31;
+      craneState.cableLen = Math.max(4, cableTopY - (worldPt.y + SPREADER_H));
+      updateCraneTransforms();
+    }
+
+    // =========================================================================
+    // 7. HANG TARGET & PROJECTED INTERIOR CARD
+    // =========================================================================
+    function getHangPose(item) {
+      const { vw, vh, k, portrait, railY, c } = layout;
+      let fitW, fitH, cx, cy, z;
+      if (!portrait) {
+        const bodyH = Math.max(218 * k, Math.min(170, vh * 0.42)) / k;
+        fitH = bodyH;
+        fitW = 2.5 * bodyH;
+        cx = c.x;
+        cy = railY - 48 * Math.min(1, bodyH / 218) - bodyH / 2;
+        z = 70;
+      } else {
+        const pileTopY = -362; // top of TOOL KIT in world space
+        const topBound = railY - 40;
+        const botBound = pileTopY + 30;
+        const gap = Math.max(120, topBound - botBound);
+        fitW = (vw * (vw < 360 ? 0.93 : 0.86)) / k;
+        fitH = Math.min(0.62 * fitW, gap * 0.8);
+        cx = c.x;
+        cy = (topBound + botBound) / 2 + 10;
+        z = 70;
+      }
+      const scale = Math.min(fitW / item.L, fitH / item.H);
+      return {
+        pos: new THREE.Vector3(cx, cy, z),
+        quat: new THREE.Quaternion(),
+        scale,
+      };
+    }
+
+    function projectWorldToScreen(v) {
+      const p = v.clone().project(camera);
+      return {
+        x: (p.x * 0.5 + 0.5) * layout.vw,
+        y: (-p.y * 0.5 + 0.5) * layout.vh,
+      };
+    }
+
+    function renderCardContent(id) {
+      const data = CARDS[id];
+      if (!data) return;
+      let html = `<div class="eb">${data.eb}</div><h2>${data.title}</h2>`;
+      if (data.body) html += `<p>${data.body}</p>`;
+      if (data.chips) {
+        html += `<div class="chips">${data.chips.map((ch) => `<span class="chip">${ch}</span>`).join('')}</div>`;
+      }
+      if (data.mail) {
+        html += `<a class="mail" href="mailto:${data.mail}">${data.mail}</a>`;
+      }
+      cardEl.innerHTML = html;
+    }
+
+    function placeCard(item) {
+      const hang = getHangPose(item);
+      const hx = (item.L / 2 - F) * hang.scale;
+      const hy = (item.H / 2 - F) * hang.scale;
+      const bz = (-item.D / 2 + T) * hang.scale;
+
+      const corners = [
+        new THREE.Vector3(hang.pos.x - hx, hang.pos.y - hy, hang.pos.z + bz),
+        new THREE.Vector3(hang.pos.x + hx, hang.pos.y - hy, hang.pos.z + bz),
+        new THREE.Vector3(hang.pos.x - hx, hang.pos.y + hy, hang.pos.z + bz),
+        new THREE.Vector3(hang.pos.x + hx, hang.pos.y + hy, hang.pos.z + bz),
+      ].map(projectWorldToScreen);
+
+      const minX = Math.min(...corners.map((p) => p.x));
+      const maxX = Math.max(...corners.map((p) => p.x));
+      const minY = Math.min(...corners.map((p) => p.y));
+      const maxY = Math.max(...corners.map((p) => p.y));
+      const w = Math.max(40, maxX - minX);
+      const h = Math.max(40, maxY - minY);
+
+      cardEl.style.left = `${minX.toFixed(1)}px`;
+      cardEl.style.top = `${minY.toFixed(1)}px`;
+      cardEl.style.width = `${w.toFixed(1)}px`;
+      cardEl.style.height = `${h.toFixed(1)}px`;
+      const cUnit = Math.min(h / 200, w / 480);
+      cardEl.style.setProperty('--c', `${cUnit.toFixed(4)}px`);
+      cardEl.classList.toggle('tight', h < 112);
+
+      // Check pill overlap with fully open container doors
+      checkPillOverlap(item, hang);
+    }
+
+    function checkPillOverlap(item, hang) {
+      if (!item || !hang) {
+        pillEl.classList.remove('is-hidden');
+        return;
+      }
+      const theta = ((layout.portrait ? 98 : 122) * Math.PI) / 180;
+      const dW = (item.L / 2 - F) * hang.scale;
+      const halfL = (item.L / 2) * hang.scale;
+      const halfH = (item.H / 2) * hang.scale;
+      const halfD = (item.D / 2) * hang.scale;
+      const doorSpanX = (item.L / 2 - F) * hang.scale + dW * Math.max(0, -Math.cos(theta));
+      const doorFrontZ = halfD + dW * Math.sin(theta);
+
+      const pts = [
+        new THREE.Vector3(hang.pos.x - Math.max(halfL, doorSpanX), hang.pos.y + halfH, hang.pos.z + doorFrontZ),
+        new THREE.Vector3(hang.pos.x + Math.max(halfL, doorSpanX), hang.pos.y + halfH, hang.pos.z + doorFrontZ),
+        new THREE.Vector3(hang.pos.x - Math.max(halfL, doorSpanX), hang.pos.y - halfH, hang.pos.z + halfD),
+        new THREE.Vector3(hang.pos.x + Math.max(halfL, doorSpanX), hang.pos.y - halfH, hang.pos.z + halfD),
+      ].map(projectWorldToScreen);
+
+      const box = {
+        left: Math.min(...pts.map((p) => p.x)),
+        right: Math.max(...pts.map((p) => p.x)),
+        top: Math.min(...pts.map((p) => p.y)),
+        bottom: Math.max(...pts.map((p) => p.y)),
+      };
+      const pr = pillEl.getBoundingClientRect();
+      const overlaps = !(box.right < pr.left - 8 || box.left > pr.right + 8 || box.bottom < pr.top - 8 || box.top > pr.bottom + 8);
+      pillEl.classList.toggle('is-hidden', overlaps);
+    }
+
+    // =========================================================================
+    // 8. TWEEN ENGINE & SUPPORT-SETTLE PHYSICS
+    // =========================================================================
+    const easeOutQuad = (t) => 1 - (1 - t) * (1 - t);
+    const easeInQuad = (t) => t * t;
+    const easeInOutQuad = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    const activeTweens = new Set();
+
+    function tween(durationSec, easeFn, onUpdate) {
+      if (reducedMotion || durationSec <= 0) {
+        onUpdate(1);
+        return Promise.resolve();
+      }
+      return new Promise((resolve) => {
+        const start = performance.now();
+        const durMs = durationSec * 1000;
+        const job = {
+          tick(now) {
+            const raw = Math.min(1, (now - start) / durMs);
+            onUpdate(easeFn(raw));
+            if (raw >= 1) {
+              activeTweens.delete(job);
+              resolve();
+            }
+          },
+        };
+        activeTweens.add(job);
+      });
+    }
+
+    function wait(sec) {
+      if (reducedMotion || sec <= 0) return Promise.resolve();
+      return new Promise((resolve) => window.setTimeout(resolve, sec * 1000));
+    }
+
+    // Stacked containers that settle when their support is lifted
+    function getDependents(supportId) {
+      if (supportId === 'about') {
+        return [{ item: containersById.get('kit'), dy: -90, drx: 0, drz: 0 }];
+      }
+      if (supportId === 'work') {
+        return [
+          { item: containersById.get('about'), dy: -194, drx: 0, drz: 0 },
+          { item: containersById.get('kit'), dy: -194, drx: 0, drz: 0 },
+          { item: containersById.get('hello'), dy: -126, drx: -0.05, drz: 0.30 },
+        ];
+      }
+      return [];
+    }
+
+    async function dropDependents(supportId) {
+      const deps = getDependents(supportId);
+      if (!deps.length) return;
+      await wait(0.12);
+      await Promise.all(
+        deps.map(async ({ item, dy, drx, drz }) => {
+          const fromPos = item.group.position.clone();
+          const toPos = item.homePos.clone().add(new THREE.Vector3(0, dy, 0));
+          const fromQ = item.group.quaternion.clone();
+          const toEuler = new THREE.Euler(
+            item.homeEuler.x + drx,
+            item.homeEuler.y,
+            item.homeEuler.z + drz,
+            'XYZ'
+          );
+          const toQ = new THREE.Quaternion().setFromEuler(toEuler);
+
+          await tween(0.38, easeInQuad, (t) => {
+            item.group.position.lerpVectors(fromPos, toPos, t);
+            item.group.quaternion.slerpQuaternions(fromQ, toQ, t);
+          });
+          // 0.18s, 4px landing bounce
+          await tween(0.18, (t) => t, (t) => {
+            item.group.position.y = toPos.y + Math.sin(Math.PI * t) * (1 - t) * 4;
+          });
+          item.group.position.copy(toPos);
+          item.group.quaternion.copy(toQ);
+          item.curHomePos.copy(toPos);
+          item.curHomeQuat.copy(toQ);
+        })
+      );
+    }
+
+    async function liftDependentsBack(supportId) {
+      const deps = getDependents(supportId);
+      if (!deps.length) return;
+      await wait(0.24);
+      await Promise.all(
+        deps.map(async ({ item }) => {
+          const fromPos = item.group.position.clone();
+          const fromQ = item.group.quaternion.clone();
+          await tween(0.30, easeOutQuad, (t) => {
+            item.group.position.lerpVectors(fromPos, item.homePos, t);
+            item.group.quaternion.slerpQuaternions(fromQ, item.homeQuat, t);
+          });
+          item.group.position.copy(item.homePos);
+          item.group.quaternion.copy(item.homeQuat);
+          item.curHomePos.copy(item.homePos);
+          item.curHomeQuat.copy(item.homeQuat);
+        })
+      );
+    }
+
+    // =========================================================================
+    // 9. PICK UP & CLOSE CHOREOGRAPHY (EXACT MEASURED TIMINGS)
+    // =========================================================================
+    let openItem = null;
+    let animating = false;
+    let queuedId = null;
+
+    function setDoors(item, frac) {
+      const maxRad = ((layout.portrait ? 98 : 122) * Math.PI) / 180;
+      item.doorAngle = frac;
+      item.leftPivot.rotation.y = maxRad * frac;
+      item.rightPivot.rotation.y = -maxRad * frac;
+      item.lblMat.opacity = Math.max(0, Math.min(1, 1 - 8 * frac));
+      item.lblMesh.visible = item.lblMat.opacity > 0.01;
+    }
+
+    async function pickUp(item) {
+      item.group.updateMatrixWorld(true);
+      const attach = getAttachWorld(item);
+
+      // 1. Trolley travels along rail to attach.x
+      const startX = craneState.trolleyX;
+      const dist = Math.abs(attach.x - startX);
+      const travelDur = 0.22 + dist / 2600;
+      await tween(travelDur, easeInOutCubic, (t) => {
+        craneState.trolleyX = startX + (attach.x - startX) * t;
+        updateCraneTransforms();
+      });
+
+      // 2. Cable lowers onto container (0.36s ease-out quad) + 0.08s grab pause
+      const startLen = craneState.cableLen;
+      const startZ = craneState.spreaderZ;
+      const targetLen = Math.max(4, layout.railY - 31 - (attach.y + SPREADER_H));
+      await tween(0.36, easeOutQuad, (t) => {
+        craneState.cableLen = startLen + (targetLen - startLen) * t;
+        craneState.spreaderZ = startZ + (attach.z - startZ) * t;
+        updateCraneTransforms();
+      });
+      await wait(0.08);
+
+      // 3. Hoist 0.55s ease-out quad (and settle stacked boxes in parallel!)
+      setContainerCastShadow(item, false);
+      const fromPos = item.group.position.clone();
+      const fromQuat = item.group.quaternion.clone();
+      const hang = getHangPose(item);
+
+      void dropDependents(item.id);
+
+      await tween(0.55, easeOutQuad, (t) => {
+        item.group.position.lerpVectors(fromPos, hang.pos, t);
+        item.group.quaternion.slerpQuaternions(fromQuat, hang.quat, t);
+        const s = 1 + (hang.scale - 1) * t;
+        item.group.scale.setScalar(s);
+        item.group.updateMatrixWorld(true);
+        snapCraneToPoint(getAttachWorld(item));
+      });
+
+      openItem = item;
+
+      // 4. Settling swing (0.7s) + card fill (0.05s) + fade in (0.15s later) + doors open (0.42s)
+      const swingPromise = tween(0.7, (t) => t, (t) => {
+        item.group.rotation.z = 0.03 * Math.sin(3 * Math.PI * t) * (1 - t);
+      }).then(() => {
+        item.group.rotation.z = 0;
+      });
+
+      const cardPromise = (async () => {
+        await wait(0.05);
+        renderCardContent(item.id);
+        placeCard(item);
+        cardEl.classList.add('is-open');
+        await wait(0.15);
+        if (openItem === item) cardEl.classList.add('is-shown');
+      })();
+
+      const doorPromise = tween(0.42, easeOutCubic, (a) => {
+        setDoors(item, a);
+      });
+
+      await Promise.all([swingPromise, cardPromise, doorPromise]);
+      // Ensure exact final placement in case viewport resized mid-hoist
+      if (openItem === item) placeCard(item);
+    }
+
+    async function closeCurrent() {
+      const item = openItem;
+      if (!item) return;
+
+      // 1. Card fades out; doors close 0.17s ease-in quad; label fades back in
+      cardEl.classList.remove('is-shown');
+      pillEl.classList.remove('is-hidden');
+      const startDoor = item.doorAngle;
+      await tween(0.17, easeInQuad, (t) => {
+        setDoors(item, startDoor * (1 - t));
+      });
+      setDoors(item, 0);
+      cardEl.classList.remove('is-open');
+
+      // 2. Pause 0.06s, then lower back to exact home pose (0.42s ease in-out quad)
+      await wait(0.06);
+      const fromPos = item.group.position.clone();
+      const fromQuat = item.group.quaternion.clone();
+      const fromScale = item.group.scale.x;
+
+      void liftDependentsBack(item.id);
+
+      await tween(0.42, easeInOutQuad, (t) => {
+        item.group.position.lerpVectors(fromPos, item.homePos, t);
+        item.group.quaternion.slerpQuaternions(fromQuat, item.homeQuat, t);
+        const s = fromScale + (1 - fromScale) * t;
+        item.group.scale.setScalar(s);
+        item.group.updateMatrixWorld(true);
+        snapCraneToPoint(getAttachWorld(item));
+      });
+
+      // 3. Landing bounce (0.2s, 5px) + shadows on again
+      setContainerCastShadow(item, true);
+      await tween(0.2, (t) => t, (t) => {
+        item.group.position.y = item.homePos.y + Math.sin(Math.PI * t) * (1 - t) * 5;
+      });
+      item.group.position.copy(item.homePos);
+      item.group.quaternion.copy(item.homeQuat);
+      item.group.scale.setScalar(1);
+      openItem = null;
+
+      // 4. Retract empty cable to 118 rest length (0.3s ease-out quad)
+      const startLen = craneState.cableLen;
+      const startZ = craneState.spreaderZ;
+      await tween(0.3, easeOutQuad, (t) => {
+        craneState.cableLen = startLen + (REST_CABLE - startLen) * t;
+        craneState.spreaderZ = startZ + (6 - startZ) * t;
+        updateCraneTransforms();
+      });
+    }
+
+    async function handlePick(id) {
+      if (animating) {
+        queuedId = id;
+        return;
+      }
+      animating = true;
+      try {
+        if (openItem && openItem.id === id) {
+          await closeCurrent();
+        } else {
+          if (openItem) await closeCurrent();
+          const target = containersById.get(id);
+          if (target) await pickUp(target);
+        }
+      } finally {
+        animating = false;
+        if (queuedId) {
+          const next = queuedId;
+          queuedId = null;
+          void handlePick(next);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 10. RAYCASTING & INPUT HANDLERS
+    // =========================================================================
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+
+    function hitContainer(clientX, clientY) {
+      pointer.x = (clientX / layout.vw) * 2 - 1;
+      pointer.y = -(clientY / layout.vh) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(pickMeshes, false);
+      if (!hits.length) return null;
+      return hits[0].object.userData.containerId || null;
+    }
+
+    glCanvas.addEventListener('pointermove', (e) => {
+      const id = hitContainer(e.clientX, e.clientY);
+      glCanvas.style.cursor = id ? 'pointer' : 'default';
+    });
+
+    glCanvas.addEventListener('click', (e) => {
+      const id = hitContainer(e.clientX, e.clientY);
+      if (id) void handlePick(id);
+    });
+
+    document.querySelectorAll('[data-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        void handlePick(btn.dataset.pick);
+      });
+    });
+
+    document.getElementById('logoBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      if (openItem && !animating) void handlePick(openItem.id);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && openItem && !animating) {
+        void handlePick(openItem.id);
+      }
+    });
+
+    // =========================================================================
+    // 11. RESIZE & CAMERA SYNC
+    // =========================================================================
+    function applyResize() {
+      computeLayout();
+      const { vw, vh, k, c, D } = layout;
+
+      renderer.setSize(vw, vh, false);
+      camera.aspect = vw / vh;
+      camera.near = Math.max(10, 0.3 * D);
+      camera.far = 3 * D;
+      const pitch = (8 * Math.PI) / 180;
+      camera.position.set(c.x, c.y + Math.sin(pitch) * D, Math.cos(pitch) * D);
+      camera.lookAt(c);
+      camera.updateProjectionMatrix();
+      camera.updateMatrixWorld(true);
+
+      // Position key & fill lights relative to viewport center c
+      keyLight.position.set(c.x - 500, c.y + 1500, 1100);
+      keyLight.target.position.copy(c);
+      keyLight.target.updateMatrixWorld();
+
+      const shadowSpan = (Math.max(vw, vh) / k) * 0.75;
+      keyLight.shadow.camera.left = -shadowSpan;
+      keyLight.shadow.camera.right = shadowSpan;
+      keyLight.shadow.camera.top = shadowSpan;
+      keyLight.shadow.camera.bottom = -shadowSpan;
+      keyLight.shadow.camera.near = 200;
+      keyLight.shadow.camera.far = 4200;
+      keyLight.shadow.camera.updateProjectionMatrix();
+
+      fillLight.position.set(c.x + 900, c.y + 200, 900);
+      fillLight.target.position.copy(c);
+      fillLight.target.updateMatrixWorld();
+
+      if (openItem && !animating) {
+        const hang = getHangPose(openItem);
+        openItem.group.position.copy(hang.pos);
+        openItem.group.quaternion.copy(hang.quat);
+        openItem.group.scale.setScalar(hang.scale);
+        setDoors(openItem, 1);
+        openItem.group.updateMatrixWorld(true);
+        snapCraneToPoint(getAttachWorld(openItem));
+        placeCard(openItem);
+      } else {
+        updateCraneTransforms();
+      }
+    }
+
+    applyResize();
+    window.addEventListener('resize', applyResize);
+
+    // =========================================================================
+    // 12. ENTRANCE TIMELINE & RENDER LOOP
+    // =========================================================================
+    window.clearTimeout(failsafeTimer);
+    document.documentElement.classList.add('ready');
+
+    if (!reducedMotion) {
+      const rvEls = Array.from(document.querySelectorAll('.rv'));
+      rvEls.forEach((el, i) => {
+        const isWord = el.id === 'word';
+        el.animate(
+          [
+            { opacity: 0, transform: isWord ? 'translateY(18%)' : 'translateY(12px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          {
+            duration: isWord ? 1100 : 850,
+            delay: 120 + i * 70,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'backwards',
+          }
+        );
+      });
+    }
+
+    function animate(now) {
+      activeTweens.forEach((job) => job.tick(now));
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
