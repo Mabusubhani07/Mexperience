@@ -3,17 +3,18 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, Eye, RotateCcw, Sparkles, X } from 'lucide-react'
 import { BRAND_WORLDS } from './samplesData'
 import { STUDIO_DESIGNS } from './designs/designsData'
-import { INDUSTRY_DEMOS } from './demos/demosData'
+import { COMMERCIAL_CAMPAIGNS, INDUSTRY_DEMOS } from './demos/demosData'
 import LiveMiniPreview from './demos/LiveMiniPreview'
 import FisheyeLensGrid from './demos/FisheyeLensGrid'
 import MagneticButton from './components/MagneticButton'
 
-const DEMO_ID_SET = new Set(INDUSTRY_DEMOS.map((d) => d.id))
+const ALL_DEMO_ITEMS = [...COMMERCIAL_CAMPAIGNS, ...INDUSTRY_DEMOS]
+const DEMO_ID_SET = new Set(ALL_DEMO_ITEMS.map((d) => d.id))
 
 export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
-  const [hoveredItem, setHoveredItem] = useState(INDUSTRY_DEMOS[0])
+  const [hoveredItem, setHoveredItem] = useState(COMMERCIAL_CAMPAIGNS[0])
   const [previewWorld, setPreviewWorld] = useState(null)
-  const [activeTab, setActiveTab] = useState('demos')
+  const [activeTab, setActiveTab] = useState('campaigns')
   const [sphereExplorer, setSphereExplorer] = useState(false)
 
   return (
@@ -95,10 +96,10 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
 
               <div className="mxs-gallery__tabs" role="tablist" aria-label="Filter gallery collection">
                 {[
+                  { id: 'campaigns', label: '12 Commercial Campaigns' },
                   { id: 'demos', label: '12 Industry Websites' },
                   { id: 'designs', label: '6 Studio Designs' },
                   { id: 'worlds', label: '12 Brand Worlds' },
-                  { id: 'all', label: 'View All (30)' },
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -175,14 +176,20 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
       {/* Curated Exhibition Index */}
       <section className="mxs-gallery__exhibition" aria-label="Interactive Website Samples">
         <div className="mxs-container">
-          {activeTab === 'all' || activeTab === 'demos' ? (
+          {activeTab === 'campaigns' || activeTab === 'demos' ? (
             <>
               <div className="mxs-section-divider" style={{ marginTop: 0, paddingTop: 0, borderTop: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem' }}>
                 <div>
                   <span className="mxs-kicker" style={{ color: '#D9A773' }}>
-                    01–12 · INDEPENDENT FULL-FUNCTION INDUSTRY WEBSITES
+                    {activeTab === 'campaigns'
+                      ? '01–12 · SCROLL-SCRUBBED COMMERCIAL CAMPAIGNS (MP4 READY)'
+                      : '01–12 · INDEPENDENT FULL-FUNCTION INDUSTRY WEBSITES'}
                   </span>
-                  <h2>Twelve Premium Website Demonstrations</h2>
+                  <h2>
+                    {activeTab === 'campaigns'
+                      ? 'Twelve Cinematic Commercial Campaigns'
+                      : 'Twelve Premium Website Demonstrations'}
+                  </h2>
                 </div>
                 <div className="mxs-gallery__tabs" style={{ marginTop: 0 }}>
                   <button
@@ -205,15 +212,15 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
               {sphereExplorer ? (
                 <div style={{ borderRadius: '24px', overflow: 'hidden', marginBottom: '2rem' }}>
                   <FisheyeLensGrid
-                    title="M Experience Studio · 12 Website Sphere"
-                    subtitle="Drag or glide across all 12 independent websites. Click any magnified website to launch it immediately."
+                    title="M Experience Studio · 12 Experience Sphere"
+                    subtitle="Drag or glide across all 12 independent websites. Click any magnified site to launch it immediately."
                     accent="#1D4ED8"
                     bg="#F8FAFC"
                     categories={['All', 'Commerce', 'Hospitality', 'Lifestyle']}
-                    items={INDUSTRY_DEMOS.map((d) => ({
+                    items={(activeTab === 'campaigns' ? COMMERCIAL_CAMPAIGNS : INDUSTRY_DEMOS).map((d) => ({
                       id: d.id,
                       title: `${d.number} · ${d.brand}`,
-                      category: ['ecommerce', 'jewelry', 'automotive', 'real-estate'].includes(d.id)
+                      category: ['ecommerce', 'jewelry', 'automotive', 'real-estate', 'technology', 'perfume', 'fashion'].includes(d.id)
                         ? 'Commerce'
                         : ['resort-booking', 'restaurant', 'travel', 'events'].includes(d.id)
                           ? 'Hospitality'
@@ -227,7 +234,7 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
                 </div>
               ) : (
               <div className="mxs-showcase-grid">
-                {INDUSTRY_DEMOS.map((demo) => (
+                {(activeTab === 'campaigns' ? COMMERCIAL_CAMPAIGNS : INDUSTRY_DEMOS).map((demo) => (
                   <article
                     key={demo.id}
                     className={`mxs-card ${hoveredItem.id === demo.id ? 'is-focused' : ''}`}

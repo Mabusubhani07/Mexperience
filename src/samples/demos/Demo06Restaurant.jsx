@@ -162,10 +162,13 @@ export default function Demo06Restaurant({ onNavigatePath }) {
       <section id="s06-fire" className="mxd-sec" style={{ background: '#F7EFE4', color: '#2D0E16' }}>
         <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
           <CinematicMediaStage
+            videoSrc="/media/commercials/08-restaurant.mp4"
+            expectedFile="08-restaurant.mp4"
             poster="/media/demos/gourmet-dining.jpg"
             alt="Saffron & Ash wood-fired tasting course over glowing embers"
-            badge="OPEN HEARTH FILM SLOT"
+            badge="08-RESTAURANT.MP4 · CHEF FILM SLOT"
             aspect="16/10"
+            scrollScrub
           />
           <div>
             <span className="mxd-kicker" style={{ color: '#B45309' }}>ZERO GAS BURNERS · PURE EMBER</span>

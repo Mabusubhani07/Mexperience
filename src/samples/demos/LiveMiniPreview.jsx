@@ -1,12 +1,14 @@
 import React from 'react'
-import { INDUSTRY_DEMOS } from './demosData'
+import { COMMERCIAL_CAMPAIGNS, INDUSTRY_DEMOS } from './demosData'
+
+const ALL_PREVIEWS = [...COMMERCIAL_CAMPAIGNS, ...INDUSTRY_DEMOS]
 
 /**
  * Genuine photorealistic miniature website hero previews matching each site's exact
  * studio photography, unique display typography, high-contrast price pill, and motion.
  */
 export default function LiveMiniPreview({ id, previewImage }) {
-  const demo = INDUSTRY_DEMOS.find((d) => d.id === id) || INDUSTRY_DEMOS[0]
+  const demo = ALL_PREVIEWS.find((d) => d.id === id) || COMMERCIAL_CAMPAIGNS[0]
   const img = previewImage || demo.previewImage
 
   return (

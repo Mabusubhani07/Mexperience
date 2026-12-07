@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { CheckCircle2, Compass, Globe, Plane, Plus, Sun, Trash2 } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 import FisheyeLensGrid from './FisheyeLensGrid'
+import CinematicMediaStage from './CinematicMediaStage'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -263,6 +264,21 @@ export default function Demo07Travel({ onNavigatePath }) {
           <span>AMALFI COAST · FROM ₹58,900</span>
         </div>
       </div>
+
+      {/* Aerial Destination Film Slot */}
+      <section className="mxd-sec" style={{ paddingBottom: 0 }}>
+        <div className="mxd-wrap">
+          <CinematicMediaStage
+            videoSrc="/media/commercials/09-travel.mp4"
+            expectedFile="09-travel.mp4"
+            poster="/media/demos/travel-horizon.jpg"
+            alt="Meridian Travel aerial destination film"
+            badge="09-TRAVEL.MP4 · DESTINATION FILM SLOT"
+            aspect="16/8.2"
+            scrollScrub
+          />
+        </div>
+      </section>
 
       {/* 60fps Spherical Fisheye World Destinations Lens */}
       <div id="s07-sphere">

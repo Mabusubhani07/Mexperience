@@ -123,10 +123,13 @@ export default function Demo12Fitness({ onNavigatePath }) {
 
           {/* Photorealistic Studio Athlete Stage + Instant .mp4 Commercial Reel Loader */}
           <CinematicMediaStage
+            videoSrc="/media/commercials/10-fitness.mp4"
+            expectedFile="10-fitness.mp4"
             poster="/media/demos/fitness-athlete.jpg"
             alt="Kinetic Lab sprinter in dramatic studio gym lighting"
-            badge="ATHLETIC PERFORMANCE CAMPAIGN"
+            badge="10-FITNESS.MP4 · ATHLETIC FILM SLOT"
             aspect="16/10"
+            scrollScrub
           >
             <div style={{ position: 'absolute', bottom: '1rem', left: '1rem', right: '1rem', display: 'flex', justifyContent: 'space-between', gap: '0.6rem', padding: '0.75rem 1rem', borderRadius: '14px', background: 'rgba(15,23,42,0.8)', backdropFilter: 'blur(10px)', color: '#FFFFFF', fontSize: '0.76rem', fontWeight: 700, zIndex: 3 }}>
               <span><Activity size={13} color="#FB7185" style={{ display: 'inline', marginRight: 5 }} /> 168 BPM · ZONE 4</span>

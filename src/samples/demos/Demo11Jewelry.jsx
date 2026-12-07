@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { CheckCircle2, Gem, Plus, RotateCw, ShieldCheck, ShoppingBag, Sparkles } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 import FisheyeLensGrid from './FisheyeLensGrid'
+import CinematicMediaStage from './CinematicMediaStage'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -84,10 +85,15 @@ export default function Demo11Jewelry({ onNavigatePath }) {
       {/* Reference Video 3 (Noème Rosée): Luminous Crystalline Editorial Opening */}
       <section className="mx-noeme">
         <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
-          <div className="mx-noeme__glass">
-            <img src="/media/demos/diamond-solitaire.jpg" alt="Zaveri Lumière brilliant-cut solitaire" />
-            <div className="mx-noeme__sheen" />
-          </div>
+          <CinematicMediaStage
+            videoSrc="/media/commercials/05-jewelry.mp4"
+            expectedFile="05-jewelry.mp4"
+            poster="/media/demos/diamond-solitaire.jpg"
+            alt="Zaveri Lumière brilliant-cut solitaire"
+            badge="05-JEWELRY.MP4 · MACRO FILM SLOT"
+            aspect="4/3.4"
+            scrollScrub
+          />
           <div>
             <span className="mxd-kicker" style={{ color: '#7C2D50', letterSpacing: '0.26em' }}>
               HAUTE JOAILLERIE · MAISON ZAVERI

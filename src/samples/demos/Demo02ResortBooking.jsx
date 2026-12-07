@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Calendar, CheckCircle2, Compass, Sparkles, Users, Waves } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import CinematicMediaStage from './CinematicMediaStage'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
 
@@ -135,6 +136,21 @@ export default function Demo02ResortBooking({ onNavigatePath }) {
           </div>
         </div>
       </header>
+
+      {/* Aerial Drone Commercial Film Slot */}
+      <section className="mxd-sec" style={{ paddingBottom: 0 }}>
+        <div className="mxd-wrap">
+          <CinematicMediaStage
+            videoSrc="/media/commercials/04-resort.mp4"
+            expectedFile="04-resort.mp4"
+            poster="/media/demos/luxury-resort.jpg"
+            alt="Aaranya Palace aerial drone approach"
+            badge="04-RESORT.MP4 · DRONE FILM SLOT"
+            aspect="16/8.2"
+            scrollScrub
+          />
+        </div>
+      </section>
 
       {/* Asymmetrical Editorial Suite Showcase */}
       <section id="s02-suites" className="mxd-sec">

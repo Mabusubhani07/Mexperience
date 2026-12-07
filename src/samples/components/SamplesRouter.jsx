@@ -40,8 +40,18 @@ const Demo09 = lazy(() => import('../demos/Demo09Automotive'))
 const Demo10 = lazy(() => import('../demos/Demo10Events'))
 const Demo11 = lazy(() => import('../demos/Demo11Jewelry'))
 const Demo12 = lazy(() => import('../demos/Demo12Fitness'))
+const Camp01 = lazy(() => import('../demos/Campaign01Sportswear'))
+const Camp03 = lazy(() => import('../demos/Campaign03Snacks'))
+const Camp06 = lazy(() => import('../demos/Campaign06Perfume'))
+const Camp11 = lazy(() => import('../demos/Campaign11Technology'))
+const Camp12 = lazy(() => import('../demos/Campaign12Fashion'))
 
 const DEMO_MAP = {
+  sportswear: Camp01,
+  snacks: Camp03,
+  perfume: Camp06,
+  technology: Camp11,
+  fashion: Camp12,
   'ticket-booking': Demo01,
   'resort-booking': Demo02,
   'portfolio-builder': Demo03,

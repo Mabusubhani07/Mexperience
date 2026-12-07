@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { Building2, CheckCircle2, Compass, Home, MapPin, Sparkles } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
+import CinematicMediaStage from './CinematicMediaStage'
 
 const PROPERTIES = [
   {
@@ -117,14 +117,16 @@ export default function Demo05RealEstate({ onNavigatePath }) {
             </p>
           </div>
 
-          <motion.div
-            initial={{ clipPath: 'inset(12% 0% 12% 0% round 24px)', opacity: 0.7 }}
-            animate={{ clipPath: 'inset(0% 0% 0% 0% round 24px)', opacity: 1 }}
-            transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
-            style={{ position: 'relative', aspectRatio: '16/8.2', overflow: 'hidden', borderRadius: '24px', boxShadow: '0 36px 80px -36px rgba(26,33,29,0.4)' }}
+          <CinematicMediaStage
+            videoSrc="/media/commercials/07-real-estate.mp4"
+            expectedFile="07-real-estate.mp4"
+            poster="/media/demos/modern-villa.jpg"
+            alt="Cantilever Glass Residence IV architectural drone approach"
+            badge="07-REAL-ESTATE.MP4 · ARCHITECTURAL FILM SLOT"
+            aspect="16/8.2"
+            scrollScrub
           >
-            <img src="/media/demos/modern-villa.jpg" alt="Cantilever Glass Residence IV" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-            <div style={{ position: 'absolute', inset: 'auto 1.5rem 1.5rem 1.5rem', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', padding: '1rem 1.35rem', borderRadius: '16px', background: 'rgba(26,33,29,0.78)', backdropFilter: 'blur(12px)', color: '#F2EFE9' }}>
+            <div style={{ position: 'absolute', inset: 'auto 1.5rem 1.5rem 1.5rem', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', padding: '1rem 1.35rem', borderRadius: '16px', background: 'rgba(26,33,29,0.78)', backdropFilter: 'blur(12px)', color: '#F2EFE9', zIndex: 4 }}>
               <div>
                 <small style={{ opacity: 0.7, letterSpacing: '0.14em' }}>FLAGSHIP RELEASE</small>
                 <strong style={{ display: 'block', fontSize: '1.1rem' }}>Cantilever Glass Residence IV · Sadashivanagar</strong>
@@ -134,7 +136,7 @@ export default function Demo05RealEstate({ onNavigatePath }) {
                 <strong style={{ color: '#E2C39B', fontSize: '1.25rem' }}>₹14.5 Cr</strong>
               </div>
             </div>
-          </motion.div>
+          </CinematicMediaStage>
         </div>
       </header>
 

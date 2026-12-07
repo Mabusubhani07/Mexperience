@@ -270,9 +270,11 @@ export default function Demo09Automotive({ onNavigatePath }) {
           </div>
 
           <CinematicMediaStage
+            videoSrc="/media/commercials/02-automotive.mp4"
+            expectedFile="02-automotive.mp4"
             poster="/media/demos/hypercar-studio.jpg"
             alt="Valkyrie GT-09 studio hypercar"
-            badge="ON-TRACK FILM SLOT"
+            badge="02-AUTOMOTIVE.MP4 · ON-TRACK FILM SLOT"
             aspect="16/9"
             scrollScrub
           />
