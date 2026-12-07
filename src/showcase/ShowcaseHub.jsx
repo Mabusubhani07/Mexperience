@@ -22,7 +22,7 @@ export default function ShowcaseHub({ onNavigatePath }) {
             className="mxv-pill mxv-pill--gold"
             onClick={() => onNavigatePath('/samples/thalia')}
           >
-            <span>Open Sample 01</span>
+            <span>Explore Work</span>
             <ArrowUpRight size={13} aria-hidden="true" />
           </button>
         </div>
@@ -32,13 +32,13 @@ export default function ShowcaseHub({ onNavigatePath }) {
         <div className="mxv-hub__hero">
           <span className="mxv-hub__kicker">
             <Sparkles size={13} aria-hidden="true" />
-            M Experience Studio · 5 Curated Interactive Website Samples
+            Mexperience Studio · Selected Samples
           </span>
           <h1 className="mxv-hub__title">
-            Five Crafted Website Samples.
+            How We Craft Web Design.
           </h1>
           <p className="mxv-hub__sub">
-            Explore five independent, high-motion interactive websites—from continuous camera-move fine jewellery cinema and measured smoothie flavour wipes to 3D container-crane studio portfolios, 12-theme sneaker selection, and real-time 3D glass refraction.
+            A few samples of our work—showing how Mexperience Studio shapes stories, brands, and creative ideas on the web.
           </p>
         </div>
 
