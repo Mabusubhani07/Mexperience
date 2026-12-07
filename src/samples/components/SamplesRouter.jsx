@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Lenis from 'lenis'
 import '../samples.css'
+import '../designs/designs.css'
 import TheatreOpening from './TheatreOpening'
 import SamplesGallery from '../SamplesGallery'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -18,6 +19,22 @@ const World09 = lazy(() => import('../experiences/World09TimeMachine'))
 const World10 = lazy(() => import('../experiences/World10CulinaryExperience'))
 const World11 = lazy(() => import('../experiences/World11RacingWorld'))
 const World12 = lazy(() => import('../experiences/World12Dreamscape'))
+
+const Design01 = lazy(() => import('../designs/Design01PortfolioDeck'))
+const Design02 = lazy(() => import('../designs/Design02MotionReel'))
+const Design03 = lazy(() => import('../designs/Design03EditorialDossier'))
+const Design04 = lazy(() => import('../designs/Design04BrandSystem'))
+const Design05 = lazy(() => import('../designs/Design05ClientProposal'))
+const Design06 = lazy(() => import('../designs/Design06StoryboardStudio'))
+
+const DESIGN_MAP = {
+  'portfolio-deck': Design01,
+  'motion-reel': Design02,
+  'editorial-dossier': Design03,
+  'brand-system': Design04,
+  'client-proposal': Design05,
+  'storyboard-studio': Design06,
+}
 
 const WORLD_MAP = {
   'haunted-mansion': World01,
@@ -48,6 +65,9 @@ export default function SamplesRouter({ pathname, onNavigatePath }) {
   const isGalleryRoot = pathname === '/samples' || pathname === '/samples/'
   const slug = pathname.startsWith('/experience/')
     ? pathname.replace('/experience/', '').replace(/\/+$/, '')
+    : ''
+  const designSlug = pathname.startsWith('/design/')
+    ? pathname.replace('/design/', '').replace(/\/+$/, '')
     : ''
 
   const [showCurtain, setShowCurtain] = useState(() => {
@@ -98,6 +118,8 @@ export default function SamplesRouter({ pathname, onNavigatePath }) {
   }, [])
 
   const ActiveWorld = slug ? WORLD_MAP[slug] : null
+  const ActiveDesign = designSlug ? DESIGN_MAP[designSlug] : null
+  const ActivePage = ActiveDesign || ActiveWorld
 
   return (
     <div className="mxs-root">
@@ -113,9 +135,9 @@ export default function SamplesRouter({ pathname, onNavigatePath }) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
         >
-          {ActiveWorld ? (
+          {ActivePage ? (
             <Suspense fallback={<ExperienceLoading />}>
-              <ActiveWorld onNavigatePath={onNavigatePath} />
+              <ActivePage onNavigatePath={onNavigatePath} />
             </Suspense>
           ) : (
             <SamplesGallery

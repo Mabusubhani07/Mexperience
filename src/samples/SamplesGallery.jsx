@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, Eye, RotateCcw, Sparkles, X } from 'lucide-react'
 import { BRAND_WORLDS } from './samplesData'
+import { STUDIO_DESIGNS } from './designs/designsData'
 import MagneticButton from './components/MagneticButton'
 
 export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
   const [hoveredWorld, setHoveredWorld] = useState(BRAND_WORLDS[0])
   const [previewWorld, setPreviewWorld] = useState(null)
+  const [activeTab, setActiveTab] = useState('all')
 
   return (
     <div
@@ -78,11 +80,27 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
                 </span>
               </h1>
               <p className="mxs-gallery__sub">
-                Discover <strong>M Experience Studio</strong> through 12 radically different
-                creative worlds—from a moonlit haunted mansion and 3D orbital solar system to a
-                living botanical forest and surreal dreamscape. Every world presents our real
-                services, engineering craft, and studio contact.
+                Discover <strong>M Experience Studio</strong> through <strong>6 editable studio design formats</strong> (16:9 Print-Ready Portfolio Deck, App Motion Reel Studio, Editorial Dossier, Brand Guidelines, Client Proposal &amp; Cinema Storyboard) plus <strong>12 interactive brand worlds</strong>.
               </p>
+
+              <div className="mxs-gallery__tabs" role="tablist" aria-label="Filter gallery collection">
+                {[
+                  { id: 'all', label: 'All Samples (18)' },
+                  { id: 'designs', label: '6 Studio Designs' },
+                  { id: 'worlds', label: '12 Brand Worlds' },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === tab.id}
+                    className={`mxs-gallery__tab ${activeTab === tab.id ? 'is-active' : ''}`}
+                    onClick={() => setActiveTab(tab.id)}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             {/* Live Stage Preview Monitor */}
@@ -137,10 +155,76 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
         </div>
       </section>
 
-      {/* Curated Exhibition Index — 12 M Experience Studio Brand Worlds */}
-      <section className="mxs-gallery__exhibition" aria-label="12 Creative Brand Experiences for M Experience Studio">
+      {/* Curated Exhibition Index — 6 Interactive Studio Design Formats + 12 Brand Worlds */}
+      <section className="mxs-gallery__exhibition" aria-label="Interactive Studio Designs and Brand Worlds">
         <div className="mxs-container">
-          <div className="mxs-exhibition-list">
+          {activeTab === 'all' || activeTab === 'designs' ? (
+            <>
+              <div className="mxs-section-divider" style={{ marginTop: 0, paddingTop: 0, borderTop: 'none' }}>
+                <span className="mxs-kicker" style={{ color: '#B9F542' }}>
+                  01–06 · EDITABLE STUDIO DELIVERABLES &amp; INTERACTIVE FORMATS
+                </span>
+                <h2>Six Bespoke Design Formats</h2>
+              </div>
+
+              <div className="mxs-exhibition-list">
+                {STUDIO_DESIGNS.map((design) => (
+                  <article
+                    key={design.id}
+                    className="mxs-ex-card"
+                    style={{
+                      '--card-bg': design.surface,
+                      '--card-ink': design.textColor,
+                      '--card-accent': design.accent,
+                    }}
+                  >
+                    <div className="mxs-ex-card__content">
+                      <div className="mxs-ex-card__top">
+                        <span className="mxs-ex-card__num">{design.number}</span>
+                        <span className="mxs-ex-card__cat">{design.format}</span>
+                      </div>
+
+                      <div className="mxs-ex-card__mid">
+                        <h3 className="mxs-ex-card__title">{design.title}</h3>
+                        <p className="mxs-ex-card__desc">{design.summary}</p>
+                        <div className="mxs-ex-card__tags">
+                          {design.highlights.map((h) => (
+                            <span key={h} className="mxs-ex-tag">
+                              {h}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mxs-ex-card__actions">
+                        <MagneticButton
+                          type="button"
+                          className="mxs-enter-btn"
+                          style={{
+                            background: design.accent,
+                            color: design.id === 'portfolio-deck' || !design.lightChrome ? '#161614' : '#fbf8f3',
+                            borderColor: design.accent,
+                          }}
+                          onClick={() => onNavigatePath(design.path)}
+                        >
+                          <span>Open Interactive Design</span>
+                          <ArrowUpRight size={15} aria-hidden="true" />
+                        </MagneticButton>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </>
+          ) : null}
+
+          {activeTab === 'all' || activeTab === 'worlds' ? (
+            <>
+              <div className="mxs-section-divider">
+                <span className="mxs-kicker">01–12 · M EXPERIENCE STUDIO BRAND WORLDS</span>
+                <h2>Twelve Immersive Brand Experiences</h2>
+              </div>
+              <div className="mxs-exhibition-list">
             {BRAND_WORLDS.map((world, idx) => {
               const isSelected = hoveredWorld.id === world.id
               return (
@@ -230,7 +314,9 @@ export default function SamplesGallery({ onNavigatePath, onReplayCurtain }) {
                 </article>
               )
             })}
-          </div>
+              </div>
+            </>
+          ) : null}
         </div>
       </section>
 
