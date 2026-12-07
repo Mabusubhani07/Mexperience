@@ -69,17 +69,17 @@ export default function Demo02ResortBooking({ onNavigatePath }) {
     <div className="mxd site02">
       <DemoBackPill onNavigatePath={onNavigatePath} light />
 
-      <nav className="mxd-nav mxd-nav--ivory">
+      <nav className="mxd-nav mxd-nav--light" style={{ background: 'rgba(235,242,237,0.92)', color: '#0E3B3C' }}>
         <div className="mxd-nav__brand">
-          <Compass size={18} color="#A66D32" />
+          <Compass size={18} color="#C46D3B" />
           <span>AARANYA PALACE · UDAIPUR</span>
         </div>
         <div className="mxd-nav__links">
           <a href="#s02-suites">Palace Suites</a>
-          <a href="#s02-experiences">Rituals</a>
+          <a href="#s02-experiences">Wellness &amp; Dining</a>
           <a href="#s02-reserve">Reservations</a>
         </div>
-        <a href="#s02-reserve" className="mxd-btn" style={{ background: '#1D393B', color: '#F6F1E8' }}>
+        <a href="#s02-reserve" className="mxd-btn" style={{ background: '#0E3B3C', color: '#EBF2ED' }}>
           Reserve Stay
         </a>
       </nav>
@@ -199,23 +199,26 @@ export default function Demo02ResortBooking({ onNavigatePath }) {
         </div>
       </section>
 
-      {/* Three Heritage Rituals */}
-      <section id="s02-experiences" className="mxd-sec" style={{ background: '#ECE4D7' }}>
+      {/* Three Heritage Rituals + Wellness Tariff */}
+      <section id="s02-experiences" className="mxd-sec" style={{ background: '#0E3B3C', color: '#EBF2ED' }}>
         <div className="mxd-wrap">
-          <span className="mxd-kicker" style={{ color: '#A66D32' }}>CURATED HOSPITALITY</span>
+          <span className="mxd-kicker" style={{ color: '#E9B18A' }}>WELLNESS, LAKE &amp; GASTRONOMY</span>
           <h2 className="site02__serif" style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)', marginTop: '0.35rem', marginBottom: '2rem' }}>
-            From Sunset Arrival to Morning Mist
+            Curated Palace Experiences
           </h2>
           <div className="mxd-3col">
             {[
-              ['01', 'Private Shikara Crossing', 'Arrive silently across Lake Pichola by hand-built timber boat as palace oil lamps ignite at twilight.'],
-              ['02', 'Marble Thermal Spa', 'Subterranean vetiver steam rooms, warm rain showers, and traditional Rajasthani botanical therapies.'],
-              ['03', 'Royal Courtyard Thali', 'Slow-cooked Mewar heirloom recipes served beside lotus pools under live sarangi melodies.'],
-            ].map(([n, t, d]) => (
-              <div key={n} className="mxd-card mxd-card--light">
-                <strong style={{ fontFamily: 'var(--f-cormorant)', fontSize: '2.2rem', color: '#A66D32' }}>{n}</strong>
+              ['01', 'Private Shikara Crossing', 'Complimentary', 'Arrive silently across Lake Pichola by hand-built timber boat as palace oil lamps ignite at twilight.'],
+              ['02', 'Marble Vetiver Thermal Spa', '₹9,500 / guest', 'Subterranean vetiver steam rooms, warm rain showers, and 90-minute Ayurvedic botanical therapies.'],
+              ['03', 'Royal Courtyard Thali Dinner', '₹6,800 / guest', 'Seven heirloom Mewar courses served beside lotus pools under live evening sarangi melodies.'],
+            ].map(([n, t, p, d]) => (
+              <div key={n} className="mxd-card" style={{ borderColor: 'rgba(235,242,237,0.16)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                  <strong style={{ fontFamily: 'var(--f-cormorant)', fontSize: '2.2rem', color: '#E9B18A' }}>{n}</strong>
+                  <span style={{ fontSize: '0.78rem', color: '#E9B18A', fontWeight: 700 }}>{p}</span>
+                </div>
                 <h3 style={{ fontSize: '1.25rem', marginTop: '0.5rem' }}>{t}</h3>
-                <p style={{ marginTop: '0.6rem', fontSize: '0.92rem', lineHeight: 1.65, opacity: 0.78 }}>{d}</p>
+                <p style={{ marginTop: '0.6rem', fontSize: '0.92rem', lineHeight: 1.65, opacity: 0.8 }}>{d}</p>
               </div>
             ))}
           </div>

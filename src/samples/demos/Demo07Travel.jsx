@@ -85,24 +85,24 @@ export default function Demo07Travel({ onNavigatePath }) {
 
   return (
     <div className="mxd site07">
-      <DemoBackPill onNavigatePath={onNavigatePath} />
+      <DemoBackPill onNavigatePath={onNavigatePath} light />
 
-      <nav className="mxd-nav">
+      <nav className="mxd-nav mxd-nav--light" style={{ background: 'rgba(240,249,255,0.92)', color: '#0C4A6E' }}>
         <div className="mxd-nav__brand">
-          <Globe size={18} color="#4ADEDE" />
+          <Globe size={18} color="#F97316" />
           <span>MERIDIAN TRAVEL</span>
         </div>
         <div className="mxd-nav__links">
           <a href="#s07-routes">Flight Map</a>
           <a href="#s07-planner">Itinerary Builder</a>
         </div>
-        <a href="#s07-planner" className="mxd-btn" style={{ background: '#4ADEDE', color: '#06121F' }}>
+        <a href="#s07-planner" className="mxd-btn" style={{ background: '#F97316', color: '#FFFFFF' }}>
           Plan Journey
         </a>
       </nav>
 
       {/* Panoramic Aerial Coastal Hero */}
-      <header style={{ position: 'relative', minHeight: '86vh', display: 'flex', alignItems: 'flex-end', padding: '7.5rem 0 4rem', overflow: 'hidden' }}>
+      <header style={{ position: 'relative', minHeight: '86vh', display: 'flex', alignItems: 'flex-end', padding: '7.5rem 0 4rem', overflow: 'hidden', color: '#FFFFFF' }}>
         <img
           src="/media/demos/travel-horizon.jpg"
           alt="Meridian Travel aerial coastal horizon"
@@ -112,11 +112,11 @@ export default function Demo07Travel({ onNavigatePath }) {
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(180deg, rgba(6,18,31,0.35) 0%, rgba(6,18,31,0.72) 60%, #06121F 100%)',
+            background: 'linear-gradient(180deg, rgba(12,74,110,0.22) 0%, rgba(12,74,110,0.58) 65%, rgba(12,74,110,0.88) 100%)',
           }}
         />
         <div className="mxd-wrap" style={{ position: 'relative', zIndex: 3 }}>
-          <span className="mxd-kicker" style={{ color: '#4ADEDE' }}>
+          <span className="mxd-kicker" style={{ color: '#FDBA74' }}>
             <Plane size={13} /> DEPARTING BENGALURU · MUMBAI · DELHI
           </span>
           <motion.h1
@@ -127,21 +127,21 @@ export default function Demo07Travel({ onNavigatePath }) {
           >
             Horizons Without
             <br />
-            <span style={{ color: '#4ADEDE' }}>Ordinary Routes.</span>
+            <span style={{ color: '#FDBA74' }}>Ordinary Routes.</span>
           </motion.h1>
-          <p style={{ marginTop: '1.1rem', maxWidth: '48ch', opacity: 0.85, lineHeight: 1.7 }}>
+          <p style={{ marginTop: '1.1rem', maxWidth: '48ch', opacity: 0.92, lineHeight: 1.7 }}>
             Explore direct international &amp; Himalayan routes on our interactive flight map,
             compare boutique stays in INR, and craft your custom day-by-day itinerary.
           </p>
         </div>
       </header>
 
-      {/* Interactive Animated SVG Flight Route Map + Live Fare Calculator */}
+      {/* Interactive Animated SVG Flight Route Map on Bright Mediterranean Azure */}
       <section id="s07-routes" className="mxd-sec">
         <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
           <div>
-            <span className="mxd-kicker" style={{ color: '#4ADEDE' }}>LIVE ROUTE NAVIGATOR</span>
-            <h2 style={{ fontFamily: 'var(--f-syne)', fontSize: 'clamp(2rem, 4.2vw, 3.2rem)', marginTop: '0.4rem' }}>
+            <span className="mxd-kicker" style={{ color: '#F97316' }}>LIVE ROUTE NAVIGATOR</span>
+            <h2 style={{ fontFamily: 'var(--f-syne)', fontSize: 'clamp(2rem, 4.2vw, 3.2rem)', marginTop: '0.4rem', color: '#0C4A6E' }}>
               Select Your Destination
             </h2>
 
@@ -150,8 +150,8 @@ export default function Demo07Travel({ onNavigatePath }) {
                 <button
                   key={r.id}
                   type="button"
-                  className="mxd-pill"
-                  style={route.id === r.id ? { background: '#4ADEDE', color: '#06121F', borderColor: '#4ADEDE' } : undefined}
+                  className="mxd-pill mxd-pill--light"
+                  style={route.id === r.id ? { background: '#0C4A6E', color: '#FFFFFF', borderColor: '#0C4A6E' } : undefined}
                   onClick={() => setRoute(r)}
                 >
                   {r.name}
@@ -159,18 +159,18 @@ export default function Demo07Travel({ onNavigatePath }) {
               ))}
             </div>
 
-            <div className="mxd-card" style={{ borderColor: 'rgba(74,222,222,0.28)' }}>
+            <div className="mxd-card mxd-card--light">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span className="mxd-kicker" style={{ color: '#4ADEDE' }}>{route.code}</span>
+                <span className="mxd-kicker" style={{ color: '#F97316' }}>{route.code}</span>
                 <span style={{ fontSize: '0.78rem', opacity: 0.7 }}>{route.duration}</span>
               </div>
-              <h3 style={{ fontFamily: 'var(--f-syne)', fontSize: '1.65rem', marginTop: '0.45rem' }}>{route.name}</h3>
+              <h3 style={{ fontFamily: 'var(--f-syne)', fontSize: '1.65rem', marginTop: '0.45rem', color: '#0C4A6E' }}>{route.name}</h3>
               <p style={{ opacity: 0.78, marginTop: '0.45rem', lineHeight: 1.6, fontSize: '0.92rem' }}>{route.tip}</p>
 
-              <div style={{ display: 'grid', gap: '0.6rem', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.1)', fontSize: '0.92rem' }}>
+              <div style={{ display: 'grid', gap: '0.6rem', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid rgba(12,74,110,0.12)', fontSize: '0.92rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ opacity: 0.72 }}>Return Economy / Premium Fare</span>
-                  <strong style={{ color: '#4ADEDE' }}>{inr(route.flight)}</strong>
+                  <strong style={{ color: '#0C4A6E' }}>{inr(route.flight)}</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ opacity: 0.72 }}>{route.hotel} ({nights} nights)</span>
@@ -178,18 +178,18 @@ export default function Demo07Travel({ onNavigatePath }) {
                 </div>
                 <label className="mxd-field" style={{ marginTop: '0.5rem', marginBottom: 0 }}>
                   <span>Trip Length: {nights} Nights</span>
-                  <input type="range" min="2" max="10" value={nights} onChange={(e) => setNights(Number(e.target.value))} style={{ accentColor: '#4ADEDE' }} />
+                  <input type="range" min="2" max="10" value={nights} onChange={(e) => setNights(Number(e.target.value))} style={{ accentColor: '#F97316' }} />
                 </label>
-                <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.65rem', borderTop: '1px solid rgba(255,255,255,0.1)', fontSize: '1.2rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.65rem', borderTop: '1px solid rgba(12,74,110,0.12)', fontSize: '1.2rem' }}>
                   <span>Estimated Total</span>
-                  <strong style={{ color: '#4ADEDE' }}>{inr(tripTotal)}</strong>
+                  <strong style={{ color: '#F97316' }}>{inr(tripTotal)}</strong>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Crisp Animated SVG World Flight Radar */}
-          <div className="mxd-card" style={{ padding: '1.5rem', background: '#081829', borderColor: 'rgba(74,222,222,0.22)' }}>
+          <div className="mxd-card" style={{ padding: '1.5rem', background: '#0C4A6E', color: '#FFFFFF' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem', fontSize: '0.74rem', opacity: 0.7 }}>
               <span><Compass size={13} style={{ display: 'inline', marginRight: 6 }} /> LIVE CORRIDOR RADAR</span>
               <span style={{ color: '#4ADEDE' }}>{route.code}</span>
@@ -234,24 +234,24 @@ export default function Demo07Travel({ onNavigatePath }) {
       </section>
 
       {/* Custom Day-by-Day Itinerary Builder */}
-      <section id="s07-planner" className="mxd-sec" style={{ background: '#091A2B' }}>
+      <section id="s07-planner" className="mxd-sec" style={{ background: '#E0F2FE' }}>
         <div className="mxd-wrap mxd-2col">
           <div>
-            <span className="mxd-kicker" style={{ color: '#4ADEDE' }}>CUSTOM TRIP PLANNER</span>
-            <h2 style={{ fontFamily: 'var(--f-syne)', fontSize: 'clamp(2rem, 4.2vw, 3.2rem)', marginTop: '0.35rem' }}>
+            <span className="mxd-kicker" style={{ color: '#F97316' }}>CUSTOM TRIP PLANNER</span>
+            <h2 style={{ fontFamily: 'var(--f-syne)', fontSize: 'clamp(2rem, 4.2vw, 3.2rem)', marginTop: '0.35rem', color: '#0C4A6E' }}>
               {route.name} Itinerary
             </h2>
-            <p style={{ opacity: 0.76, marginTop: '0.65rem', lineHeight: 1.65 }}>
+            <p style={{ opacity: 0.78, marginTop: '0.65rem', lineHeight: 1.65 }}>
               Add or remove daily experiences to tailor your journey before requesting a travel concierge quote.
             </p>
             <form onSubmit={addStop} style={{ display: 'flex', gap: '0.65rem', marginTop: '1.35rem' }}>
               <input
-                className="mxd-input"
+                className="mxd-input mxd-input--light"
                 placeholder="e.g. Private ramen masterclass..."
                 value={newStop}
                 onChange={(e) => setNewStop(e.target.value)}
               />
-              <button type="submit" className="mxd-btn" style={{ background: '#4ADEDE', color: '#06121F', flexShrink: 0 }}>
+              <button type="submit" className="mxd-btn" style={{ background: '#F97316', color: '#FFFFFF', flexShrink: 0 }}>
                 <Plus size={15} /> Add Day
               </button>
             </form>
@@ -261,7 +261,7 @@ export default function Demo07Travel({ onNavigatePath }) {
             {itinerary.map((step, i) => (
               <div
                 key={`${step}-${i}`}
-                className="mxd-card"
+                className="mxd-card mxd-card--light"
                 style={{ padding: '1rem 1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}
               >
                 <span style={{ fontSize: '0.94rem' }}>{step}</span>
@@ -269,7 +269,7 @@ export default function Demo07Travel({ onNavigatePath }) {
                   type="button"
                   onClick={() => setItinerary((prev) => prev.filter((_, idx) => idx !== i))}
                   aria-label="Remove day"
-                  style={{ width: 32, height: 32, borderRadius: '999px', border: '1px solid rgba(255,255,255,0.2)', background: 'transparent', color: '#FFFFFF', display: 'grid', placeItems: 'center', cursor: 'pointer' }}
+                  style={{ width: 32, height: 32, borderRadius: '999px', border: '1px solid rgba(12,74,110,0.22)', background: 'transparent', color: '#0C4A6E', display: 'grid', placeItems: 'center', cursor: 'pointer' }}
                 >
                   <Trash2 size={14} />
                 </button>
@@ -279,7 +279,7 @@ export default function Demo07Travel({ onNavigatePath }) {
         </div>
       </section>
 
-      <DemoStudioCredit brandName="Meridian Travel" onNavigatePath={onNavigatePath} />
+      <DemoStudioCredit brandName="Meridian Travel" onNavigatePath={onNavigatePath} light />
     </div>
   )
 }

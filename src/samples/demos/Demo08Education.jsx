@@ -69,14 +69,14 @@ export default function Demo08Education({ onNavigatePath }) {
 
       <nav className="mxd-nav mxd-nav--light">
         <div className="mxd-nav__brand">
-          <GraduationCap size={18} color="#2563EB" />
+          <GraduationCap size={18} color="#5B21B6" />
           <span>NEXUS ACADEMY · BENGALURU</span>
         </div>
         <div className="mxd-nav__links">
           <a href="#s08-programs">Fellowships</a>
           <a href="#s08-dashboard">My Dashboard ({enrolled.length})</a>
         </div>
-        <a href="#s08-programs" className="mxd-btn" style={{ background: '#0E1324', color: '#FFFFFF' }}>
+        <a href="#s08-programs" className="mxd-btn" style={{ background: '#5B21B6', color: '#FFFFFF' }}>
           Apply Cohort 2026
         </a>
       </nav>
@@ -123,7 +123,7 @@ export default function Demo08Education({ onNavigatePath }) {
       </header>
 
       {/* Interactive Faculty Course Explorer */}
-      <section id="s08-programs" className="mxd-sec" style={{ background: '#EEF1F8' }}>
+      <section id="s08-programs" className="mxd-sec" style={{ background: '#F5F3FF' }}>
         <div className="mxd-wrap">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2rem' }}>
             <div>

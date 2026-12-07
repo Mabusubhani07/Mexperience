@@ -36,17 +36,17 @@ export default function Demo06Restaurant({ onNavigatePath }) {
     <div className="mxd site06">
       <DemoBackPill onNavigatePath={onNavigatePath} />
 
-      <nav className="mxd-nav">
+      <nav className="mxd-nav" style={{ background: 'rgba(45,14,22,0.9)' }}>
         <div className="mxd-nav__brand">
-          <Flame size={18} color="#E6A94D" />
+          <Flame size={18} color="#F59E0B" />
           <span>SAFFRON &amp; ASH · BENGALURU</span>
         </div>
         <div className="mxd-nav__links">
-          <a href="#s06-craft">The Hearth</a>
+          <a href="#s06-fire">Live Hearth Video</a>
           <a href="#s06-menu">Tasting Menu</a>
           <a href="#s06-book">Reserve Table</a>
         </div>
-        <a href="#s06-book" className="mxd-btn" style={{ background: '#E6A94D', color: '#0D0907' }}>
+        <a href="#s06-book" className="mxd-btn" style={{ background: '#F59E0B', color: '#2D0E16' }}>
           Book Table
         </a>
       </nav>
@@ -107,30 +107,42 @@ export default function Demo06Restaurant({ onNavigatePath }) {
         </div>
       </header>
 
-      {/* Hearth Philosophy Strip */}
-      <section id="s06-craft" className="mxd-sec" style={{ background: '#140E0B', borderBlock: '1px solid rgba(230,169,77,0.14)' }}>
-        <div className="mxd-wrap mxd-3col">
-          {[
-            ['PAMPORE SAFFRON', 'Single-estate crimson threads harvested in October and cold-infused for 48 hours.'],
-            ['TAMARIND EMBERS', 'Zero gas burners — every course is roasted, smoked, or finished over glowing hardwood.'],
-            ['SMALL-BATCH ELIXIRS', 'House-fermented kokum, roasted chilli, and wild citrus pairings poured tableside.'],
-          ].map(([title, copy]) => (
-            <div key={title} className="mxd-card" style={{ borderColor: 'rgba(230,169,77,0.18)' }}>
-              <strong style={{ fontFamily: 'var(--f-syne)', color: '#E6A94D', fontSize: '0.88rem', letterSpacing: '0.1em' }}>
-                {title}
-              </strong>
-              <p style={{ marginTop: '0.65rem', opacity: 0.78, lineHeight: 1.65, fontSize: '0.94rem' }}>{copy}</p>
+      {/* Real Moving Fire & Roasting Video Inside Warm Porcelain Section */}
+      <section id="s06-fire" className="mxd-sec" style={{ background: '#F7EFE4', color: '#2D0E16' }}>
+        <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
+          <div className="mxd-video-stage" style={{ aspectRatio: '16/10' }}>
+            <span className="mxd-video-badge"><i /> LIVE HEARTH ROASTING</span>
+            <video autoPlay loop muted playsInline poster="/media/demos/gourmet-dining.jpg">
+              <source src="/media/videos/chef-flames.webm" type="video/webm" />
+            </video>
+          </div>
+          <div>
+            <span className="mxd-kicker" style={{ color: '#B45309' }}>ZERO GAS BURNERS · PURE EMBER</span>
+            <h2 style={{ fontFamily: 'var(--f-cormorant)', fontSize: 'clamp(2.4rem, 4.8vw, 3.8rem)', fontWeight: 500, marginTop: '0.4rem' }}>
+              Roasted Live Over Glowing Wood
+            </h2>
+            <p style={{ marginTop: '0.85rem', opacity: 0.78, lineHeight: 1.7 }}>
+              Watch whole Malabar peppercorns, Pampore saffron, and single-estate coffee beans
+              roasted in cast iron directly over glowing embers before every evening service.
+            </p>
+            <div className="mxd-3col" style={{ marginTop: '1.5rem' }}>
+              {[['28', 'Dining Seats'], ['7', 'Tasting Courses'], ['48h', 'Spice Infusions']].map(([v, l]) => (
+                <div key={l} className="mxd-card mxd-card--light" style={{ padding: '1rem', textAlign: 'center' }}>
+                  <strong style={{ fontFamily: 'var(--f-cormorant)', fontSize: '2rem', color: '#2D0E16' }}>{v}</strong>
+                  <div style={{ fontSize: '0.72rem', opacity: 0.65 }}>{l}</div>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
-      {/* Editorial Tasting Menu */}
-      <section id="s06-menu" className="mxd-sec">
+      {/* Editorial Tasting Menu on Warm Porcelain White */}
+      <section id="s06-menu" className="mxd-sec" style={{ background: '#FFFBF5', color: '#2D0E16' }}>
         <div className="mxd-wrap">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2.5rem' }}>
             <div>
-              <span className="mxd-kicker" style={{ color: '#E6A94D' }}>
+              <span className="mxd-kicker" style={{ color: '#B45309' }}>
                 <UtensilsCrossed size={13} /> AUTUMN HARVEST MENU
               </span>
               <h2 style={{ fontFamily: 'var(--f-cormorant)', fontSize: 'clamp(2.6rem, 5.2vw, 4.4rem)', fontWeight: 500, marginTop: '0.35rem' }}>
@@ -142,8 +154,8 @@ export default function Demo06Restaurant({ onNavigatePath }) {
                 <button
                   key={d}
                   type="button"
-                  className="mxd-pill"
-                  style={diet === d ? { background: '#E6A94D', color: '#0D0907', borderColor: '#E6A94D' } : undefined}
+                  className="mxd-pill mxd-pill--light"
+                  style={diet === d ? { background: '#2D0E16', color: '#FFFBF5', borderColor: '#2D0E16' } : undefined}
                   onClick={() => setDiet(d)}
                 >
                   {d}
@@ -156,23 +168,23 @@ export default function Demo06Restaurant({ onNavigatePath }) {
             {items.map((m) => (
               <div key={m.id} className="site06__menu-row">
                 <div>
-                  <span className="mxd-kicker" style={{ color: '#E6A94D', fontSize: '0.66rem' }}>
+                  <span className="mxd-kicker" style={{ color: '#B45309', fontSize: '0.66rem' }}>
                     {m.course} · {m.diet}
                   </span>
                   <h3 style={{ fontFamily: 'var(--f-cormorant)', fontSize: '1.75rem', fontWeight: 500, marginTop: '0.25rem' }}>
                     {m.name}
                   </h3>
-                  <p style={{ opacity: 0.72, fontSize: '0.9rem', marginTop: '0.3rem', lineHeight: 1.55 }}>{m.note}</p>
+                  <p style={{ opacity: 0.74, fontSize: '0.9rem', marginTop: '0.3rem', lineHeight: 1.55 }}>{m.note}</p>
                 </div>
-                <strong style={{ color: '#E6A94D', fontSize: '1.2rem', whiteSpace: 'nowrap' }}>{inr(m.price)}</strong>
+                <strong style={{ color: '#2D0E16', fontSize: '1.2rem', whiteSpace: 'nowrap' }}>{inr(m.price)}</strong>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Table Reservation Desk */}
-      <section id="s06-book" className="mxd-sec" style={{ background: '#140E0B' }}>
+      {/* Table Reservation Desk on Burgundy Wine */}
+      <section id="s06-book" className="mxd-sec" style={{ background: '#2D0E16', color: '#FFFBF5' }}>
         <div className="mxd-wrap mxd-2col">
           <div>
             <span className="mxd-kicker" style={{ color: '#E6A94D' }}>TABLE RESERVATIONS</span>

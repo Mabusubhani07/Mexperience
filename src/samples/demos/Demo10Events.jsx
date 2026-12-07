@@ -42,9 +42,9 @@ export default function Demo10Events({ onNavigatePath }) {
     <div className="mxd site10">
       <DemoBackPill onNavigatePath={onNavigatePath} light />
 
-      <nav className="mxd-nav mxd-nav--ivory">
+      <nav className="mxd-nav mxd-nav--light" style={{ background: 'rgba(253,242,248,0.92)', color: '#4A153B' }}>
         <div className="mxd-nav__brand">
-          <Sparkles size={17} color="#B07A47" />
+          <Sparkles size={17} color="#B45309" />
           <span>LUMINA GALA · BENGALURU</span>
         </div>
         <div className="mxd-nav__links">
@@ -52,7 +52,7 @@ export default function Demo10Events({ onNavigatePath }) {
           <a href="#s10-programme">Programme</a>
           <a href="#s10-rsvp">RSVP</a>
         </div>
-        <a href="#s10-rsvp" className="mxd-btn" style={{ background: '#24191E', color: '#FAF5EF' }}>
+        <a href="#s10-rsvp" className="mxd-btn" style={{ background: '#4A153B', color: '#FDF2F8' }}>
           Confirm RSVP
         </a>
       </nav>
@@ -102,8 +102,8 @@ export default function Demo10Events({ onNavigatePath }) {
         </div>
       </header>
 
-      {/* Real Candlelit Conservatory Venue Showcase */}
-      <section id="s10-venue" className="mxd-sec" style={{ background: '#F0E7DC' }}>
+      {/* Real Candlelit Conservatory Venue Showcase on Soft Rose Tint */}
+      <section id="s10-venue" className="mxd-sec" style={{ background: '#FCE7F3' }}>
         <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
           <div style={{ borderRadius: '24px', overflow: 'hidden', boxShadow: '0 32px 70px -30px rgba(36,25,30,0.35)' }}>
             <img

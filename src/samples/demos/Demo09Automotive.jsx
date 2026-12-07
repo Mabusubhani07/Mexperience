@@ -29,19 +29,20 @@ export default function Demo09Automotive({ onNavigatePath }) {
 
   return (
     <div className="mxd site09">
-      <DemoBackPill onNavigatePath={onNavigatePath} />
+      <DemoBackPill onNavigatePath={onNavigatePath} light />
 
-      <nav className="mxd-nav">
+      <nav className="mxd-nav mxd-nav--light" style={{ background: 'rgba(229,231,235,0.92)', color: '#18181B' }}>
         <div className="mxd-nav__brand">
-          <Gauge size={18} color="#EF4438" />
+          <Gauge size={18} color="#DC2626" />
           <span>VALKYRIE MOTOR INDIA</span>
         </div>
         <div className="mxd-nav__links">
           <a href="#s09-studio">Studio Configurator</a>
+          <a href="#s09-track">Live Track Reel</a>
           <a href="#s09-specs">Telemetry</a>
           <a href="#s09-drive">Track Drive</a>
         </div>
-        <a href="#s09-drive" className="mxd-btn" style={{ background: '#EF4438', color: '#FFFFFF' }}>
+        <a href="#s09-drive" className="mxd-btn" style={{ background: '#DC2626', color: '#FFFFFF' }}>
           Book Test Drive
         </a>
       </nav>
@@ -105,10 +106,10 @@ export default function Demo09Automotive({ onNavigatePath }) {
             </div>
           </div>
 
-          {/* Paint & Track Package Controls */}
+          {/* Paint & Track Package Controls on Metallic Titanium Cards */}
           <div className="mxd-2col" style={{ marginTop: '2rem' }}>
-            <div className="mxd-card">
-              <span className="mxd-kicker" style={{ color: '#EF4438', marginBottom: '0.85rem' }}>
+            <div className="mxd-card mxd-card--light">
+              <span className="mxd-kicker" style={{ color: '#DC2626', marginBottom: '0.85rem' }}>
                 EXTERIOR STUDIO FINISH ({paint.name})
               </span>
               <div className="mxd-pills">
@@ -116,13 +117,14 @@ export default function Demo09Automotive({ onNavigatePath }) {
                   <button
                     key={p.id}
                     type="button"
-                    className="mxd-pill"
+                    className="mxd-pill mxd-pill--light"
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.5rem',
-                      borderColor: paint.id === p.id ? '#FFFFFF' : 'rgba(255,255,255,0.2)',
-                      background: paint.id === p.id ? 'rgba(255,255,255,0.12)' : 'transparent',
+                      borderColor: paint.id === p.id ? '#18181B' : 'rgba(24,24,27,0.2)',
+                      background: paint.id === p.id ? '#18181B' : 'transparent',
+                      color: paint.id === p.id ? '#FFFFFF' : '#18181B',
                     }}
                     onClick={() => setPaint(p)}
                   >
@@ -133,8 +135,8 @@ export default function Demo09Automotive({ onNavigatePath }) {
               </div>
             </div>
 
-            <div className="mxd-card">
-              <span className="mxd-kicker" style={{ color: '#EF4438', marginBottom: '0.85rem' }}>
+            <div className="mxd-card mxd-card--light">
+              <span className="mxd-kicker" style={{ color: '#DC2626', marginBottom: '0.85rem' }}>
                 WHEEL &amp; BRAKE PACKAGE
               </span>
               <div className="mxd-pills">
@@ -142,8 +144,8 @@ export default function Demo09Automotive({ onNavigatePath }) {
                   <button
                     key={pk.id}
                     type="button"
-                    className="mxd-pill"
-                    style={pack.id === pk.id ? { background: '#EF4438', borderColor: '#EF4438', color: '#FFFFFF' } : undefined}
+                    className="mxd-pill mxd-pill--light"
+                    style={pack.id === pk.id ? { background: '#DC2626', borderColor: '#DC2626', color: '#FFFFFF' } : undefined}
                     onClick={() => setPack(pk)}
                   >
                     {pk.name} {pk.delta > 0 ? `(+₹${pk.delta}L)` : '(Included)'}
@@ -155,8 +157,30 @@ export default function Demo09Automotive({ onNavigatePath }) {
         </div>
       </header>
 
+      {/* Real Looping Motorsport Driving Video */}
+      <section id="s09-track" className="mxd-sec" style={{ background: '#F3F4F6' }}>
+        <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
+          <div>
+            <span className="mxd-kicker" style={{ color: '#DC2626' }}>ALPINE &amp; CIRCUIT HERITAGE</span>
+            <h2 style={{ fontFamily: 'var(--f-syne)', fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)', marginTop: '0.4rem' }}>
+              Engineered For Real Tarmac
+            </h2>
+            <p style={{ marginTop: '0.85rem', opacity: 0.76, lineHeight: 1.7 }}>
+              Active carbon rear aero, torque-vectored cornering, and regenerative ceramic brakes
+              validated across mountain passes and full-speed circuits.
+            </p>
+          </div>
+          <div className="mxd-video-stage" style={{ aspectRatio: '16/9' }}>
+            <span className="mxd-video-badge"><i /> ON-TRACK MOTION REEL</span>
+            <video autoPlay loop muted playsInline poster="/media/demos/hypercar-studio.jpg">
+              <source src="/media/videos/car-drive.webm" type="video/webm" />
+            </video>
+          </div>
+        </div>
+      </section>
+
       {/* Performance Telemetry & Private Track Drive */}
-      <section id="s09-specs" className="mxd-sec" style={{ background: '#0B0B10', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+      <section id="s09-specs" className="mxd-sec" style={{ background: '#18181B', color: '#F6F7FA' }}>
         <div className="mxd-wrap">
           <div className="mxd-4col" style={{ marginBottom: '3.5rem' }}>
             {[

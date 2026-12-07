@@ -64,7 +64,15 @@ export default function Demo05RealEstate({ onNavigatePath }) {
   const [activeRoom, setActiveRoom] = useState(BLUEPRINT_LEVELS[0].rooms[0])
   const [visitor, setVisitor] = useState('')
   const [date, setDate] = useState('2026-11-20')
+  const [downPct, setDownPct] = useState(25)
+  const [tenureYr, setTenureYr] = useState(15)
   const [sent, setSent] = useState(false)
+
+  const propCr = selectedProp.id === 'skyline' ? 24 : selectedProp.id === 'courtyard' ? 18.2 : 14.5
+  const loanLakhs = Math.round(propCr * 100 * (1 - downPct / 100))
+  const rMonth = 0.086 / 12
+  const nMonths = tenureYr * 12
+  const emiLakhs = ((loanLakhs * rMonth * Math.pow(1 + rMonth, nMonths)) / (Math.pow(1 + rMonth, nMonths) - 1)).toFixed(2)
 
   const list = filter === 'All' ? PROPERTIES : PROPERTIES.filter((p) => p.type === filter)
   const level = BLUEPRINT_LEVELS[levelIdx]
@@ -73,17 +81,18 @@ export default function Demo05RealEstate({ onNavigatePath }) {
     <div className="mxd site05">
       <DemoBackPill onNavigatePath={onNavigatePath} light />
 
-      <nav className="mxd-nav mxd-nav--ivory">
+      <nav className="mxd-nav mxd-nav--light" style={{ background: 'rgba(239,242,245,0.92)', color: '#1E293B' }}>
         <div className="mxd-nav__brand">
-          <Building2 size={18} color="#8E6E4E" />
+          <Building2 size={18} color="#4D7C0F" />
           <span>VERDANT ESTATES INDIA</span>
         </div>
         <div className="mxd-nav__links">
           <a href="#s05-portfolio">Residences</a>
           <a href="#s05-blueprint">Floor Plans</a>
+          <a href="#s05-emi">EMI Calculator</a>
           <a href="#s05-tour">Private Viewing</a>
         </div>
-        <a href="#s05-tour" className="mxd-btn" style={{ background: '#1A211D', color: '#F2EFE9' }}>
+        <a href="#s05-tour" className="mxd-btn" style={{ background: '#1E293B', color: '#FFFFFF' }}>
           Schedule Visit
         </a>
       </nav>
@@ -130,7 +139,7 @@ export default function Demo05RealEstate({ onNavigatePath }) {
       </header>
 
       {/* Property Portfolio */}
-      <section id="s05-portfolio" className="mxd-sec" style={{ background: '#E9E4DB' }}>
+      <section id="s05-portfolio" className="mxd-sec" style={{ background: '#E2E8F0' }}>
         <div className="mxd-wrap">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2.25rem' }}>
             <div>
@@ -287,9 +296,44 @@ export default function Demo05RealEstate({ onNavigatePath }) {
         </div>
       </section>
 
-      {/* Private Viewing Form */}
-      <section id="s05-tour" className="mxd-sec" style={{ background: '#E9E4DB' }}>
-        <div className="mxd-wrap mxd-2col">
+      {/* Interactive Home Loan EMI Calculator + Private Viewing Form */}
+      <section id="s05-emi" className="mxd-sec" style={{ background: '#E2E8F0' }}>
+        <div className="mxd-wrap">
+          <div className="mxd-card mxd-card--light" style={{ marginBottom: '2.5rem' }}>
+            <div className="mxd-2col" style={{ alignItems: 'center' }}>
+              <div>
+                <span className="mxd-kicker" style={{ color: '#4D7C0F' }}>FINANCIAL PLANNER · 8.6% P.A.</span>
+                <h2 style={{ fontFamily: 'var(--f-cormorant)', fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', fontWeight: 500, marginTop: '0.35rem' }}>
+                  Private Home Loan Estimator
+                </h2>
+                <p style={{ opacity: 0.72, marginTop: '0.45rem' }}>
+                  Estimating monthly EMI for <strong>{selectedProp.name}</strong> ({selectedProp.price}).
+                </p>
+                <div className="mxd-field-grid" style={{ marginTop: '1.25rem' }}>
+                  <label className="mxd-field">
+                    <span>Down Payment: {downPct}%</span>
+                    <input type="range" min="15" max="60" value={downPct} onChange={(e) => setDownPct(Number(e.target.value))} style={{ accentColor: '#4D7C0F' }} />
+                  </label>
+                  <label className="mxd-field">
+                    <span>Loan Tenure: {tenureYr} Years</span>
+                    <input type="range" min="5" max="25" value={tenureYr} onChange={(e) => setTenureYr(Number(e.target.value))} style={{ accentColor: '#4D7C0F' }} />
+                  </label>
+                </div>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div style={{ padding: '1.35rem', borderRadius: '16px', background: '#EFF2F5', textAlign: 'center' }}>
+                  <small style={{ opacity: 0.65, fontSize: '0.72rem' }}>LOAN PRINCIPAL</small>
+                  <strong style={{ display: 'block', fontSize: '1.8rem', color: '#1E293B', marginTop: '0.3rem' }}>₹{(loanLakhs / 100).toFixed(2)} Cr</strong>
+                </div>
+                <div style={{ padding: '1.35rem', borderRadius: '16px', background: '#ECFCCB', textAlign: 'center' }}>
+                  <small style={{ opacity: 0.7, fontSize: '0.72rem', color: '#3F6212' }}>ESTIMATED MONTHLY EMI</small>
+                  <strong style={{ display: 'block', fontSize: '1.8rem', color: '#3F6212', marginTop: '0.3rem' }}>₹{emiLakhs} L/mo</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="s05-tour" className="mxd-2col">
           <div>
             <span className="mxd-kicker" style={{ color: '#8E6E4E' }}>PRIVATE SHOWING</span>
             <h2 style={{ fontFamily: 'var(--f-cormorant)', fontSize: 'clamp(2.4rem, 5vw, 4rem)', fontWeight: 500, marginTop: '0.35rem' }}>
@@ -325,6 +369,7 @@ export default function Demo05RealEstate({ onNavigatePath }) {
               </div>
             )}
           </form>
+        </div>
         </div>
       </section>
 

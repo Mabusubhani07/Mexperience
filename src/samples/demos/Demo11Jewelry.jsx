@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { CheckCircle2, Gem, Plus, ShoppingBag, Sparkles } from 'lucide-react'
+import { CheckCircle2, Gem, Plus, RotateCw, ShieldCheck, ShoppingBag, Sparkles } from 'lucide-react'
 import { DemoBackPill, DemoStudioCredit } from './DemoChrome'
 
 const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`
@@ -18,15 +18,34 @@ const CARATS = [
 ]
 
 const PIECES = [
-  { id: 'lumiere', name: 'Solitaire Lumière Ring', spec: 'GIA VVS1 · 58-Facet Brilliant', base: 485000 },
-  { id: 'chandra', name: 'Chandra Pavé Tennis Bracelet', spec: '4.2 ct Total · Micro-Pavé', base: 640000 },
-  { id: 'noor', name: 'Noor Heritage Choker Necklace', spec: 'Uncut Polki & Brilliant Halo', base: 1280000 },
+  {
+    id: 'lumiere',
+    name: 'Solitaire Lumière Ring',
+    spec: 'GIA VVS1 · 58-Facet Brilliant',
+    base: 485000,
+    img: '/media/demos/diamond-solitaire.jpg',
+  },
+  {
+    id: 'chandra',
+    name: 'Chandra Pavé Tennis Bracelet',
+    spec: '4.2 ct Total · Hand-Set Pavé',
+    base: 640000,
+    img: '/media/demos/prod-bracelet.jpg',
+  },
+  {
+    id: 'noor',
+    name: 'Noor Indian Emerald Necklace',
+    spec: 'Natural Zambian Emeralds & Diamonds',
+    base: 1280000,
+    img: '/media/demos/prod-necklace.jpg',
+  },
 ]
 
 export default function Demo11Jewelry({ onNavigatePath }) {
   const [alloy, setAlloy] = useState(ALLOYS[0])
   const [carat, setCarat] = useState(CARATS[0])
   const [glint, setGlint] = useState({ x: 50, y: 45, active: false })
+  const [rot, setRot] = useState({ x: 0, y: 0 })
   const [bag, setBag] = useState([])
   const [reserved, setReserved] = useState(false)
 
@@ -34,62 +53,62 @@ export default function Demo11Jewelry({ onNavigatePath }) {
 
   const onMove = (e) => {
     const r = e.currentTarget.getBoundingClientRect()
-    setGlint({
-      x: ((e.clientX - r.left) / r.width) * 100,
-      y: ((e.clientY - r.top) / r.height) * 100,
-      active: true,
-    })
+    const px = (e.clientX - r.left) / r.width
+    const py = (e.clientY - r.top) / r.height
+    setGlint({ x: px * 100, y: py * 100, active: true })
+    setRot({ x: (py - 0.5) * -14, y: (px - 0.5) * 18 })
   }
 
   return (
     <div className="mxd site11">
-      <DemoBackPill onNavigatePath={onNavigatePath} />
+      <DemoBackPill onNavigatePath={onNavigatePath} light />
 
-      <nav className="mxd-nav">
+      <nav className="mxd-nav mxd-nav--light" style={{ background: 'rgba(230,244,241,0.92)', color: '#064E3B' }}>
         <div className="mxd-nav__brand">
-          <Gem size={17} color="#E9C98B" />
+          <Gem size={17} color="#B8860B" />
           <span>ZAVERI ATELIER · MUMBAI &amp; BENGALURU</span>
         </div>
         <div className="mxd-nav__links">
           <a href="#s11-bespoke">Bespoke Solitaire</a>
-          <a href="#s11-collection">Creations</a>
+          <a href="#s11-collection">Vault Creations</a>
+          <a href="#s11-craft">Certification</a>
         </div>
-        <a href="#s11-bag" className="mxd-btn" style={{ background: '#E9C98B', color: '#09080C' }}>
-          <ShoppingBag size={14} /> Bag ({bag.length})
+        <a href="#s11-bag" className="mxd-btn" style={{ background: '#064E3B', color: '#E6F4F1' }}>
+          <ShoppingBag size={14} /> Vault Bag ({bag.length})
         </a>
       </nav>
 
-      {/* Macro Haute-Joaillerie Solitaire Hero with Cursor-Reactive Light Caustics */}
+      {/* Heritage Celadon Mint & Emerald Maison Hero with 3D Cursor-Rotating Solitaire */}
       <header id="s11-bespoke" className="mxd-sec" style={{ paddingTop: '7.5rem' }}>
         <div className="mxd-wrap mxd-2col" style={{ alignItems: 'center' }}>
           <div>
-            <span className="mxd-kicker" style={{ color: '#E9C98B' }}>
+            <span className="mxd-kicker" style={{ color: '#B8860B' }}>
               <Sparkles size={13} /> HAUTE JOAILLERIE · BIS HALLMARKED &amp; GIA CERTIFIED
             </span>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              style={{ fontFamily: 'var(--f-bodoni)', fontSize: 'clamp(3rem, 6.6vw, 5.8rem)', lineHeight: 0.94, fontWeight: 500, marginTop: '0.65rem' }}
+              style={{ fontFamily: 'var(--f-bodoni)', fontSize: 'clamp(3rem, 6.6vw, 5.8rem)', lineHeight: 0.94, fontWeight: 500, marginTop: '0.65rem', color: '#064E3B' }}
             >
               Light Cut Into
               <br />
-              <em style={{ color: '#E9C98B' }}>Eternity.</em>
+              <em style={{ color: '#B8860B' }}>Eternity.</em>
             </motion.h1>
-            <p style={{ marginTop: '1.1rem', maxWidth: '46ch', opacity: 0.78, lineHeight: 1.7 }}>
-              Move your cursor across the diamond to inspect live prismatic light caustics, and
-              tailor your bespoke alloy and carat grade below.
+            <p style={{ marginTop: '1.1rem', maxWidth: '46ch', opacity: 0.8, lineHeight: 1.7 }}>
+              Move across the solitaire to inspect real-time 3D tilt and prismatic fire, then tailor
+              your alloy and carat weight below.
             </p>
 
             <div style={{ marginTop: '1.75rem' }}>
-              <span className="mxd-kicker" style={{ color: '#E9C98B', marginBottom: '0.6rem' }}>PRECIOUS ALLOY</span>
+              <span className="mxd-kicker" style={{ color: '#064E3B', marginBottom: '0.6rem' }}>PRECIOUS ALLOY</span>
               <div className="mxd-pills">
                 {ALLOYS.map((a) => (
                   <button
                     key={a.id}
                     type="button"
-                    className="mxd-pill"
-                    style={alloy.id === a.id ? { background: '#E9C98B', color: '#09080C', borderColor: '#E9C98B' } : undefined}
+                    className="mxd-pill mxd-pill--light"
+                    style={alloy.id === a.id ? { background: '#064E3B', color: '#FFFFFF', borderColor: '#064E3B' } : undefined}
                     onClick={() => setAlloy(a)}
                   >
                     {a.name}
@@ -99,14 +118,14 @@ export default function Demo11Jewelry({ onNavigatePath }) {
             </div>
 
             <div style={{ marginTop: '1.25rem' }}>
-              <span className="mxd-kicker" style={{ color: '#E9C98B', marginBottom: '0.6rem' }}>SOLITAIRE CARAT</span>
+              <span className="mxd-kicker" style={{ color: '#064E3B', marginBottom: '0.6rem' }}>SOLITAIRE CARAT</span>
               <div className="mxd-pills">
                 {CARATS.map((c) => (
                   <button
                     key={c.id}
                     type="button"
-                    className="mxd-pill"
-                    style={carat.id === c.id ? { background: '#E9C98B', color: '#09080C', borderColor: '#E9C98B' } : undefined}
+                    className="mxd-pill mxd-pill--light"
+                    style={carat.id === c.id ? { background: '#B8860B', color: '#FFFFFF', borderColor: '#B8860B' } : undefined}
                     onClick={() => setCarat(c)}
                   >
                     {c.label}
@@ -117,13 +136,13 @@ export default function Demo11Jewelry({ onNavigatePath }) {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap', marginTop: '2rem' }}>
               <div>
-                <small style={{ display: 'block', opacity: 0.6, fontSize: '0.7rem', letterSpacing: '0.14em' }}>ATELIER VALUATION</small>
-                <strong style={{ fontFamily: 'var(--f-bodoni)', fontSize: '2rem', color: '#E9C98B' }}>{inr(bespokePrice)}</strong>
+                <small style={{ display: 'block', opacity: 0.65, fontSize: '0.7rem', letterSpacing: '0.14em' }}>ATELIER VALUATION</small>
+                <strong style={{ fontFamily: 'var(--f-bodoni)', fontSize: '2rem', color: '#064E3B' }}>{inr(bespokePrice)}</strong>
               </div>
               <button
                 type="button"
                 className="mxd-btn"
-                style={{ background: '#E9C98B', color: '#09080C' }}
+                style={{ background: '#064E3B', color: '#FFFFFF' }}
                 onClick={() => {
                   setReserved(false)
                   setBag((prev) => [...prev, { name: `Bespoke Solitaire (${carat.label}, ${alloy.name})`, price: bespokePrice }])
@@ -135,34 +154,41 @@ export default function Demo11Jewelry({ onNavigatePath }) {
           </div>
 
           <div
-            className="site11__gem-stage"
+            style={{ perspective: '1000px' }}
             onMouseMove={onMove}
-            onMouseLeave={() => setGlint((g) => ({ ...g, active: false }))}
+            onMouseLeave={() => {
+              setGlint((g) => ({ ...g, active: false }))
+              setRot({ x: 0, y: 0 })
+            }}
           >
-            <img
-              src="/media/demos/diamond-solitaire.jpg"
-              alt="Brilliant-cut solitaire diamond ring on obsidian velvet"
-              style={{
-                filter: alloy.filter,
-                transform: glint.active ? 'scale(1.04)' : 'scale(1)',
-              }}
-            />
             <div
-              className="site11__glint"
+              className="site11__gem-stage"
               style={{
-                opacity: glint.active ? 0.9 : 0.25,
-                background: `radial-gradient(circle at ${glint.x}% ${glint.y}%, rgba(255,250,235,0.45), rgba(233,201,139,0.16) 24%, transparent 52%)`,
+                transform: `rotateX(${rot.x}deg) rotateY(${rot.y}deg)`,
+                transition: 'transform 0.18s ease-out',
               }}
-            />
+            >
+              <span className="mxd-video-badge" style={{ background: 'rgba(6,78,59,0.82)' }}>
+                <RotateCw size={12} /> 3D LOUPE VIEW
+              </span>
+              <img src="/media/demos/diamond-solitaire.jpg" alt="Brilliant-cut solitaire diamond ring" style={{ filter: alloy.filter }} />
+              <div
+                className="site11__glint"
+                style={{
+                  opacity: glint.active ? 0.9 : 0.25,
+                  background: `radial-gradient(circle at ${glint.x}% ${glint.y}%, rgba(255,250,235,0.45), rgba(233,201,139,0.18) 25%, transparent 55%)`,
+                }}
+              />
+            </div>
           </div>
         </div>
       </header>
 
-      {/* Signature Creations & Boutique Bag */}
-      <section id="s11-collection" className="mxd-sec" style={{ background: '#110F16', borderTop: '1px solid rgba(233,201,139,0.14)' }}>
+      {/* Distinct Real Photography for EVERY Signature Creation */}
+      <section id="s11-collection" className="mxd-sec" style={{ background: '#FFFFFF' }}>
         <div className="mxd-wrap">
-          <span className="mxd-kicker" style={{ color: '#E9C98B' }}>HIGH JEWELRY VAULT</span>
-          <h2 style={{ fontFamily: 'var(--f-bodoni)', fontSize: 'clamp(2.4rem, 5vw, 4rem)', fontWeight: 500, marginTop: '0.35rem', marginBottom: '2rem' }}>
+          <span className="mxd-kicker" style={{ color: '#B8860B' }}>HIGH JEWELRY VAULT</span>
+          <h2 style={{ fontFamily: 'var(--f-bodoni)', fontSize: 'clamp(2.4rem, 5vw, 4rem)', fontWeight: 500, marginTop: '0.35rem', marginBottom: '2rem', color: '#064E3B' }}>
             Signature Creations
           </h2>
 
@@ -170,20 +196,21 @@ export default function Demo11Jewelry({ onNavigatePath }) {
             {PIECES.map((p) => {
               const price = p.base + alloy.add
               return (
-                <article key={p.id} className="mxd-card" style={{ borderColor: 'rgba(233,201,139,0.2)' }}>
-                  <span className="mxd-kicker" style={{ color: '#E9C98B', fontSize: '0.66rem' }}>
-                    {p.spec}
-                  </span>
-                  <h3 style={{ fontFamily: 'var(--f-bodoni)', fontStyle: 'italic', fontSize: '1.65rem', fontWeight: 500, marginTop: '0.5rem' }}>
+                <article key={p.id} className="mxd-card mxd-card--light">
+                  <div style={{ aspectRatio: '4/3', borderRadius: '16px', overflow: 'hidden', marginBottom: '1.1rem', background: '#E6F4F1' }}>
+                    <img src={p.img} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  </div>
+                  <span className="mxd-kicker" style={{ color: '#B8860B', fontSize: '0.66rem' }}>{p.spec}</span>
+                  <h3 style={{ fontFamily: 'var(--f-bodoni)', fontStyle: 'italic', fontSize: '1.65rem', fontWeight: 500, marginTop: '0.4rem', color: '#064E3B' }}>
                     {p.name}
                   </h3>
-                  <p style={{ fontSize: '0.84rem', opacity: 0.68, marginTop: '0.35rem' }}>Crafted in {alloy.name}</p>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1.4rem', paddingTop: '1rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-                    <strong style={{ fontSize: '1.2rem', color: '#E9C98B' }}>{inr(price)}</strong>
+                  <p style={{ fontSize: '0.84rem', opacity: 0.68, marginTop: '0.3rem' }}>Crafted in {alloy.name}</p>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid rgba(6,78,59,0.1)' }}>
+                    <strong style={{ fontSize: '1.2rem', color: '#064E3B' }}>{inr(price)}</strong>
                     <button
                       type="button"
                       className="mxd-btn"
-                      style={{ background: '#E9C98B', color: '#09080C', padding: '0.55rem 1rem' }}
+                      style={{ background: '#064E3B', color: '#FFFFFF', padding: '0.55rem 1rem' }}
                       onClick={() => {
                         setReserved(false)
                         setBag((prev) => [...prev, { name: `${p.name} (${alloy.name})`, price }])
@@ -199,41 +226,49 @@ export default function Demo11Jewelry({ onNavigatePath }) {
 
           <div id="s11-bag" style={{ marginTop: '2.25rem' }}>
             {bag.length > 0 && (
-              <div className="mxd-card" style={{ borderColor: '#E9C98B', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.25rem' }}>
+              <div className="mxd-card mxd-card--light" style={{ borderColor: '#064E3B', background: '#E6F4F1', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.25rem' }}>
                 <div>
-                  <span className="mxd-kicker" style={{ color: '#E9C98B' }}>PRIVATE BOUTIQUE BAG ({bag.length})</span>
+                  <span className="mxd-kicker" style={{ color: '#064E3B' }}>PRIVATE VAULT BAG ({bag.length})</span>
                   <div style={{ marginTop: '0.4rem', fontSize: '0.92rem' }}>
                     {bag.map((b) => b.name).join(' · ')}
                   </div>
-                  <strong style={{ display: 'block', marginTop: '0.4rem', fontSize: '1.3rem', color: '#E9C98B' }}>
+                  <strong style={{ display: 'block', marginTop: '0.4rem', fontSize: '1.35rem', color: '#064E3B' }}>
                     Total: {inr(bag.reduce((s, b) => s + b.price, 0))}
                   </strong>
                 </div>
-                <button
-                  type="button"
-                  className="mxd-btn"
-                  style={{ background: '#E9C98B', color: '#09080C' }}
-                  onClick={() => {
-                    setReserved(true)
-                    setBag([])
-                  }}
-                >
+                <button type="button" className="mxd-btn" style={{ background: '#064E3B', color: '#FFFFFF' }} onClick={() => { setReserved(true); setBag([]) }}>
                   Book Private Vault Viewing (Demo)
                 </button>
               </div>
             )}
-
             {reserved && (
               <div className="mxd-toast">
-                <CheckCircle2 size={18} color="#22C55E" />
-                <span>Private boutique reservation logged — our gemologist will confirm your viewing (Demo).</span>
+                <CheckCircle2 size={18} color="#15803D" />
+                <span>Private vault viewing confirmed — our master gemologist will be in touch (Demo).</span>
               </div>
             )}
           </div>
         </div>
       </section>
 
-      <DemoStudioCredit brandName="Zaveri Atelier" onNavigatePath={onNavigatePath} />
+      {/* Deep Certification & Buyback Section */}
+      <section id="s11-craft" className="mxd-sec" style={{ background: '#064E3B', color: '#E6F4F1' }}>
+        <div className="mxd-wrap mxd-3col">
+          {[
+            ['GIA & IGI CERTIFIED', 'Every solitaire above 0.50 ct arrives with laser-inscribed girdle certification and provenance dossier.'],
+            ['BIS HUID HALLMARKED', '100% recycled 18K gold and 950 platinum hallmarked to Indian Bureau of Standards purity.'],
+            ['LIFETIME BUYBACK & CARE', 'Complimentary annual ultrasonic polishing, prong inspection, and transparent lifetime upgrade value.'],
+          ].map(([t, d]) => (
+            <div key={t} className="mxd-card" style={{ borderColor: 'rgba(230,244,241,0.16)' }}>
+              <ShieldCheck size={20} color="#FDE68A" />
+              <h3 style={{ marginTop: '0.65rem', fontSize: '1.05rem', color: '#FDE68A' }}>{t}</h3>
+              <p style={{ marginTop: '0.45rem', opacity: 0.82, fontSize: '0.9rem', lineHeight: 1.65 }}>{d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <DemoStudioCredit brandName="Zaveri Atelier" onNavigatePath={onNavigatePath} light />
     </div>
   )
 }
