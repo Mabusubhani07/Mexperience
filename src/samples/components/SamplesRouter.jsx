@@ -6,35 +6,39 @@ import TheatreOpening from './TheatreOpening'
 import SamplesGallery from '../SamplesGallery'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
-const Exp01 = lazy(() => import('../experiences/Exp01GrandEntrance'))
-const Exp02 = lazy(() => import('../experiences/Exp02Object001'))
-const Exp03 = lazy(() => import('../experiences/Exp03TypeObsession'))
-const Exp04 = lazy(() => import('../experiences/Exp04AtelierArchitecture'))
-const Exp05 = lazy(() => import('../experiences/Exp05BeyondOrbit'))
-const Exp06 = lazy(() => import('../experiences/Exp06Sensory'))
-const Exp07 = lazy(() => import('../experiences/Exp07Frequency'))
-const Exp08 = lazy(() => import('../experiences/Exp08Velocity'))
-const Exp09 = lazy(() => import('../experiences/Exp09DeepBlue'))
-const Exp10 = lazy(() => import('../experiences/Exp10InfiniteGallery'))
+const World01 = lazy(() => import('../experiences/World01HauntedMansion'))
+const World02 = lazy(() => import('../experiences/World02Orbital'))
+const World03 = lazy(() => import('../experiences/World03LostKingdom'))
+const World04 = lazy(() => import('../experiences/World04Aquaria'))
+const World05 = lazy(() => import('../experiences/World05NeonCity2099'))
+const World06 = lazy(() => import('../experiences/World06BotanicalWorld'))
+const World07 = lazy(() => import('../experiences/World07GrandHotel'))
+const World08 = lazy(() => import('../experiences/World08HumanBody'))
+const World09 = lazy(() => import('../experiences/World09TimeMachine'))
+const World10 = lazy(() => import('../experiences/World10CulinaryExperience'))
+const World11 = lazy(() => import('../experiences/World11RacingWorld'))
+const World12 = lazy(() => import('../experiences/World12Dreamscape'))
 
-const EXPERIENCE_MAP = {
-  'grand-entrance': Exp01,
-  'object-001': Exp02,
-  'type-obsession': Exp03,
-  atelier: Exp04,
-  'beyond-orbit': Exp05,
-  sensory: Exp06,
-  frequency: Exp07,
-  velocity: Exp08,
-  'deep-blue': Exp09,
-  'infinite-gallery': Exp10,
+const WORLD_MAP = {
+  'haunted-mansion': World01,
+  orbital: World02,
+  'lost-kingdom': World03,
+  aquaria: World04,
+  'neon-city-2099': World05,
+  'botanical-world': World06,
+  'grand-hotel': World07,
+  'human-body': World08,
+  'time-machine': World09,
+  'culinary-experience': World10,
+  'racing-world': World11,
+  dreamscape: World12,
 }
 
 function ExperienceLoading() {
   return (
     <div className="mxs-loader" role="status" aria-live="polite">
       <div className="mxs-loader__ring" />
-      <span>PREPARING DIGITAL EXPERIENCE...</span>
+      <span>ENTERING M EXPERIENCE STUDIO WORLD...</span>
     </div>
   )
 }
@@ -55,11 +59,10 @@ export default function SamplesRouter({ pathname, onNavigatePath }) {
     }
   })
 
-  // Smooth Lenis scrolling inside Samples & Experiences
   useEffect(() => {
     if (prefersReduced) return
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       smoothWheel: true,
       wheelMultiplier: 0.95,
     })
@@ -94,7 +97,7 @@ export default function SamplesRouter({ pathname, onNavigatePath }) {
     setShowCurtain(true)
   }, [])
 
-  const ActiveExperience = slug ? EXPERIENCE_MAP[slug] : null
+  const ActiveWorld = slug ? WORLD_MAP[slug] : null
 
   return (
     <div className="mxs-root">
@@ -108,11 +111,11 @@ export default function SamplesRouter({ pathname, onNavigatePath }) {
           initial={prefersReduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.42, ease: [0.19, 1, 0.22, 1] }}
+          transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
         >
-          {ActiveExperience ? (
+          {ActiveWorld ? (
             <Suspense fallback={<ExperienceLoading />}>
-              <ActiveExperience onNavigatePath={onNavigatePath} />
+              <ActiveWorld onNavigatePath={onNavigatePath} />
             </Suspense>
           ) : (
             <SamplesGallery

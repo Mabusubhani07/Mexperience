@@ -82,7 +82,7 @@ export default function Footer({ onNavigate, onOpenSamples }) {
                     onOpenSamples?.()
                   }}
                 >
-                  <span>Samples (10 Experiences)</span>
+                  <span>Samples (12 Brand Worlds)</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </li>
