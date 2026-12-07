@@ -6,7 +6,7 @@
   <title>Velva — Real fruit smoothies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     @font-face {
       font-family: 'Poppins';
@@ -34,31 +34,67 @@
       --u: 1px;
       --n: clamp(0.5px, min(calc(100vw / 1440), calc(100vh / 900)), 1.3px);
       --fy: 0px;
+      --active-bg: #C2B0DC;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #C2B0DC;
-      color: #FFFFFF;
+      background: #FAF8F5;
+      color: #1F1926;
       font-family: 'Poppins', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
 
-    body {
-      touch-action: pan-y;
+    body { touch-action: pan-y; }
+
+    /* Signature Intro Curtain */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: #C2B0DC;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: #FFFFFF;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+    #intro.is-done {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .intro-logo {
+      font-family: 'Baloo 2', 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.2rem, 8vw, 6.2rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 24px rgba(60, 40, 80, 0.22);
+    }
+    .intro-tag {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+      opacity: 0.92;
+    }
+
+    /* Full-Viewport Exact Blendy Flavour Slider Hero */
+    .hero-shell {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--active-bg);
     }
 
     .stage {
-      position: fixed;
+      position: absolute;
       inset: 0;
       overflow: hidden;
       user-select: none;
@@ -72,10 +108,7 @@
       display: none;
       z-index: 1;
     }
-
-    .slide.is-visible {
-      display: block;
-    }
+    .slide.is-visible { display: block; }
 
     .frame {
       position: absolute;
@@ -85,12 +118,7 @@
       top: calc(50% - 450 * var(--u) + var(--fy));
     }
 
-    .layer {
-      position: absolute;
-      inset: 0;
-      will-change: transform;
-    }
-
+    .layer { position: absolute; inset: 0; will-change: transform; }
     .layer-word { z-index: 1; }
     .layer-shadow { z-index: 2; }
     .layer-bottle { z-index: 3; }
@@ -119,21 +147,9 @@
       pointer-events: none;
     }
 
-    .bottle-el {
-      position: absolute;
-      background-repeat: no-repeat;
-      pointer-events: none;
-    }
-
-    .piece-outer {
-      position: absolute;
-      pointer-events: none;
-    }
-
-    .piece-outer.is-mirror {
-      transform: scaleX(-1);
-    }
-
+    .bottle-el { position: absolute; background-repeat: no-repeat; pointer-events: none; }
+    .piece-outer { position: absolute; pointer-events: none; }
+    .piece-outer.is-mirror { transform: scaleX(-1); }
     .piece-inner {
       width: 100%;
       height: 100%;
@@ -141,30 +157,22 @@
       animation: fruit-bob var(--dur, 4s) ease-in-out var(--del, 0s) infinite alternate;
       will-change: transform;
     }
-
-    .layer-corner .piece-outer {
-      filter: blur(calc(9 * var(--u)));
-    }
+    .layer-corner .piece-outer { filter: blur(calc(9 * var(--u))); }
 
     @keyframes fruit-bob {
-      from {
-        transform: translateY(calc(-7 * var(--u))) rotate(calc(var(--rot, 0deg) - 3deg));
-      }
-      to {
-        transform: translateY(calc(7 * var(--u))) rotate(calc(var(--rot, 0deg) + 3deg));
-      }
+      from { transform: translateY(calc(-7 * var(--u))) rotate(calc(var(--rot, 0deg) - 3deg)); }
+      to { transform: translateY(calc(7 * var(--u))) rotate(calc(var(--rot, 0deg) + 3deg)); }
     }
 
-    /* Fixed UI layer */
+    /* Hero UI Layer */
     .ui {
-      position: fixed;
+      position: absolute;
       inset: 0;
       z-index: 10;
       pointer-events: none;
+      color: #FFFFFF;
     }
-
-    .ui a,
-    .ui button {
+    .ui a, .ui button {
       pointer-events: auto;
       background: none;
       border: none;
@@ -172,10 +180,6 @@
       font-family: inherit;
       text-decoration: none;
       cursor: pointer;
-    }
-
-    .ui-shadow {
-      text-shadow: 0 1px 6px rgba(90, 70, 40, 0.18);
     }
 
     .header {
@@ -237,10 +241,7 @@
       line-height: 1;
       text-shadow: 0 1px 6px rgba(90, 70, 40, 0.18);
     }
-
-    .account-sep {
-      opacity: 0.9;
-    }
+    .account-sep { opacity: 0.9; }
 
     .shop-now {
       position: absolute;
@@ -265,132 +266,295 @@
       place-items: center;
       filter: drop-shadow(0 1px 6px rgba(90, 70, 40, 0.18));
     }
-
     .arrow-prev { left: calc(36 * var(--n)); }
     .arrow-next { right: calc(36 * var(--n)); }
+    .arrow-btn svg { width: calc(28 * var(--n)); height: calc(28 * var(--n)); display: block; }
 
-    .arrow-btn svg {
-      width: calc(28 * var(--n));
-      height: calc(28 * var(--n));
-      display: block;
-    }
-
-    /* Opening hidden state for UI rise */
-    .ui-reveal {
-      opacity: 0;
-      translate: 0 14px;
-    }
-
+    .ui-reveal { opacity: 0; translate: 0 14px; }
     .ui-reveal.is-shown {
       opacity: 1;
       translate: 0 0;
       transition: opacity 1000ms cubic-bezier(0.22, 0.8, 0.3, 1), translate 1000ms cubic-bezier(0.22, 0.8, 0.3, 1);
     }
 
-    /* Mobile & portrait layout */
-    body.is-mobile {
-      --n: 1px;
-      --fy: 8px;
+    /* Deep Real E-Commerce Sections */
+    .v-section {
+      padding: 5.5rem 1.75rem;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .v-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6B4D8A;
+      margin-bottom: 0.6rem;
+    }
+    .v-h2 {
+      font-family: 'Baloo 2', 'Poppins', sans-serif;
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      line-height: 1.05;
+      color: #1F1926;
+      margin-bottom: 0.9rem;
+    }
+    .v-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .v-card {
+      border-radius: 26px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid rgba(31, 25, 38, 0.08);
+      box-shadow: 0 18px 50px rgba(31, 25, 38, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .v-card:hover { transform: translateY(-6px); }
+    .v-card-stage {
+      height: 250px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .v-card-body {
+      padding: 1.4rem 1.5rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+    .v-card-body h3 {
+      font-family: 'Baloo 2', 'Poppins', sans-serif;
+      font-size: 1.55rem;
+      line-height: 1.1;
+    }
+    .v-card-body p {
+      font-size: 0.88rem;
+      color: #5C5366;
+      line-height: 1.55;
+    }
+    .v-pill-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.65rem 1.3rem;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.86rem;
+      background: #1F1926;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .v-pill-btn:hover { transform: scale(1.03); opacity: 0.92; }
+
+    /* Custom 6-Bottle Box Builder */
+    .v-builder {
+      border-radius: 32px;
+      padding: 2.6rem 2.2rem;
+      background: linear-gradient(135deg, #F3EDF9 0%, #EDF6E5 50%, #FDF4DC 100%);
+      border: 1px solid rgba(31, 25, 38, 0.08);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+    .v-counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      padding: 0.8rem 1.1rem;
+      border-radius: 16px;
+      margin-bottom: 0.65rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .v-step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(31, 25, 38, 0.16);
+      background: #FAF8F5;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    body.is-mobile .header {
-      left: 20px;
-      right: 20px;
-      top: 16px;
-      height: 40px;
+    /* Slide-Out Cart Drawer */
+    .v-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(20, 15, 28, 0.5);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
     }
-
-    body.is-mobile .logo {
-      font-size: 34px;
+    .v-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .v-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(410px, 92vw);
+      z-index: 71;
+      background: #FFFFFF;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transform: translateX(102%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.14);
     }
+    .v-drawer.is-open { transform: translateX(0); }
 
-    body.is-mobile .account {
-      font-size: 15px;
-      gap: 10px;
-    }
-
-    body.is-mobile .tabs-wrap {
-      top: 52px;
-      gap: 22px;
-    }
-
-    body.is-mobile .tab-btn {
-      font-size: 15px;
-      padding: 6px 0;
-    }
-
-    body.is-mobile .shop-now {
-      font-size: 15px;
-      bottom: 22px;
-      padding: 10px 16px;
-    }
-
-    body.is-mobile .arrow-btn {
-      width: 48px;
-      height: 48px;
-      bottom: 12px;
-    }
-
+    body.is-mobile { --n: 1px; --fy: 8px; }
+    body.is-mobile .header { left: 20px; right: 20px; top: 16px; height: 40px; }
+    body.is-mobile .logo { font-size: 34px; }
+    body.is-mobile .account { font-size: 15px; gap: 10px; }
+    body.is-mobile .tabs-wrap { top: 52px; gap: 22px; }
+    body.is-mobile .tab-btn { font-size: 15px; padding: 6px 0; }
+    body.is-mobile .shop-now { font-size: 15px; bottom: 22px; padding: 10px 16px; }
+    body.is-mobile .arrow-btn { width: 48px; height: 48px; bottom: 12px; }
     body.is-mobile .arrow-prev { left: 8px; }
     body.is-mobile .arrow-next { right: 8px; }
-
-    body.is-mobile .arrow-btn svg {
-      width: 24px;
-      height: 24px;
-    }
+    body.is-mobile .arrow-btn svg { width: 24px; height: 24px; }
 
     @media (prefers-reduced-motion: reduce) {
-      .piece-inner {
-        animation: none !important;
-        transform: rotate(var(--rot, 0deg));
-      }
-      .tab-underline {
-        transition: none !important;
-      }
-      .ui-reveal {
-        opacity: 1 !important;
-        translate: 0 0 !important;
-        transition: none !important;
-      }
+      .piece-inner { animation: none !important; transform: rotate(var(--rot, 0deg)); }
+      .tab-underline { transition: none !important; }
+      .ui-reveal { opacity: 1 !important; translate: 0 0 !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <main class="stage" id="stage"></main>
-
-  <div class="ui" id="ui">
-    <header class="header">
-      <a href="#" class="logo ui-reveal" id="uiLogo">Velva</a>
-
-      <nav class="tabs-wrap ui-reveal" id="uiTabs" aria-label="Flavour selector">
-        <button type="button" class="tab-btn" data-index="0" aria-current="true">Berry</button>
-        <button type="button" class="tab-btn" data-index="1">Kiwi</button>
-        <button type="button" class="tab-btn" data-index="2">Banana</button>
-        <button type="button" class="tab-btn" data-index="3">Strawberry</button>
-        <span class="tab-underline" id="tabUnderline" aria-hidden="true"></span>
-      </nav>
-
-      <div class="account ui-reveal" id="uiAccount">
-        <a href="#cart" id="cartLink">Cart (0)</a>
-        <span class="account-sep" aria-hidden="true">|</span>
-        <a href="#register">Register</a>
-      </div>
-    </header>
-
-    <button type="button" class="arrow-btn arrow-prev ui-reveal" id="btnPrev" aria-label="Previous flavour">
-      <svg viewBox="0 0 28 28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M24 14H4 M12 6l-8 8 8 8" />
-      </svg>
-    </button>
-
-    <a href="#shop" class="shop-now ui-reveal" id="uiShop">SHOP NOW</a>
-
-    <button type="button" class="arrow-btn arrow-next ui-reveal" id="btnNext" aria-label="Next flavour">
-      <svg viewBox="0 0 28 28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 14h20 M16 6l8 8-8 8" />
-      </svg>
-    </button>
+  <!-- Signature Velva Splash Intro -->
+  <div id="intro">
+    <div>
+      <div class="intro-logo">Velva</div>
+      <div class="intro-tag">100% Cold-Pressed Real Fruit</div>
+    </div>
   </div>
+
+  <!-- Section 01: Exact Full-Viewport Blendy Flavour Slider Hero -->
+  <div class="hero-shell" id="heroShell">
+    <main class="stage" id="stage"></main>
+
+    <div class="ui" id="ui">
+      <header class="header">
+        <a href="#" class="logo ui-reveal" id="uiLogo">Velva</a>
+
+        <nav class="tabs-wrap ui-reveal" id="uiTabs" aria-label="Flavour selector">
+          <button type="button" class="tab-btn" data-index="0" aria-current="true">Berry</button>
+          <button type="button" class="tab-btn" data-index="1">Kiwi</button>
+          <button type="button" class="tab-btn" data-index="2">Banana</button>
+          <button type="button" class="tab-btn" data-index="3">Strawberry</button>
+          <span class="tab-underline" id="tabUnderline" aria-hidden="true"></span>
+        </nav>
+
+        <div class="account ui-reveal" id="uiAccount">
+          <button type="button" id="cartLink">Cart (0)</button>
+          <span class="account-sep" aria-hidden="true">|</span>
+          <a href="#bundle-builder">Build Box</a>
+        </div>
+      </header>
+
+      <button type="button" class="arrow-btn arrow-prev ui-reveal" id="btnPrev" aria-label="Previous flavour">
+        <svg viewBox="0 0 28 28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 14H4 M12 6l-8 8 8 8" />
+        </svg>
+      </button>
+
+      <a href="#velva-shop" class="shop-now ui-reveal" id="uiShop">SHOP NOW</a>
+
+      <button type="button" class="arrow-btn arrow-next ui-reveal" id="btnNext" aria-label="Next flavour">
+        <svg viewBox="0 0 28 28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 14h20 M16 6l8 8-8 8" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Section 02: All 4 Cold-Pressed Smoothies Storefront -->
+  <section class="v-section" id="velva-shop">
+    <span class="v-kicker">01 · FRESHLY PRESSED DAILY IN BENGALURU · FREE DELIVERY OVER ₹599</span>
+    <h2 class="v-h2">Four Pure Fruit Blends. Zero Shortcuts.</h2>
+    <p style="max-width:58ch;color:#5C5366;font-size:1rem;line-height:1.65;">
+      Every 350ml glass bottle packs over 450g of orchard-ripened fruit, cold-pressed under 600 MPa hydraulic pressure to lock in natural enzymes, vibrant colour, and bright taste—no refined sugar, ever.
+    </p>
+    <div class="v-grid" id="shopGrid"></div>
+  </section>
+
+  <!-- Section 03: Interactive 6-Bottle Custom Pack Builder -->
+  <section class="v-section" id="bundle-builder" style="padding-top:1rem;">
+    <div class="v-builder">
+      <div>
+        <span class="v-kicker">02 · BUILD YOUR OWN 6-BOTTLE BOX · SAVE 15%</span>
+        <h2 class="v-h2">Mix Your Week of Smoothies.</h2>
+        <p style="color:#5C5366;line-height:1.6;margin-bottom:1.25rem;">
+          Choose any 6 bottles across Berry, Kiwi, Banana, and Strawberry. Chilled insulated doorstep delivery across major Indian metros.
+        </p>
+        <div style="display:flex;align-items:baseline;gap:0.85rem;margin-bottom:1rem;">
+          <strong style="font-family:'Baloo 2',sans-serif;font-size:2.2rem;" id="boxPrice">₹1,149</strong>
+          <span style="font-size:0.86rem;color:#5C5366;" id="boxCountLabel">6 / 6 bottles selected (15% off applied)</span>
+        </div>
+        <button type="button" class="v-pill-btn" id="addBoxBtn" style="padding:0.85rem 1.8rem;">Add Custom 6-Box to Cart</button>
+      </div>
+      <div id="boxCounters"></div>
+    </div>
+  </section>
+
+  <!-- Section 04: Cold-Pressed Craft & Footer -->
+  <section class="v-section" style="padding-top:1.5rem;padding-bottom:4rem;">
+    <div class="v-grid" style="margin-top:0;">
+      <div style="background:#FFFFFF;border-radius:22px;padding:1.6rem;border:1px solid rgba(31,25,38,0.07);">
+        <span class="v-kicker">STEP 01 · ORCHARD PICKED</span>
+        <h3 style="font-family:'Baloo 2',sans-serif;font-size:1.35rem;margin-bottom:0.4rem;">Harvested at Peak Brix</h3>
+        <p style="font-size:0.88rem;color:#5C5366;line-height:1.55;">Mahabaleshwar strawberries, Arunachal kiwis, Nilgiri berries, and organic Cavendish bananas delivered within 18 hours of harvest.</p>
+      </div>
+      <div style="background:#FFFFFF;border-radius:22px;padding:1.6rem;border:1px solid rgba(31,25,38,0.07);">
+        <span class="v-kicker">STEP 02 · COLD HYDRAULIC PRESS</span>
+        <h3 style="font-family:'Baloo 2',sans-serif;font-size:1.35rem;margin-bottom:0.4rem;">Zero Heat Pasteurisation</h3>
+        <p style="font-size:0.88rem;color:#5C5366;line-height:1.55;">High-pressure cold sealing keeps every bottle silky, bright, and bursting with natural Vitamin C without cooking the fruit.</p>
+      </div>
+      <div style="background:#FFFFFF;border-radius:22px;padding:1.6rem;border:1px solid rgba(31,25,38,0.07);">
+        <span class="v-kicker">STEP 03 · RETURNABLE GLASS</span>
+        <h3 style="font-family:'Baloo 2',sans-serif;font-size:1.35rem;margin-bottom:0.4rem;">Chilled Doorstep Drop</h3>
+        <p style="font-size:0.88rem;color:#5C5366;line-height:1.55;">Hand back empty Velva bottles on your next delivery for ₹20 instant eco-credit per bottle.</p>
+      </div>
+    </div>
+
+    <footer style="margin-top:4rem;padding-top:1.8rem;border-top:1px solid rgba(31,25,38,0.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:0.84rem;color:#5C5366;">
+      <span>© 2026 Velva Smoothies · Interactive Website Sample by M Experience Studio</span>
+      <span>100% Real Fruit · INR Demo Storefront</span>
+    </footer>
+  </section>
+
+  <!-- Slide-Out Cart Drawer -->
+  <div class="v-backdrop" id="vBackdrop"></div>
+  <aside class="v-drawer" id="vDrawer" aria-label="Velva Cart">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-family:'Baloo 2',sans-serif;font-size:1.7rem;">Your Smoothie Cart</h3>
+      <button type="button" class="v-step-btn" id="vClose" aria-label="Close cart">✕</button>
+    </div>
+    <div id="vFreeBar" style="font-size:0.82rem;background:#F3EDF9;color:#4B2E6B;padding:0.65rem 0.9rem;border-radius:12px;font-weight:600;"></div>
+    <div id="vItems" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:0.7rem;"></div>
+    <div style="border-top:1px solid rgba(31,25,38,0.1);padding-top:1rem;display:flex;flex-direction:column;gap:0.75rem;">
+      <div style="display:flex;justify-content:space-between;font-size:1.05rem;">
+        <span>Total</span>
+        <strong id="vTotal" style="font-family:'Baloo 2',sans-serif;font-size:1.45rem;">₹0</strong>
+      </div>
+      <div id="vOrderMsg" style="font-size:0.84rem;color:#2F7D32;font-weight:600;min-height:1.2em;"></div>
+      <button type="button" class="v-pill-btn" id="vCheckout" style="width:100%;padding:0.85rem;">Place Demo Order</button>
+    </div>
+  </aside>
 
   <script>
     (() => {
@@ -406,14 +570,16 @@
 
       const FLAVOURS = [
         {
+          id: 'berry',
           name: 'Berry',
+          fullName: 'Wild Berry Blend',
+          price: 249,
+          kcal: '142 kcal · 110% Vit C',
+          desc: 'Wild blueberries, Nilgiri blackberries & crushed raspberries cold-pressed silky smooth.',
           bg: '#C2B0DC',
           url: PROXY + encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png'),
           items: [
-            [233, 60, 598, 917],
-            [1209, 272, 569, 573],
-            [265, 1230, 579, 572],
-            [1192, 1192, 626, 641],
+            [233, 60, 598, 917], [1209, 272, 569, 573], [265, 1230, 579, 572], [1192, 1192, 626, 641],
           ],
           bottle: { x: 518, y: 138, w: 372 },
           pieces: [
@@ -427,14 +593,16 @@
           ],
         },
         {
+          id: 'kiwi',
           name: 'Kiwi',
+          fullName: 'Green Kiwi Zing',
+          price: 229,
+          kcal: '128 kcal · High Fibre',
+          desc: 'Tangy green kiwi pressed with crisp pear and garden mint for instant afternoon lift.',
           bg: '#B4D58A',
           url: PROXY + encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png'),
           items: [
-            [217, 90, 610, 874],
-            [1204, 257, 619, 601],
-            [250, 1197, 619, 522],
-            [1200, 1186, 633, 650],
+            [217, 90, 610, 874], [1204, 257, 619, 601], [250, 1197, 619, 522], [1200, 1186, 633, 650],
           ],
           bottle: { x: 504, y: 135, w: 403 },
           pieces: [
@@ -448,14 +616,16 @@
           ],
         },
         {
+          id: 'banana',
           name: 'Banana',
+          fullName: 'Golden Banana Cream',
+          price: 199,
+          kcal: '164 kcal · Potassium Rich',
+          desc: 'Sun-ripened organic bananas whipped with oat milk and a whisper of Madagascar vanilla.',
           bg: '#F3DA8A',
           url: PROXY + encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png'),
           items: [
-            [194, 76, 579, 873],
-            [1205, 228, 596, 597],
-            [230, 1181, 624, 648],
-            [1193, 1182, 646, 659],
+            [194, 76, 579, 873], [1205, 228, 596, 597], [230, 1181, 624, 648], [1193, 1182, 646, 659],
           ],
           bottle: { x: 512, y: 135, w: 383 },
           pieces: [
@@ -469,14 +639,16 @@
           ],
         },
         {
+          id: 'strawberry',
           name: 'Strawberry',
+          fullName: 'Mahabaleshwar Strawberry',
+          price: 239,
+          kcal: '136 kcal · Antioxidant Boost',
+          desc: 'Sweet orchard strawberries cold-blended with crisp apple and bright hibiscus finish.',
           bg: '#F2AFC0',
           url: PROXY + encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png'),
           items: [
-            [226, 88, 594, 887],
-            [1190, 216, 561, 653],
-            [257, 1168, 604, 662],
-            [1240, 1169, 632, 686],
+            [226, 88, 594, 887], [1190, 216, 561, 653], [257, 1168, 604, 662], [1240, 1169, 632, 686],
           ],
           bottle: { x: 512, y: 135, w: 386 },
           pieces: [
@@ -497,10 +669,10 @@
         [0.546, 0.246], [0.583, 0.55], [0.62, 0.825], [0.69, 0.9],
         [0.79, 0.94], [0.85, 0.956], [0.93, 0.975], [1, 1],
       ];
-
       const LAYER_FACTORS = { word: 0.40, shadow: 0.30, bottle: 0.15, fruit: 0.55, corner: 0.75 };
 
       const stage = document.getElementById('stage');
+      const heroShell = document.getElementById('heroShell');
       const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
       const tabUnderline = document.getElementById('tabUnderline');
       const btnPrev = document.getElementById('btnPrev');
@@ -508,9 +680,7 @@
       const uiShop = document.getElementById('uiShop');
       const cartLink = document.getElementById('cartLink');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const measureCanvas = document.createElement('canvas');
-      const measureCtx = measureCanvas.getContext('2d');
+      const measureCtx = document.createElement('canvas').getContext('2d');
 
       const slides = [];
       let current = 0;
@@ -518,7 +688,81 @@
       let lastInteraction = 0;
       let currentU = 1;
       let isMobile = false;
-      let cartCount = 0;
+
+      // Cart state
+      const cart = {};
+      const vDrawer = document.getElementById('vDrawer');
+      const vBackdrop = document.getElementById('vBackdrop');
+      const vItems = document.getElementById('vItems');
+      const vTotal = document.getElementById('vTotal');
+      const vFreeBar = document.getElementById('vFreeBar');
+      const vOrderMsg = document.getElementById('vOrderMsg');
+
+      function openCart() {
+        vDrawer.classList.add('is-open');
+        vBackdrop.classList.add('is-open');
+        renderCart();
+      }
+      function closeCart() {
+        vDrawer.classList.remove('is-open');
+        vBackdrop.classList.remove('is-open');
+      }
+      function addToCart(id, title, price, open = true) {
+        if (!cart[id]) cart[id] = { title, price, qty: 0 };
+        cart[id].qty += 1;
+        vOrderMsg.textContent = '';
+        renderCart();
+        if (open) openCart();
+      }
+      function renderCart() {
+        const entries = Object.entries(cart).filter(([, v]) => v.qty > 0);
+        const totalQty = entries.reduce((s, [, v]) => s + v.qty, 0);
+        const totalAmt = entries.reduce((s, [, v]) => s + v.price * v.qty, 0);
+        cartLink.textContent = `Cart (${totalQty})`;
+        vTotal.textContent = `₹${totalAmt.toLocaleString('en-IN')}`;
+        vFreeBar.textContent = totalAmt >= 599
+          ? '✓ Free chilled delivery unlocked!'
+          : `Add ₹${(599 - totalAmt).toLocaleString('en-IN')} more for free chilled delivery`;
+
+        if (!entries.length) {
+          vItems.innerHTML = '<p style="color:#5C5366;font-size:.9rem">Your cart is empty. Pick a cold-pressed flavour below!</p>';
+          return;
+        }
+        vItems.innerHTML = '';
+        entries.forEach(([id, item]) => {
+          const row = document.createElement('div');
+          row.className = 'v-counter-row';
+          row.innerHTML = `
+            <div>
+              <strong style="display:block;font-size:.92rem">${item.title}</strong>
+              <span style="font-size:.82rem;color:#6B4D8A;font-weight:600">₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:.45rem">
+              <button type="button" class="v-step-btn" data-d="-1">−</button>
+              <span style="min-width:18px;text-align:center;font-weight:600">${item.qty}</span>
+              <button type="button" class="v-step-btn" data-d="1">+</button>
+            </div>
+          `;
+          row.querySelectorAll('.v-step-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+              cart[id].qty = Math.max(0, cart[id].qty + Number(b.dataset.d));
+              renderCart();
+            });
+          });
+          vItems.appendChild(row);
+        });
+      }
+
+      cartLink.addEventListener('click', openCart);
+      document.getElementById('vClose').addEventListener('click', closeCart);
+      vBackdrop.addEventListener('click', closeCart);
+      document.getElementById('vCheckout').addEventListener('click', () => {
+        const count = Object.values(cart).reduce((s, v) => s + v.qty, 0);
+        if (!count) { vOrderMsg.textContent = 'Add a bottle first!'; return; }
+        vOrderMsg.textContent = `Demo Order #VELVA-${Math.floor(1000 + Math.random() * 8999)} confirmed!`;
+        Object.keys(cart).forEach((k) => { cart[k].qty = 0; });
+        renderCart();
+      });
 
       function cover(t) {
         if (t <= 0) return 0;
@@ -528,8 +772,7 @@
           const [t1, c1] = COVER_TABLE[i + 1];
           if (t >= t0 && t <= t1) {
             const k = (t - t0) / (t1 - t0);
-            const s = k * k * (3 - 2 * k);
-            return c0 + (c1 - c0) * s;
+            return c0 + (c1 - c0) * (k * k * (3 - 2 * k));
           }
         }
         return 1;
@@ -541,15 +784,31 @@
       }
 
       function applyCropStyle(el, url, box, targetW) {
-        const [bx, by, bw, bh] = box;
+        const [bx, by, bw] = box;
         const s = targetW / bw;
         el.style.backgroundImage = `url("${url}")`;
         el.style.backgroundSize = `calc(${(SHEET_SIZE * s).toFixed(4)} * var(--u)) calc(${(SHEET_SIZE * s).toFixed(4)} * var(--u))`;
         el.style.backgroundPosition = `calc(${(-bx * s).toFixed(4)} * var(--u)) calc(${(-by * s).toFixed(4)} * var(--u))`;
       }
 
-      // Build all 4 stacked slides
+      // Build Hero Slides + Shop Cards + Custom Box Builder
+      const shopGrid = document.getElementById('shopGrid');
+      const boxCounters = document.getElementById('boxCounters');
+      const boxCounts = { berry: 2, kiwi: 1, banana: 1, strawberry: 2 };
+
+      function updateBoxUI() {
+        const totalBottles = Object.values(boxCounts).reduce((a, b) => a + b, 0);
+        const rawTotal = FLAVOURS.reduce((s, f) => s + boxCounts[f.id] * f.price, 0);
+        const finalPrice = totalBottles === 6 ? Math.round(rawTotal * 0.85) : rawTotal;
+        document.getElementById('boxPrice').textContent = `₹${finalPrice.toLocaleString('en-IN')}`;
+        document.getElementById('boxCountLabel').textContent = totalBottles === 6
+          ? '6 / 6 bottles selected (15% bundle discount applied!)'
+          : `${totalBottles} / 6 bottles selected — pick ${6 - totalBottles} more for 15% off`;
+        document.getElementById('addBoxBtn').disabled = totalBottles === 0;
+      }
+
       FLAVOURS.forEach((flv, idx) => {
+        // Hero slide
         const section = document.createElement('section');
         section.className = 'slide' + (idx === 0 ? ' is-visible' : '');
         section.style.backgroundColor = flv.bg;
@@ -558,7 +817,6 @@
 
         const frame = document.createElement('div');
         frame.className = 'frame';
-
         const layers = {
           word: document.createElement('div'),
           shadow: document.createElement('div'),
@@ -571,13 +829,11 @@
           frame.appendChild(el);
         });
 
-        // Word
         const wordEl = document.createElement('div');
         wordEl.className = 'word-el';
         wordEl.textContent = flv.name;
         layers.word.appendChild(wordEl);
 
-        // Shadows
         SHADOWS.forEach((sh) => {
           const sEl = document.createElement('div');
           sEl.className = 'floor-shadow';
@@ -588,31 +844,26 @@
           layers.shadow.appendChild(sEl);
         });
 
-        // Bottle
         const bBox = flv.items[0];
         const bScale = flv.bottle.w / bBox[2];
-        const bH = bBox[3] * bScale;
         const bottleEl = document.createElement('div');
         bottleEl.className = 'bottle-el';
         bottleEl.style.left = `calc(${flv.bottle.x} * var(--u))`;
         bottleEl.style.top = `calc(${flv.bottle.y} * var(--u))`;
         bottleEl.style.width = `calc(${flv.bottle.w} * var(--u))`;
-        bottleEl.style.height = `calc(${bH.toFixed(4)} * var(--u))`;
+        bottleEl.style.height = `calc(${(bBox[3] * bScale).toFixed(4)} * var(--u))`;
         applyCropStyle(bottleEl, flv.url, bBox, flv.bottle.w);
         layers.bottle.appendChild(bottleEl);
 
-        // 7 Fruit pieces
         flv.pieces.forEach((p) => {
           const box = flv.items[p.item];
           const pScale = p.w / box[2];
-          const pH = box[3] * pScale;
-
           const outer = document.createElement('div');
           outer.className = 'piece-outer' + (p.mirror ? ' is-mirror' : '');
           outer.style.left = `calc(${p.x} * var(--u))`;
           outer.style.top = `calc(${p.y} * var(--u))`;
           outer.style.width = `calc(${p.w} * var(--u))`;
-          outer.style.height = `calc(${pH.toFixed(4)} * var(--u))`;
+          outer.style.height = `calc(${(box[3] * pScale).toFixed(4)} * var(--u))`;
 
           const inner = document.createElement('div');
           inner.className = 'piece-inner';
@@ -628,52 +879,102 @@
         section.appendChild(frame);
         stage.appendChild(section);
         slides.push({ section, frame, layers, wordEl, flv });
+
+        // Storefront Product Card using exact cropped bottle from sprite sheet
+        const card = document.createElement('article');
+        card.className = 'v-card';
+        const thumbW = 112;
+        const thumbS = thumbW / bBox[2];
+        const thumbH = Math.round(bBox[3] * thumbS);
+        card.innerHTML = `
+          <div class="v-card-stage" style="background:${flv.bg}">
+            <div style="width:${thumbW}px;height:${thumbH}px;background-image:url('${flv.url}');background-size:${(SHEET_SIZE * thumbS).toFixed(2)}px ${(SHEET_SIZE * thumbS).toFixed(2)}px;background-position:${(-bBox[0] * thumbS).toFixed(2)}px ${(-bBox[1] * thumbS).toFixed(2)}px;background-repeat:no-repeat;"></div>
+          </div>
+          <div class="v-card-body">
+            <span style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;color:#6B4D8A;text-transform:uppercase">${flv.kcal}</span>
+            <h3>${flv.fullName}</h3>
+            <p>${flv.desc}</p>
+            <div style="margin-top:auto;padding-top:.9rem;display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-family:'Baloo 2',sans-serif;font-size:1.45rem">₹${flv.price}</strong>
+              <button type="button" class="v-pill-btn">Add to Cart</button>
+            </div>
+          </div>
+        `;
+        card.querySelector('.v-pill-btn').addEventListener('click', () => addToCart(flv.id, flv.fullName, flv.price, true));
+        shopGrid.appendChild(card);
+
+        // Box Builder Row
+        const row = document.createElement('div');
+        row.className = 'v-counter-row';
+        row.innerHTML = `
+          <div style="display:flex;align-items:center;gap:0.75rem">
+            <span style="width:16px;height:16px;border-radius:50%;background:${flv.bg};display:inline-block"></span>
+            <div>
+              <strong style="display:block;font-size:0.95rem">${flv.fullName}</strong>
+              <span style="font-size:0.78rem;color:#5C5366">₹${flv.price} / bottle</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.6rem">
+            <button type="button" class="v-step-btn" data-dir="-1">−</button>
+            <strong class="b-val" style="min-width:18px;text-align:center">${boxCounts[flv.id]}</strong>
+            <button type="button" class="v-step-btn" data-dir="1">+</button>
+          </div>
+        `;
+        const valSpan = row.querySelector('.b-val');
+        row.querySelectorAll('.v-step-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            const total = Object.values(boxCounts).reduce((a, x) => a + x, 0);
+            const d = Number(b.dataset.dir);
+            if (d > 0 && total >= 6) return;
+            boxCounts[flv.id] = Math.max(0, boxCounts[flv.id] + d);
+            valSpan.textContent = String(boxCounts[flv.id]);
+            updateBoxUI();
+          });
+        });
+        boxCounters.appendChild(row);
       });
 
-      function measureInkWidth100(text, letterSpacingEm) {
+      updateBoxUI();
+      document.getElementById('addBoxBtn').addEventListener('click', () => {
+        const total = Object.values(boxCounts).reduce((a, b) => a + b, 0);
+        const raw = FLAVOURS.reduce((s, f) => s + boxCounts[f.id] * f.price, 0);
+        const price = total === 6 ? Math.round(raw * 0.85) : raw;
+        addToCart(`custom-box-${total}`, `Custom ${total}-Bottle Velva Box`, price, true);
+      });
+
+      function measureInkWidth100(text, lsEm) {
         measureCtx.font = '700 100px Poppins, system-ui, sans-serif';
         const m = measureCtx.measureText(text);
         const raw = (m.actualBoundingBoxLeft || 0) + (m.actualBoundingBoxRight || m.width);
-        const extra = Math.max(0, text.length - 1) * letterSpacingEm * 100;
-        return raw + extra;
+        return raw + Math.max(0, text.length - 1) * lsEm * 100;
       }
 
       function layoutWords() {
         const vw = window.innerWidth;
         const maxWide = isMobile ? Math.min(1440, vw / currentU) * 0.92 : 1330;
         const fitWide = isMobile ? Math.min(1440, vw / currentU) * 0.92 : 1400;
-
         slides.forEach(({ wordEl, flv }) => {
           const wDefault = measureInkWidth100(flv.name, 0.005) * (445 / 100);
-          let F = 445;
-          let ls = 0.005;
+          let F = 445, ls = 0.005;
           if (wDefault > maxWide) {
             ls = -0.035;
-            const wTight100 = measureInkWidth100(flv.name, ls);
-            F = Math.min(445, (fitWide / Math.max(1, wTight100)) * 100);
+            F = Math.min(445, (fitWide / Math.max(1, measureInkWidth100(flv.name, ls))) * 100);
           }
           const baseline = 403.5 + (0.698 * F) / 2;
-          const top = baseline - 0.85 * F;
           wordEl.style.fontSize = `calc(${F.toFixed(2)} * var(--u))`;
           wordEl.style.letterSpacing = `${ls}em`;
-          wordEl.style.top = `calc(${top.toFixed(2)} * var(--u))`;
+          wordEl.style.top = `calc(${(baseline - 0.85 * F).toFixed(2)} * var(--u))`;
         });
       }
 
       function positionUnderline(index, instant = false) {
         const btn = tabButtons[index];
         if (!btn) return;
-        if (instant) {
-          tabUnderline.style.transition = 'none';
-        } else if (!reducedMotion) {
-          tabUnderline.style.transition = '';
-        }
+        if (instant) tabUnderline.style.transition = 'none';
+        else if (!reducedMotion) tabUnderline.style.transition = '';
         tabUnderline.style.width = `${btn.offsetWidth}px`;
         tabUnderline.style.transform = `translateX(${btn.offsetLeft}px)`;
-        if (instant) {
-          void tabUnderline.offsetWidth;
-          if (!reducedMotion) tabUnderline.style.transition = '';
-        }
+        if (instant) { void tabUnderline.offsetWidth; if (!reducedMotion) tabUnderline.style.transition = ''; }
       }
 
       function updateScale() {
@@ -681,11 +982,9 @@
         const vh = window.innerHeight;
         isMobile = vw <= 820 || vh > vw;
         document.body.classList.toggle('is-mobile', isMobile);
-
         currentU = isMobile
           ? Math.min(vw / 640, Math.max(200, vh - 200) / 620)
           : Math.min(vw / 1440, vh / 900);
-
         document.documentElement.style.setProperty('--u', `${currentU}px`);
         layoutWords();
         positionUnderline(current, true);
@@ -702,14 +1001,13 @@
 
         tabButtons.forEach((b, i) => b.setAttribute('aria-current', i === target ? 'true' : 'false'));
         positionUnderline(target, reducedMotion);
-        document.body.style.backgroundColor = B.flv.bg;
+        heroShell.style.backgroundColor = B.flv.bg;
+        document.documentElement.style.setProperty('--active-bg', B.flv.bg);
 
         if (reducedMotion) {
           A.section.classList.remove('is-visible');
-          A.section.setAttribute('aria-hidden', 'true');
           B.section.classList.add('is-visible');
           B.section.style.zIndex = '2';
-          B.section.setAttribute('aria-hidden', 'false');
           current = target;
           return;
         }
@@ -717,62 +1015,45 @@
         busy = true;
         B.section.classList.add('is-visible');
         B.section.style.zIndex = '1';
-        B.section.setAttribute('aria-hidden', 'false');
         A.section.style.zIndex = '2';
 
         const frameWidth = 1440 * currentU;
         const startMs = performance.now();
         const WIPE_DUR = 970;
-
-        // Pre-position B layers before first paint
-        Object.entries(LAYER_FACTORS).forEach(([key, factor]) => {
-          B.layers[key].style.transform = `translateX(${(dir * factor * frameWidth).toFixed(2)}px)`;
+        Object.entries(LAYER_FACTORS).forEach(([k, f]) => {
+          B.layers[k].style.transform = `translateX(${(dir * f * frameWidth).toFixed(2)}px)`;
         });
 
         const step = (now) => {
           const t = (now - startMs) / WIPE_DUR;
           const c = cover(Math.min(1, t));
-
-          if (dir > 0) {
-            A.section.style.clipPath = `inset(0 ${(c * 100).toFixed(3)}% 0 0)`;
-          } else {
-            A.section.style.clipPath = `inset(0 0 0 ${(c * 100).toFixed(3)}%)`;
-          }
+          A.section.style.clipPath = dir > 0
+            ? `inset(0 ${(c * 100).toFixed(3)}% 0 0)`
+            : `inset(0 0 0 ${(c * 100).toFixed(3)}%)`;
 
           const aShift = -dir * c * 0.14 * frameWidth;
-          Object.values(A.layers).forEach((el) => {
-            el.style.transform = `translateX(${aShift.toFixed(2)}px)`;
-          });
+          Object.values(A.layers).forEach((el) => { el.style.transform = `translateX(${aShift.toFixed(2)}px)`; });
 
           const rawK = (t - 0.5) / 0.42;
           const k = easeOutQuad(rawK);
-          Object.entries(LAYER_FACTORS).forEach(([key, factor]) => {
-            const bShift = dir * (1 - k) * factor * frameWidth;
-            B.layers[key].style.transform = `translateX(${bShift.toFixed(2)}px)`;
+          Object.entries(LAYER_FACTORS).forEach(([key, f]) => {
+            B.layers[key].style.transform = `translateX(${(dir * (1 - k) * f * frameWidth).toFixed(2)}px)`;
           });
 
-          if (t < 1 || rawK < 1) {
-            requestAnimationFrame(step);
-            return;
-          }
+          if (t < 1 || rawK < 1) { requestAnimationFrame(step); return; }
 
-          // Clean finish
           A.section.classList.remove('is-visible');
-          A.section.setAttribute('aria-hidden', 'true');
           A.section.style.clipPath = '';
           A.section.style.zIndex = '1';
           Object.values(A.layers).forEach((el) => { el.style.transform = ''; });
-
           B.section.style.zIndex = '2';
           Object.values(B.layers).forEach((el) => { el.style.transform = ''; });
           current = target;
           busy = false;
         };
-
         requestAnimationFrame(step);
       }
 
-      // Opening sequence
       function playOpening() {
         const revealOrder = [
           { el: document.getElementById('uiLogo'), delay: 250 },
@@ -782,41 +1063,28 @@
           { el: uiShop, delay: 570 },
           { el: btnNext, delay: 650 },
         ];
-
         if (reducedMotion) {
           revealOrder.forEach(({ el }) => el.classList.add('is-shown'));
           return;
         }
-
         const frameWidth = 1440 * currentU;
-        const first = slides[0];
-        Object.entries(LAYER_FACTORS).forEach(([key, factor]) => {
-          first.layers[key].animate(
-            [
-              { transform: `translateX(${(factor * frameWidth).toFixed(2)}px)` },
-              { transform: 'translateX(0px)' },
-            ],
+        Object.entries(LAYER_FACTORS).forEach(([k, f]) => {
+          slides[0].layers[k].animate(
+            [{ transform: `translateX(${(f * frameWidth).toFixed(2)}px)` }, { transform: 'translateX(0px)' }],
             { duration: 900, easing: 'cubic-bezier(0.22, 0.8, 0.3, 1)', fill: 'backwards' }
           );
         });
-
-        revealOrder.forEach(({ el, delay }) => {
-          setTimeout(() => el.classList.add('is-shown'), delay);
-        });
+        revealOrder.forEach(({ el, delay }) => setTimeout(() => el.classList.add('is-shown'), delay));
       }
 
-      // Controls
-      tabButtons.forEach((btn, idx) => {
-        btn.addEventListener('click', () => goTo(idx, null, true));
-      });
+      tabButtons.forEach((btn, idx) => btn.addEventListener('click', () => goTo(idx, null, true)));
       btnPrev.addEventListener('click', () => goTo(current - 1, -1, true));
       btnNext.addEventListener('click', () => goTo(current + 1, 1, true));
 
       uiShop.addEventListener('click', (e) => {
         e.preventDefault();
         lastInteraction = performance.now();
-        cartCount += 1;
-        cartLink.textContent = `Cart (${cartCount})`;
+        document.getElementById('velva-shop').scrollIntoView({ behavior: 'smooth' });
       });
 
       window.addEventListener('keydown', (e) => {
@@ -824,53 +1092,42 @@
         if (e.key === 'ArrowLeft') goTo(current - 1, -1, true);
       });
 
-      let downX = 0;
-      let downY = 0;
-      let tracking = false;
-      stage.addEventListener('pointerdown', (e) => {
-        downX = e.clientX;
-        downY = e.clientY;
-        tracking = true;
-      });
+      let downX = 0, downY = 0, tracking = false;
+      stage.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; tracking = true; });
       window.addEventListener('pointerup', (e) => {
         if (!tracking) return;
         tracking = false;
         const dx = e.clientX - downX;
         const dy = e.clientY - downY;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-          if (dx < 0) goTo(current + 1, 1, true);
-          else goTo(current - 1, -1, true);
-        }
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) goTo(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1, true);
       });
 
-      // Autoplay every 2600ms if no interaction in last 6s
       setInterval(() => {
-        if (document.hidden || busy) return;
+        if (document.hidden || busy || window.scrollY > 200) return;
         if (performance.now() - lastInteraction < 6000) return;
         goTo(current + 1, 1, false);
       }, 2600);
 
       window.addEventListener('resize', updateScale);
-
-      // Boot
       updateScale();
+
       let opened = false;
       const startOnce = () => {
         if (opened) return;
         opened = true;
         updateScale();
-        playOpening();
+        setTimeout(() => {
+          document.getElementById('intro').classList.add('is-done');
+          playOpening();
+        }, reducedMotion ? 50 : 850);
       };
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(startOnce);
-      } else {
-        startOnce();
-      }
-      // 3s failsafe
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(startOnce);
+      else startOnce();
       setTimeout(() => {
         startOnce();
+        document.getElementById('intro').classList.add('is-done');
         document.querySelectorAll('.ui-reveal').forEach((el) => el.classList.add('is-shown'));
-      }, 3000);
+      }, 2600);
     })();
   </script>
 </body>

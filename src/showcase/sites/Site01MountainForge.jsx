@@ -1,7 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
-import { ArrowDown, ArrowUpRight, Check, Globe, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Check, ChevronDown, Globe, Sparkles } from 'lucide-react'
 import ShowcaseHud from '../ShowcaseHud'
+
+const CREATOR_DIRECTORY = [
+  { name: 'Aanya Verma', handle: 'aanya', role: 'Filmmakers', city: 'Bengaluru', img: '/media/india-jaisalmer-cinema.webp', stat: '48K monthly views' },
+  { name: 'Kabir Mehta', handle: 'kabir', role: 'Designers', city: 'Mumbai', img: '/media/india-taj-mist.webp', stat: '32K monthly views' },
+  { name: 'Meera Nair', handle: 'meera', role: 'Photographers', city: 'Kochi', img: '/media/india-alleppey-sunset.webp', stat: '61K monthly views' },
+  { name: 'Vikram Rao', handle: 'vikram', role: 'Studios', city: 'New Delhi', img: '/media/india-varanasi-ghat.webp', stat: '94K monthly views' },
+]
+
+const SUMMIT_FAQ = [
+  { q: 'Can I connect my own custom domain?', a: 'Yes — Creator Pro (₹799/mo) and Studio Atelier (₹2,499/mo) support instant SSL custom domains with zero Summit branding.' },
+  { q: 'Are UPI, cards, and Indian GST invoices supported?', a: 'Every subscription and client booking checkout supports UPI, RuPay, Visa/Mastercard, and automatic GST tax invoices in INR (₹).' },
+  { q: 'Do the WebGL and 3D themes work smoothly on phones?', a: 'Yes — every motion theme automatically scales particle counts and GPU shaders to stay 60fps on iOS and Android browsers.' },
+  { q: 'Can I switch themes without losing my layout?', a: 'Switch anytime between Obsidian Noir, Iridescent Prism, and Warm Khadi — all your cards, links, and galleries adapt instantly.' },
+]
 
 const SCATTERED_NODES = [
   { id: 'ig', label: 'IG', name: 'Instagram', x: 14, y: 20, color: '#E1306C' },
@@ -209,6 +223,14 @@ export default function Site01MountainForge({ onNavigatePath }) {
   const [claimed, setClaimed] = useState(false)
   const [activeBeacon, setActiveBeacon] = useState(WORLD_BEACONS[0])
   const [corridorTick, setCorridorTick] = useState(0)
+  const [introDone, setIntroDone] = useState(false)
+  const [dirFilter, setDirFilter] = useState('All')
+  const [openFaq, setOpenFaq] = useState(0)
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIntroDone(true), 1250)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   // Smooth continuous 3D corridor glide inside the Showcase section
   useEffect(() => {
@@ -229,6 +251,35 @@ export default function Site01MountainForge({ onNavigatePath }) {
 
   return (
     <div className="mxv-root">
+      {/* Signature Golden Forge Ignition Intro */}
+      <div
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 90,
+          background: 'radial-gradient(circle at 50% 48%, rgba(245,185,66,0.22) 0%, #050609 62%)',
+          display: 'grid',
+          placeItems: 'center',
+          textAlign: 'center',
+          opacity: introDone ? 0 : 1,
+          visibility: introDone ? 'hidden' : 'visible',
+          pointerEvents: introDone ? 'none' : 'auto',
+          transition: 'opacity 0.75s cubic-bezier(0.19, 1, 0.22, 1), visibility 0.75s',
+        }}
+      >
+        <div>
+          <div style={{ display: 'inline-flex', filter: 'drop-shadow(0 0 42px rgba(245,185,66,0.75))', marginBottom: '1rem' }}>
+            <GoldBrandMark size={86} />
+          </div>
+          <div className="mxv-serif-gold" style={{ fontSize: 'clamp(2rem, 4.8vw, 3.6rem)' }}>
+            SUMMIT
+          </div>
+          <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: '0.78rem', letterSpacing: '0.26em', color: 'rgba(253,230,138,0.75)', marginTop: '0.45rem' }}>
+            ONE LIVING HOME FOR YOUR WORK
+          </div>
+        </div>
+      </div>
+
       <AmbientEmberWebGL />
 
       <ShowcaseHud
@@ -782,6 +833,129 @@ export default function Site01MountainForge({ onNavigatePath }) {
                   </strong>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================================== */}
+      {/* SECTION 05B: LIVE CREATOR DIRECTORY & INTERACTIVE FAQ               */}
+      {/* =================================================================== */}
+      <section style={{ position: 'relative', zIndex: 5, padding: '5.5rem 1.75rem', background: '#050609', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+        <div style={{ maxWidth: 1120, margin: '0 auto' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
+            <div>
+              <span style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: '0.74rem', letterSpacing: '0.18em', color: '#f5c869' }}>
+                FEATURED COMMUNITY · LIVE DIRECTORY
+              </span>
+              <h2 className="mxv-serif-gold" style={{ margin: '0.35rem 0 0', fontSize: 'clamp(1.7rem, 3.2vw, 2.7rem)' }}>
+                BUILT ON SUMMIT
+              </h2>
+            </div>
+            <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+              {['All', 'Filmmakers', 'Designers', 'Photographers', 'Studios'].map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`mxv-pill ${dirFilter === cat ? 'mxv-pill--gold' : ''}`}
+                  onClick={() => setDirFilter(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem' }}>
+            {CREATOR_DIRECTORY.filter((c) => dirFilter === 'All' || c.role === dirFilter).map((c) => (
+              <article
+                key={c.handle}
+                onClick={() => {
+                  setCreatorName(`${c.name} · ${c.role.slice(0, -1)}`)
+                  setHandle(c.handle)
+                  scrollTo('summit-themes')
+                }}
+                style={{
+                  borderRadius: 20,
+                  overflow: 'hidden',
+                  background: '#0d1018',
+                  border: '1px solid rgba(245,200,105,0.22)',
+                  cursor: 'pointer',
+                }}
+              >
+                <div style={{ aspectRatio: '16 / 10', overflow: 'hidden' }}>
+                  <img src={c.img} alt={c.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                </div>
+                <div style={{ padding: '1.1rem 1.25rem' }}>
+                  <span style={{ fontSize: '0.68rem', letterSpacing: '0.14em', color: '#f5c869', fontFamily: '"Space Grotesk", sans-serif' }}>
+                    {c.city.toUpperCase()} · {c.stat.toUpperCase()}
+                  </span>
+                  <h3 style={{ margin: '0.25rem 0 0.2rem', fontFamily: '"Playfair Display", serif', fontSize: '1.25rem' }}>
+                    {c.name}
+                  </h3>
+                  <span style={{ fontSize: '0.82rem', color: 'rgba(203,213,225,0.72)' }}>
+                    summit.studio/{c.handle} → Preview in Builder
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Interactive FAQ Accordion */}
+          <div style={{ marginTop: '4.5rem', maxWidth: 820, marginInline: 'auto' }}>
+            <h3 className="mxv-serif-gold" style={{ textAlign: 'center', fontSize: 'clamp(1.4rem, 2.6vw, 2.1rem)', marginBottom: '1.8rem' }}>
+              FREQUENTLY ASKED QUESTIONS
+            </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              {SUMMIT_FAQ.map((item, idx) => {
+                const isOpen = openFaq === idx
+                return (
+                  <div
+                    key={item.q}
+                    style={{
+                      borderRadius: 16,
+                      background: '#0d1018',
+                      border: isOpen ? '1px solid rgba(245,200,105,0.45)' : '1px solid rgba(255,255,255,0.09)',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                      style={{
+                        width: '100%',
+                        padding: '1.1rem 1.35rem',
+                        background: 'none',
+                        border: 'none',
+                        color: '#f8fafc',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        fontFamily: '"Space Grotesk", sans-serif',
+                        fontWeight: 600,
+                        fontSize: '0.96rem',
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                      }}
+                    >
+                      <span>{item.q}</span>
+                      <ChevronDown
+                        size={18}
+                        style={{
+                          transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                          transition: 'transform 0.25s ease',
+                          color: '#f5c869',
+                        }}
+                      />
+                    </button>
+                    {isOpen ? (
+                      <div style={{ padding: '0 1.35rem 1.2rem', color: 'rgba(203,213,225,0.8)', fontSize: '0.9rem', lineHeight: 1.6 }}>
+                        {item.a}
+                      </div>
+                    ) : null}
+                  </div>
+                )
+              })}
             </div>
           </div>
         </div>

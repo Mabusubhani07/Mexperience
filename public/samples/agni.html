@@ -37,7 +37,7 @@
 
     #domLayer {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
     }
 
@@ -69,7 +69,7 @@
       text-decoration: none;
       background: none;
       border: none;
-      transition: color 0.35s ease, background-color 0.35s ease;
+      transition: color 0.35s ease, background-color 0.35s ease, transform 0.25s ease;
     }
 
     .pill-btn {
@@ -78,10 +78,9 @@
       border-radius: 999px;
       letter-spacing: 0.02em;
     }
+    .pill-btn:hover { transform: scale(1.04); }
 
-    .word-hit {
-      background: transparent;
-    }
+    .word-hit { background: transparent; }
 
     .sr-only {
       position: absolute;
@@ -92,28 +91,312 @@
       white-space: nowrap;
     }
 
-    #veil {
+    /* Cinematic Solar Ignition Intro */
+    #intro {
       position: fixed;
       inset: 0;
+      z-index: 40;
       background: #14120b;
-      z-index: 20;
-      pointer-events: none;
-      transition: opacity 0.6s ease;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s;
     }
-    #veil.is-gone { opacity: 0; }
+    #intro.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-ring {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 2px solid rgba(230, 194, 84, 0.55);
+      display: grid;
+      place-items: center;
+      animation: introPulse 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      box-shadow: 0 0 80px rgba(240, 100, 20, 0.45);
+    }
+    .intro-brand {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      color: #e6c254;
+      letter-spacing: 0.08em;
+      margin-top: 1.2rem;
+    }
+    .intro-sub {
+      font-family: 'Archivo Narrow', sans-serif;
+      font-size: 0.84rem;
+      letter-spacing: 0.28em;
+      color: #8790b0;
+      margin-top: 0.55rem;
+      text-transform: uppercase;
+    }
+    @keyframes introPulse {
+      0% { transform: scale(0.55); opacity: 0; }
+      55% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Deep Real E-Commerce Sections below the 4-screen 3D Bottle Stage */
+    .deep-wrap {
+      position: relative;
+      z-index: 5;
+      background: #14120b;
+      border-top: 1px solid rgba(230, 194, 84, 0.22);
+      pointer-events: auto;
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .deep-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 6rem 1.75rem;
+    }
+    .deep-kicker {
+      font-family: 'Archivo Narrow', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: #8790b0;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+    .deep-h2 {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      color: #e6c254;
+      line-height: 1.02;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.2rem;
+    }
+    .deep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .prod-card {
+      background: #1b1810;
+      border: 1px solid rgba(230, 194, 84, 0.18);
+      border-radius: 22px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .prod-card:hover {
+      transform: translateY(-5px);
+      border-color: #e6c254;
+    }
+    .prod-badge {
+      align-self: flex-start;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-family: 'Archivo Narrow', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: rgba(230, 194, 84, 0.14);
+      color: #e6c254;
+    }
+    .prod-card h3 {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1.75rem;
+      color: #eeede8;
+      letter-spacing: 0.03em;
+    }
+    .prod-card p {
+      color: rgba(238, 237, 232, 0.78);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .prod-foot {
+      margin-top: auto;
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .prod-price {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1.55rem;
+      color: #e6c254;
+    }
+    .btn-mustard {
+      font-family: 'Anton', Impact, sans-serif;
+      letter-spacing: 0.05em;
+      background: #e6c254;
+      color: #14120b;
+      border: none;
+      border-radius: 999px;
+      padding: 0.65rem 1.35rem;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.2s, filter 0.2s;
+    }
+    .btn-mustard:hover { transform: scale(1.04); filter: brightness(1.06); }
+    .btn-ghost {
+      font-family: 'Anton', Impact, sans-serif;
+      letter-spacing: 0.05em;
+      background: transparent;
+      color: #eeede8;
+      border: 1px solid rgba(230, 194, 84, 0.45);
+      border-radius: 999px;
+      padding: 0.62rem 1.3rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-ghost.is-active {
+      background: #e6c254;
+      color: #14120b;
+      border-color: #e6c254;
+    }
+
+    /* Interactive Scoville Heat Meter */
+    .heat-panel {
+      margin-top: 2rem;
+      background: #1b1810;
+      border: 1px solid rgba(230, 194, 84, 0.22);
+      border-radius: 24px;
+      padding: 2.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+    .heat-bar-track {
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin: 0.85rem 0 1.25rem;
+    }
+    .heat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e6c254, #f06414, #d91c1c);
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Stockists & Footer */
+    .stockist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .stockist-card {
+      padding: 1.35rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .stockist-card strong {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1.2rem;
+      color: #e6c254;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .stockist-card span {
+      color: rgba(238, 237, 232, 0.74);
+      font-size: 0.94rem;
+      line-height: 1.45;
+      display: block;
+    }
+
+    /* Slide-Out Shopping Cart Drawer */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .cart-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(420px, 92vw);
+      z-index: 61;
+      background: #17140d;
+      border-left: 1px solid rgba(230, 194, 84, 0.3);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transform: translateX(102%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .cart-drawer.is-open { transform: translateX(0); }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(230, 194, 84, 0.45);
+      background: transparent;
+      color: #e6c254;
+      cursor: pointer;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
+  <!-- Signature Solar Ignition Intro -->
+  <div id="intro" role="status" aria-live="polite">
+    <div>
+      <div class="intro-ring">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="14" fill="#e6c254" />
+          <g stroke="#f06414" stroke-width="2.5" stroke-linecap="round">
+            <line x1="32" y1="4" x2="32" y2="12" /><line x1="32" y1="52" x2="32" y2="60" />
+            <line x1="4" y1="32" x2="12" y2="32" /><line x1="52" y1="32" x2="60" y2="32" />
+            <line x1="12" y1="12" x2="18" y2="18" /><line x1="46" y1="46" x2="52" y2="52" />
+            <line x1="52" y1="12" x2="46" y2="18" /><line x1="18" y1="46" x2="12" y2="52" />
+          </g>
+        </svg>
+      </div>
+      <div class="intro-brand">AGNI &amp; CO</div>
+      <div class="intro-sub">Small-Batch Solar Hot Sauce · India</div>
+    </div>
+  </div>
+
   <canvas id="glCanvas"></canvas>
 
   <div id="domLayer">
     <!-- Section 0: Hero -->
     <section class="sec" id="sec0">
       <a href="#" class="el anton logo-link" id="elLogo">AGNI&amp;CO</a>
-      <a href="#sec1" class="el anton nav-link" id="nav0">SHOP NOW</a>
+      <a href="#shop-batches" class="el anton nav-link" id="nav0">SHOP NOW</a>
       <a href="#sec2" class="el anton nav-link" id="nav1">OUR STORY</a>
-      <a href="#sec3" class="el anton nav-link" id="nav2">FIND US</a>
-      <a href="#sec3" class="el anton nav-link" id="nav3">BLOG</a>
+      <a href="#find-us" class="el anton nav-link" id="nav2">FIND US</a>
+      <a href="#heat-guide" class="el anton nav-link" id="nav3">HEAT LAB</a>
       <button type="button" class="el anton pill-btn" id="btnCart">CART (0)</button>
       <button type="button" class="el anton pill-btn" id="btnOrder0">ORDER NOW</button>
       <button type="button" class="el word-hit" id="wordHit" aria-label="Switch hot sauce flavour"></button>
@@ -137,9 +420,140 @@
       <div class="el anton" id="s3Heat" style="color:#e6c254">HEAT</div>
       <button type="button" class="el anton pill-btn" id="btnOrder3" style="background:#e6c254;color:#14120b">ORDER NOW</button>
     </section>
+
+    <!-- Deep Section 4: Real Small-Batch Bottle Storefront -->
+    <div class="deep-wrap" id="shop-batches">
+      <div class="deep-inner">
+        <span class="deep-kicker">04 · SMALL-BATCH ONLINE STORE · FREE INDIA DELIVERY OVER ₹999</span>
+        <h2 class="deep-h2">POUR REAL HEAT.</h2>
+        <p style="max-width:58ch;color:rgba(238,237,232,0.78);font-size:1.12rem;line-height:1.6;">
+          Slow-fermented for 42 days in small ceramic crocks using roasted Guntur chillies, Malabar black pepper, golden habanero, and raw cane vinegar. Zero gums, zero extracts.
+        </p>
+
+        <div class="deep-grid">
+          <article class="prod-card">
+            <span class="prod-badge">SIGNATURE · 48,000 SHU</span>
+            <h3>AGNI SOLAR</h3>
+            <p>Smoky roasted red chilli, cracked Malabar pepper, charred garlic, and bright citrus finish. Everyday table heat.</p>
+            <div class="prod-foot">
+              <span class="prod-price">₹549</span>
+              <button type="button" class="btn-mustard" data-add="solar">ADD TO CART</button>
+            </div>
+          </article>
+
+          <article class="prod-card">
+            <span class="prod-badge">BRIGHT HABANERO · 72,000 SHU</span>
+            <h3>AGNI FLARE</h3>
+            <p>Sun-ripened golden habanero, raw mango zest, toasted cumin, and sharp bright heat built for breakfast eggs &amp; tacos.</p>
+            <div class="prod-foot">
+              <span class="prod-price">₹599</span>
+              <button type="button" class="btn-mustard" data-add="flare">ADD TO CART</button>
+            </div>
+          </article>
+
+          <article class="prod-card">
+            <span class="prod-badge">BESTSELLER BUNDLE · SAVE ₹149</span>
+            <h3>THE SOLAR + FLARE DUO</h3>
+            <p>Both 200ml wax-dipped bottles in a debossed kraft gift box with tasting cards &amp; stainless pour spout.</p>
+            <div class="prod-foot">
+              <span class="prod-price">₹999</span>
+              <button type="button" class="btn-mustard" data-add="duo">ADD DUO</button>
+            </div>
+          </article>
+
+          <article class="prod-card">
+            <span class="prod-badge">LIMITED CELLAR RELEASE</span>
+            <h3>COLLECTOR’S 4-BOTTLE CASE</h3>
+            <p>Two Solar + two Flare reserve batch bottles with numbered wax seals and recipe zine for true heat lovers.</p>
+            <div class="prod-foot">
+              <span class="prod-price">₹1,899</span>
+              <button type="button" class="btn-mustard" data-add="case">ADD CASE</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Deep Section 5: Interactive Scoville Heat & Pairing Lab -->
+      <div class="deep-inner" id="heat-guide" style="padding-top:1rem;">
+        <span class="deep-kicker">05 · INTERACTIVE TASTING &amp; SCOVILLE LAB</span>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
+          <h2 class="deep-h2" style="margin:0;">EXPLORE THE HEAT PROFILE.</h2>
+          <div style="display:flex;gap:0.6rem;">
+            <button type="button" class="btn-ghost is-active" id="labSolar">SOLAR (RED)</button>
+            <button type="button" class="btn-ghost" id="labFlare">FLARE (GOLD)</button>
+          </div>
+        </div>
+
+        <div class="heat-panel">
+          <div>
+            <span class="deep-kicker" id="labTag">42-DAY FERMENTED RED CHILLI</span>
+            <h3 class="anton" id="labTitle" style="font-size:2.4rem;color:#eeede8;margin-bottom:0.4rem;">SOLAR — 48,000 SHU</h3>
+            <div class="heat-bar-track"><div class="heat-bar-fill" id="labBar" style="width:66%;"></div></div>
+            <p id="labNotes" style="color:rgba(238,237,232,0.82);font-size:1.05rem;line-height:1.6;">
+              Opens with warm roasted Guntur sweetness, builds into black-pepper depth, and finishes with a long, glowing ember heat.
+            </p>
+          </div>
+          <div style="display:grid;gap:0.85rem;">
+            <div class="stockist-card">
+              <strong>BEST PAIRINGS</strong>
+              <span id="labPair">Charred tacos, crispy dosa, grilled paneer, sourdough pizza crusts, and smoky wings.</span>
+            </div>
+            <div class="stockist-card">
+              <strong>CLEAN INGREDIENTS</strong>
+              <span id="labIng">Sun-dried Guntur chillies, Malabar pepper, aged cane vinegar, sea salt, roasted garlic. Zero preservatives.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deep Section 6: Stockists & Footer -->
+      <div class="deep-inner" id="find-us" style="padding-top:1rem;padding-bottom:5rem;">
+        <span class="deep-kicker">06 · FIND AGNI &amp; CO ACROSS INDIA</span>
+        <h2 class="deep-h2">STOCKISTS &amp; TASTING BARS.</h2>
+        <div class="stockist-grid">
+          <div class="stockist-card">
+            <strong>BENGALURU</strong>
+            <span>Indiranagar Craft Pantry · 12th Main, HAL 2nd Stage</span>
+          </div>
+          <div class="stockist-card">
+            <strong>MUMBAI</strong>
+            <span>Bandra Spice Collective · Pali Hill Lane 4</span>
+          </div>
+          <div class="stockist-card">
+            <strong>NEW DELHI</strong>
+            <span>Mehrauli Artisan Market · One Style Mile</span>
+          </div>
+          <div class="stockist-card">
+            <strong>GOA</strong>
+            <span>Assagao Larder &amp; Bakery · Mapusa–Anjuna Rd</span>
+          </div>
+        </div>
+
+        <footer style="margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:rgba(238,237,232,0.6);font-size:0.92rem;">
+          <span>© 2026 AGNI &amp; CO · Small-Batch Hot Sauce · Interactive Website Sample by M Experience Studio</span>
+          <span>All prices inclusive of GST · Demo Storefront</span>
+        </footer>
+      </div>
+    </div>
   </div>
 
-  <div id="veil"></div>
+  <!-- Slide-out Shopping Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 class="anton" style="font-size:1.8rem;color:#e6c254;">YOUR HEAT CART</h3>
+      <button type="button" class="btn-ghost" id="closeCart" style="padding:0.35rem 0.9rem;font-size:0.8rem;">CLOSE</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:1rem;display:flex;flex-direction:column;gap:0.8rem;">
+      <div style="display:flex;justify-content:space-between;font-size:1.15rem;">
+        <span>Subtotal</span>
+        <strong class="anton" id="cartTotal" style="color:#e6c254;font-size:1.45rem;">₹0</strong>
+      </div>
+      <div id="cartMsg" style="font-size:0.9rem;color:#e6c254;min-height:1.2em;"></div>
+      <button type="button" class="btn-mustard" id="checkoutBtn" style="width:100%;padding:0.85rem;">COMPLETE DEMO ORDER</button>
+    </div>
+  </aside>
 
   <script type="module">
     import * as THREE from 'three';
@@ -151,6 +565,13 @@
 
     const STAGE_HEX = '#14120b';
     const R = 90;
+
+    const CATALOG = {
+      solar: { name: 'Agni Solar (200ml)', price: 549 },
+      flare: { name: 'Agni Flare (200ml)', price: 599 },
+      duo: { name: 'Solar + Flare Duo Box', price: 999 },
+      case: { name: "Collector's 4-Bottle Case", price: 1899 },
+    };
 
     const FLAVOURS = [
       {
@@ -224,17 +645,124 @@
       return t * t * (3 - 2 * t);
     };
 
-    function loadImg(url) {
-      return new Promise((resolve, reject) => {
+    // Interactive Cart State
+    const cart = {};
+    const btnCart = document.getElementById('btnCart');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const cartMsgEl = document.getElementById('cartMsg');
+
+    function openCart() {
+      cartDrawer.classList.add('is-open');
+      cartBackdrop.classList.add('is-open');
+      renderCart();
+    }
+    function closeCart() {
+      cartDrawer.classList.remove('is-open');
+      cartBackdrop.classList.remove('is-open');
+    }
+    function addToCart(sku, open = true) {
+      cart[sku] = (cart[sku] || 0) + 1;
+      cartMsgEl.textContent = '';
+      renderCart();
+      if (open) openCart();
+    }
+    function renderCart() {
+      const keys = Object.keys(cart).filter((k) => cart[k] > 0);
+      const count = keys.reduce((s, k) => s + cart[k], 0);
+      btnCart.textContent = `CART (${count})`;
+      let total = 0;
+      if (!keys.length) {
+        cartItemsEl.innerHTML = '<p style="color:rgba(238,237,232,0.65)">Your cart is empty. Add a bottle of Solar or Flare below.</p>';
+      } else {
+        cartItemsEl.innerHTML = '';
+        keys.forEach((k) => {
+          const item = CATALOG[k];
+          const qty = cart[k];
+          total += item.price * qty;
+          const row = document.createElement('div');
+          row.className = 'cart-row';
+          row.innerHTML = `
+            <div>
+              <strong style="display:block;font-family:Anton,sans-serif;letter-spacing:.03em;color:#eeede8">${item.name}</strong>
+              <span style="color:#e6c254;font-size:.92rem">₹${(item.price * qty).toLocaleString('en-IN')}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:.45rem">
+              <button type="button" class="qty-btn" data-d="-1">−</button>
+              <span style="min-width:18px;text-align:center">${qty}</span>
+              <button type="button" class="qty-btn" data-d="1">+</button>
+            </div>
+          `;
+          row.querySelectorAll('.qty-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+              cart[k] = Math.max(0, cart[k] + Number(b.dataset.d));
+              renderCart();
+            });
+          });
+          cartItemsEl.appendChild(row);
+        });
+      }
+      cartTotalEl.textContent = `₹${total.toLocaleString('en-IN')}`;
+    }
+
+    btnCart.addEventListener('click', openCart);
+    document.getElementById('closeCart').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      const count = Object.values(cart).reduce((a, b) => a + b, 0);
+      if (!count) {
+        cartMsgEl.textContent = 'Add at least one bottle first.';
+        return;
+      }
+      cartMsgEl.textContent = `Demo Order #AGNI-${Math.floor(1000 + Math.random() * 8999)} confirmed!`;
+      Object.keys(cart).forEach((k) => { cart[k] = 0; });
+      renderCart();
+    });
+
+    document.querySelectorAll('[data-add]').forEach((btn) => {
+      btn.addEventListener('click', () => addToCart(btn.dataset.add, true));
+    });
+    ['btnOrder0', 'btnOrder1', 'btnOrder3'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', () => {
+        document.getElementById('shop-batches').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Interactive Scoville Heat Lab toggle
+    const labSolar = document.getElementById('labSolar');
+    const labFlare = document.getElementById('labFlare');
+    const setLab = (mode) => {
+      const isSolar = mode === 'solar';
+      labSolar.classList.toggle('is-active', isSolar);
+      labFlare.classList.toggle('is-active', !isSolar);
+      document.getElementById('labTag').textContent = isSolar ? '42-DAY FERMENTED RED CHILLI' : 'SUN-RIPENED GOLDEN HABANERO';
+      document.getElementById('labTitle').textContent = isSolar ? 'SOLAR — 48,000 SHU' : 'FLARE — 72,000 SHU';
+      document.getElementById('labBar').style.width = isSolar ? '66%' : '88%';
+      document.getElementById('labNotes').textContent = isSolar
+        ? 'Opens with warm roasted Guntur sweetness, builds into black-pepper depth, and finishes with a long, glowing ember heat.'
+        : 'Electric tropical brightness up front from fresh golden habanero and raw mango zest, followed by a crisp, bold citrus kick.';
+      document.getElementById('labPair').textContent = isSolar
+        ? 'Charred tacos, crispy dosa, grilled paneer, sourdough pizza crusts, and smoky wings.'
+        : 'Avocado toast, soft-scrambled eggs, crispy fried chicken, grilled seafood, and bloody marys.';
+      document.getElementById('labIng').textContent = isSolar
+        ? 'Sun-dried Guntur chillies, Malabar pepper, aged cane vinegar, sea salt, roasted garlic. Zero preservatives.'
+        : 'Golden habanero chillies, raw mango, roasted cumin, apple cider vinegar, sea salt, lime peel.';
+    };
+    labSolar.addEventListener('click', () => setLab('solar'));
+    labFlare.addEventListener('click', () => setLab('flare'));
+
+    function loadImgSafe(url) {
+      return new Promise((resolve) => {
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = () => resolve(img);
-        img.onerror = reject;
+        img.onerror = () => resolve(null);
         img.src = url;
       });
     }
 
-    // Measure Anton cap-height metrics
     let capRatio = 0.735;
     let capTopFrac = 0.12;
     function measureAntonMetrics() {
@@ -249,7 +777,6 @@
       }
     }
 
-    // Load fonts + assets in parallel
     await Promise.all([
       document.fonts.load('400 100px Anton').catch(() => {}),
       document.fonts.load('400 24px Newsreader').catch(() => {}),
@@ -258,21 +785,10 @@
     measureAntonMetrics();
 
     const [objImg, labelImg, tacoImg] = await Promise.all([
-      loadImg(URL_OBJECTS),
-      loadImg(URL_LABEL),
-      loadImg(URL_TACO),
+      loadImgSafe(URL_OBJECTS),
+      loadImgSafe(URL_LABEL),
+      loadImgSafe(URL_TACO),
     ]);
-
-    // Cart counter interaction
-    let cartQty = 0;
-    const btnCart = document.getElementById('btnCart');
-    const addCart = () => {
-      cartQty += 1;
-      btnCart.textContent = `CART (${cartQty})`;
-    };
-    ['btnOrder0', 'btnOrder1', 'btnOrder3'].forEach((id) => {
-      document.getElementById(id).addEventListener('click', addCart);
-    });
 
     // Three.js Renderer, Camera & Lighting
     const canvas = document.getElementById('glCanvas');
@@ -294,7 +810,7 @@
     const camera = new THREE.PerspectiveCamera(18, 1, 10, 12000);
 
     // =========================================================================
-    // PROCEDURAL 3D GLASS HOT-SAUCE BOTTLE
+    // PROCEDURAL 3D GLASS HOT-SAUCE BOTTLE (FIXED GLSL EMISSIVE PATCH!)
     // =========================================================================
     const PROFILE_KNOTS = [
       [0, 0.1], [2, 30], [3, 58], [5, 74], [9, 84], [16, 89], [30, 90], [296, 90],
@@ -314,7 +830,6 @@
       return PROFILE_KNOTS[PROFILE_KNOTS.length - 1][1];
     }
 
-    // Sample every 2 units & Gaussian-smooth (sigma=9, window ±30, leave u < 20 alone)
     const rawSamples = [];
     for (let u = 0; u <= 590; u += 2) rawSamples.push({ u, r: sampleRawRadius(u) });
 
@@ -336,12 +851,11 @@
       return smoothed[idx].r;
     };
 
-    // 1. Glass shell with base punt (14 units inward over 58-unit radius)
+    // 1. Glass shell with base punt
     const glassPts = [];
     for (let r = 0.2; r <= 58; r += 4) {
       const k = r / 58;
-      const puntY = 14 * (1 - k * k);
-      glassPts.push(new THREE.Vector2(r, puntY));
+      glassPts.push(new THREE.Vector2(r, 14 * (1 - k * k)));
     }
     smoothed.forEach((pt) => {
       if (pt.u >= 3) glassPts.push(new THREE.Vector2(pt.r, pt.u));
@@ -359,7 +873,7 @@
     });
     const glassMesh = new THREE.Mesh(glassGeo, glassMat);
 
-    // 2. Refractive translucent sauce (inset 2.2, u=12..586)
+    // 2. Refractive translucent sauce (FIXED: patch AFTER #include <emissivemap_fragment> where `normal` exists!)
     const saucePts = [new THREE.Vector2(0.1, 12)];
     smoothed.forEach((pt) => {
       if (pt.u >= 12 && pt.u <= 586) {
@@ -383,13 +897,14 @@
     });
     sauceMat.onBeforeCompile = (shader) => {
       shader.fragmentShader = shader.fragmentShader.replace(
-        'vec3 totalEmissiveRadiance = emissive;',
-        'vec3 totalEmissiveRadiance = emissive * pow(clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 2.6);'
+        '#include <emissivemap_fragment>',
+        `#include <emissivemap_fragment>
+        totalEmissiveRadiance *= pow(clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0), 2.6);`
       );
     };
     const sauceMesh = new THREE.Mesh(sauceGeo, sauceMat);
 
-    // 3. Procedural dripping wax cap (160 x 60 custom BufferGeometry)
+    // 3. Procedural dripping wax cap
     const DRIPS = [
       [0.4, 22, 0.42], [1.9, 14, 0.36], [3.0, 26, 0.45], [4.5, 17, 0.40], [5.6, 11, 0.35],
     ];
@@ -437,7 +952,7 @@
         const b = (it + 1) * (segU + 1) + iu;
         const c = (it + 1) * (segU + 1) + (iu + 1);
         const d = it * (segU + 1) + (iu + 1);
-        waxIndices.push(a, b, d, b, c, d);
+        waxIndices.push(a, d, b, b, d, c);
       }
     }
     const waxGeo = new THREE.BufferGeometry();
@@ -452,32 +967,37 @@
       sheen: 0.3,
       sheenColor: new THREE.Color(0xff5a5a),
       envMapIntensity: 1.2,
+      side: THREE.DoubleSide,
     });
     const waxMesh = new THREE.Mesh(waxGeo, waxMat);
 
-    // 4. Curved Label Alpha Maps (SOLAR + canvas-patched FLARE)
-    const solarAlphaTex = new THREE.Texture(labelImg);
-    solarAlphaTex.colorSpace = THREE.NoColorSpace;
-    solarAlphaTex.needsUpdate = true;
+    // 4. Curved Label Alpha Maps (SOLAR + FLARE)
+    let solarAlphaTex = null;
+    let flareAlphaTex = null;
+    if (labelImg) {
+      solarAlphaTex = new THREE.Texture(labelImg);
+      solarAlphaTex.colorSpace = THREE.NoColorSpace;
+      solarAlphaTex.needsUpdate = true;
 
-    const flareLabelCanvas = document.createElement('canvas');
-    flareLabelCanvas.width = 2048;
-    flareLabelCanvas.height = 1360;
-    const flCtx = flareLabelCanvas.getContext('2d');
-    flCtx.drawImage(labelImg, 0, 0, 2048, 1360);
-    flCtx.fillStyle = '#000000';
-    flCtx.fillRect(655, 274, 736, 392);
-    flCtx.save();
-    const flFontSize = 368 / capRatio;
-    flCtx.font = `400 ${flFontSize}px Anton, Impact, sans-serif`;
-    const flW = flCtx.measureText('FLARE').width;
-    flCtx.translate(669, 652);
-    flCtx.scale((1377 - 669) / Math.max(1, flW), 1);
-    flCtx.fillStyle = '#ffffff';
-    flCtx.fillText('FLARE', 0, 0);
-    flCtx.restore();
-    const flareAlphaTex = new THREE.CanvasTexture(flareLabelCanvas);
-    flareAlphaTex.colorSpace = THREE.NoColorSpace;
+      const flareLabelCanvas = document.createElement('canvas');
+      flareLabelCanvas.width = 2048;
+      flareLabelCanvas.height = 1360;
+      const flCtx = flareLabelCanvas.getContext('2d');
+      flCtx.drawImage(labelImg, 0, 0, 2048, 1360);
+      flCtx.fillStyle = '#000000';
+      flCtx.fillRect(655, 274, 736, 392);
+      flCtx.save();
+      const flFontSize = 368 / capRatio;
+      flCtx.font = `400 ${flFontSize}px Anton, Impact, sans-serif`;
+      const flW = flCtx.measureText('FLARE').width;
+      flCtx.translate(669, 652);
+      flCtx.scale((1377 - 669) / Math.max(1, flW), 1);
+      flCtx.fillStyle = '#ffffff';
+      flCtx.fillText('FLARE', 0, 0);
+      flCtx.restore();
+      flareAlphaTex = new THREE.CanvasTexture(flareLabelCanvas);
+      flareAlphaTex.colorSpace = THREE.NoColorSpace;
+    }
 
     const labelGeo = new THREE.CylinderGeometry(
       R + 0.8,
@@ -495,11 +1015,11 @@
       transparent: true,
       roughness: 0.45,
       depthWrite: false,
+      visible: Boolean(solarAlphaTex),
     });
     const labelMesh = new THREE.Mesh(labelGeo, labelMat);
     labelMesh.position.y = 165;
 
-    // Bottle hierarchy: base pivot → horizontal tilt/yaw → roll around bottle axis
     const bottlePivot = new THREE.Group();
     const bottleAxis = new THREE.Group();
     bottleAxis.rotation.z = -Math.PI / 2;
@@ -509,7 +1029,7 @@
     bottlePivot.add(bottleAxis);
     scene.add(bottlePivot);
 
-    // 5. Bottle shadow plane at z = -1097
+    // 5. Shadow plane
     const shCanvas = document.createElement('canvas');
     shCanvas.width = 512;
     shCanvas.height = 128;
@@ -524,18 +1044,13 @@
     shCtx.fillStyle = shGrad;
     shCtx.fillRect(-256, -256, 512, 512);
     shCtx.restore();
-    const shadowMat = new THREE.MeshBasicMaterial({
-      map: new THREE.CanvasTexture(shCanvas),
-      transparent: true,
-      opacity: 0.5,
-      depthWrite: false,
-    });
-    const shadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shadowMat);
+    const shadowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shCanvas), transparent: true, opacity: 0.5, depthWrite: false })
+    );
     scene.add(shadowMesh);
 
-    // =========================================================================
-    // HERO LIQUID S-BEND WIPE SHADER + 4 PAGE PLANES
-    // =========================================================================
+    // Hero Liquid S-Bend Wipe Shader + 4 Section Planes
     const heroUniforms = {
       tA: { value: null },
       tB: { value: null },
@@ -601,30 +1116,30 @@
       secPlanes.push(mesh);
     }
 
-    // Floating chilli & peppercorn meshes
-    const objBaseTex = new THREE.Texture(objImg);
-    objBaseTex.colorSpace = THREE.SRGBColorSpace;
-    objBaseTex.needsUpdate = true;
+    // Floating chillies & peppercorns
+    const floatMeshes = [];
+    if (objImg) {
+      const objBaseTex = new THREE.Texture(objImg);
+      objBaseTex.colorSpace = THREE.SRGBColorSpace;
+      objBaseTex.needsUpdate = true;
+      FLOAT_SPECS.forEach((spec) => {
+        const cell = CELLS[spec.cell];
+        const tex = objBaseTex.clone();
+        tex.needsUpdate = true;
+        tex.repeat.set(cell.w, cell.h);
+        tex.offset.set(cell.x, 1 - cell.y - cell.h);
+        const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide });
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+        scene.add(mesh);
+        floatMeshes.push({ mesh, spec, phase: Math.random() * Math.PI * 2 });
+      });
+    }
 
-    const floatMeshes = FLOAT_SPECS.map((spec) => {
-      const cell = CELLS[spec.cell];
-      const tex = objBaseTex.clone();
-      tex.needsUpdate = true;
-      tex.repeat.set(cell.w, cell.h);
-      tex.offset.set(cell.x, 1 - cell.y - cell.h);
-      const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide });
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
-      scene.add(mesh);
-      return { mesh, spec, phase: Math.random() * Math.PI * 2 };
-    });
-
-    // Layout & Texture baking
     let vw = window.innerWidth;
     let vh = window.innerHeight;
     let isMobile = false;
     let S = 1, OX = 0, OY = 0, CAMZ = 2800, KZ = 1.4;
     let bottleLen = 864, bottleScale = 1, bottleCx = 735, bottleCy = 450;
-
     let heroLayers = [];
 
     function drawStarburst(ctx, cx, cy, r, fill, textColor) {
@@ -642,7 +1157,6 @@
       ctx.closePath();
       ctx.fillStyle = fill;
       ctx.fill();
-
       const fs = (r * 0.52) / capRatio;
       ctx.font = `400 ${fs}px Anton, Impact, sans-serif`;
       ctx.fillStyle = textColor;
@@ -689,7 +1203,6 @@
       const mapY = (y) => (OY + y * S) * dpr;
       const sc = S * dpr;
 
-      // 1. Static layer
       const cStatic = makeCanvas(dpr);
       const ctxS = cStatic.getContext('2d');
       ctxS.fillStyle = flv.bg;
@@ -698,17 +1211,14 @@
       if (isMobile) {
         ctxS.font = `400 ${17 * sc}px Newsreader, Georgia, serif`;
         const words = `${flv.line1} ${flv.line2}`.split(' ');
-        let line = '';
-        let y = 650;
+        let line = '', y = 650;
         words.forEach((w) => {
           const test = line ? `${line} ${w}` : w;
           if (ctxS.measureText(test).width > 350 * sc && line) {
             ctxS.fillText(line, mapX(20), mapY(y));
             line = w;
             y += 26;
-          } else {
-            line = test;
-          }
+          } else line = test;
         });
         if (line) ctxS.fillText(line, mapX(20), mapY(y));
       } else {
@@ -717,7 +1227,6 @@
         ctxS.fillText(flv.line2, mapX(55), mapY(803));
       }
 
-      // 2. Word mask (white on transparent)
       const cWord = makeCanvas(dpr);
       const ctxW = cWord.getContext('2d');
       const targetW = (isMobile ? 350 : 1209) * sc;
@@ -733,11 +1242,9 @@
       ctxW.textAlign = 'center';
       ctxW.fillText(flv.name, cx, cy + capH / 2);
 
-      // Update shader word baseline & capHeight in UV space (UV y=0 bottom)
       heroUniforms.wordBaselineUv.value = 1 - (cy + capH / 2) / cWord.height;
       heroUniforms.wordCapHeightUv.value = capH / cWord.height;
 
-      // 3. Overlay starburst
       const cOver = makeCanvas(dpr);
       const ctxO = cOver.getContext('2d');
       drawStarburst(
@@ -749,11 +1256,7 @@
         flv.badgeText
       );
 
-      return {
-        t: makeTex(cStatic, true),
-        w: makeTex(cWord, false),
-        o: makeTex(cOver, true),
-      };
+      return { t: makeTex(cStatic, true), w: makeTex(cWord, false), o: makeTex(cOver, true) };
     }
 
     function buildSectionTextures(dpr) {
@@ -761,7 +1264,6 @@
       const mapY = (y) => (OY + y * S) * dpr;
       const sc = S * dpr;
 
-      // Section 1
       const c1 = makeCanvas(dpr);
       const ctx1 = c1.getContext('2d');
       ctx1.fillStyle = STAGE_HEX;
@@ -787,7 +1289,6 @@
       secPlanes[1].material.map = makeTex(c1, true);
       secPlanes[1].material.needsUpdate = true;
 
-      // Section 2
       const c2 = makeCanvas(dpr);
       const ctx2 = c2.getContext('2d');
       ctx2.fillStyle = STAGE_HEX;
@@ -810,29 +1311,29 @@
         ctx2.fillText('real ingredients and patience do the work.', mapX(55), mapY(721));
       }
 
-      // Taco photo rounded card
-      const tx = mapX(isMobile ? 20 : 763);
-      const tw = (isMobile ? 350 : 622) * sc;
-      const th = (isMobile ? 300 : 555) * sc;
-      const ty = mapY(isMobile ? 610 : 453) - th / 2;
-      const tr = (isMobile ? 26 : 40) * sc;
-      ctx2.save();
-      ctx2.beginPath();
-      ctx2.roundRect(tx, ty, tw, th, tr);
-      ctx2.clip();
-      const imgR = tacoImg.naturalWidth / tacoImg.naturalHeight;
-      const boxR = tw / th;
-      let dw = tw, dh = th;
-      if (imgR > boxR) dw = th * imgR;
-      else dh = tw / imgR;
-      ctx2.drawImage(tacoImg, tx + (tw - dw) / 2, ty + (th - dh) / 2, dw, dh);
-      ctx2.restore();
+      if (tacoImg) {
+        const tx = mapX(isMobile ? 20 : 763);
+        const tw = (isMobile ? 350 : 622) * sc;
+        const th = (isMobile ? 300 : 555) * sc;
+        const ty = mapY(isMobile ? 610 : 453) - th / 2;
+        const tr = (isMobile ? 26 : 40) * sc;
+        ctx2.save();
+        ctx2.beginPath();
+        ctx2.roundRect(tx, ty, tw, th, tr);
+        ctx2.clip();
+        const imgR = tacoImg.naturalWidth / tacoImg.naturalHeight;
+        const boxR = tw / th;
+        let dw = tw, dh = th;
+        if (imgR > boxR) dw = th * imgR;
+        else dh = tw / imgR;
+        ctx2.drawImage(tacoImg, tx + (tw - dw) / 2, ty + (th - dh) / 2, dw, dh);
+        ctx2.restore();
+      }
 
       if (secPlanes[2].material.map) secPlanes[2].material.map.dispose();
       secPlanes[2].material.map = makeTex(c2, true);
       secPlanes[2].material.needsUpdate = true;
 
-      // Section 3
       const c3 = makeCanvas(dpr);
       const ctx3 = c3.getContext('2d');
       ctx3.fillStyle = STAGE_HEX;
@@ -917,7 +1418,6 @@
     }
 
     let activeFlavour = 0;
-
     function applyHeroUniforms(idxA, idxB, pwVal) {
       const A = heroLayers[idxA];
       const B = heroLayers[idxB];
@@ -957,14 +1457,12 @@
       camera.position.set(0, 0, CAMZ);
       camera.updateProjectionMatrix();
 
-      // Section heights
       for (let i = 0; i < 4; i++) {
         document.getElementById(`sec${i}`).style.height = `${vh}px`;
         secPlanes[i].scale.set(vw * KZ, vh * KZ, 1);
         secPlanes[i].position.set(0, -i * vh * KZ, -1100);
       }
 
-      // Position DOM elements
       const logo = document.getElementById('elLogo');
       const navIds = ['nav0', 'nav1', 'nav2', 'nav3'];
       const navXs = [490, 612, 744, 860];
@@ -973,7 +1471,7 @@
       if (isMobile) {
         placeAntonEl(logo, 20, 20, 34, 'left');
         navIds.forEach((id) => { document.getElementById(id).style.display = 'none'; });
-        placePill(document.getElementById('btnCart'), 300, 34, 70, 34, 11, false);
+        placePill(document.getElementById('btnCart'), 300, 34, 78, 34, 11, false);
         placePill(document.getElementById('btnOrder0'), 20, 760, 130, 42, 13, false);
         wordHit.style.width = `${350 * S}px`;
         wordHit.style.height = `${160 * S}px`;
@@ -994,7 +1492,7 @@
           el.style.display = 'block';
           placeAntonEl(el, 17, navXs[i], 58, 'left');
         });
-        placePill(document.getElementById('btnCart'), 1270, 58, 114, 48, 14, false);
+        placePill(document.getElementById('btnCart'), 1270, 58, 124, 48, 14, false);
         placePill(document.getElementById('btnOrder0'), 1225, 775, 159, 52, 15, false);
         wordHit.style.width = `${1209 * S}px`;
         wordHit.style.height = `${0.4 * 1209 * S}px`;
@@ -1010,19 +1508,16 @@
         placePill(document.getElementById('btnOrder3'), 1226, 616, 158, 50, 15, false);
       }
 
-      // Rebuild section textures
       heroLayers.forEach((p) => { p.t.dispose(); p.w.dispose(); p.o.dispose(); });
       heroLayers = FLAVOURS.map((f) => buildHeroPack(f, dpr));
       applyHeroUniforms(activeFlavour, activeFlavour, 0);
       buildSectionTextures(dpr);
 
-      // Bottle metrics
       bottleLen = (isMobile ? 330 : 864) * S;
       bottleScale = bottleLen / 686;
       bottleCx = OX + (isMobile ? 195 : 735) * S;
       bottleCy = OY + (isMobile ? 470 : 450) * S;
 
-      // Floating object scales
       floatMeshes.forEach(({ mesh, spec }) => {
         const cell = CELLS[spec.cell];
         const w = (isMobile && spec.sec === 0 ? 120 : spec.w * (isMobile ? 0.48 : 1)) * S * KZ;
@@ -1031,7 +1526,6 @@
       });
     }
 
-    // Flavour switch state (1.35s)
     let switching = false;
     let switchStart = 0;
     let switchFrom = 0;
@@ -1046,8 +1540,10 @@
       sauceMat.attenuationDistance = f.attenDist;
       sauceMat.emissive.setHex(f.emissive);
       labelMat.color.setHex(f.labelInk);
-      labelMat.alphaMap = idx === 0 ? solarAlphaTex : flareAlphaTex;
-      labelMat.needsUpdate = true;
+      if (solarAlphaTex && flareAlphaTex) {
+        labelMat.alphaMap = idx === 0 ? solarAlphaTex : flareAlphaTex;
+        labelMat.needsUpdate = true;
+      }
     }
 
     function triggerSwitch() {
@@ -1059,7 +1555,6 @@
       swappedBottle = false;
       applyHeroUniforms(switchFrom, switchTo, 0);
 
-      // Schedule DOM element colour flips as wipe edge passes their centre X
       const nextFlv = FLAVOURS[switchTo];
       const targets = [
         { el: document.getElementById('elLogo'), fn: (e) => { e.style.color = nextFlv.logo; } },
@@ -1075,14 +1570,12 @@
       targets.forEach(({ el, fn }) => {
         const rect = el.getBoundingClientRect();
         const uvx = clamp((rect.left + rect.width / 2) / Math.max(1, vw));
-        const delayMs = 230 + (1 - uvx) * 840;
-        setTimeout(() => fn(el), delayMs);
+        setTimeout(() => fn(el), 230 + (1 - uvx) * 840);
       });
     }
 
     document.getElementById('wordHit').addEventListener('click', triggerSwitch);
 
-    // Lenis smooth scrolling (disabled under reduced motion)
     let lenis = null;
     if (!reducedMotion && typeof window.Lenis === 'function') {
       lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true });
@@ -1092,26 +1585,28 @@
     resize();
     window.addEventListener('resize', resize);
 
-    let firstFrameDone = false;
+    // Dismiss Solar Ignition Intro cleanly
+    setTimeout(() => {
+      document.getElementById('intro').classList.add('is-done');
+    }, reducedMotion ? 100 : 1150);
 
     function animate(now) {
       if (lenis) lenis.raf(now);
       const scrollY = lenis ? lenis.animatedScroll : window.scrollY;
-      const sc = clamp(scrollY / Math.max(1, vh), 0, 3);
+      const rawSc = scrollY / Math.max(1, vh);
+      const sc = clamp(rawSc, 0, 3);
+      const overflowScroll = Math.max(0, scrollY - 3 * vh);
       const tSec = now / 1000;
 
-      // Auto-switch every 4s while near hero
-      if (sc >= 0.25) lastSwitchEnd = now;
-      if (!reducedMotion && !switching && !document.hidden && sc < 0.25 && now - lastSwitchEnd >= 4000) {
+      if (rawSc >= 0.25) lastSwitchEnd = now;
+      if (!reducedMotion && !switching && !document.hidden && rawSc < 0.25 && now - lastSwitchEnd >= 4000) {
         triggerSwitch();
       }
 
-      // Section planes scroll positioning
       for (let i = 0; i < 4; i++) {
         secPlanes[i].position.y = -(i * vh - scrollY) * KZ;
       }
 
-      // Floating chillies & peppercorns
       floatMeshes.forEach(({ mesh, spec, phase }) => {
         const d = scrollY - spec.sec * vh;
         const restX = OX + (isMobile && spec.sec === 0 ? 230 : spec.x * (isMobile ? 0.27 : 1)) * S;
@@ -1131,7 +1626,6 @@
         }
       });
 
-      // Bottle pose + switch slide
       let slideX = 0;
       let bottleHidden = false;
       if (switching) {
@@ -1142,16 +1636,10 @@
           const k = elapsed / 0.43;
           slideX = -slideDist * (k * k * k);
         } else if (elapsed < 0.90) {
-          if (!swappedBottle) {
-            swapBottleFlavour(switchTo);
-            swappedBottle = true;
-          }
+          if (!swappedBottle) { swapBottleFlavour(switchTo); swappedBottle = true; }
           bottleHidden = true;
         } else if (elapsed < 1.35) {
-          if (!swappedBottle) {
-            swapBottleFlavour(switchTo);
-            swappedBottle = true;
-          }
+          if (!swappedBottle) { swapBottleFlavour(switchTo); swappedBottle = true; }
           const k = (elapsed - 0.90) / 0.45;
           slideX = slideDist * Math.pow(1 - k, 3);
         } else {
@@ -1172,8 +1660,8 @@
       const perspMag = CAMZ / (CAMZ - zFront);
 
       const baseX = (bottleCx - bottleLen / 2 + slideX - vw / 2) / perspMag;
-      const baseY = -(bottleCy - vh / 2) / perspMag;
-      bottlePivot.visible = !bottleHidden;
+      const baseY = -(bottleCy - overflowScroll - vh / 2) / perspMag;
+      bottlePivot.visible = !bottleHidden && overflowScroll < vh * 1.1;
       bottlePivot.position.set(baseX, baseY, zFront);
       bottlePivot.scale.setScalar(bottleScale / perspMag);
 
@@ -1185,24 +1673,17 @@
       bottlePivot.rotation.set(0, yaw, tilt);
       bottleRoll.rotation.y = roll;
 
-      // Shadow under bottle
-      shadowMesh.visible = !bottleHidden;
+      shadowMesh.visible = bottlePivot.visible;
       const shW = bottleLen * (1.05 - 0.3 * yawProg) * KZ;
       const shH = 1.2 * R * bottleScale * KZ;
       shadowMesh.scale.set(shW, shH, 1);
       shadowMesh.position.set(
         (bottleCx + 10 * S + slideX - vw / 2) * KZ,
-        -(bottleCy + 0.95 * R * bottleScale - vh / 2) * KZ,
+        -(bottleCy - overflowScroll + 0.95 * R * bottleScale - vh / 2) * KZ,
         -1097
       );
 
       renderer.render(scene, camera);
-
-      if (!firstFrameDone) {
-        firstFrameDone = true;
-        document.getElementById('veil').classList.add('is-gone');
-      }
-
       requestAnimationFrame(animate);
     }
 
