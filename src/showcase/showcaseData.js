@@ -24,12 +24,12 @@ export const SHOWCASE_SITES = [
     title: 'FOLIO ROOM',
     subtitle: 'Interactive 3D Book-Orbit Indian Subcontinent Library',
     category: 'Interactive 3D Library',
-    accent: '#F26B1D',
-    glow: 'rgba(242, 107, 29, 0.36)',
+    accent: '#E5B85C',
+    glow: 'rgba(22, 56, 46, 0.55)',
     image: '/samples/assets/folio-preview.webp',
     vfxTags: ['3D Book-Orbit Hero', 'Curated Reading Rooms', 'Interactive Reader Desk', '1910–2008 Timeline & Archive'],
     summary:
-      'Full editorial digital library of 12 iconic Indian subcontinent books—opening with a spring-physics 3D book-orbit hero and expanding into Curated Reading Rooms, an interactive Paper/Sepia/Night Reader Desk, a 1910–2008 chronology, and a sortable archive.',
+      'Heritage library-green digital bookstore of 12 iconic Indian subcontinent books—opening with a spring-physics 3D book-orbit hero and expanding into Curated Reading Rooms, an interactive Reader Desk, a 1910–2008 chronology, and a sortable archive.',
   },
   {
     id: 'depot',
