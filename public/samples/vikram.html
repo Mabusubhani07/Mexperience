@@ -3,37 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VIKRAM — Cinematic Creative Director Portfolio</title>
+  <title>VIKRAM — Cinematic Portfolio</title>
   <meta
     name="description"
-    content="Cinematic 5-act creative director portfolio — Crimson Hero, Creative Universe, Golden Clockwork Timeline, Curved 3D Cinema Wall, and Projects Grid."
+    content="Scroll-choreographed 5-act cinematic portfolio — Crimson Hero Reveal, Creative Universe, Golden Clockwork Journey, Curved 3D Cinema Wall, and Projects."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg: #050507;
-      --bg-2: #0a090d;
-      --crimson: #e31e14;
-      --crimson-bright: #ff3a24;
-      --crimson-deep: #7a0906;
+      --bg: #040406;
+      --crimson: #e31c12;
+      --crimson-bright: #ff3b22;
       --gold: #f5b942;
-      --gold-warm: #ff8a2b;
-      --gold-soft: #fde6b1;
+      --gold-warm: #ff8624;
+      --gold-soft: #fde7b8;
       --ink: #f7f4ef;
       --muted: rgba(247, 244, 239, 0.62);
-      --border: rgba(255, 255, 255, 0.11);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
-      scroll-behavior: smooth;
       background: var(--bg);
       color: var(--ink);
       font-family: 'Inter', system-ui, sans-serif;
@@ -47,811 +43,795 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient floating embers canvas behind everything */
+    /* Ambient crimson/gold embers */
     #emberCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
     }
 
-    /* Subtle cinema grain */
     .grain {
       position: fixed;
       inset: -40%;
       z-index: 80;
       pointer-events: none;
-      opacity: 0.045;
+      opacity: 0.04;
       background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     }
 
-    /* Scroll progress crimson hairline */
     .scroll-bar {
       position: fixed;
       top: 0;
       left: 0;
       height: 2px;
       width: 0%;
-      background: linear-gradient(90deg, var(--crimson), var(--gold));
-      box-shadow: 0 0 12px var(--crimson);
-      z-index: 90;
+      background: linear-gradient(90deg, var(--crimson-bright), var(--gold));
+      box-shadow: 0 0 14px var(--crimson-bright);
+      z-index: 95;
     }
 
-    /* Top Cinema Navbar */
+    /* Exact Cinema Navbar matching 00:00 - 00:06 */
     .nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 60;
-      height: 70px;
-      padding: 0 clamp(1.2rem, 3.5vw, 3rem);
+      z-index: 70;
+      height: 64px;
+      padding: 0 clamp(1.2rem, 3.2vw, 2.8rem);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: linear-gradient(180deg, rgba(5, 5, 7, 0.88) 0%, rgba(5, 5, 7, 0.35) 75%, transparent 100%);
+      background: linear-gradient(180deg, rgba(4, 4, 6, 0.92) 0%, rgba(4, 4, 6, 0.45) 75%, transparent 100%);
       backdrop-filter: blur(8px);
     }
     .nav-brand {
       font-family: 'Anton', Impact, sans-serif;
-      font-size: 1.5rem;
+      font-size: 1.42rem;
       letter-spacing: 0.06em;
-      color: var(--crimson-bright);
+      color: #ffffff;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      text-shadow: 0 0 18px rgba(227, 30, 20, 0.45);
+      gap: 0.35rem;
+    }
+    .nav-brand span {
+      color: var(--crimson-bright);
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: clamp(1rem, 2.4vw, 2.2rem);
+      gap: clamp(1rem, 2.3vw, 2.1rem);
     }
     .nav-links a {
-      color: rgba(247, 244, 239, 0.72);
+      color: rgba(247, 244, 239, 0.65);
       text-decoration: none;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      transition: color 0.25s ease;
+      transition: color 0.25s;
     }
     .nav-links a:hover,
     .nav-links a.is-active {
       color: #ffffff;
-      text-shadow: 0 0 12px rgba(255, 58, 36, 0.65);
+      text-shadow: 0 0 12px rgba(255, 59, 34, 0.7);
     }
     .nav-cta {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.52rem 1.05rem;
+      gap: 0.45rem;
+      padding: 0.48rem 1rem;
       border-radius: 999px;
-      border: 1px solid rgba(255, 58, 36, 0.5);
-      background: rgba(227, 30, 20, 0.14);
+      border: 1px solid rgba(255, 59, 34, 0.62);
+      background: linear-gradient(135deg, rgba(227, 28, 18, 0.28), rgba(140, 12, 8, 0.35));
       color: #fff;
-      font-size: 0.68rem;
-      font-weight: 600;
+      font-size: 0.66rem;
+      font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 0 22px rgba(227, 28, 18, 0.3);
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
     }
     .nav-cta:hover {
-      background: rgba(227, 30, 20, 0.34);
       transform: translateY(-1px);
-      box-shadow: 0 0 22px rgba(227, 30, 20, 0.45);
+      background: var(--crimson);
+      box-shadow: 0 0 28px rgba(255, 59, 34, 0.65);
     }
     .live-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--crimson-bright);
-      box-shadow: 0 0 10px var(--crimson-bright);
-      animation: pulseDot 1.8s ease-in-out infinite;
+      background: #ff4a33;
+      box-shadow: 0 0 10px #ff4a33;
+      animation: dotPulse 1.8s ease-in-out infinite;
     }
-    @keyframes pulseDot {
+    @keyframes dotPulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.6; }
+      50% { transform: scale(1.45); opacity: 0.55; }
     }
-
     @media (max-width: 820px) {
       .nav-links { display: none; }
     }
 
-    /* Shared section base */
-    section {
+    /* Pinned Scroll Track Utility */
+    .pin-track {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       width: 100%;
+    }
+    .pin-stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
     }
 
     /* =====================================================================
-       ACT 01: BLOCKBUSTER CRIMSON HERO (00:01 - 00:06)
+       ACT 01: BLOCKBUSTER CRIMSON HERO (00:01 -> 00:06)
     ===================================================================== */
-    .hero {
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      padding-top: 70px;
+    #heroTrack {
+      height: 185svh;
+    }
+    .hero-stage {
       background:
-        radial-gradient(60% 52% at 50% 56%, rgba(215, 22, 14, 0.34) 0%, rgba(120, 10, 8, 0.12) 48%, rgba(5, 5, 7, 0) 78%),
-        #050507;
+        radial-gradient(52% 48% at 50% 58%, rgba(220, 24, 14, 0.32) 0%, rgba(110, 8, 6, 0.12) 48%, rgba(4, 4, 6, 0) 76%),
+        #040406;
     }
 
-    .hero-stage {
-      position: relative;
-      width: min(1440px, 100%);
-      height: calc(100svh - 70px);
-      min-height: 580px;
+    /* Left & right cinema reel sprocket arrows (seen in 00:04 - 00:06!) */
+    .reel-markers {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      overflow: hidden;
+      gap: 24px;
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0;
+      animation: simpleFade 0.9s var(--ease) 1.3s forwards;
     }
+    .reel-markers.left { left: 22px; }
+    .reel-markers.right { right: 22px; }
+    .reel-markers span {
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.32);
+    }
+    @media (max-width: 720px) { .reel-markers { display: none; } }
 
     .hero-welcome {
       position: absolute;
-      top: clamp(7%, 11vh, 14%);
+      top: clamp(12%, 15vh, 18%);
       left: 50%;
       transform: translateX(-50%);
-      z-index: 5;
-      font-size: clamp(0.66rem, 0.9vw, 0.82rem);
+      z-index: 7;
+      font-size: clamp(0.64rem, 0.88vw, 0.8rem);
       font-weight: 600;
       letter-spacing: 0.36em;
       text-transform: uppercase;
-      color: rgba(255, 232, 224, 0.86);
+      color: rgba(255, 238, 232, 0.86);
       white-space: nowrap;
       opacity: 0;
-      animation: fadeUp 0.9s var(--ease) 1.05s forwards;
+      animation: welcomeIn 0.9s var(--ease) 1.15s forwards;
     }
-    .hero-welcome span {
+    .hero-welcome i {
+      font-style: normal;
       color: var(--crimson-bright);
       margin: 0 0.65rem;
     }
+    @keyframes welcomeIn {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
 
-    /* Giant Crimson Name Behind Portrait */
+    /* Giant Crimson Letter-by-Letter Expanding Wordmark BEHIND Portrait */
     .hero-word-wrap {
       position: absolute;
       left: 50%;
-      top: 52%;
+      top: 54%;
       transform: translate(-50%, -50%);
-      z-index: 2;
-      width: 100%;
-      text-align: center;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       pointer-events: none;
-      will-change: transform;
+      will-change: transform, opacity;
     }
-    .hero-word {
+    .hero-letter {
       font-family: 'Anton', Impact, sans-serif;
-      font-size: clamp(118px, 24.5vw, 390px);
-      line-height: 0.86;
-      letter-spacing: 0.015em;
+      font-size: clamp(120px, 25.5vw, 410px);
+      line-height: 0.84;
+      letter-spacing: 0.01em;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #ff3e24 0%, #e01b12 48%, #8f0a06 100%);
+      background: linear-gradient(180deg, #ff3f24 0%, #df1a10 52%, #860805 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 0 42px rgba(227, 30, 20, 0.48)) drop-shadow(0 24px 60px rgba(0, 0, 0, 0.9));
+      filter: drop-shadow(0 0 38px rgba(227, 28, 18, 0.45));
+      display: inline-block;
       opacity: 0;
-      transform: scale(0.84) translateY(34px);
-      animation: heroTitleIn 1.15s var(--ease) 0.55s forwards;
+      transform: translateX(var(--fromX, 0px)) scale(0.74);
+      animation: letterBurst 0.95s var(--ease) var(--delay, 0.55s) forwards;
     }
-    @keyframes heroTitleIn {
-      to { opacity: 1; transform: scale(1) translateY(0); }
+    @keyframes letterBurst {
+      to { opacity: 1; transform: translateX(0) scale(1); }
     }
 
-    /* Cutout Director Portrait IN FRONT of the giant crimson text */
+    /* Portrait Cutout IN FRONT OF giant red letters (00:01 -> 00:06) */
     .hero-portrait-wrap {
-      position: relative;
-      z-index: 4;
-      height: clamp(420px, 82vh, 820px);
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      height: clamp(440px, 84vh, 840px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
       pointer-events: none;
-      will-change: transform;
+      will-change: transform, opacity;
     }
     .hero-portrait {
       height: 100%;
       width: auto;
-      max-width: 92vw;
+      max-width: 94vw;
       object-fit: contain;
       object-position: bottom center;
-      filter: drop-shadow(0 0 36px rgba(227, 30, 20, 0.25)) contrast(1.06) brightness(0.97);
+      filter: drop-shadow(0 0 36px rgba(227, 28, 18, 0.24)) contrast(1.06);
       opacity: 0;
-      transform: translateY(32px) scale(0.96);
-      animation: heroPortraitIn 1s var(--ease) 0.12s forwards;
+      transform: translateY(24px) scale(0.96);
+      animation: portraitSoloIn 0.85s var(--ease) 0.1s forwards;
     }
-    @keyframes heroPortraitIn {
+    @keyframes portraitSoloIn {
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Bottom hero vignette & editorial metadata */
-    .hero-floor-fade {
+    .hero-floor {
       position: absolute;
       inset: auto 0 0 0;
-      height: 24%;
-      background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 7, 0.9) 76%, #050507 100%);
-      z-index: 5;
+      height: 22%;
+      background: linear-gradient(180deg, transparent, rgba(4, 4, 6, 0.92) 78%, #040406 100%);
+      z-index: 6;
       pointer-events: none;
     }
-    .hero-meta-left,
-    .hero-meta-right {
+
+    .hero-badge-left {
       position: absolute;
-      bottom: clamp(1.2rem, 3.2vh, 2.4rem);
-      z-index: 6;
-      opacity: 0;
-      animation: fadeUp 0.9s var(--ease) 1.25s forwards;
-    }
-    .hero-meta-left {
-      left: clamp(1.2rem, 3.5vw, 3rem);
+      left: clamp(1.2rem, 3.2vw, 2.8rem);
+      bottom: clamp(1.4rem, 3.4vh, 2.4rem);
+      z-index: 8;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.45rem;
+      opacity: 0;
+      animation: simpleFade 0.85s var(--ease) 1.35s forwards;
     }
-    .hero-tag {
+    .hero-pill-red {
       display: inline-block;
-      padding: 0.28rem 0.65rem;
-      background: rgba(227, 30, 20, 0.18);
-      border: 1px solid rgba(255, 58, 36, 0.45);
-      border-radius: 4px;
-      font-size: 0.64rem;
-      font-weight: 700;
+      padding: 0.3rem 0.72rem;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: #ffd8cf;
+      border-radius: 3px;
       width: fit-content;
+      box-shadow: 0 0 22px rgba(227, 28, 18, 0.55);
     }
-    .hero-subline {
-      font-size: 0.82rem;
-      color: var(--muted);
-      letter-spacing: 0.06em;
+    .hero-sub {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.66);
+      letter-spacing: 0.05em;
     }
-    .hero-meta-right {
-      right: clamp(1.2rem, 3.5vw, 3rem);
+    .hero-scroll-right {
+      position: absolute;
+      right: clamp(1.2rem, 3.2vw, 2.8rem);
+      bottom: clamp(1.4rem, 3.4vh, 2.4rem);
+      z-index: 8;
       display: flex;
       align-items: center;
-      gap: 0.7rem;
-      font-size: 0.68rem;
+      gap: 0.65rem;
+      font-size: 0.65rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: rgba(247, 244, 239, 0.68);
+      color: rgba(255, 255, 255, 0.62);
+      opacity: 0;
+      animation: simpleFade 0.85s var(--ease) 1.35s forwards;
     }
-    .scroll-cue {
-      width: 22px;
-      height: 36px;
+    .scroll-mouse {
+      width: 20px;
+      height: 34px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.34);
       display: grid;
       place-items: start center;
       padding-top: 6px;
     }
-    .scroll-cue::after {
+    .scroll-mouse::after {
       content: '';
       width: 3px;
       height: 7px;
       border-radius: 999px;
       background: var(--crimson-bright);
-      animation: scrollCue 1.6s ease-in-out infinite;
+      animation: mouseDrop 1.55s ease-in-out infinite;
     }
-    @keyframes scrollCue {
+    @keyframes mouseDrop {
       0% { transform: translateY(0); opacity: 1; }
-      75% { transform: translateY(13px); opacity: 0; }
+      75% { transform: translateY(12px); opacity: 0; }
       100% { transform: translateY(0); opacity: 0; }
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translate(-50%, 16px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
-    }
-    .hero-meta-left, .hero-meta-right {
-      animation-name: fadeUpPlain;
-    }
-    @keyframes fadeUpPlain {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes simpleFade { to { opacity: 1; } }
 
     /* =====================================================================
-       ACT 02: THE CREATIVE UNIVERSE — ORBITING TOOLS + NEON RIBBONS (00:07 - 00:15)
+       ACT 02: THE CREATIVE UNIVERSE — PINNED 3D FLY-OUT & NEON RIBBONS (00:07 -> 00:15)
     ===================================================================== */
-    .universe {
-      min-height: 112svh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 6rem 1.5rem 3rem;
-      background:
-        radial-gradient(56% 52% at 50% 62%, rgba(255, 118, 28, 0.26) 0%, rgba(196, 36, 18, 0.14) 44%, rgba(5, 5, 7, 0) 76%),
-        #050507;
+    #universeTrack {
+      height: 270svh;
     }
-
-    #ribbonCanvas {
+    .universe-stage {
+      background:
+        radial-gradient(54% 52% at 50% 62%, rgba(255, 118, 28, 0.28) 0%, rgba(185, 32, 16, 0.14) 44%, rgba(4, 4, 6, 0) 76%),
+        #040406;
+    }
+    #ribbonBackCanvas,
+    #ribbonFrontCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 2;
     }
+    #ribbonBackCanvas { z-index: 2; }
+    #ribbonFrontCanvas { z-index: 7; mix-blend-mode: screen; }
 
-    .universe-stage {
-      position: relative;
-      width: min(1320px, 100%);
-      height: min(760px, 84vh);
-      min-height: 540px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      z-index: 3;
-    }
-
-    .universe-head {
+    /* Dimmed side poetry matching 00:08 - 00:14 */
+    .u-side-text {
       position: absolute;
-      top: 10%;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-      z-index: 6;
+      top: 52%;
+      transform: translateY(-50%);
+      z-index: 3;
+      font-size: clamp(0.62rem, 0.8vw, 0.76rem);
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      line-height: 2.3;
+      text-transform: uppercase;
+      color: rgba(255, 224, 195, 0.16);
       pointer-events: none;
     }
-    .kicker-gold {
-      font-size: 0.68rem;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.6rem;
-      display: block;
+    .u-side-text.left { left: 2.5vw; text-align: left; }
+    .u-side-text.right { right: 2.5vw; text-align: right; }
+    @media (max-width: 900px) { .u-side-text { display: none; } }
+
+    .u-title-wrap {
+      position: absolute;
+      top: clamp(13%, 16vh, 19%);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      text-align: center;
+      pointer-events: none;
+      will-change: transform, opacity;
     }
-    .cinzel-title {
+    .cinzel {
       font-family: 'Cinzel', Georgia, serif;
       font-weight: 600;
-      font-size: clamp(1.75rem, 3.8vw, 3.35rem);
-      letter-spacing: 0.14em;
-      line-height: 1.12;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #fffaf0 0%, #f5cfa0 65%, #d69448 100%);
+      background: linear-gradient(180deg, #fffdf8 0%, #f5cfa0 62%, #d28a3d 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      text-shadow: 0 0 38px rgba(245, 185, 66, 0.22);
+      text-shadow: 0 0 36px rgba(245, 185, 66, 0.22);
+    }
+    .u-title {
+      font-size: clamp(1.85rem, 4vw, 3.6rem);
+      letter-spacing: 0.16em;
+      line-height: 1.1;
+    }
+    .kicker {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.55rem;
     }
 
-    .silhouette-wrap {
-      position: relative;
+    .u-sil-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 5;
-      height: clamp(290px, 50vh, 460px);
+      height: clamp(320px, 56vh, 520px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
       pointer-events: none;
+      will-change: transform, opacity;
     }
-    .silhouette-glow {
+    .u-sil-aura {
       position: absolute;
-      bottom: 8%;
-      width: 420px;
-      height: 420px;
+      bottom: 10%;
+      width: 440px;
+      height: 440px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 162, 62, 0.42) 0%, rgba(227, 46, 20, 0.22) 45%, transparent 72%);
-      filter: blur(26px);
+      background: radial-gradient(circle, rgba(255, 162, 58, 0.45) 0%, rgba(227, 42, 18, 0.22) 48%, transparent 72%);
+      filter: blur(28px);
       z-index: -1;
     }
-    .silhouette-img {
+    .u-sil-img {
       height: 100%;
       width: auto;
       object-fit: contain;
-      filter: drop-shadow(0 0 28px rgba(255, 138, 43, 0.35));
+      filter: drop-shadow(0 0 28px rgba(255, 138, 43, 0.38));
     }
 
-    /* Orbiting 3D Tool Cards */
-    .tool-orbit {
+    /* Pure Floating Iconic Tool Logos (no heavy boxy borders — exact 00:08 - 00:15 style!) */
+    .u-icons-layer {
       position: absolute;
       inset: 0;
-      z-index: 7;
+      z-index: 6;
       pointer-events: none;
     }
-    .tool-node {
+    .u-tool {
       position: absolute;
-      left: var(--x);
-      top: var(--y);
-      transform: translate(-50%, -50%) scale(var(--s, 1));
+      left: 50%;
+      top: 56%;
       pointer-events: auto;
-      cursor: pointer;
+      background: none;
+      border: none;
+      color: #fff;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.45rem;
-      background: rgba(14, 12, 16, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      padding: 0.85rem 1.05rem;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), 0 0 28px var(--glow, rgba(255, 138, 43, 0.18));
-      transition: transform 0.35s var(--ease), border-color 0.3s, box-shadow 0.3s;
-      animation: toolFloat var(--dur, 5.5s) ease-in-out var(--del, 0s) infinite alternate;
-      color: #fff;
+      gap: 0.4rem;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transition: filter 0.25s;
     }
-    .tool-node:hover,
-    .tool-node.is-picked {
-      border-color: var(--gold);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.7), 0 0 36px var(--glow, rgba(255, 165, 55, 0.5));
-      z-index: 12;
+    .u-tool:hover {
+      filter: brightness(1.22) drop-shadow(0 0 24px var(--g, rgba(255, 165, 65, 0.85)));
     }
-    .tool-node span {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: rgba(255, 246, 236, 0.9);
-    }
-    @keyframes toolFloat {
-      from { margin-top: -8px; }
-      to { margin-top: 10px; }
+    .u-tool span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: rgba(255, 248, 238, 0.94);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
     }
 
-    .tool-hud {
-      margin-top: 1rem;
-      z-index: 8;
-      padding: 0.72rem 1.3rem;
+    .u-hud {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      padding: 0.62rem 1.25rem;
       border-radius: 999px;
       border: 1px solid rgba(245, 185, 66, 0.35);
-      background: rgba(15, 12, 10, 0.82);
+      background: rgba(12, 10, 9, 0.84);
       backdrop-filter: blur(12px);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--gold-soft);
-      text-align: center;
+      white-space: nowrap;
       max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .tool-hud strong { color: #fff; margin-right: 0.5rem; }
+    .u-hud strong { color: #fff; margin-right: 0.4rem; }
 
     /* =====================================================================
-       ACT 03: A JOURNEY THROUGH TIME — GOLDEN CLOCKWORK & 2021-2026 ARC (00:16 - 00:22)
+       ACT 03: A JOURNEY THROUGH TIME — CLOCKWORK + DIAGONAL ARC + 00:22 CRANE-DOWN
     ===================================================================== */
-    .timeline-sec {
-      min-height: 125svh;
-      padding: 7rem clamp(1.2rem, 4vw, 3.5rem) 5rem;
-      overflow: hidden;
-      background:
-        radial-gradient(60% 48% at 62% 28%, rgba(245, 185, 66, 0.22) 0%, rgba(166, 98, 22, 0.09) 48%, rgba(5, 5, 7, 0) 76%),
-        #050507;
+    #timelineTrack {
+      height: 360svh;
     }
-
+    .timeline-stage {
+      background:
+        radial-gradient(60% 48% at 62% 30%, rgba(245, 185, 66, 0.22) 0%, rgba(162, 92, 20, 0.08) 50%, rgba(4, 4, 6, 0) 76%),
+        #040406;
+    }
     #clockCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
     }
 
-    .timeline-inner {
-      position: relative;
-      z-index: 3;
-      max-width: 1380px;
-      margin: 0 auto;
+    .t-left-title {
+      position: absolute;
+      left: clamp(1.5rem, 4.5vw, 4.2rem);
+      top: 26%;
+      z-index: 6;
+      max-width: 260px;
+      pointer-events: none;
+      will-change: transform, opacity;
     }
-
-    .timeline-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-bottom: 3.2rem;
-    }
-    .year-pills {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-    .year-pill {
-      border: 1px solid rgba(245, 185, 66, 0.28);
-      background: rgba(245, 185, 66, 0.06);
-      color: var(--gold-soft);
-      border-radius: 999px;
-      padding: 0.42rem 0.9rem;
-      font-size: 0.74rem;
-      font-weight: 600;
+    .t-left-title h2 {
+      font-size: clamp(1.55rem, 2.6vw, 2.4rem);
       letter-spacing: 0.14em;
-      cursor: pointer;
-      transition: all 0.25s ease;
+      line-height: 1.22;
     }
-    .year-pill:hover,
-    .year-pill.is-active {
-      background: var(--gold);
-      color: #0b0907;
-      border-color: var(--gold);
-      box-shadow: 0 0 22px rgba(245, 185, 66, 0.5);
-    }
-
-    /* Curved 3D Timeline Cards Arc */
-    .arc-track {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(175px, 1fr));
-      gap: 1rem;
-      perspective: 1200px;
-      padding: 1.5rem 0 2.5rem;
-    }
-    @media (max-width: 1120px) {
-      .arc-track {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 640px) {
-      .arc-track {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    .t-left-title p {
+      margin-top: 0.75rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(253, 231, 184, 0.56);
+      line-height: 1.7;
     }
 
-    .t-card {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(24, 19, 13, 0.88), rgba(10, 9, 10, 0.95));
-      border: 1px solid rgba(245, 185, 66, 0.25);
-      padding: 0.75rem;
-      cursor: pointer;
-      transform: translateY(var(--arcY, 0px)) rotateY(var(--arcRot, 0deg));
-      transition: transform 0.45s var(--ease), border-color 0.3s, box-shadow 0.35s;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
-    }
-    .t-card:hover,
-    .t-card.is-active {
-      transform: translateY(calc(var(--arcY, 0px) - 12px)) scale(1.04) rotateY(0deg);
-      border-color: var(--gold);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 32px rgba(245, 185, 66, 0.36);
+    /* Diagonal Sweeping Curved Timeline Cards (00:18 -> 00:22) */
+    .t-arc-wrap {
+      position: absolute;
+      inset: 0;
       z-index: 5;
+      perspective: 1300px;
+      pointer-events: none;
+      will-change: transform;
     }
-    .t-year {
+    .t-arc-card {
+      position: absolute;
+      left: var(--cx);
+      top: var(--cy);
+      width: clamp(148px, 14.5vw, 215px);
+      transform: translate(-50%, -50%);
+      border-radius: 13px;
+      background: linear-gradient(180deg, rgba(22, 18, 12, 0.92), rgba(8, 7, 9, 0.96));
+      border: 1px solid rgba(245, 185, 66, 0.32);
+      padding: 0.58rem;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.76), 0 0 24px rgba(245, 185, 66, 0.18);
+      pointer-events: auto;
+      cursor: pointer;
+      will-change: transform, opacity;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .t-arc-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.88), 0 0 34px rgba(245, 185, 66, 0.45);
+      z-index: 20 !important;
+    }
+    .t-arc-year {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 1.25rem;
+      font-size: clamp(1rem, 1.45vw, 1.38rem);
       font-weight: 700;
       color: var(--gold);
       letter-spacing: 0.08em;
-      margin-bottom: 0.5rem;
-      text-shadow: 0 0 18px rgba(245, 185, 66, 0.45);
+      margin-bottom: 0.35rem;
+      text-shadow: 0 0 18px rgba(245, 185, 66, 0.55);
     }
-    .t-thumb {
+    .t-arc-img {
       width: 100%;
       aspect-ratio: 16 / 10;
-      border-radius: 10px;
       object-fit: cover;
+      border-radius: 7px;
       display: block;
-      margin-bottom: 0.65rem;
-      filter: contrast(1.06) saturate(0.95);
+      margin-bottom: 0.45rem;
     }
-    .t-card h3 {
-      font-size: 0.86rem;
-      font-weight: 600;
+    .t-arc-card h3 {
+      font-size: 0.76rem;
+      font-weight: 700;
       color: #fff;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.16rem;
     }
-    .t-card p {
-      font-size: 0.74rem;
-      line-height: 1.48;
+    .t-arc-card p {
+      font-size: 0.66rem;
+      line-height: 1.4;
       color: var(--muted);
     }
 
-    /* Concentric Golden Floor Rings + Standing Silhouette (00:22) */
-    .rings-stage {
-      position: relative;
-      margin-top: 1.5rem;
-      height: 290px;
+    /* 00:22 Signature Shot: Silhouette centered on 6 glowing concentric golden rings */
+    .t-rings-hero {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 54vh;
+      z-index: 7;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      overflow: hidden;
-    }
-    .golden-rings {
-      position: absolute;
-      bottom: -55px;
-      left: 50%;
-      width: 680px;
-      height: 260px;
-      transform: translateX(-50%) perspective(500px) rotateX(68deg);
       pointer-events: none;
+      will-change: transform, opacity;
     }
-    .golden-rings span {
+    .t-floor-rings {
       position: absolute;
-      inset: calc(var(--i) * 26px);
+      bottom: -48px;
+      left: 50%;
+      width: min(860px, 95vw);
+      height: 290px;
+      transform: translateX(-50%) perspective(540px) rotateX(69deg);
+    }
+    .t-floor-rings span {
+      position: absolute;
+      inset: calc(var(--i) * 24px);
       border-radius: 50%;
-      border: 1.5px solid rgba(245, 185, 66, calc(0.65 - var(--i) * 0.11));
-      box-shadow: 0 0 22px rgba(245, 185, 66, 0.26), inset 0 0 18px rgba(245, 185, 66, 0.18);
-      animation: ringPulse 4s ease-in-out calc(var(--i) * 0.35s) infinite alternate;
+      border: 1.6px solid rgba(245, 185, 66, calc(0.75 - var(--i) * 0.11));
+      box-shadow: 0 0 24px rgba(245, 185, 66, 0.34), inset 0 0 18px rgba(245, 185, 66, 0.22);
     }
-    @keyframes ringPulse {
-      from { opacity: 0.45; transform: scale(0.97); }
-      to { opacity: 1; transform: scale(1.03); }
-    }
-    .rings-silhouette {
+    .t-sil-center {
       position: relative;
       z-index: 3;
-      height: 250px;
+      height: clamp(230px, 40vh, 380px);
       width: auto;
       object-fit: contain;
-      filter: drop-shadow(0 0 26px rgba(245, 185, 66, 0.38));
+      filter: drop-shadow(0 0 32px rgba(255, 175, 58, 0.48));
     }
 
     /* =====================================================================
-       ACT 04: CURVED 3D CINEMA ARCHIVE WALL (00:24 - 00:25)
+       ACT 04: CURVED 3D IMAX ARCHIVE WALL + GOLDEN FLOOR STAGE (00:23 -> 00:25)
     ===================================================================== */
-    .wall-sec {
-      min-height: 105svh;
-      padding: 6.5rem 1.25rem 5rem;
-      overflow: hidden;
+    #wallTrack {
+      height: 260svh;
+    }
+    .wall-stage {
       background:
-        radial-gradient(64% 48% at 50% 65%, rgba(255, 148, 42, 0.2) 0%, rgba(196, 36, 18, 0.08) 46%, rgba(5, 5, 7, 0) 76%),
-        #050507;
+        radial-gradient(66% 50% at 50% 66%, rgba(255, 146, 38, 0.24) 0%, rgba(185, 34, 16, 0.08) 46%, rgba(4, 4, 6, 0) 76%),
+        #040406;
+    }
+    .wall-floor-rings {
+      position: absolute;
+      bottom: -70px;
+      left: 50%;
+      width: min(1050px, 98vw);
+      height: 310px;
+      transform: translateX(-50%) perspective(520px) rotateX(72deg);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .wall-floor-rings span {
+      position: absolute;
+      inset: calc(var(--i) * 28px);
+      border-radius: 50%;
+      border: 1.5px solid rgba(245, 185, 66, calc(0.65 - var(--i) * 0.11));
+      box-shadow: 0 0 28px rgba(245, 185, 66, 0.28), inset 0 0 20px rgba(245, 185, 66, 0.18);
     }
 
-    .wall-header {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 2.2rem;
-    }
-    .wall-header p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 0.65rem;
-      line-height: 1.55;
-    }
-
-    .wall-viewport {
+    .wall-perspective {
       position: relative;
       width: 100%;
-      max-width: 1460px;
-      height: clamp(420px, 60vh, 580px);
-      margin: 0 auto;
-      perspective: 1150px;
+      height: 100%;
+      perspective: 1120px;
       display: grid;
       place-items: center;
-      overflow: hidden;
+      z-index: 5;
     }
-
-    .wall-cylinder {
+    .wall-rig {
       position: relative;
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
-      transition: transform 0.25s ease-out;
+      will-change: transform, opacity;
     }
-
-    .wall-screen {
+    .wall-panel {
       position: absolute;
       left: 50%;
-      top: 50%;
-      width: clamp(190px, 21vw, 290px);
+      top: 53%;
+      width: clamp(185px, 19.5vw, 278px);
       aspect-ratio: 16 / 10;
-      margin-left: calc(clamp(190px, 21vw, 290px) / -2);
-      margin-top: calc(clamp(190px, 21vw, 290px) * 10 / -32);
-      border-radius: 14px;
+      margin-left: calc(clamp(185px, 19.5vw, 278px) / -2);
+      margin-top: calc(clamp(185px, 19.5vw, 278px) * 10 / -32);
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(255, 224, 175, 0.28);
-      background: #0b0a0e;
+      border: 1px solid rgba(255, 224, 175, 0.34);
+      background: #0a090d;
       cursor: pointer;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.8), 0 0 28px rgba(245, 185, 66, 0.16);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85), 0 0 28px rgba(245, 185, 66, 0.18);
       transform:
-        translateY(var(--rowY))
-        rotateY(var(--ang))
-        translateZ(var(--depth));
-      transition: border-color 0.28s, box-shadow 0.28s, filter 0.28s;
+        translateY(var(--wy))
+        rotateY(var(--wa))
+        translateZ(var(--wz));
+      transition: border-color 0.25s, box-shadow 0.25s;
     }
-    .wall-screen:hover {
+    .wall-panel:hover {
       border-color: var(--gold);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 38px rgba(255, 152, 48, 0.5);
-      z-index: 20;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.92), 0 0 42px rgba(255, 162, 48, 0.55);
+      z-index: 30;
     }
-    .wall-screen img {
+    .wall-panel img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.55s var(--ease);
+      transition: transform 0.5s var(--ease);
     }
-    .wall-screen:hover img {
-      transform: scale(1.07);
-    }
-    .wall-screen-cap {
+    .wall-panel:hover img { transform: scale(1.07); }
+    .wall-panel-ov {
       position: absolute;
-      inset: auto 0 0 0;
-      padding: 0.75rem 0.9rem;
-      background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 7, 0.92) 85%);
+      inset: 0;
+      padding: 0.85rem 0.95rem;
+      background: linear-gradient(180deg, rgba(4, 4, 6, 0.15) 0%, rgba(4, 4, 6, 0.88) 100%);
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      justify-content: flex-end;
+      text-align: left;
     }
-    .wall-screen-cap small {
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
+    .wall-panel-ov small {
+      font-size: 0.56rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--gold);
     }
-    .wall-screen-cap strong {
+    .wall-panel-ov strong {
       font-family: 'Syne', sans-serif;
-      font-size: 0.88rem;
+      font-size: clamp(0.82rem, 1.05vw, 1.02rem);
       color: #fff;
-      line-height: 1.15;
+      line-height: 1.12;
+      margin-top: 0.18rem;
     }
 
-    .wall-controls {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 0.8rem;
-      margin-top: 1.5rem;
-    }
-    .wall-btn {
-      padding: 0.55rem 1.2rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.05);
-      color: #fff;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all 0.25s;
-    }
-    .wall-btn:hover {
-      border-color: var(--gold);
-      background: rgba(245, 185, 66, 0.18);
+    .wall-caption-top {
+      position: absolute;
+      top: 9vh;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8;
+      text-align: center;
+      pointer-events: none;
     }
 
     /* =====================================================================
-       ACT 05: CRIMSON PROJECTS GRID (00:00 EXACT OPENING SHOT!)
+       ACT 05: CRIMSON PROJECTS. SHOWCASE GRID (EXACT 00:00 SHOT!)
     ===================================================================== */
     .projects-sec {
+      position: relative;
+      z-index: 4;
       min-height: 100svh;
-      padding: 6.5rem clamp(1.2rem, 4vw, 3.5rem) 5rem;
+      padding: 6.5rem clamp(1.2rem, 4vw, 3.6rem) 5.5rem;
       background:
-        radial-gradient(62% 54% at 50% 48%, rgba(227, 26, 16, 0.32) 0%, rgba(122, 10, 8, 0.14) 46%, rgba(5, 5, 7, 0) 76%),
-        #050507;
+        radial-gradient(52% 46% at 18% 58%, rgba(235, 24, 14, 0.34) 0%, transparent 70%),
+        radial-gradient(50% 44% at 82% 42%, rgba(227, 28, 18, 0.26) 0%, transparent 72%),
+        radial-gradient(60% 50% at 50% 52%, rgba(165, 16, 10, 0.22) 0%, #040406 78%);
     }
-
     .projects-inner {
-      max-width: 1260px;
+      max-width: 1240px;
       margin: 0 auto;
     }
-
     .projects-head {
       text-align: center;
-      margin-bottom: 2.6rem;
+      margin-bottom: 2.5rem;
     }
     .projects-title {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      font-size: clamp(2.5rem, 5.6vw, 4.4rem);
       letter-spacing: -0.02em;
+      color: #fff;
       line-height: 1;
-      color: #ffffff;
     }
-    .projects-title span {
-      color: var(--crimson-bright);
+    .projects-title span { color: var(--crimson-bright); }
+    .projects-rule {
+      width: 56px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--crimson-bright);
+      box-shadow: 0 0 16px var(--crimson-bright);
+      margin: 0.85rem auto 1.35rem;
     }
     .filter-row {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-top: 1.4rem;
+      gap: 0.5rem;
     }
     .filter-btn {
-      padding: 0.45rem 1rem;
+      padding: 0.42rem 0.95rem;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.04);
       color: rgba(255, 255, 255, 0.72);
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: 0.68rem;
+      font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
@@ -862,199 +842,172 @@
       background: var(--crimson);
       border-color: var(--crimson-bright);
       color: #fff;
-      box-shadow: 0 0 24px rgba(227, 30, 20, 0.45);
+      box-shadow: 0 0 22px rgba(227, 28, 18, 0.5);
     }
 
     .p-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.35rem;
+      gap: 1.3rem;
     }
-    @media (max-width: 960px) {
-      .p-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 600px) {
-      .p-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 960px) { .p-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .p-grid { grid-template-columns: 1fr; } }
 
     .p-card {
       position: relative;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
-      background: rgba(12, 10, 14, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(14, 10, 13, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       cursor: pointer;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.72);
       transition: transform 0.35s var(--ease), border-color 0.3s, box-shadow 0.35s;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
     }
     .p-card:hover {
       transform: translateY(-7px);
-      border-color: rgba(255, 62, 36, 0.7);
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.8), 0 0 34px rgba(227, 30, 20, 0.28);
+      border-color: rgba(255, 59, 34, 0.78);
+      box-shadow: 0 26px 66px rgba(0, 0, 0, 0.85), 0 0 34px rgba(227, 28, 18, 0.34);
     }
-    .p-card-media {
+    .p-media {
       position: relative;
       aspect-ratio: 16 / 10;
       overflow: hidden;
-      background: #0d0b10;
     }
-    .p-card-media img {
+    .p-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.6s var(--ease);
+      transition: transform 0.55s var(--ease);
     }
-    .p-card:hover .p-card-media img {
-      transform: scale(1.07);
-    }
-    .p-badge {
+    .p-card:hover .p-media img { transform: scale(1.07); }
+    .p-overlay-tag {
       position: absolute;
-      top: 0.75rem;
-      left: 0.75rem;
-      padding: 0.26rem 0.62rem;
+      inset: 0;
+      padding: 1rem;
+      background: linear-gradient(180deg, rgba(4, 4, 6, 0.12) 0%, rgba(4, 4, 6, 0.78) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .p-pill {
+      align-self: flex-start;
+      padding: 0.24rem 0.6rem;
       border-radius: 999px;
-      background: rgba(5, 5, 7, 0.78);
+      background: rgba(4, 4, 6, 0.74);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-      font-size: 0.62rem;
-      font-weight: 600;
+      font-size: 0.6rem;
+      font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold-soft);
     }
-    .p-card-body {
-      padding: 1.15rem 1.25rem 1.3rem;
+    .p-headline-in {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      color: #fff;
+      line-height: 1.18;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+    }
+    .p-body {
+      padding: 1rem 1.15rem 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.38rem;
+      gap: 0.35rem;
     }
-    .p-card-body h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.12rem;
-      color: #fff;
-    }
-    .p-card-body p {
-      font-size: 0.8rem;
+    .p-body p {
+      font-size: 0.78rem;
       color: var(--muted);
       line-height: 1.5;
     }
-    .p-card-foot {
-      margin-top: 0.55rem;
+    .p-foot {
+      margin-top: 0.45rem;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--crimson-bright);
-      font-weight: 600;
     }
 
     /* Footer */
     .footer {
       position: relative;
-      z-index: 2;
-      padding: 4.5rem clamp(1.2rem, 4vw, 3.5rem) 4.5rem;
+      z-index: 4;
+      padding: 4.5rem clamp(1.2rem, 4vw, 3.6rem) 4.5rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: linear-gradient(180deg, #050507 0%, #090608 100%);
+      background: #040406;
       text-align: center;
     }
     .footer h2 {
       font-family: 'Anton', Impact, sans-serif;
-      font-size: clamp(2.4rem, 6vw, 5.2rem);
+      font-size: clamp(2.4rem, 6vw, 5rem);
       letter-spacing: 0.03em;
       line-height: 0.96;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.3rem;
     }
     .footer h2 span { color: var(--crimson-bright); }
     .footer-meta {
-      margin-top: 3rem;
+      margin-top: 2.8rem;
+      max-width: 1240px;
+      margin-inline: auto;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 0.8rem;
-      max-width: 1260px;
-      margin-inline: auto;
-      padding-top: 1.4rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
-    /* Case Study & Booking Lightbox Modal */
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 95;
-      background: rgba(3, 3, 6, 0.82);
+      z-index: 98;
+      background: rgba(3, 3, 6, 0.84);
       backdrop-filter: blur(12px);
       display: grid;
       place-items: center;
-      padding: 1.25rem;
+      padding: 1.2rem;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.25s ease;
     }
-    .modal-backdrop.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
     .modal-box {
-      width: min(760px, 95vw);
+      width: min(740px, 94vw);
       max-height: 88vh;
       overflow-y: auto;
-      border-radius: 22px;
-      background: #0d0b10;
+      border-radius: 20px;
+      background: #0c0a0f;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85), 0 0 42px rgba(227, 30, 20, 0.2);
-      overflow: hidden;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.88), 0 0 42px rgba(227, 28, 18, 0.24);
     }
-    .modal-hero {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      display: block;
-    }
-    .modal-content {
-      padding: 1.6rem 1.8rem 1.8rem;
-    }
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-    }
+    .modal-hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .modal-content { padding: 1.5rem 1.7rem 1.75rem; }
+    .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
     .modal-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+      width: 34px; height: 34px; border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(255, 255, 255, 0.06);
-      color: #fff;
-      cursor: pointer;
-      font-size: 1rem;
-      flex-shrink: 0;
+      color: #fff; cursor: pointer;
     }
-    .modal-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin: 1rem 0 1.2rem;
-    }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0 1.2rem; }
     .modal-tags span {
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
+      padding: 0.28rem 0.68rem; border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 0.72rem;
-      color: var(--gold-soft);
+      font-size: 0.7rem; color: var(--gold-soft);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    @media (max-width: 760px) {
+      .t-left-title { top: 10%; left: 1.2rem; max-width: 90vw; }
+      .t-arc-card { width: 140px; }
     }
   </style>
 </head>
@@ -1063,217 +1016,165 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="scroll-bar" id="scrollBar"></div>
 
-  <!-- Top Cinema Nav -->
+  <!-- Cinema Top Bar -->
   <header class="nav">
-    <a href="#hero" class="nav-brand">VIKRAM</a>
-    <nav class="nav-links" aria-label="Portfolio sections">
-      <a href="#hero" class="is-active">Intro</a>
-      <a href="#universe">Universe</a>
-      <a href="#timeline">Journey</a>
-      <a href="#archive">3D Wall</a>
+    <a href="#heroTrack" class="nav-brand">VIKRAM<span>.</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#heroTrack" class="is-active">Intro</a>
+      <a href="#universeTrack">Universe</a>
+      <a href="#timelineTrack">Journey</a>
+      <a href="#wallTrack">Showreel</a>
       <a href="#projects">Projects</a>
     </nav>
     <button type="button" class="nav-cta" id="openBookBtn">
       <span class="live-dot"></span>
-      <span>Book Project</span>
+      <span>Let’s Talk</span>
     </button>
   </header>
 
   <!-- =======================================================================
-       ACT 01: BLOCKBUSTER CRIMSON HERO
+       ACT 01: BLOCKBUSTER CRIMSON HERO (00:01 -> 00:06)
   ======================================================================= -->
-  <section class="hero" id="hero" aria-label="Hero introduction">
-    <div class="hero-stage" id="heroStage">
-      <div class="hero-welcome"><span>•••</span>WELCOME TO MY WORLD<span>•••</span></div>
+  <div class="pin-track" id="heroTrack">
+    <section class="pin-stage hero-stage" aria-label="Hero Reveal">
+      <div class="reel-markers left" aria-hidden="true">
+        <span>▶</span><span>▶</span><span>▶</span><span>▶</span><span>▶</span>
+      </div>
+      <div class="reel-markers right" aria-hidden="true">
+        <span>◀</span><span>◀</span><span>◀</span><span>◀</span><span>◀</span>
+      </div>
+
+      <div class="hero-welcome" id="heroWelcome"><i>•••</i>WELCOME TO MY WORLD<i>•••</i></div>
 
       <div class="hero-word-wrap" id="heroWordWrap">
-        <h1 class="hero-word">VIKRAM</h1>
+        <span class="hero-letter" style="--fromX:90px;--delay:0.52s;">V</span>
+        <span class="hero-letter" style="--fromX:50px;--delay:0.58s;">I</span>
+        <span class="hero-letter" style="--fromX:16px;--delay:0.64s;">K</span>
+        <span class="hero-letter" style="--fromX:-16px;--delay:0.64s;">R</span>
+        <span class="hero-letter" style="--fromX:-50px;--delay:0.58s;">A</span>
+        <span class="hero-letter" style="--fromX:-90px;--delay:0.52s;">M</span>
       </div>
 
       <div class="hero-portrait-wrap" id="heroPortraitWrap">
         <img
           class="hero-portrait"
           src="/samples/assets/vikram/hero-portrait.webp"
-          alt="Vikram — Creative Director portrait"
+          alt="Vikram — Creative Director"
         />
       </div>
 
-      <div class="hero-floor-fade"></div>
+      <div class="hero-floor"></div>
 
-      <div class="hero-meta-left">
-        <span class="hero-tag">CREATIVE DIRECTOR · WEB &amp; FILM</span>
-        <span class="hero-subline">Turning ambitious ideas into cinematic digital worlds.</span>
+      <div class="hero-badge-left" id="heroLeftMeta">
+        <span class="hero-pill-red">CREATIVE DIRECTOR</span>
+        <span class="hero-sub">Web Cinema · Motion · Visual Direction</span>
       </div>
-
-      <div class="hero-meta-right">
-        <span>Scroll</span>
-        <div class="scroll-cue" aria-hidden="true"></div>
+      <div class="hero-scroll-right" id="heroRightMeta">
+        <span>Scroll to Enter</span>
+        <div class="scroll-mouse" aria-hidden="true"></div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <!-- =======================================================================
-       ACT 02: THE CREATIVE UNIVERSE (ORBITING TOOLS + ENERGY RIBBONS)
+       ACT 02: THE CREATIVE UNIVERSE — PINNED 3D ZOOM + NEON RIBBONS (00:07 -> 00:15)
   ======================================================================= -->
-  <section class="universe" id="universe" aria-label="The Creative Universe">
-    <canvas id="ribbonCanvas" aria-hidden="true"></canvas>
+  <div class="pin-track" id="universeTrack">
+    <section class="pin-stage universe-stage" aria-label="The Creative Universe">
+      <canvas id="ribbonBackCanvas" aria-hidden="true"></canvas>
 
-    <div class="universe-stage" id="universeStage">
-      <div class="universe-head">
-        <span class="kicker-gold">ACT II · DESIGN &amp; MOTION ARSENAL</span>
-        <h2 class="cinzel-title">THE CREATIVE<br />UNIVERSE</h2>
+      <div class="u-side-text left" aria-hidden="true">
+        IDEATE<br />DESIGN<br />ANIMATE<br />BUILD<br />REPEAT
+      </div>
+      <div class="u-side-text right" aria-hidden="true">
+        STORY<br />LIGHT<br />MOTION<br />CODE<br />CINEMA
       </div>
 
-      <div class="tool-orbit" id="toolOrbit">
-        <!-- Figma -->
-        <button type="button" class="tool-node" style="--x:20%;--y:48%;--s:1.12;--dur:5.4s;--del:0s;--glow:rgba(162,89,255,0.42);" data-tool="Figma" data-role="Design systems, high-craft UI architecture & interactive prototyping">
-          <svg width="34" height="34" viewBox="0 0 38 57" fill="none">
-            <path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0Z" fill="#1ABCFE"/>
-            <path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0Z" fill="#0ACF83"/>
-            <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262"/>
-            <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" fill="#F24E1E"/>
-            <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" fill="#A259FF"/>
-          </svg>
-          <span>Figma</span>
-        </button>
-
-        <!-- After Effects -->
-        <button type="button" class="tool-node" style="--x:35%;--y:56%;--s:0.95;--dur:6.1s;--del:-1.2s;--glow:rgba(153,153,255,0.42);" data-tool="After Effects" data-role="Cinema motion graphics, kinetic typography & VFX compositing">
-          <div style="width:36px;height:36px;border-radius:9px;background:#00005B;border:1.5px solid #9999FF;display:grid;place-items:center;font-weight:800;font-size:0.95rem;color:#9999FF;">Ae</div>
-          <span>After Effects</span>
-        </button>
-
-        <!-- Premiere Pro -->
-        <button type="button" class="tool-node" style="--x:32%;--y:74%;--s:0.9;--dur:5.8s;--del:-2.1s;--glow:rgba(234,119,255,0.38);" data-tool="Premiere Pro" data-role="Narrative editing, commercial rhythm & film post-production">
-          <div style="width:36px;height:36px;border-radius:9px;background:#00005B;border:1.5px solid #EA77FF;display:grid;place-items:center;font-weight:800;font-size:0.95rem;color:#EA77FF;">Pr</div>
-          <span>Premiere</span>
-        </button>
-
-        <!-- Claude -->
-        <button type="button" class="tool-node" style="--x:69%;--y:28%;--s:1.05;--dur:5.2s;--del:-0.8s;--glow:rgba(217,119,87,0.5);" data-tool="Claude AI" data-role="Creative engineering, shader math & rapid interactive builds">
-          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-            <g stroke="#E58B5B" stroke-width="2.6" stroke-linecap="round">
-              <line x1="18" y1="3" x2="18" y2="33"/><line x1="3" y1="18" x2="33" y2="18"/>
-              <line x1="7.4" y1="7.4" x2="28.6" y2="28.6"/><line x1="28.6" y1="7.4" x2="7.4" y2="28.6"/>
-              <line x1="11.5" y1="4.5" x2="24.5" y2="31.5"/><line x1="31.5" y1="11.5" x2="4.5" y2="24.5"/>
-            </g>
-          </svg>
-          <span>Claude</span>
-        </button>
-
-        <!-- Midjourney -->
-        <button type="button" class="tool-node" style="--x:80%;--y:52%;--s:1.02;--dur:6.4s;--del:-1.9s;--glow:rgba(245,185,66,0.42);" data-tool="Midjourney" data-role="Look-dev art direction, cinematic storyboards & lighting studies">
-          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-            <path d="M6 26c6-2 18-2 24 0" stroke="#F5D7A1" stroke-width="2" stroke-linecap="round"/>
-            <path d="M11 23c2-6 5-12 7-15 1 6 3 11 5 15" stroke="#F5D7A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M18 11c4 3 7 7 9 12" stroke="#F5B942" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span>Midjourney</span>
-        </button>
-
-        <!-- Blender -->
-        <button type="button" class="tool-node" style="--x:28%;--y:27%;--s:0.92;--dur:6.0s;--del:-3.1s;--glow:rgba(245,121,42,0.45);" data-tool="Blender 3D" data-role="3D product staging, lighting rigs & WebGL GLTF worlds">
-          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
-            <circle cx="20" cy="20" r="8" stroke="#F5792A" stroke-width="3.2"/>
-            <circle cx="20" cy="20" r="3.5" fill="#26A7DE"/>
-            <path d="M7 14l9 1M4 21l8-1M11 28l5-4" stroke="#F5792A" stroke-width="2.6" stroke-linecap="round"/>
-          </svg>
-          <span>Blender</span>
-        </button>
-
-        <!-- Webflow / WebGL -->
-        <button type="button" class="tool-node" style="--x:72%;--y:73%;--s:0.94;--dur:5.6s;--del:-2.6s;--glow:rgba(20,110,245,0.48);" data-tool="WebGL & Three.js" data-role="Real-time 60fps 3D shaders, scroll cinema & interactive flagships">
-          <div style="width:36px;height:36px;border-radius:9px;background:#146EF5;display:grid;place-items:center;font-weight:800;font-size:0.95rem;color:#fff;">3D</div>
-          <span>Three.js</span>
-        </button>
-
-        <!-- Photoshop -->
-        <button type="button" class="tool-node" style="--x:18%;--y:76%;--s:0.86;--dur:6.3s;--del:-0.5s;--glow:rgba(49,168,255,0.42);" data-tool="Photoshop" data-role="Key-art retouching, poster grading & editorial key visuals">
-          <div style="width:36px;height:36px;border-radius:9px;background:#001E36;border:1.5px solid #31A8FF;display:grid;place-items:center;font-weight:800;font-size:0.95rem;color:#31A8FF;">Ps</div>
-          <span>Photoshop</span>
-        </button>
+      <div class="u-title-wrap" id="uTitleWrap">
+        <span class="kicker">ACT II · DESIGN &amp; MOTION ARSENAL</span>
+        <h2 class="cinzel u-title">THE CREATIVE<br />UNIVERSE</h2>
       </div>
 
-      <div class="silhouette-wrap">
-        <div class="silhouette-glow"></div>
-        <img
-          class="silhouette-img"
-          src="/samples/assets/vikram/silhouette.webp"
-          alt="Creator silhouette facing the Creative Universe"
-        />
+      <div class="u-sil-wrap" id="uSilWrap">
+        <div class="u-sil-aura"></div>
+        <img class="u-sil-img" src="/samples/assets/vikram/silhouette.webp" alt="Backlit creator silhouette" />
       </div>
-    </div>
 
-    <div class="tool-hud" id="toolHud">
-      <strong>Click any orbiting tool</strong> to inspect how it powers our creative pipeline.
-    </div>
-  </section>
+      <!-- Pure Floating Iconic Tool Orbs (driven in 3D space on scroll!) -->
+      <div class="u-icons-layer" id="uIconsLayer"></div>
+
+      <!-- Foreground Glowing Calligraphic Ribbons Whipping IN FRONT of Silhouette -->
+      <canvas id="ribbonFrontCanvas" aria-hidden="true"></canvas>
+
+      <div class="u-hud" id="uHud">
+        <strong>Scroll through the cosmos</strong> or click any orbiting tool to inspect the stack.
+      </div>
+    </section>
+  </div>
 
   <!-- =======================================================================
-       ACT 03: A JOURNEY THROUGH TIME — GOLDEN CLOCKWORK (2021 - 2026)
+       ACT 03: A JOURNEY THROUGH TIME — CLOCKWORK + DIAGONAL ARC + 00:22 RINGS CRANE
   ======================================================================= -->
-  <section class="timeline-sec" id="timeline" aria-label="A Journey Through Time">
-    <canvas id="clockCanvas" aria-hidden="true"></canvas>
+  <div class="pin-track" id="timelineTrack">
+    <section class="pin-stage timeline-stage" aria-label="A Journey Through Time">
+      <canvas id="clockCanvas" aria-hidden="true"></canvas>
 
-    <div class="timeline-inner">
-      <div class="timeline-top">
-        <div>
-          <span class="kicker-gold">ACT III · 2021 — 2026 CHRONICLE</span>
-          <h2 class="cinzel-title">A JOURNEY<br />THROUGH TIME</h2>
-        </div>
-
-        <div class="year-pills" id="yearPills"></div>
+      <div class="t-left-title" id="tLeftTitle">
+        <span class="kicker">ACT III · CHRONICLE</span>
+        <h2 class="cinzel">A<br />JOURNEY<br />THROUGH<br />TIME</h2>
+        <p>2021 — 2026<br />SIX YEARS OF CRAFT</p>
       </div>
 
-      <div class="arc-track" id="arcTrack"></div>
+      <div class="t-arc-wrap" id="tArcWrap"></div>
 
-      <div class="rings-stage">
-        <div class="golden-rings" aria-hidden="true">
+      <!-- 00:22 Signature Shot: Silhouette centered atop glowing golden concentric rings -->
+      <div class="t-rings-hero" id="tRingsHero">
+        <div class="t-floor-rings" aria-hidden="true">
           <span style="--i:0;"></span>
           <span style="--i:1;"></span>
           <span style="--i:2;"></span>
           <span style="--i:3;"></span>
           <span style="--i:4;"></span>
+          <span style="--i:5;"></span>
         </div>
-        <img
-          class="rings-silhouette"
-          src="/samples/assets/vikram/silhouette.webp"
-          alt="Creator standing on golden orbital rings"
-        />
+        <img class="t-sil-center" src="/samples/assets/vikram/silhouette.webp" alt="Creator standing on golden orbital rings" />
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <!-- =======================================================================
-       ACT 04: CURVED 3D CINEMA ARCHIVE WALL (00:24 - 00:25)
+       ACT 04: CURVED 3D IMAX ARCHIVE WALL (00:23 -> 00:25)
   ======================================================================= -->
-  <section class="wall-sec" id="archive" aria-label="Curved 3D Showcase Wall">
-    <div class="wall-header">
-      <span class="kicker-gold">ACT IV · IMMERSIVE SHOWREEL GALLERY</span>
-      <h2 class="cinzel-title">BUILD WITHOUT LIMITS</h2>
-      <p>Move your cursor across the curved cinema stage or click any glowing frame to open its case study.</p>
-    </div>
+  <div class="pin-track" id="wallTrack">
+    <section class="pin-stage wall-stage" aria-label="Curved 3D Cinema Wall">
+      <div class="wall-caption-top" id="wallCaption">
+        <span class="kicker">ACT IV · IMMERSIVE SHOWREEL</span>
+        <h2 class="cinzel" style="font-size:clamp(1.6rem,3.4vw,2.8rem);letter-spacing:0.16em;">BUILD WITHOUT LIMITS</h2>
+      </div>
 
-    <div class="wall-viewport" id="wallViewport">
-      <div class="wall-cylinder" id="wallCylinder"></div>
-    </div>
+      <div class="wall-floor-rings" aria-hidden="true">
+        <span style="--i:0;"></span>
+        <span style="--i:1;"></span>
+        <span style="--i:2;"></span>
+        <span style="--i:3;"></span>
+        <span style="--i:4;"></span>
+      </div>
 
-    <div class="wall-controls">
-      <button type="button" class="wall-btn" id="panLeftBtn">← Pan Left</button>
-      <button type="button" class="wall-btn" id="panCenterBtn">Center Stage</button>
-      <button type="button" class="wall-btn" id="panRightBtn">Pan Right →</button>
-    </div>
-  </section>
+      <div class="wall-perspective" id="wallPerspective">
+        <div class="wall-rig" id="wallRig"></div>
+      </div>
+    </section>
+  </div>
 
   <!-- =======================================================================
-       ACT 05: CRIMSON PROJECTS GRID (00:00 SIGNATURE FRAME)
+       ACT 05: CRIMSON PROJECTS. SHOWCASE GRID (EXACT 00:00 SHOT!)
   ======================================================================= -->
   <section class="projects-sec" id="projects" aria-label="Selected Projects">
     <div class="projects-inner">
       <div class="projects-head">
-        <span class="kicker-gold" style="color:var(--crimson-bright);">ACT V · SELECTED RELEASES</span>
+        <span class="kicker" style="color:var(--crimson-bright);">SELECTED WORKS</span>
         <h2 class="projects-title">PROJECTS<span>.</span></h2>
-
+        <div class="projects-rule"></div>
         <div class="filter-row" id="filterRow">
           <button type="button" class="filter-btn is-active" data-cat="All">All</button>
           <button type="button" class="filter-btn" data-cat="Web & 3D">Web &amp; 3D</button>
@@ -1286,447 +1187,254 @@
     </div>
   </section>
 
-  <!-- Closing Footer -->
   <footer class="footer">
-    <span class="kicker-gold" style="margin-bottom:0.8rem;">READY FOR THE NEXT FRAME?</span>
+    <span class="kicker" style="margin-bottom:0.75rem;">NEXT PRODUCTION</span>
     <h2>LET’S DIRECT SOMETHING <span>UNFORGETTABLE.</span></h2>
-    <button type="button" class="nav-cta" id="footerBookBtn" style="padding:0.85rem 1.8rem;font-size:0.78rem;">
+    <button type="button" class="nav-cta" id="footerBookBtn" style="padding:0.82rem 1.7rem;font-size:0.75rem;">
       <span class="live-dot"></span>
-      <span>Start a Conversation</span>
+      <span>Commission a Portfolio</span>
     </button>
-
     <div class="footer-meta">
-      <span>© 2026 VIKRAM · Creative Direction &amp; Web Cinema</span>
+      <span>© 2026 VIKRAM · Cinematic Portfolio</span>
       <span>Sample Showcase by Mexperience Studio</span>
     </div>
   </footer>
 
-  <!-- Case Study Lightbox Modal -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-box" id="modalBox"></div>
   </div>
 
   <script>
     (() => {
+      const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+      const range = (v, a, b) => clamp((v - a) / (b - a));
+      const easeOut = (t) => 1 - Math.pow(1 - t, 3);
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       // =====================================================================
-      // 1. DATA — TIMELINE, CURVED 3D WALL, PROJECTS
+      // 1. DATA
       // =====================================================================
+      const TOOLS = [
+        {
+          name: 'Figma',
+          role: 'Design systems, kinetic UI architecture & interactive prototyping',
+          tx: -34, ty: -1, scale: 1.38, glow: 'rgba(162,89,255,0.75)',
+          svg: `<svg width="56" height="56" viewBox="0 0 38 57" fill="none"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0Z" fill="#1ABCFE"/><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0Z" fill="#0ACF83"/><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262"/><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" fill="#A259FF"/></svg>`
+        },
+        {
+          name: 'After Effects',
+          role: 'Cinema motion graphics, title sequences & VFX compositing',
+          tx: -16, ty: 2, scale: 1.05, glow: 'rgba(153,153,255,0.75)',
+          svg: `<div style="width:52px;height:52px;border-radius:12px;background:#00005B;border:2px solid #9999FF;display:grid;place-items:center;font-weight:800;font-size:1.35rem;color:#9999FF;box-shadow:0 0 24px rgba(153,153,255,0.45);">Ae</div>`
+        },
+        {
+          name: 'Premiere Pro',
+          role: 'Commercial editing, sound pacing & colour pipelines',
+          tx: -19, ty: 19, scale: 0.96, glow: 'rgba(234,119,255,0.7)',
+          svg: `<div style="width:48px;height:48px;border-radius:11px;background:#00005B;border:2px solid #EA77FF;display:grid;place-items:center;font-weight:800;font-size:1.25rem;color:#EA77FF;box-shadow:0 0 22px rgba(234,119,255,0.42);">Pr</div>`
+        },
+        {
+          name: 'Claude',
+          role: 'Creative engineering, GLSL shaders & rapid interactive builds',
+          tx: 22, ty: -24, scale: 1.18, glow: 'rgba(229,139,91,0.85)',
+          svg: `<svg width="52" height="52" viewBox="0 0 36 36" fill="none"><g stroke="#E58B5B" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="2.5" x2="18" y2="33.5"/><line x1="2.5" y1="18" x2="33.5" y2="18"/><line x1="7" y1="7" x2="29" y2="29"/><line x1="29" y1="7" x2="7" y2="29"/><line x1="11.5" y1="4" x2="24.5" y2="32"/><line x1="32" y1="11.5" x2="4" y2="24.5"/></g></svg>`
+        },
+        {
+          name: 'Midjourney',
+          role: 'Cinematic art direction, lighting studies & visual look-dev',
+          tx: 34, ty: 3, scale: 1.12, glow: 'rgba(245,185,66,0.75)',
+          svg: `<svg width="54" height="54" viewBox="0 0 36 36" fill="none"><path d="M5 27c7-2 19-2 26 0" stroke="#FDE7B8" stroke-width="2.1" stroke-linecap="round"/><path d="M10 24c2.5-7 5.5-13 8-17 1.2 6.5 3 12 5.2 17" stroke="#FDE7B8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 10c4.5 3.2 7.5 7.5 9.5 13.5" stroke="#F5B942" stroke-width="2.1" stroke-linecap="round"/></svg>`
+        },
+        {
+          name: 'Photoshop',
+          role: 'Key-art retouching, movie poster compositing & colour grading',
+          tx: -31, ty: 24, scale: 0.9, glow: 'rgba(49,168,255,0.7)',
+          svg: `<div style="width:46px;height:46px;border-radius:11px;background:#001E36;border:2px solid #31A8FF;display:grid;place-items:center;font-weight:800;font-size:1.2rem;color:#31A8FF;box-shadow:0 0 20px rgba(49,168,255,0.4);">Ps</div>`
+        },
+        {
+          name: 'Blender',
+          role: '3D product staging, lighting rigs & real-time WebGL assets',
+          tx: -23, ty: -24, scale: 0.96, glow: 'rgba(245,121,42,0.75)',
+          svg: `<svg width="48" height="48" viewBox="0 0 36 36" fill="none"><circle cx="20" cy="20" r="8" stroke="#F5792A" stroke-width="3.2"/><circle cx="20" cy="20" r="3.6" fill="#26A7DE"/><path d="M7 14l9 1M4 21l8-1M11 28l5-4" stroke="#F5792A" stroke-width="2.8" stroke-linecap="round"/></svg>`
+        },
+        {
+          name: 'Webflow',
+          role: 'Fluid production web builds & bespoke client launches',
+          tx: 26, ty: 22, scale: 1.0, glow: 'rgba(20,110,245,0.8)',
+          svg: `<div style="width:48px;height:48px;border-radius:11px;background:#146EF5;display:grid;place-items:center;font-weight:900;font-size:1.3rem;color:#fff;box-shadow:0 0 24px rgba(20,110,245,0.55);">W</div>`
+        },
+        {
+          name: 'Three.js',
+          role: '60fps real-time 3D interactive worlds & scroll cinema',
+          tx: 16, ty: 4, scale: 0.92, glow: 'rgba(255,255,255,0.6)',
+          svg: `<svg width="44" height="44" viewBox="0 0 36 36" fill="none"><polygon points="18,4 32,30 4,30" stroke="#fff" stroke-width="2" fill="rgba(255,255,255,0.08)"/><polygon points="18,12 25,26 11,26" stroke="#f5b942" stroke-width="1.6"/></svg>`
+        }
+      ];
+
+      // Exact diagonal curved sweep coordinates matching 00:18 -> 00:21!
       const TIMELINE = [
-        {
-          year: '2021',
-          role: 'First Visual Stories',
-          desc: 'Began crafting editorial posters, indie film titles, and nocturnal photography studies.',
-          img: '/samples/assets/vikram/proj-5.webp',
-          arcY: '26px',
-          arcRot: '14deg',
-        },
-        {
-          year: '2022',
-          role: 'Motion & Post Craft',
-          desc: 'Mastered After Effects kinetic choreography, colour grading, and short-form commercial reels.',
-          img: '/samples/assets/vikram/proj-6.webp',
-          arcY: '8px',
-          arcRot: '8deg',
-        },
-        {
-          year: '2023',
-          role: 'Interactive Web & UI',
-          desc: 'Merged cinema pacing with Figma systems and scroll-choreographed landing experiences.',
-          img: '/samples/assets/vikram/proj-9.webp',
-          arcY: '-8px',
-          arcRot: '3deg',
-        },
-        {
-          year: '2024',
-          role: '3D Spatial Flagships',
-          desc: 'Engineered WebGL & Three.js worlds for luxury launches, music tours, and automotive films.',
-          img: '/samples/assets/vikram/proj-10.webp',
-          arcY: '-8px',
-          arcRot: '-3deg',
-        },
-        {
-          year: '2025',
-          role: 'AI-Assisted Direction',
-          desc: 'Pioneered hybrid real-time 3D + generative look-dev pipelines for high-impact brand stories.',
-          img: '/samples/assets/vikram/proj-11.webp',
-          arcY: '8px',
-          arcRot: '-8deg',
-        },
-        {
-          year: '2026',
-          role: 'Creative Director',
-          desc: 'Leading full-stack digital cinema, interactive flagships, and film-grade web experiences.',
-          img: '/samples/assets/vikram/proj-1.webp',
-          arcY: '26px',
-          arcRot: '-14deg',
-        },
+        { year: '2021', role: 'Visual Foundations', desc: 'Indie film titles, posters & nocturnal photography.', img: '/samples/assets/vikram/proj-5.webp', cx: 33, cy: 36, rot: 14 },
+        { year: '2022', role: 'Motion & Post Craft', desc: 'Kinetic typography, After Effects & commercial reels.', img: '/samples/assets/vikram/proj-6.webp', cx: 43, cy: 43, rot: 9 },
+        { year: '2023', role: 'Interactive Web UI', desc: 'Figma systems & scroll-choreographed flagships.', img: '/samples/assets/vikram/proj-9.webp', cx: 53, cy: 49, rot: 4 },
+        { year: '2024', role: '3D Spatial Worlds', desc: 'Three.js WebGL stages & luxury digital launches.', img: '/samples/assets/vikram/proj-10.webp', cx: 63, cy: 53, rot: -3 },
+        { year: '2025', role: 'AI Visual Direction', desc: 'Hybrid real-time 3D + generative cinema pipelines.', img: '/samples/assets/vikram/proj-11.webp', cx: 74, cy: 55, rot: -9 },
+        { year: '2026', role: 'Creative Director', desc: 'Directing end-to-end digital cinema & web brands.', img: '/samples/assets/vikram/proj-1.webp', cx: 85, cy: 55, rot: -14 },
       ];
 
       const PROJECTS = [
         {
           id: 'neural-studio',
-          title: 'Neural Craft OS',
+          title: 'Good Evening, Vikram',
+          label: 'Neural Craft OS',
           cat: 'Web & 3D',
           year: '2026',
           img: '/samples/assets/vikram/proj-9.webp',
-          summary: 'Obsidian glass AI creative workstation interface bathed in ruby telemetry and fluid micro-motion.',
+          summary: 'Obsidian glass AI creative workstation bathed in ruby telemetry and fluid micro-interactions.',
           stack: ['Figma', 'Three.js', 'GLSL Shaders', 'React'],
         },
         {
           id: 'orbital-world',
-          title: 'Helios Spatial Web',
+          title: 'Build Without Limits',
+          label: 'Helios Spatial Web',
           cat: 'Web & 3D',
           year: '2026',
           img: '/samples/assets/vikram/proj-10.webp',
-          summary: 'Interactive molten-gold orbital planet and volumetric light-ray showcase built at 60fps in WebGL.',
-          stack: ['Three.js', 'Blender', 'Custom Bloom', 'GSAP'],
+          summary: 'Interactive molten-gold orbital planet and volumetric light-ray showcase running at 60fps.',
+          stack: ['Three.js', 'Blender', 'Custom Bloom', 'WebGL'],
         },
         {
           id: 'monolith-gt',
-          title: 'Monolith GT Film',
+          title: 'Velocity In Motion',
+          label: 'Monolith GT Film',
           cat: 'Cinema',
           year: '2025',
           img: '/samples/assets/vikram/proj-11.webp',
-          summary: 'Anamorphic IMAX launch film pairing brutalist concrete architecture with ember-orange rim lighting.',
+          summary: 'Anamorphic IMAX launch film pairing brutalist architecture with ember-orange rim light.',
           stack: ['Cinematography', 'DaVinci Resolve', 'After Effects'],
         },
         {
-          id: 'apex-hypercar',
-          title: 'Apex Hypercar Studio',
+          id: 'turn-designs',
+          title: 'I Turn Designs Into Reality',
+          label: 'Apex Carbon Configurator',
           cat: 'Branding',
           year: '2025',
           img: '/samples/assets/vikram/proj-1.webp',
-          summary: 'High-contrast digital configurator and dark studio key-art system for a carbon-body electric coupe.',
+          summary: 'High-contrast dark studio configurator and key-art system for a carbon electric hypercar.',
           stack: ['Art Direction', '3D Look-Dev', 'Web Design'],
         },
         {
           id: 'eclipse-tour',
-          title: 'Eclipse Arena Tour',
+          title: 'More Than A Stage',
+          label: 'Eclipse Arena Tour',
           cat: 'Cinema',
           year: '2024',
           img: '/samples/assets/vikram/proj-2.webp',
-          summary: 'Live stage visuals, laser-synced motion backdrops, and tour documentary campaign direction.',
-          stack: ['Stage Visuals', 'Premiere Pro', 'TouchDesigner'],
+          summary: 'Laser-synced arena stage visuals, motion backdrops, and tour documentary campaign.',
+          stack: ['Stage Visuals', 'Premiere Pro', 'Motion Graphics'],
         },
         {
           id: 'solitaire-vault',
-          title: 'Noir Solitaire House',
+          title: 'Refracted Midnight Luxury',
+          label: 'Noir Solitaire House',
           cat: 'Branding',
           year: '2024',
           img: '/samples/assets/vikram/proj-3.webp',
-          summary: 'High-jewellery digital flagship with velvet-black macro lighting and spectral dispersion studies.',
+          summary: 'Fine-jewellery digital flagship with velvet-black macro lighting and spectral refraction.',
           stack: ['Creative Direction', 'Photography', 'UI Design'],
         },
       ];
 
+      // 10 Curved IMAX Wall Screens matching 00:24 -> 00:25
       const WALL_ITEMS = [
-        { label: 'FLAGSHIP 01', title: 'Transform Experiences', img: '/samples/assets/vikram/proj-9.webp', projId: 'neural-studio' },
-        { label: 'SPATIAL 02', title: 'Build Without Limits', img: '/samples/assets/vikram/proj-10.webp', projId: 'orbital-world' },
-        { label: 'CINEMA 03', title: 'Velocity In Motion', img: '/samples/assets/vikram/proj-11.webp', projId: 'monolith-gt' },
-        { label: 'SHOWCASE 04', title: 'Apex Carbon Study', img: '/samples/assets/vikram/proj-1.webp', projId: 'apex-hypercar' },
-        { label: 'ARENA 05', title: 'More Than A Stage', img: '/samples/assets/vikram/proj-2.webp', projId: 'eclipse-tour' },
-        { label: 'LUXURY 06', title: 'Refracted Light', img: '/samples/assets/vikram/proj-3.webp', projId: 'solitaire-vault' },
-        { label: 'ATHLETICS 07', title: 'More Than A Game', img: '/samples/assets/vikram/proj-4.webp', projId: 'monolith-gt' },
-        { label: 'OPTICS 08', title: 'Cinema Glass', img: '/samples/assets/vikram/proj-5.webp', projId: 'monolith-gt' },
-        { label: 'REEL 09', title: 'Midnight Frames', img: '/samples/assets/vikram/proj-7.webp', projId: 'eclipse-tour' },
-        { label: 'HERITAGE 10', title: 'Designing Tomorrow', img: '/samples/assets/vikram/proj-8.webp', projId: 'solitaire-vault' },
+        { label: 'SHOWCASE', title: 'Transform Experiences', img: '/samples/assets/vikram/proj-9.webp', projId: 'neural-studio' },
+        { label: 'FLAGSHIP', title: 'Build Without Limits', img: '/samples/assets/vikram/proj-10.webp', projId: 'orbital-world' },
+        { label: 'CINEMA', title: 'Velocity In Motion', img: '/samples/assets/vikram/proj-11.webp', projId: 'monolith-gt' },
+        { label: 'AUTOMOTIVE', title: 'Apex Carbon Study', img: '/samples/assets/vikram/proj-1.webp', projId: 'turn-designs' },
+        { label: 'LIVE TOUR', title: 'More Than A Stage', img: '/samples/assets/vikram/proj-2.webp', projId: 'eclipse-tour' },
+        { label: 'LUXURY', title: 'Refracted Light', img: '/samples/assets/vikram/proj-3.webp', projId: 'solitaire-vault' },
+        { label: 'ATHLETICS', title: 'More Than A Game', img: '/samples/assets/vikram/proj-4.webp', projId: 'monolith-gt' },
+        { label: 'OPTICS', title: 'Cinema Glass', img: '/samples/assets/vikram/proj-5.webp', projId: 'monolith-gt' },
+        { label: 'DIRECTING', title: 'Midnight Frames', img: '/samples/assets/vikram/proj-7.webp', projId: 'eclipse-tour' },
+        { label: 'FUTURE', title: 'Designing A Cleaner Tomorrow', img: '/samples/assets/vikram/proj-8.webp', projId: 'solitaire-vault' },
       ];
 
       // =====================================================================
-      // 2. HERO MOUSE PARALLAX
+      // 2. BUILD DYNAMIC ELEMENTS
       // =====================================================================
-      const heroStage = document.getElementById('heroStage');
-      const heroWordWrap = document.getElementById('heroWordWrap');
-      const heroPortraitWrap = document.getElementById('heroPortraitWrap');
-      if (!reduced) {
-        heroStage.addEventListener('pointermove', (e) => {
-          const r = heroStage.getBoundingClientRect();
-          const nx = (e.clientX - r.left) / r.width - 0.5;
-          const ny = (e.clientY - r.top) / r.height - 0.5;
-          heroWordWrap.style.transform = `translate(calc(-50% + ${(-nx * 26).toFixed(1)}px), calc(-50% + ${(-ny * 16).toFixed(1)}px))`;
-          heroPortraitWrap.style.transform = `translate(${(nx * 14).toFixed(1)}px, ${(ny * 8).toFixed(1)}px)`;
-        });
-      }
-
-      // =====================================================================
-      // 3. ACT 02: INTERACTIVE ORBITING TOOLS + SWIRLING NEON RIBBONS CANVAS
-      // =====================================================================
-      const toolHud = document.getElementById('toolHud');
-      const toolNodes = Array.from(document.querySelectorAll('.tool-node'));
-      toolNodes.forEach((btn) => {
+      // Universe floating tools
+      const uIconsLayer = document.getElementById('uIconsLayer');
+      const uHud = document.getElementById('uHud');
+      const toolEls = TOOLS.map((t, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'u-tool';
+        btn.style.setProperty('--g', t.glow);
+        btn.innerHTML = `${t.svg}<span>${t.name}</span>`;
         btn.addEventListener('click', () => {
-          toolNodes.forEach((b) => b.classList.toggle('is-picked', b === btn));
-          toolHud.innerHTML = `<strong>${btn.dataset.tool}</strong> — ${btn.dataset.role}`;
+          uHud.innerHTML = `<strong>${t.name}</strong> — ${t.role}`;
         });
+        uIconsLayer.appendChild(btn);
+        return { el: btn, spec: t, phase: idx * 0.9 };
       });
 
-      const ribbonCanvas = document.getElementById('ribbonCanvas');
-      const rCtx = ribbonCanvas.getContext('2d');
-      function resizeCanvas(c) {
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
-        const w = c.clientWidth || window.innerWidth;
-        const h = c.clientHeight || window.innerHeight;
-        c.width = Math.round(w * dpr);
-        c.height = Math.round(h * dpr);
-        const ctx = c.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        return { w, h };
-      }
-
-      let rSize = resizeCanvas(ribbonCanvas);
-      const sparks = Array.from({ length: 75 }, () => ({
-        a: Math.random() * Math.PI * 2,
-        r: 90 + Math.random() * 340,
-        yOff: (Math.random() - 0.5) * 260,
-        sp: 0.004 + Math.random() * 0.009,
-        sz: 1 + Math.random() * 2.2,
-      }));
-
-      function drawRibbons(t) {
-        const { w, h } = rSize;
-        rCtx.clearRect(0, 0, w, h);
-        const cx = w * 0.5;
-        const cy = h * 0.62;
-
-        // 3 swirling neon orange/gold orbital energy trails (00:08-00:15 signature!)
-        for (let k = 0; k < 3; k++) {
-          const rx = Math.min(w * 0.42, 340 + k * 95);
-          const ry = 82 + k * 34;
-          const tilt = -0.18 + k * 0.16;
-          const phase = t * (0.0009 + k * 0.0003) + k * 2.1;
-
-          rCtx.save();
-          rCtx.translate(cx, cy - k * 22);
-          rCtx.rotate(tilt);
-
-          const grad = rCtx.createLinearGradient(-rx, 0, rx, 0);
-          grad.addColorStop(0, 'rgba(255, 80, 20, 0)');
-          grad.addColorStop(0.28, 'rgba(255, 132, 36, 0.85)');
-          grad.addColorStop(0.55, 'rgba(255, 220, 145, 0.95)');
-          grad.addColorStop(0.82, 'rgba(227, 36, 18, 0.72)');
-          grad.addColorStop(1, 'rgba(255, 80, 20, 0)');
-
-          rCtx.beginPath();
-          for (let i = 0; i <= 72; i++) {
-            const ang = phase + (i / 72) * Math.PI * 1.35;
-            const px = Math.cos(ang) * rx;
-            const py = Math.sin(ang) * ry + Math.sin(ang * 2 + phase) * 14;
-            if (i === 0) rCtx.moveTo(px, py);
-            else rCtx.lineTo(px, py);
-          }
-          rCtx.strokeStyle = grad;
-          rCtx.lineWidth = 3.2 - k * 0.6;
-          rCtx.shadowColor = '#ff7b24';
-          rCtx.shadowBlur = 22;
-          rCtx.stroke();
-          rCtx.restore();
-        }
-
-        // Sparkling cosmic dust
-        sparks.forEach((s) => {
-          s.a += s.sp;
-          const px = cx + Math.cos(s.a) * s.r * (w / 1100);
-          const py = cy + Math.sin(s.a) * (s.r * 0.34) + s.yOff;
-          const op = 0.25 + 0.65 * Math.abs(Math.sin(t * 0.002 + s.a * 3));
-          rCtx.fillStyle = `rgba(255, 206, 128, ${op.toFixed(2)})`;
-          rCtx.beginPath();
-          rCtx.arc(px, py, s.sz, 0, Math.PI * 2);
-          rCtx.fill();
+      // Timeline diagonal arc cards
+      const tArcWrap = document.getElementById('tArcWrap');
+      const tCardEls = TIMELINE.map((item, idx) => {
+        const el = document.createElement('article');
+        el.className = 't-arc-card';
+        el.style.setProperty('--cx', `${item.cx}%`);
+        el.style.setProperty('--cy', `${item.cy}%`);
+        el.style.zIndex = String(10 + idx);
+        el.innerHTML = `
+          <div class="t-arc-year">${item.year}</div>
+          <img class="t-arc-img" src="${item.img}" alt="${item.role}" loading="lazy" />
+          <h3>${item.role}</h3>
+          <p>${item.desc}</p>
+        `;
+        el.addEventListener('click', () => {
+          openProjectModal(PROJECTS[idx % PROJECTS.length]);
         });
-      }
+        tArcWrap.appendChild(el);
+        return { el, spec: item, idx };
+      });
 
-      // =====================================================================
-      // 4. ACT 03: GOLDEN CLOCKWORK DIAL + CURVED TIMELINE (2021 - 2026)
-      // =====================================================================
-      const yearPillsEl = document.getElementById('yearPills');
-      const arcTrackEl = document.getElementById('arcTrack');
-      let activeYearIdx = 5;
-
-      function renderTimeline() {
-        yearPillsEl.innerHTML = '';
-        arcTrackEl.innerHTML = '';
-        TIMELINE.forEach((item, idx) => {
-          const pill = document.createElement('button');
-          pill.type = 'button';
-          pill.className = 'year-pill' + (idx === activeYearIdx ? ' is-active' : '');
-          pill.textContent = item.year;
-          pill.addEventListener('click', () => {
-            activeYearIdx = idx;
-            syncTimelineActive();
-          });
-          yearPillsEl.appendChild(pill);
-
-          const card = document.createElement('article');
-          card.className = 't-card' + (idx === activeYearIdx ? ' is-active' : '');
-          card.style.setProperty('--arcY', item.arcY);
-          card.style.setProperty('--arcRot', item.arcRot);
-          card.innerHTML = `
-            <div class="t-year">${item.year}</div>
-            <img class="t-thumb" src="${item.img}" alt="${item.role}" loading="lazy" />
-            <h3>${item.role}</h3>
-            <p>${item.desc}</p>
-          `;
-          card.addEventListener('click', () => {
-            activeYearIdx = idx;
-            syncTimelineActive();
-          });
-          arcTrackEl.appendChild(card);
-        });
-      }
-      function syncTimelineActive() {
-        yearPillsEl.querySelectorAll('.year-pill').forEach((el, i) => el.classList.toggle('is-active', i === activeYearIdx));
-        arcTrackEl.querySelectorAll('.t-card').forEach((el, i) => el.classList.toggle('is-active', i === activeYearIdx));
-      }
-      renderTimeline();
-
-      const clockCanvas = document.getElementById('clockCanvas');
-      const cCtx = clockCanvas.getContext('2d');
-      let cSize = resizeCanvas(clockCanvas);
-
-      function drawClockwork(t) {
-        const { w, h } = cSize;
-        cCtx.clearRect(0, 0, w, h);
-        const cx = w * 0.64;
-        const cy = h * 0.24;
-        const baseR = Math.min(w, h) * 0.34;
-
-        cCtx.save();
-        cCtx.translate(cx, cy);
-
-        // Glowing outer & inner golden clock rings
-        [1, 0.84, 0.62].forEach((mult, i) => {
-          cCtx.beginPath();
-          cCtx.arc(0, 0, baseR * mult, 0, Math.PI * 2);
-          cCtx.strokeStyle = `rgba(245, 185, 66, ${0.32 - i * 0.07})`;
-          cCtx.lineWidth = i === 0 ? 1.8 : 1;
-          cCtx.stroke();
-        });
-
-        // Rotating 60 precision tick marks
-        cCtx.save();
-        cCtx.rotate(t * 0.00008);
-        for (let i = 0; i < 60; i++) {
-          const a = (i / 60) * Math.PI * 2;
-          const major = i % 5 === 0;
-          const r0 = baseR * (major ? 0.85 : 0.91);
-          const r1 = baseR * 0.98;
-          cCtx.beginPath();
-          cCtx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
-          cCtx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
-          cCtx.strokeStyle = major ? 'rgba(255, 214, 128, 0.72)' : 'rgba(245, 185, 66, 0.28)';
-          cCtx.lineWidth = major ? 2 : 1;
-          cCtx.stroke();
-        }
-        cCtx.restore();
-
-        // Clock hands
-        const drawHand = (angle, len, width, alpha) => {
-          cCtx.save();
-          cCtx.rotate(angle);
-          cCtx.beginPath();
-          cCtx.moveTo(-14, 0);
-          cCtx.lineTo(len, 0);
-          cCtx.strokeStyle = `rgba(255, 214, 128, ${alpha})`;
-          cCtx.lineWidth = width;
-          cCtx.shadowColor = '#f5b942';
-          cCtx.shadowBlur = 14;
-          cCtx.stroke();
-          cCtx.restore();
-        };
-        drawHand(-0.65 + t * 0.00004, baseR * 0.56, 2.4, 0.85);
-        drawHand(0.45 + t * 0.00022, baseR * 0.78, 1.5, 0.7);
-
-        // Diagonal golden anamorphic flare beam shooting across clock (00:20 signature!)
-        cCtx.save();
-        cCtx.rotate(-0.42 + Math.sin(t * 0.0004) * 0.05);
-        const beam = cCtx.createLinearGradient(-baseR * 1.8, 0, baseR * 1.8, 0);
-        beam.addColorStop(0, 'rgba(255, 140, 32, 0)');
-        beam.addColorStop(0.45, 'rgba(255, 200, 96, 0.45)');
-        beam.addColorStop(0.5, 'rgba(255, 248, 220, 0.92)');
-        beam.addColorStop(0.55, 'rgba(255, 160, 48, 0.45)');
-        beam.addColorStop(1, 'rgba(255, 140, 32, 0)');
-        cCtx.fillStyle = beam;
-        cCtx.fillRect(-baseR * 1.8, -2, baseR * 3.6, 4);
-        cCtx.restore();
-
-        cCtx.restore();
-      }
-
-      // =====================================================================
-      // 5. ACT 04: CURVED 3D CINEMA ARCHIVE WALL (00:24 - 00:25)
-      // =====================================================================
-      const wallCylinder = document.getElementById('wallCylinder');
-      const wallViewport = document.getElementById('wallViewport');
-      let wallPanY = 0;
-
-      function buildCurvedWall() {
-        wallCylinder.innerHTML = '';
-        const radius = window.innerWidth < 760 ? 460 : 820;
+      // Curved 3D IMAX Wall
+      const wallRig = document.getElementById('wallRig');
+      const wallPerspective = document.getElementById('wallPerspective');
+      function buildWall() {
+        wallRig.innerHTML = '';
+        const radius = window.innerWidth < 760 ? 460 : 810;
         WALL_ITEMS.forEach((item, idx) => {
           const row = idx < 5 ? 0 : 1;
-          const col = idx % 5; // 0..4
-          const angleDeg = (col - 2) * 21.5; // crisp spacing with zero card overlap
-          const rowY = row === 0 ? -98 : 104;
+          const col = idx % 5;
+          const ang = (col - 2) * 21.5;
+          const wy = row === 0 ? -96 : 104;
 
-          const el = document.createElement('button');
-          el.type = 'button';
-          el.className = 'wall-screen';
-          el.style.setProperty('--rowY', `${rowY}px`);
-          el.style.setProperty('--ang', `${angleDeg}deg`);
-          el.style.setProperty('--depth', `${-radius}px`);
-          el.innerHTML = `
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'wall-panel';
+          btn.style.setProperty('--wy', `${wy}px`);
+          btn.style.setProperty('--wa', `${ang}deg`);
+          btn.style.setProperty('--wz', `${-radius}px`);
+          btn.innerHTML = `
             <img src="${item.img}" alt="${item.title}" loading="lazy" />
-            <div class="wall-screen-cap">
+            <div class="wall-panel-ov">
               <small>${item.label}</small>
               <strong>${item.title}</strong>
             </div>
           `;
-          el.addEventListener('click', () => {
+          btn.addEventListener('click', () => {
             const proj = PROJECTS.find((p) => p.id === item.projId) || PROJECTS[0];
             openProjectModal(proj);
           });
-          wallCylinder.appendChild(el);
+          wallRig.appendChild(btn);
         });
       }
-      buildCurvedWall();
+      buildWall();
 
-      function applyWallTransform(rx = 0, ry = 0) {
-        wallCylinder.style.transform = `translateZ(260px) rotateX(${rx.toFixed(2)}deg) rotateY(${(wallPanY + ry).toFixed(2)}deg)`;
-      }
-      applyWallTransform();
-
-      if (!reduced) {
-        wallViewport.addEventListener('pointermove', (e) => {
-          const r = wallViewport.getBoundingClientRect();
-          const nx = (e.clientX - r.left) / r.width - 0.5;
-          const ny = (e.clientY - r.top) / r.height - 0.5;
-          applyWallTransform(-ny * 8, -nx * 24);
-        });
-        wallViewport.addEventListener('pointerleave', () => applyWallTransform(0, 0));
-      }
-      document.getElementById('panLeftBtn').addEventListener('click', () => {
-        wallPanY = Math.min(28, wallPanY + 14);
-        applyWallTransform();
-      });
-      document.getElementById('panCenterBtn').addEventListener('click', () => {
-        wallPanY = 0;
-        applyWallTransform();
-      });
-      document.getElementById('panRightBtn').addEventListener('click', () => {
-        wallPanY = Math.max(-28, wallPanY - 14);
-        applyWallTransform();
-      });
-
-      // =====================================================================
-      // 6. ACT 05: CRIMSON PROJECTS GRID & CASE-STUDY / BOOKING MODAL
-      // =====================================================================
+      // Projects Grid (Act 05 — Exact 00:00)
       const projectsGrid = document.getElementById('projectsGrid');
-      const modalBackdrop = document.getElementById('modalBackdrop');
-      const modalBox = document.getElementById('modalBox');
       let activeCat = 'All';
-
       function renderProjects() {
         const list = activeCat === 'All' ? PROJECTS : PROJECTS.filter((p) => p.cat === activeCat);
         projectsGrid.innerHTML = '';
@@ -1734,14 +1442,16 @@
           const card = document.createElement('article');
           card.className = 'p-card';
           card.innerHTML = `
-            <div class="p-card-media">
-              <img src="${p.img}" alt="${p.title}" loading="lazy" />
-              <span class="p-badge">${p.cat}</span>
+            <div class="p-media">
+              <img src="${p.img}" alt="${p.label}" loading="lazy" />
+              <div class="p-overlay-tag">
+                <span class="p-pill">${p.cat}</span>
+                <span class="p-headline-in">${p.title}</span>
+              </div>
             </div>
-            <div class="p-card-body">
-              <h3>${p.title}</h3>
+            <div class="p-body">
               <p>${p.summary}</p>
-              <div class="p-card-foot">
+              <div class="p-foot">
                 <span>View Case Study →</span>
                 <span style="color:rgba(255,255,255,0.45);">${p.year}</span>
               </div>
@@ -1761,22 +1471,26 @@
         });
       });
 
+      // =====================================================================
+      // 3. MODAL (CASE STUDY & BOOKING)
+      // =====================================================================
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modalBox = document.getElementById('modalBox');
       function openProjectModal(p) {
         modalBox.innerHTML = `
-          <img class="modal-hero" src="${p.img}" alt="${p.title}" />
+          <img class="modal-hero" src="${p.img}" alt="${p.label}" />
           <div class="modal-content">
             <div class="modal-top">
               <div>
-                <span class="kicker-gold" style="margin-bottom:0.3rem;">${p.cat} · ${p.year}</span>
-                <h3 style="font-family:'Syne',sans-serif;font-size:1.75rem;color:#fff;">${p.title}</h3>
+                <span class="kicker" style="margin-bottom:0.25rem;">${p.cat} · ${p.year}</span>
+                <h3 style="font-family:'Syne',sans-serif;font-size:1.7rem;color:#fff;">${p.label}</h3>
               </div>
               <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">✕</button>
             </div>
-            <p style="margin-top:0.85rem;color:rgba(247,244,239,0.8);line-height:1.65;font-size:0.94rem;">${p.summary}</p>
+            <p style="margin-top:0.8rem;color:rgba(247,244,239,0.82);line-height:1.65;font-size:0.92rem;">${p.summary}</p>
             <div class="modal-tags">${p.stack.map((s) => `<span>${s}</span>`).join('')}</div>
             <button type="button" class="nav-cta" id="modalCommissionBtn" style="padding:0.75rem 1.4rem;">
-              <span class="live-dot"></span>
-              <span>Commission Similar Direction</span>
+              <span class="live-dot"></span><span>Commission Similar Work</span>
             </button>
           </div>
         `;
@@ -1785,23 +1499,22 @@
         document.getElementById('closeModalBtn').addEventListener('click', closeModal);
         document.getElementById('modalCommissionBtn').addEventListener('click', openBookingModal);
       }
-
       function openBookingModal() {
         modalBox.innerHTML = `
           <div class="modal-content">
             <div class="modal-top">
               <div>
-                <span class="kicker-gold" style="margin-bottom:0.3rem;">BOOK A CINEMATIC PROJECT</span>
-                <h3 style="font-family:'Syne',sans-serif;font-size:1.65rem;color:#fff;">Start Your Project</h3>
+                <span class="kicker" style="margin-bottom:0.25rem;">DIRECT BOOKING</span>
+                <h3 style="font-family:'Syne',sans-serif;font-size:1.6rem;color:#fff;">Start Your Cinematic Project</h3>
               </div>
               <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">✕</button>
             </div>
-            <form id="bookForm" style="display:grid;gap:0.9rem;margin-top:1.2rem;">
-              <input required type="text" placeholder="Your Name" style="padding:0.8rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.04);color:#fff;font-family:inherit;" />
-              <input required type="email" placeholder="Your Email" style="padding:0.8rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.04);color:#fff;font-family:inherit;" />
-              <textarea required rows="3" placeholder="Tell us about your portfolio, film, or brand experience..." style="padding:0.8rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.04);color:#fff;font-family:inherit;resize:vertical;"></textarea>
-              <div id="bookStatus" style="font-size:0.84rem;color:var(--gold);min-height:1.2em;"></div>
-              <button type="submit" class="nav-cta" style="justify-content:center;padding:0.85rem;">Send Brief →</button>
+            <form id="bookForm" style="display:grid;gap:0.85rem;margin-top:1.1rem;">
+              <input required type="text" placeholder="Your Name" style="padding:0.78rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.04);color:#fff;font-family:inherit;" />
+              <input required type="email" placeholder="Your Email" style="padding:0.78rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.04);color:#fff;font-family:inherit;" />
+              <textarea required rows="3" placeholder="Tell us about your portfolio, film, or brand experience..." style="padding:0.78rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.04);color:#fff;font-family:inherit;resize:vertical;"></textarea>
+              <div id="bookStatus" style="font-size:0.82rem;color:var(--gold);min-height:1.2em;"></div>
+              <button type="submit" class="nav-cta" style="justify-content:center;padding:0.82rem;">Send Brief →</button>
             </form>
           </div>
         `;
@@ -1810,11 +1523,10 @@
         document.getElementById('closeModalBtn').addEventListener('click', closeModal);
         document.getElementById('bookForm').addEventListener('submit', (e) => {
           e.preventDefault();
-          document.getElementById('bookStatus').textContent = 'Brief received — we will respond within 24 hours.';
+          document.getElementById('bookStatus').textContent = 'Brief received — we will reply within 24 hours.';
           e.target.reset();
         });
       }
-
       function closeModal() {
         modalBackdrop.classList.remove('is-open');
         modalBackdrop.setAttribute('aria-hidden', 'true');
@@ -1825,20 +1537,48 @@
       document.getElementById('footerBookBtn').addEventListener('click', openBookingModal);
 
       // =====================================================================
-      // 7. GLOBAL FLOATING EMBER CANVAS + SCROLL PROGRESS + ACTIVE NAV
+      // 4. CANVASES: EMBERS, FRONT+BACK CALLIGRAPHIC RIBBONS, GOLDEN CLOCKWORK
       // =====================================================================
       const emberCanvas = document.getElementById('emberCanvas');
       const eCtx = emberCanvas.getContext('2d');
-      let eSize = resizeCanvas(emberCanvas);
+      const rbCanvas = document.getElementById('ribbonBackCanvas');
+      const rbCtx = rbCanvas.getContext('2d');
+      const rfCanvas = document.getElementById('ribbonFrontCanvas');
+      const rfCtx = rfCanvas.getContext('2d');
+      const clkCanvas = document.getElementById('clockCanvas');
+      const cCtx = clkCanvas.getContext('2d');
 
-      const embers = Array.from({ length: 65 }, () => ({
+      function fitCanvas(c) {
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = c.clientWidth || window.innerWidth;
+        const h = c.clientHeight || window.innerHeight;
+        c.width = Math.round(w * dpr);
+        c.height = Math.round(h * dpr);
+        c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w, h };
+      }
+
+      let eSize = fitCanvas(emberCanvas);
+      let rSize = fitCanvas(rbCanvas);
+      fitCanvas(rfCanvas);
+      let cSize = fitCanvas(clkCanvas);
+
+      const embers = Array.from({ length: 68 }, () => ({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
         vx: (Math.random() - 0.5) * 0.35,
         vy: -0.25 - Math.random() * 0.55,
-        r: 0.8 + Math.random() * 2.1,
-        warm: Math.random() > 0.45,
-        a: 0.2 + Math.random() * 0.65,
+        r: 0.9 + Math.random() * 2.1,
+        red: Math.random() > 0.42,
+        a: 0.25 + Math.random() * 0.65,
+      }));
+
+      const uSparks = Array.from({ length: 85 }, () => ({
+        a: Math.random() * Math.PI * 2,
+        rad: 70 + Math.random() * 380,
+        yOff: (Math.random() - 0.5) * 260,
+        sp: 0.004 + Math.random() * 0.008,
+        sz: 1 + Math.random() * 2.3,
       }));
 
       function drawEmbers() {
@@ -1847,53 +1587,334 @@
         embers.forEach((p) => {
           p.x += p.vx;
           p.y += p.vy;
-          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-          if (p.x < -10) p.x = w + 10;
-          if (p.x > w + 10) p.x = -10;
-          eCtx.fillStyle = p.warm
-            ? `rgba(255, 72, 36, ${p.a})`
-            : `rgba(245, 190, 82, ${p.a * 0.85})`;
+          if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+          if (p.x < -8) p.x = w + 8;
+          if (p.x > w + 8) p.x = -8;
+          eCtx.fillStyle = p.red ? `rgba(255,68,32,${p.a})` : `rgba(245,192,84,${p.a * 0.85})`;
           eCtx.beginPath();
           eCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           eCtx.fill();
         });
       }
 
-      const scrollBar = document.getElementById('scrollBar');
-      const navAnchors = Array.from(document.querySelectorAll('.nav-links a'));
-      const secIds = ['hero', 'universe', 'timeline', 'archive', 'projects'];
+      function drawCalligraphicRibbons(t, uProg) {
+        const { w, h } = rSize;
+        rbCtx.clearRect(0, 0, w, h);
+        rfCtx.clearRect(0, 0, w, h);
+        const cx = w * 0.5;
+        const cy = h * 0.64;
+        const intensity = clamp(uProg * 2.2, 0.15, 1);
 
-      window.addEventListener('scroll', () => {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        scrollBar.style.width = `${(window.scrollY / max) * 100}%`;
+        // Back glowing orbital arcs + cosmic dust
+        for (let k = 0; k < 2; k++) {
+          const rx = Math.min(w * 0.44, 320 + k * 130);
+          const ry = 88 + k * 42;
+          const phase = t * (0.001 + k * 0.00035) + uProg * 3.2 + k * 1.9;
+          rbCtx.save();
+          rbCtx.translate(cx, cy - k * 24);
+          rbCtx.rotate(-0.22 + k * 0.38);
+          const g = rbCtx.createLinearGradient(-rx, 0, rx, 0);
+          g.addColorStop(0, 'rgba(255,80,18,0)');
+          g.addColorStop(0.3, `rgba(255,126,32,${0.78 * intensity})`);
+          g.addColorStop(0.58, `rgba(255,228,155,${0.95 * intensity})`);
+          g.addColorStop(1, 'rgba(227,32,16,0)');
+          rbCtx.beginPath();
+          for (let i = 0; i <= 72; i++) {
+            const ang = phase + (i / 72) * Math.PI * 1.35;
+            const px = Math.cos(ang) * rx;
+            const py = Math.sin(ang) * ry;
+            if (i === 0) rbCtx.moveTo(px, py); else rbCtx.lineTo(px, py);
+          }
+          rbCtx.strokeStyle = g;
+          rbCtx.lineWidth = 4.2 - k;
+          rbCtx.shadowColor = '#ff7b24';
+          rbCtx.shadowBlur = 24;
+          rbCtx.stroke();
+          rbCtx.restore();
+        }
 
-        let current = 'hero';
-        secIds.forEach((id) => {
-          const el = document.getElementById(id);
-          if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id;
+        // Foreground bright calligraphic neon ribbon whipping IN FRONT of the silhouette (00:08 - 00:15!)
+        const rxF = Math.min(w * 0.4, 390);
+        const phaseF = t * 0.0012 + uProg * 4.5;
+        rfCtx.save();
+        rfCtx.translate(cx, cy + 16);
+        rfCtx.rotate(-0.14 + Math.sin(phaseF * 0.4) * 0.08);
+        const gf = rfCtx.createLinearGradient(-rxF, -40, rxF, 40);
+        gf.addColorStop(0, 'rgba(255,90,22,0)');
+        gf.addColorStop(0.25, `rgba(255,148,40,${0.92 * intensity})`);
+        gf.addColorStop(0.5, `rgba(255,244,200,${1.0 * intensity})`);
+        gf.addColorStop(0.78, `rgba(255,96,26,${0.86 * intensity})`);
+        gf.addColorStop(1, 'rgba(255,60,18,0)');
+        rfCtx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const f = i / 60;
+          const px = (f - 0.5) * 2 * rxF;
+          const py = Math.sin(f * Math.PI * 2.2 + phaseF) * 58 + Math.cos(f * Math.PI * 1.1) * 26;
+          if (i === 0) rfCtx.moveTo(px, py); else rfCtx.lineTo(px, py);
+        }
+        rfCtx.strokeStyle = gf;
+        rfCtx.lineWidth = 4.5;
+        rfCtx.shadowColor = '#ff8e2b';
+        rfCtx.shadowBlur = 28;
+        rfCtx.stroke();
+        rfCtx.restore();
+
+        uSparks.forEach((s) => {
+          s.a += s.sp;
+          const px = cx + Math.cos(s.a) * s.rad * (w / 1120);
+          const py = cy + Math.sin(s.a) * (s.rad * 0.36) + s.yOff;
+          const op = (0.25 + 0.65 * Math.abs(Math.sin(t * 0.002 + s.a * 3))) * intensity;
+          rbCtx.fillStyle = `rgba(255,212,135,${op.toFixed(2)})`;
+          rbCtx.beginPath();
+          rbCtx.arc(px, py, s.sz, 0, Math.PI * 2);
+          rbCtx.fill();
         });
-        navAnchors.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${current}`));
-      }, { passive: true });
+      }
 
-      window.addEventListener('resize', () => {
-        eSize = resizeCanvas(emberCanvas);
-        rSize = resizeCanvas(ribbonCanvas);
-        cSize = resizeCanvas(clockCanvas);
-        buildCurvedWall();
-      });
+      function drawClockwork(t, tProg) {
+        const { w, h } = cSize;
+        cCtx.clearRect(0, 0, w, h);
+        const cx = w * 0.65;
+        const cy = h * 0.23;
+        const baseR = Math.min(w, h) * 0.36;
+        const reveal = easeOut(range(tProg, 0, 0.25));
+        const fadeOut = 1 - range(tProg, 0.72, 0.96);
 
-      function tick(now) {
-        if (!reduced) {
-          drawEmbers();
-          drawRibbons(now);
-          drawClockwork(now);
-          requestAnimationFrame(tick);
-        } else {
-          drawRibbons(1200);
-          drawClockwork(1200);
+        cCtx.save();
+        cCtx.globalAlpha = reveal * Math.max(0.22, fadeOut);
+        cCtx.translate(cx, cy);
+
+        // Concentric golden dial rings
+        [1, 0.85, 0.62].forEach((m, i) => {
+          cCtx.beginPath();
+          cCtx.arc(0, 0, baseR * m, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * reveal);
+          cCtx.strokeStyle = `rgba(245,185,66,${0.42 - i * 0.1})`;
+          cCtx.lineWidth = i === 0 ? 2 : 1.1;
+          cCtx.stroke();
+        });
+
+        // 60 rotating golden clock ticks
+        cCtx.save();
+        cCtx.rotate(t * 0.00007 + tProg * 0.8);
+        for (let i = 0; i < 60; i++) {
+          const a = (i / 60) * Math.PI * 2;
+          const major = i % 5 === 0;
+          const r0 = baseR * (major ? 0.86 : 0.92);
+          const r1 = baseR * 0.99;
+          cCtx.beginPath();
+          cCtx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
+          cCtx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
+          cCtx.strokeStyle = major ? 'rgba(255,218,136,0.78)' : 'rgba(245,185,66,0.28)';
+          cCtx.lineWidth = major ? 2.1 : 1;
+          cCtx.stroke();
+        }
+        cCtx.restore();
+
+        // Hands
+        const drawHand = (ang, len, lw, alpha) => {
+          cCtx.save();
+          cCtx.rotate(ang);
+          cCtx.beginPath();
+          cCtx.moveTo(-16, 0);
+          cCtx.lineTo(len, 0);
+          cCtx.strokeStyle = `rgba(255,222,144,${alpha})`;
+          cCtx.lineWidth = lw;
+          cCtx.shadowColor = '#f5b942';
+          cCtx.shadowBlur = 16;
+          cCtx.stroke();
+          cCtx.restore();
+        };
+        drawHand(-0.8 + tProg * 2.2, baseR * 0.56, 2.6, 0.9);
+        drawHand(0.35 + tProg * 6.5, baseR * 0.8, 1.6, 0.78);
+
+        // Blazing diagonal golden meteor beam (00:20 - 00:21 signature!)
+        const beamK = Math.sin(range(tProg, 0.18, 0.78) * Math.PI);
+        if (beamK > 0.02) {
+          cCtx.save();
+          cCtx.rotate(-0.46);
+          const bg = cCtx.createLinearGradient(-baseR * 2.1, 0, baseR * 2.1, 0);
+          bg.addColorStop(0, 'rgba(255,140,28,0)');
+          bg.addColorStop(0.42, `rgba(255,198,88,${0.52 * beamK})`);
+          bg.addColorStop(0.5, `rgba(255,252,232,${0.98 * beamK})`);
+          bg.addColorStop(0.58, `rgba(255,156,42,${0.52 * beamK})`);
+          bg.addColorStop(1, 'rgba(255,140,28,0)');
+          cCtx.fillStyle = bg;
+          cCtx.fillRect(-baseR * 2.1, -2.5, baseR * 4.2, 5);
+          cCtx.restore();
+        }
+        cCtx.restore();
+
+        // Sweeping golden glowing timeline guide curve connecting 2021 -> 2026 (00:17 - 00:21!)
+        const arcDraw = easeOut(range(tProg, 0.04, 0.55));
+        if (arcDraw > 0.01 && fadeOut > 0.05) {
+          cCtx.save();
+          cCtx.globalAlpha = 0.78 * fadeOut;
+          cCtx.beginPath();
+          const steps = Math.max(2, Math.round(50 * arcDraw));
+          for (let i = 0; i <= steps; i++) {
+            const f = i / 50;
+            const px = w * (0.22 + f * 0.64);
+            const py = h * (0.28 + Math.sin(f * Math.PI * 0.62) * 0.25);
+            if (i === 0) cCtx.moveTo(px, py); else cCtx.lineTo(px, py);
+          }
+          cCtx.strokeStyle = '#f5b942';
+          cCtx.lineWidth = 2.4;
+          cCtx.shadowColor = '#ff9824';
+          cCtx.shadowBlur = 18;
+          cCtx.stroke();
+          cCtx.restore();
         }
       }
-      requestAnimationFrame(tick);
+
+      // =====================================================================
+      // 5. SINGLE CONTINUOUS SCROLL CHOREOGRAPHY LOOP (ALL 5 ACTS!)
+      // =====================================================================
+      const heroTrack = document.getElementById('heroTrack');
+      const universeTrack = document.getElementById('universeTrack');
+      const timelineTrack = document.getElementById('timelineTrack');
+      const wallTrack = document.getElementById('wallTrack');
+      const projectsSec = document.getElementById('projects');
+
+      const heroWordWrap = document.getElementById('heroWordWrap');
+      const heroPortraitWrap = document.getElementById('heroPortraitWrap');
+      const heroWelcome = document.getElementById('heroWelcome');
+      const uTitleWrap = document.getElementById('uTitleWrap');
+      const uSilWrap = document.getElementById('uSilWrap');
+      const tLeftTitle = document.getElementById('tLeftTitle');
+      const tRingsHero = document.getElementById('tRingsHero');
+      const wallCaption = document.getElementById('wallCaption');
+      const scrollBar = document.getElementById('scrollBar');
+      const navAnchors = Array.from(document.querySelectorAll('.nav-links a'));
+
+      let mouseX = 0, mouseY = 0;
+      let sMouseX = 0, sMouseY = 0;
+      window.addEventListener('pointermove', (e) => {
+        mouseX = e.clientX / window.innerWidth - 0.5;
+        mouseY = e.clientY / window.innerHeight - 0.5;
+      }, { passive: true });
+
+      function pinProgress(el) {
+        const r = el.getBoundingClientRect();
+        const span = Math.max(1, r.height - window.innerHeight);
+        return clamp(-r.top / span, 0, 1);
+      }
+
+      let sHeroP = 0, sUnivP = 0, sTimeP = 0, sWallP = 0;
+
+      function updateChoreography(now) {
+        const k = reduced ? 1 : 0.14;
+        sHeroP += (pinProgress(heroTrack) - sHeroP) * k;
+        sUnivP += (pinProgress(universeTrack) - sUnivP) * k;
+        sTimeP += (pinProgress(timelineTrack) - sTimeP) * k;
+        sWallP += (pinProgress(wallTrack) - sWallP) * k;
+        sMouseX += (mouseX - sMouseX) * 0.08;
+        sMouseY += (mouseY - sMouseY) * 0.08;
+
+        // Scroll progress bar & active nav
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollBar.style.width = `${(window.scrollY / maxScroll) * 100}%`;
+        const sections = [
+          ['#heroTrack', heroTrack],
+          ['#universeTrack', universeTrack],
+          ['#timelineTrack', timelineTrack],
+          ['#wallTrack', wallTrack],
+          ['#projects', projectsSec],
+        ];
+        let activeHref = '#heroTrack';
+        sections.forEach(([href, el]) => {
+          if (el.getBoundingClientRect().top <= window.innerHeight * 0.42) activeHref = href;
+        });
+        navAnchors.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === activeHref));
+
+        // --- ACT 01: HERO SCROLL OUT (zoom & split crimson drama) ---
+        const hExit = range(sHeroP, 0.12, 1);
+        const hWordScale = 1 + hExit * 0.42;
+        const hPx = -sMouseX * 26;
+        const hPy = -sMouseY * 14;
+        heroWordWrap.style.transform = `translate(calc(-50% + ${hPx.toFixed(1)}px), calc(-50% + ${(hPy - hExit * 40).toFixed(1)}px)) scale(${hWordScale.toFixed(3)})`;
+        heroWordWrap.style.opacity = String(1 - range(sHeroP, 0.45, 0.98));
+        heroPortraitWrap.style.transform = `translate(calc(-50% + ${(sMouseX * 14).toFixed(1)}px), ${(hExit * 55).toFixed(1)}px) scale(${(1 + hExit * 0.12).toFixed(3)})`;
+        heroPortraitWrap.style.opacity = String(1 - range(sHeroP, 0.55, 0.98));
+        heroWelcome.style.opacity = String(1 - range(sHeroP, 0.1, 0.5));
+
+        // --- ACT 02: THE CREATIVE UNIVERSE (00:07 -> 00:15 3D fly-out!) ---
+        const uIn = easeOut(range(sUnivP, 0.0, 0.36));
+        const uOut = range(sUnivP, 0.84, 1.0);
+        const uVis = uIn * (1 - uOut);
+        uTitleWrap.style.opacity = String(uVis);
+        uTitleWrap.style.transform = `translate(-50%, ${((1 - uIn) * 32 - uOut * 30).toFixed(1)}px) scale(${(0.9 + uIn * 0.1).toFixed(3)})`;
+        uSilWrap.style.opacity = String(uVis);
+        uSilWrap.style.transform = `translate(-50%, ${((1 - uIn) * 70).toFixed(1)}px) scale(${(0.92 + sUnivP * 0.14).toFixed(3)})`;
+
+        // Orbiting iconic tools fly OUT from center depth as you scroll!
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        toolEls.forEach(({ el, spec, phase }) => {
+          const fly = easeOut(range(sUnivP, 0.04, 0.56));
+          const bobX = Math.cos(now * 0.001 + phase) * 9;
+          const bobY = Math.sin(now * 0.0013 + phase) * 11;
+          const targetX = (spec.tx / 100) * Math.min(vw, 1440);
+          const targetY = (spec.ty / 100) * vh;
+          const curX = targetX * (0.22 + fly * 0.78) + bobX - sMouseX * 36 * spec.scale;
+          const curY = targetY * (0.22 + fly * 0.78) + bobY - sMouseY * 22 * spec.scale;
+          const sc = (0.32 + fly * 0.68) * spec.scale * (1 + range(sUnivP, 0.55, 1) * 0.16);
+          el.style.transform = `translate(calc(-50% + ${curX.toFixed(1)}px), calc(-50% + ${curY.toFixed(1)}px)) scale(${sc.toFixed(3)})`;
+          el.style.opacity = String(clamp(fly * 1.4, 0, 1) * (1 - uOut));
+        });
+
+        // --- ACT 03: A JOURNEY THROUGH TIME (00:16 -> 00:22 clockwork + diagonal arc + rings crane!) ---
+        const tTitleIn = easeOut(range(sTimeP, 0.04, 0.24));
+        const tCrane = easeOut(range(sTimeP, 0.64, 0.90)); // 00:22 crane-down onto glowing rings!
+        tLeftTitle.style.opacity = String(tTitleIn * (1 - tCrane * 0.9));
+        tLeftTitle.style.transform = `translateY(${((1 - tTitleIn) * 28 - tCrane * 50).toFixed(1)}px)`;
+
+        // Sequentially fly in 2021 -> 2026 along diagonal curve, then lift into semicircular crown at 00:22!
+        tCardEls.forEach(({ el, spec, idx }) => {
+          const start = 0.08 + idx * 0.075;
+          const kIn = easeOut(range(sTimeP, start, start + 0.18));
+          // At tCrane -> 1 (00:22), cards lift cleanly above the golden rings silhouette
+          const liftY = -tCrane * (20 + (2.5 - Math.abs(idx - 2.5)) * 8);
+          const sc = (0.68 + kIn * 0.32) * (1 - tCrane * 0.14);
+          const ty = (1 - kIn) * 46 + liftY;
+          el.style.opacity = String(kIn);
+          el.style.transform = `translate(-50%, calc(-50% + ${ty.toFixed(1)}px)) rotateY(${spec.rot}deg) scale(${sc.toFixed(3)})`;
+        });
+
+        // 00:22 Golden floor rings + centered silhouette rise!
+        tRingsHero.style.opacity = String(easeOut(range(sTimeP, 0.56, 0.84)));
+        tRingsHero.style.transform = `translateY(${((1 - tCrane) * 85).toFixed(1)}px)`;
+
+        // --- ACT 04: CURVED 3D IMAX ARCHIVE WALL (00:23 -> 00:25 fly-in!) ---
+        const wFly = easeOut(range(sWallP, 0.06, 0.52));
+        const wScale = 0.46 + wFly * 0.54;
+        const wTiltX = (1 - wFly) * 16 - sMouseY * 8;
+        const wPanY = -sMouseX * 26;
+        wallRig.style.opacity = String(clamp(wFly * 1.35, 0, 1));
+        wallRig.style.transform = `translateZ(${(70 + wFly * 55).toFixed(0)}px) scale(${wScale.toFixed(3)}) rotateX(${wTiltX.toFixed(2)}deg) rotateY(${wPanY.toFixed(2)}deg)`;
+        wallCaption.style.opacity = String(wFly);
+        wallCaption.style.transform = `translate(-50%, ${((1 - wFly) * 24).toFixed(1)}px)`;
+
+        // Render live canvases
+        if (!reduced) {
+          drawEmbers();
+          drawCalligraphicRibbons(now, sUnivP);
+          drawClockwork(now, sTimeP);
+        } else {
+          drawCalligraphicRibbons(1200, 0.6);
+          drawClockwork(1200, 0.45);
+        }
+        requestAnimationFrame(updateChoreography);
+      }
+
+      window.addEventListener('resize', () => {
+        eSize = fitCanvas(emberCanvas);
+        rSize = fitCanvas(rbCanvas);
+        fitCanvas(rfCanvas);
+        cSize = fitCanvas(clkCanvas);
+        buildWall();
+      });
+
+      requestAnimationFrame(updateChoreography);
     })();
   </script>
 </body>
