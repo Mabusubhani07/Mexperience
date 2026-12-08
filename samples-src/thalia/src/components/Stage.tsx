@@ -1,6 +1,6 @@
 import {useEffect, useRef} from 'react';
-import {DURATION, FPS, FRAME_COUNT, loadFrames, type FrameSet} from '../lib/frames';
-import {clamp, pinProgress, range} from '../lib/math';
+import {DURATION, FPS, FRAME_COUNT, createFrameStore, type FrameSet, type FrameSource} from '../lib/frames';
+import {clamp, range} from '../lib/math';
 import {onFrame} from '../lib/scroll';
 import {CARDS, HERO_OUT, OUTRO_IN, REMAP, cardAmount, focalAt, holdAmount} from '../lib/timeline';
 import {products} from '../content';
@@ -10,7 +10,7 @@ import {Outro} from './Outro';
 import {ChapterRail} from './ChapterRail';
 
 /** Frames the preloader waits for before lifting (coarse spread across the film). */
-const READY_AT = 28;
+const READY_AT = 24;
 
 type Props = {onProgress: (loaded: number) => void};
 
@@ -25,50 +25,77 @@ export function Stage({onProgress}: Props) {
   useEffect(() => {
     const section = root.current!;
     const canvas = canvasRef.current!;
-    const ctx = canvas.getContext('2d', {alpha: false})!;
-    const frames: (HTMLImageElement | undefined)[] = new Array(FRAME_COUNT);
-    let loaded = 0;
+    const ctx = canvas.getContext('2d', {alpha: false, desynchronized: true}) ?? canvas.getContext('2d', {alpha: false})!;
 
     const mobile = () => window.innerWidth < 768;
     const set: FrameSet = mobile() ? 'm' : 'd';
-    // The hero frame, then every hold frame, so each landing is sharp first.
     const holds = [0, 5, 10, 15, DURATION].map((s) => Math.round(s * FPS));
-    const cancel = loadFrames(set, holds, (i, img) => {
-      frames[i] = img;
-      loaded++;
-      if (loaded <= READY_AT + 1) onProgress(Math.min(1, loaded / READY_AT));
-      dirty = true;
-    });
 
-    // ---- canvas sizing -------------------------------------------------
+    let dirty = true;
+    const store = createFrameStore(
+      set,
+      holds,
+      (loaded) => {
+        if (loaded <= READY_AT + 1) onProgress(Math.min(1, loaded / READY_AT));
+      },
+      () => {
+        dirty = true;
+      },
+    );
+
+    // ---- cached DOM nodes & layout metrics (ZERO per-frame reflows!) ----
     let W = 0;
     let H = 0;
     let dpr = 1;
-    const resize = () => {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+    let isMob = mobile();
+    let secTop = 0;
+    let secHeight = 1;
+    let secSpan = 1;
+    const cardW = [0, 0, 0];
+    const cardH = [0, 0, 0];
+
+    const heroNodes = Array.from(heroRef.current?.querySelectorAll<HTMLElement>('[data-out]') ?? []);
+    const outroLines = Array.from(outroRef.current?.querySelectorAll<HTMLElement>('[data-line]') ?? []);
+    const railChNodes = Array.from(railRef.current?.querySelectorAll<HTMLElement>('[data-ch]') ?? []);
+    const cardKNodes = cardRefs.current.map((el) => Array.from(el?.querySelectorAll<HTMLElement>('[data-k]') ?? []));
+
+    const measure = () => {
+      isMob = mobile();
+      // Cap DPR at 1.25 so we never waste GPU upscaling past the source 1600px frames.
+      dpr = Math.min(1.25, window.devicePixelRatio || 1);
       W = canvas.clientWidth;
       H = canvas.clientHeight;
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.imageSmoothingQuality = 'high';
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'medium';
+
+      const rect = section.getBoundingClientRect();
+      secTop = rect.top + window.scrollY;
+      secHeight = section.offsetHeight;
+      secSpan = Math.max(1, secHeight - window.innerHeight);
+
+      cardRefs.current.forEach((el, i) => {
+        cardW[i] = el?.offsetWidth || W * 0.42;
+        cardH[i] = el?.offsetHeight || H * 0.66;
+      });
+      cardE.fill(-1);
       dirty = true;
     };
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
 
-    const nearest = (i: number) => {
-      for (let d = 0; d < FRAME_COUNT; d++) {
-        if (frames[i - d]) return frames[i - d]!;
-        if (frames[i + d]) return frames[i + d]!;
-      }
-      return undefined;
-    };
-
-    /** Cover-fit a frame into a rect, cropping around the jewel rather than the centre. */
-    const draw = (img: HTMLImageElement, rx: number, ry: number, rw: number, rh: number, fx: number, fy: number, zoom: number) => {
-      const iw = img.naturalWidth;
-      const ih = img.naturalHeight;
+    const draw = (
+      img: FrameSource,
+      rx: number,
+      ry: number,
+      rw: number,
+      rh: number,
+      fx: number,
+      fy: number,
+      zoom: number,
+    ) => {
+      const iw = 'naturalWidth' in img ? img.naturalWidth : img.width;
+      const ih = 'naturalHeight' in img ? img.naturalHeight : img.height;
       const s = Math.max(rw / iw, rh / ih) * zoom;
       const vw = rw / s;
       const vh = rh / s;
@@ -80,86 +107,91 @@ export function Stage({onProgress}: Props) {
     // ---- per-frame state ------------------------------------------------
     let playhead = 0;
     let last = performance.now();
-    let dirty = true;
     let lastKey = '';
+    let lastPrefetch = -1;
     const cardE = [0, 0, 0];
-    const heroEls = () => Array.from(heroRef.current?.querySelectorAll<HTMLElement>('[data-out]') ?? []);
-    let heroNodes = heroEls();
     let heroK = -1;
     let outroK = -1;
     let railState = '';
+    let lastChapter = -2;
 
-    const styleCard = (el: HTMLElement, e: number, side: 'left' | 'right', isMobile: boolean) => {
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(canvas);
+
+    const styleCard = (idx: number, e: number, side: 'left' | 'right') => {
+      const el = cardRefs.current[idx];
+      if (!el) return;
       const off = (1 - e) * 100;
-      el.style.transform = isMobile
-        ? `translate3d(0, ${off}%, 0)`
-        : `translate3d(${side === 'left' ? -off : off}%, 0, 0)`;
+      el.style.transform = isMob
+        ? `translate3d(0, ${off.toFixed(2)}%, 0)`
+        : `translate3d(${(side === 'left' ? -off : off).toFixed(2)}%, 0, 0)`;
       el.style.visibility = e < 0.002 ? 'hidden' : 'visible';
       el.style.pointerEvents = e > 0.6 ? 'auto' : 'none';
-      el.querySelectorAll<HTMLElement>('[data-k]').forEach((n, i) => {
+      const nodes = cardKNodes[idx];
+      for (let i = 0; i < nodes.length; i++) {
         const t = clamp((e - 0.3 - i * 0.06) / 0.45);
-        n.style.opacity = String(t);
-        n.style.transform = `translate3d(0, ${(1 - t) * 22}px, 0)`;
-      });
+        const n = nodes[i];
+        n.style.opacity = t.toFixed(3);
+        n.style.transform = `translate3d(0, ${((1 - t) * 22).toFixed(1)}px, 0)`;
+      }
     };
 
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      const {p: u, rect} = pinProgress(section);
-      const onScreen = rect.bottom > 0 && rect.top < window.innerHeight;
-      const isMobile = mobile();
 
-      // Playhead chases the remapped target but never slower than real time.
+      const sy = window.scrollY;
+      const u = clamp((sy - secTop) / secSpan);
+      const onScreen = sy + H > secTop - 80 && sy < secTop + secHeight + 80;
+
+      // Playhead chases the remapped target crisply (zero sluggish feel).
       const target = REMAP.at(u);
       const diff = target - playhead;
-      const step = Math.max(1.25, Math.abs(diff) * 3.2) * dt;
-      const prev = playhead;
+      const step = Math.max(1.8, Math.abs(diff) * 4.5) * dt;
       playhead = Math.abs(diff) <= step ? target : playhead + Math.sign(diff) * step;
-      const velocity = Math.abs(playhead - prev) / Math.max(dt, 1e-3); // film-seconds per second
 
       // Cards
       let active = -1;
       let activeE = 0;
-      CARDS.forEach((w, i) => {
+      for (let i = 0; i < CARDS.length; i++) {
+        const w = CARDS[i];
         const e = cardAmount(u, w);
-        if (e !== cardE[i]) {
+        if (Math.abs(e - cardE[i]) > 0.0005) {
           cardE[i] = e;
-          const el = cardRefs.current[i];
-          if (el) styleCard(el, e, w.side, isMobile);
+          styleCard(i, e, w.side);
           dirty = true;
         }
         if (e > activeE) {
           activeE = e;
           active = i;
         }
-      });
+      }
 
-      // Hero copy blurs away in a stagger.
+      // Hero copy fades & lifts cleanly on GPU (zero per-frame CSS blur rasterization!)
       const hk = range(u, HERO_OUT[0], HERO_OUT[1]);
-      if (hk !== heroK) {
+      if (Math.abs(hk - heroK) > 0.0005) {
         heroK = hk;
-        if (!heroNodes.length) heroNodes = heroEls();
         const stagger = 0.4 / Math.max(1, heroNodes.length - 1);
-        heroNodes.forEach((n, i) => {
+        for (let i = 0; i < heroNodes.length; i++) {
           const k = clamp((hk - i * stagger) / 0.6);
-          n.style.opacity = String(1 - k);
-          n.style.filter = k > 0.001 ? `blur(${(k * 14).toFixed(2)}px)` : 'none';
-          n.style.transform = `translate3d(0, ${(-k * 26).toFixed(1)}px, 0)`;
-        });
+          const n = heroNodes[i];
+          n.style.opacity = (1 - k).toFixed(3);
+          n.style.transform = `translate3d(0, ${(-k * 28).toFixed(1)}px, 0) scale(${(1 - k * 0.03).toFixed(4)})`;
+        }
         if (heroRef.current) heroRef.current.style.visibility = hk >= 1 ? 'hidden' : 'visible';
       }
 
       // Outro lines rise out of their masks.
       const ok = range(u, OUTRO_IN[0], OUTRO_IN[1]);
-      if (ok !== outroK && outroRef.current) {
+      if (Math.abs(ok - outroK) > 0.0005 && outroRef.current) {
         outroK = ok;
         outroRef.current.style.visibility = ok <= 0 ? 'hidden' : 'visible';
-        outroRef.current.querySelectorAll<HTMLElement>('[data-line]').forEach((n, i) => {
+        for (let i = 0; i < outroLines.length; i++) {
           const t = clamp((ok - i * 0.18) / 0.7);
           const e = 1 - Math.pow(1 - t, 3);
-          n.style.transform = `translate3d(0, ${(1 - e) * 110}%, 0)`;
-        });
+          outroLines[i].style.transform = `translate3d(0, ${((1 - e) * 110).toFixed(2)}%, 0)`;
+        }
         dirty = true;
       }
 
@@ -172,53 +204,49 @@ export function Stage({onProgress}: Props) {
         const rail = railRef.current;
         rail.style.opacity = chapter < 0 ? '0' : '1';
         rail.style.setProperty('--fill', fill.toFixed(4));
-        rail.querySelectorAll<HTMLElement>('[data-ch]').forEach((n, i) => n.toggleAttribute('data-on', i === chapter));
+        if (chapter !== lastChapter) {
+          lastChapter = chapter;
+          for (let i = 0; i < railChNodes.length; i++) {
+            railChNodes[i].toggleAttribute('data-on', i === chapter);
+          }
+        }
       }
 
       if (!onScreen || !W) return;
 
       const frameIndex = clamp(Math.round(playhead * FPS), 0, FRAME_COUNT - 1);
-      const key = `${frameIndex}|${active}|${activeE.toFixed(4)}|${ok.toFixed(3)}|${u.toFixed(4)}`;
+      if (Math.abs(frameIndex - lastPrefetch) >= 3) {
+        lastPrefetch = frameIndex;
+        store.prefetchAround(frameIndex);
+      }
+
+      const hold = active >= 0 ? holdAmount(u, CARDS[active]) : 0;
+      const zoom = 1 + 0.06 * activeE + 0.035 * hold * activeE;
+      const key = `${frameIndex}|${active}|${activeE.toFixed(3)}|${ok.toFixed(3)}|${zoom.toFixed(4)}`;
       if (!dirty && key === lastKey) return;
       lastKey = key;
       dirty = false;
-      const img = nearest(frameIndex);
+
+      const img = store.getNearest(frameIndex);
       if (!img) return;
 
-      // Region left for the film once a card is in.
       let rx = 0;
       let ry = 0;
       let rw = W;
       let rh = H;
       if (active >= 0) {
-        const card = cardRefs.current[active];
-        if (isMobile) {
-          rh = H - (card?.offsetHeight ?? H * 0.66) * activeE;
+        if (isMob) {
+          rh = H - cardH[active] * activeE;
         } else {
-          const cw = (card?.offsetWidth ?? W * 0.42) * activeE;
+          const cw = cardW[active] * activeE;
           rw = W - cw;
           if (CARDS[active].side === 'left') rx = cw;
         }
       }
 
       const [fx, fy] = focalAt(playhead);
-      // Lean in while a card is open, plus a slow drift through each hold.
-      const hold = active >= 0 ? holdAmount(u, CARDS[active]) : 0;
-      const zoom = 1 + 0.06 * activeE + 0.035 * hold * activeE;
+      draw(img, rx, ry, rw, rh, fx, fy, zoom);
 
-      // Motion blur at speed: let the previous frame linger.
-      const persist = clamp((velocity - 2.2) * 0.07, 0, 0.55);
-      if (persist > 0.01 && active < 0) {
-        ctx.globalAlpha = 1 - persist;
-        draw(img, rx, ry, rw, rh, fx, fy, zoom);
-        ctx.globalAlpha = 1;
-        dirty = true; // keep painting until the trail settles
-      } else {
-        ctx.globalAlpha = 1;
-        draw(img, rx, ry, rw, rh, fx, fy, zoom);
-      }
-
-      // Dim under the outro type.
       if (ok > 0) {
         ctx.fillStyle = `rgba(6,8,9,${(ok * 0.5).toFixed(3)})`;
         ctx.fillRect(0, 0, W, H);
@@ -226,16 +254,12 @@ export function Stage({onProgress}: Props) {
     };
 
     const off = onFrame(tick);
-    const onResize = () => {
-      cardE.fill(-1);
-      dirty = true;
-    };
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', measure);
     return () => {
       off();
-      cancel();
+      store.destroy();
       ro.disconnect();
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', measure);
     };
   }, [onProgress]);
 
@@ -243,7 +267,6 @@ export function Stage({onProgress}: Props) {
     <section ref={root} id="film" aria-label="The Deep End — film" className="relative h-[1500svh] max-md:h-[1300svh]">
       <div className="sticky top-0 h-svh overflow-hidden bg-ink">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden />
-        {/* Lens falloff + a floor of shadow for the type */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_45%,transparent_55%,rgb(6_8_9/0.55))]"
