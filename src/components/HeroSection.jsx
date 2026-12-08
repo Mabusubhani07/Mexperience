@@ -131,12 +131,9 @@ export default function HeroSection({ onNavigate }) {
         <div className="hero__ambient-orb hero__ambient-orb--2" aria-hidden="true" />
 
         <div ref={innerRef} className="mx-container hero__inner">
-          {/* Top Floating Creative Labels & Scene Telemetry */}
+          {/* Top Scene Telemetry */}
           <div className="hero__meta-bar hero-reveal">
-            <div className="hero__floating-labels">
-              <span className="hero__rec-dot" aria-hidden="true" />
-              <span>Writing / Film / Photography / Visual Stories</span>
-            </div>
+            <div aria-hidden="true" />
 
             <div className="hero__scene-telemetry" aria-label="Active background visual scene">
               <span>{currentScene.caption}</span>
