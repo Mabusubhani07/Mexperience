@@ -52,10 +52,11 @@
 
     .grain {
       position: fixed;
-      inset: -40%;
+      inset: 0;
       z-index: 80;
       pointer-events: none;
-      opacity: 0.04;
+      opacity: 0.035;
+      contain: strict;
       background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     }
 
@@ -64,9 +65,11 @@
       top: 0;
       left: 0;
       height: 2px;
-      width: 0%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
       background: linear-gradient(90deg, var(--crimson-bright), var(--gold));
-      box-shadow: 0 0 14px var(--crimson-bright);
       z-index: 95;
     }
 
@@ -82,8 +85,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: linear-gradient(180deg, rgba(3, 3, 5, 0.92) 0%, rgba(3, 3, 5, 0.42) 78%, transparent 100%);
-      backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(3, 3, 5, 0.94) 0%, rgba(3, 3, 5, 0.56) 72%, transparent 100%);
       opacity: 0;
       animation: navFadeIn 0.8s var(--ease) 0.95s forwards;
     }
@@ -372,23 +374,6 @@
     #ribbonBackCanvas { z-index: 2; }
     #ribbonFrontCanvas { z-index: 9; mix-blend-mode: screen; }
 
-    .u-side-text {
-      position: absolute;
-      top: 52%;
-      transform: translateY(-50%);
-      z-index: 2;
-      font-size: clamp(0.6rem, 0.78vw, 0.74rem);
-      font-weight: 700;
-      letter-spacing: 0.36em;
-      line-height: 2.35;
-      text-transform: uppercase;
-      color: rgba(255, 224, 195, 0.18);
-      pointer-events: none;
-    }
-    .u-side-text.left { left: 2.4vw; }
-    .u-side-text.right { right: 2.4vw; text-align: right; }
-    @media (max-width: 900px) { .u-side-text { display: none; } }
-
     .u-title-wrap {
       position: absolute;
       top: clamp(12%, 15vh, 18%);
@@ -463,8 +448,8 @@
       flex-direction: column;
       align-items: center;
       gap: 0.38rem;
-      cursor: pointer;
-      will-change: transform, opacity, filter;
+      pointer-events: none;
+      will-change: transform, opacity;
     }
     .u-tool span {
       font-size: 0.78rem;
@@ -473,26 +458,6 @@
       color: rgba(255, 248, 238, 0.95);
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
     }
-
-    .u-hud {
-      position: absolute;
-      bottom: 1.4rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 12;
-      padding: 0.56rem 1.2rem;
-      border-radius: 999px;
-      border: 1px solid rgba(245, 185, 66, 0.34);
-      background: rgba(10, 9, 8, 0.84);
-      backdrop-filter: blur(12px);
-      font-size: 0.76rem;
-      color: var(--gold-soft);
-      white-space: nowrap;
-      max-width: 92vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .u-hud strong { color: #fff; margin-right: 0.4rem; }
 
     /* =====================================================================
        ACT 03: A JOURNEY THROUGH TIME — NON-OVERLAPPING GOLDEN CURVE + 00:22 RINGS
@@ -1001,13 +966,6 @@
     <section class="pin-stage universe-stage" aria-label="The Creative Universe">
       <canvas id="ribbonBackCanvas" aria-hidden="true"></canvas>
 
-      <div class="u-side-text left" aria-hidden="true">
-        IDEAL<br />DESIGN<br />CREATE<br />ANIMATE<br />REPEAT
-      </div>
-      <div class="u-side-text right" aria-hidden="true">
-        SAAS UI<br />MOTION<br />3D WEB<br />SHADERS<br />CINEMA
-      </div>
-
       <div class="u-title-wrap" id="uTitleWrap">
         <span class="kicker">ACT II · DESIGN &amp; ENGINEERING ARSENAL</span>
         <h2 class="cinzel u-title">THE CREATIVE<br />UNIVERSE</h2>
@@ -1022,10 +980,6 @@
       <div id="uToolsHost" style="position:absolute;inset:0;pointer-events:none;"></div>
 
       <canvas id="ribbonFrontCanvas" aria-hidden="true"></canvas>
-
-      <div class="u-hud" id="uHud">
-        <strong>Orbiting in 3D space</strong> — click any tool to inspect how we ship SaaS &amp; web cinema.
-      </div>
     </section>
   </div>
 
@@ -1367,18 +1321,12 @@
       // =====================================================================
       // Act 02: 3D Orbiting Tools
       const uToolsHost = document.getElementById('uToolsHost');
-      const uHud = document.getElementById('uHud');
       const toolEls = TOOLS.map((spec) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'u-tool';
-        btn.style.pointerEvents = 'auto';
-        btn.innerHTML = `${spec.svg}<span>${spec.name}</span>`;
-        btn.addEventListener('click', () => {
-          uHud.innerHTML = `<strong>${spec.name}</strong> — ${spec.role}`;
-        });
-        uToolsHost.appendChild(btn);
-        return { el: btn, spec };
+        const node = document.createElement('div');
+        node.className = 'u-tool';
+        node.innerHTML = `${spec.svg}<span>${spec.name}</span>`;
+        uToolsHost.appendChild(node);
+        return { el: node, spec, lastZ: '' };
       });
 
       // Act 03: Non-overlapping Horizontal Curved Timeline
@@ -1545,7 +1493,7 @@
       const cCtx = clkCanvas.getContext('2d');
 
       function fitCanvas(c) {
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const dpr = Math.min(1.5, window.devicePixelRatio || 1);
         const w = c.clientWidth || window.innerWidth;
         const h = c.clientHeight || window.innerHeight;
         c.width = Math.round(w * dpr);
@@ -1559,78 +1507,93 @@
       fitCanvas(rfCanvas);
       let cSize = fitCanvas(clkCanvas);
 
-      const embers = Array.from({ length: 76 }, () => ({
+      const embers = Array.from({ length: 48 }, () => ({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
         vx: (Math.random() - 0.5) * 0.36,
         vy: -0.25 - Math.random() * 0.55,
-        r: 0.9 + Math.random() * 2.1,
-        red: Math.random() > 0.4,
-        a: 0.28 + Math.random() * 0.65,
+        r: 1.0 + Math.random() * 1.9,
+        red: Math.random() > 0.42,
       }));
 
-      const uSparks = Array.from({ length: 110 }, () => ({
+      const uSparks = Array.from({ length: 64 }, () => ({
         a: Math.random() * Math.PI * 2,
         rad: 60 + Math.random() * 440,
         yOff: (Math.random() - 0.5) * 290,
-        sp: 0.004 + Math.random() * 0.009,
-        sz: 0.9 + Math.random() * 2.4,
+        sp: 0.004 + Math.random() * 0.008,
+        sz: 1.0 + Math.random() * 2.1,
       }));
 
+      // Batched 2-draw-call embers (zero per-particle fillStyle churn)
       function drawEmbers() {
         const { w, h } = eSize;
         eCtx.clearRect(0, 0, w, h);
-        embers.forEach((p) => {
+        eCtx.fillStyle = 'rgba(255,62,28,0.58)';
+        eCtx.beginPath();
+        for (let i = 0; i < embers.length; i++) {
+          const p = embers[i];
           p.x += p.vx;
           p.y += p.vy;
           if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
           if (p.x < -8) p.x = w + 8;
           if (p.x > w + 8) p.x = -8;
-          eCtx.fillStyle = p.red ? `rgba(255,62,28,${p.a})` : `rgba(245,192,84,${p.a * 0.85})`;
-          eCtx.beginPath();
-          eCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          eCtx.fill();
-        });
+          if (p.red) {
+            eCtx.moveTo(p.x + p.r, p.y);
+            eCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          }
+        }
+        eCtx.fill();
+
+        eCtx.fillStyle = 'rgba(245,192,84,0.52)';
+        eCtx.beginPath();
+        for (let i = 0; i < embers.length; i++) {
+          const p = embers[i];
+          if (!p.red) {
+            eCtx.moveTo(p.x + p.r, p.y);
+            eCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          }
+        }
+        eCtx.fill();
       }
 
+      // GPU-fast layered additive plasma ribbon (ZERO shadowBlur!)
       function drawPlasmaRibbon(ctx, cx, cy, rx, ry, tilt, phase, thick, alpha) {
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(tilt);
         ctx.globalCompositeOperation = 'lighter';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
 
-        // Outer wide fiery orange bloom pass
         const g1 = ctx.createLinearGradient(-rx, 0, rx, 0);
         g1.addColorStop(0, 'rgba(255,70,15,0)');
-        g1.addColorStop(0.26, `rgba(255,112,24,${0.55 * alpha})`);
-        g1.addColorStop(0.5, `rgba(255,212,120,${0.9 * alpha})`);
-        g1.addColorStop(0.76, `rgba(227,36,16,${0.6 * alpha})`);
+        g1.addColorStop(0.24, `rgba(255,94,20,${0.26 * alpha})`);
+        g1.addColorStop(0.5, `rgba(255,176,68,${0.44 * alpha})`);
+        g1.addColorStop(0.76, `rgba(227,36,16,${0.28 * alpha})`);
         g1.addColorStop(1, 'rgba(255,70,15,0)');
 
-        const buildPath = () => {
-          ctx.beginPath();
-          for (let i = 0; i <= 70; i++) {
-            const f = i / 70;
-            const ang = phase + f * Math.PI * 1.38;
-            const px = Math.cos(ang) * rx;
-            const py = Math.sin(ang) * ry + Math.sin(ang * 2 + phase * 0.7) * 16;
-            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-          }
-        };
+        ctx.beginPath();
+        for (let i = 0; i <= 54; i++) {
+          const f = i / 54;
+          const ang = phase + f * Math.PI * 1.38;
+          const px = Math.cos(ang) * rx;
+          const py = Math.sin(ang) * ry + Math.sin(ang * 2 + phase * 0.7) * 16;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
 
-        buildPath();
+        // Pass 1: wide atmospheric halo (replaces slow shadowBlur=32!)
         ctx.strokeStyle = g1;
-        ctx.lineWidth = thick * 3.4;
-        ctx.shadowColor = '#ff6a14';
-        ctx.shadowBlur = 32;
+        ctx.lineWidth = thick * 8.5;
         ctx.stroke();
 
-        // Inner white-hot core pass (00:09 - 00:15 neon plasma look!)
-        buildPath();
+        // Pass 2: fiery orange mid-bloom
+        ctx.strokeStyle = `rgba(255,142,42,${0.56 * alpha})`;
+        ctx.lineWidth = thick * 3.1;
+        ctx.stroke();
+
+        // Pass 3: crisp white-hot core
         ctx.strokeStyle = `rgba(255,248,224,${0.95 * alpha})`;
         ctx.lineWidth = thick;
-        ctx.shadowColor = '#ffb444';
-        ctx.shadowBlur = 14;
         ctx.stroke();
 
         ctx.restore();
@@ -1646,19 +1609,21 @@
 
         drawPlasmaRibbon(rbCtx, cx, cy - 28, Math.min(w * 0.45, 450), 108, -0.24, t * 0.001 + uProg * 3.5, 2.6, intensity);
         drawPlasmaRibbon(rbCtx, cx, cy + 12, Math.min(w * 0.36, 360), 76, 0.22, t * 0.0013 + 2.4 + uProg * 4.2, 2.2, intensity * 0.85);
-        // Foreground ribbon whipping right across his shoulders!
         drawPlasmaRibbon(rfCtx, cx, cy + 20, Math.min(w * 0.42, 420), 82, -0.14, t * 0.0011 + 1.1 + uProg * 5.0, 2.8, intensity);
 
-        uSparks.forEach((s) => {
+        // Batched spark dots (1 draw call!)
+        const xScale = w / 1150;
+        rbCtx.fillStyle = `rgba(255,216,138,${(0.72 * intensity).toFixed(2)})`;
+        rbCtx.beginPath();
+        for (let i = 0; i < uSparks.length; i++) {
+          const s = uSparks[i];
           s.a += s.sp;
-          const px = cx + Math.cos(s.a) * s.rad * (w / 1150);
+          const px = cx + Math.cos(s.a) * s.rad * xScale;
           const py = cy + Math.sin(s.a) * (s.rad * 0.36) + s.yOff;
-          const op = (0.28 + 0.68 * Math.abs(Math.sin(t * 0.002 + s.a * 3))) * intensity;
-          rbCtx.fillStyle = `rgba(255,216,138,${op.toFixed(2)})`;
-          rbCtx.beginPath();
+          rbCtx.moveTo(px + s.sz, py);
           rbCtx.arc(px, py, s.sz, 0, Math.PI * 2);
-          rbCtx.fill();
-        });
+        }
+        rbCtx.fill();
       }
 
       function drawClockwork(t, tProg) {
@@ -1683,41 +1648,50 @@
           cCtx.stroke();
         });
 
-        // Rotating ticks + Roman numeral anchors
+        // Batched rotating clock ticks (2 draw calls instead of 60!)
         cCtx.save();
         cCtx.rotate(t * 0.00007 + tProg * 0.75);
+        cCtx.beginPath();
         for (let i = 0; i < 60; i++) {
+          if (i % 5 === 0) continue;
           const a = (i / 60) * Math.PI * 2;
-          const major = i % 5 === 0;
-          const r0 = baseR * (major ? 0.85 : 0.92);
-          const r1 = baseR * 0.99;
-          cCtx.beginPath();
-          cCtx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
-          cCtx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
-          cCtx.strokeStyle = major ? 'rgba(255,222,140,0.84)' : 'rgba(245,185,66,0.3)';
-          cCtx.lineWidth = major ? 2.2 : 1;
-          cCtx.stroke();
+          cCtx.moveTo(Math.cos(a) * baseR * 0.92, Math.sin(a) * baseR * 0.92);
+          cCtx.lineTo(Math.cos(a) * baseR * 0.99, Math.sin(a) * baseR * 0.99);
         }
+        cCtx.strokeStyle = 'rgba(245,185,66,0.3)';
+        cCtx.lineWidth = 1;
+        cCtx.stroke();
+
+        cCtx.beginPath();
+        for (let i = 0; i < 60; i += 5) {
+          const a = (i / 60) * Math.PI * 2;
+          cCtx.moveTo(Math.cos(a) * baseR * 0.85, Math.sin(a) * baseR * 0.85);
+          cCtx.lineTo(Math.cos(a) * baseR * 0.99, Math.sin(a) * baseR * 0.99);
+        }
+        cCtx.strokeStyle = 'rgba(255,222,140,0.84)';
+        cCtx.lineWidth = 2.2;
+        cCtx.stroke();
         cCtx.restore();
 
-        // Hands
+        // Hands (layered glow, zero shadowBlur)
         const drawHand = (ang, len, lw, alpha) => {
           cCtx.save();
           cCtx.rotate(ang);
           cCtx.beginPath();
           cCtx.moveTo(-16, 0);
           cCtx.lineTo(len, 0);
+          cCtx.strokeStyle = `rgba(245,185,66,${0.25 * alpha})`;
+          cCtx.lineWidth = lw * 3.6;
+          cCtx.stroke();
           cCtx.strokeStyle = `rgba(255,226,150,${alpha})`;
           cCtx.lineWidth = lw;
-          cCtx.shadowColor = '#f5b942';
-          cCtx.shadowBlur = 16;
           cCtx.stroke();
           cCtx.restore();
         };
         drawHand(-0.8 + tProg * 2.2, baseR * 0.56, 2.6, 0.92);
         drawHand(0.35 + tProg * 6.5, baseR * 0.8, 1.6, 0.8);
 
-        // Blazing diagonal starburst + golden flare beam (00:20 - 00:21 exact!)
+        // Blazing diagonal starburst + golden flare beam
         const beamK = Math.sin(range(tProg, 0.16, 0.78) * Math.PI);
         if (beamK > 0.02) {
           cCtx.save();
@@ -1731,7 +1705,6 @@
           bg.addColorStop(1, 'rgba(255,140,28,0)');
           cCtx.fillStyle = bg;
           cCtx.fillRect(-baseR * 2.2, -3, baseR * 4.4, 6);
-          // Central starburst halo
           const star = cCtx.createRadialGradient(0, 0, 0, 0, 0, 75 * beamK);
           star.addColorStop(0, `rgba(255,252,235,${0.95 * beamK})`);
           star.addColorStop(0.35, `rgba(255,180,55,${0.48 * beamK})`);
@@ -1744,7 +1717,7 @@
         }
         cCtx.restore();
 
-        // Sweeping glowing golden curved tick-rail directly under the 6 cards (00:17 - 00:21!)
+        // Sweeping glowing golden curved tick-rail (layered glow, zero shadowBlur)
         const arcDraw = easeOut(range(tProg, 0.02, 0.45));
         if (arcDraw > 0.01 && fadeOut > 0.05) {
           cCtx.save();
@@ -1757,18 +1730,18 @@
             const py = h * (0.71 + Math.sin(f * Math.PI) * 0.055);
             if (i === 0) cCtx.moveTo(px, py); else cCtx.lineTo(px, py);
           }
+          cCtx.strokeStyle = 'rgba(255,152,36,0.28)';
+          cCtx.lineWidth = 10;
+          cCtx.stroke();
           cCtx.strokeStyle = '#f5b942';
-          cCtx.lineWidth = 2.6;
-          cCtx.shadowColor = '#ff9824';
-          cCtx.shadowBlur = 20;
+          cCtx.lineWidth = 2.4;
           cCtx.stroke();
 
-          // Fine golden scale tick marks along the rail (exact 00:17 detail!)
+          cCtx.fillStyle = 'rgba(255,228,155,0.75)';
           for (let i = 0; i <= steps; i += 2) {
             const f = i / 64;
             const px = w * (0.04 + f * 0.92);
             const py = h * (0.71 + Math.sin(f * Math.PI) * 0.055);
-            cCtx.fillStyle = 'rgba(255,228,155,0.75)';
             cCtx.fillRect(px - 0.8, py + 4, 1.6, i % 6 === 0 ? 11 : 5);
           }
           cCtx.restore();
@@ -1776,7 +1749,7 @@
       }
 
       // =====================================================================
-      // 5. SINGLE rAF CHOREOGRAPHY LOOP (LENIS + ALL 5 ACTS)
+      // 5. ZERO-THRASH SINGLE rAF CHOREOGRAPHY LOOP (CACHED OFFSETS + CULLING!)
       // =====================================================================
       const heroTrack = document.getElementById('heroTrack');
       const universeTrack = document.getElementById('universeTrack');
@@ -1801,114 +1774,145 @@
         mouseY = e.clientY / window.innerHeight - 0.5;
       }, { passive: true });
 
-      function pinProgress(el) {
-        const r = el.getBoundingClientRect();
-        const span = Math.max(1, r.height - window.innerHeight);
-        return clamp(-r.top / span, 0, 1);
+      // Cache layout metrics once (recomputed only on resize!) -> ZERO getBoundingClientRect() per frame!
+      let M = {};
+      function measureTracks() {
+        const vh = window.innerHeight;
+        const vw = window.innerWidth;
+        const box = (el) => ({ top: el.offsetTop, height: el.offsetHeight, span: Math.max(1, el.offsetHeight - vh) });
+        M = {
+          vh,
+          vw,
+          vwScale: Math.min(1.05, vw / 1280),
+          maxScroll: Math.max(1, document.documentElement.scrollHeight - vh),
+          hero: box(heroTrack),
+          univ: box(universeTrack),
+          time: box(timelineTrack),
+          wall: box(wallTrack),
+          projTop: projectsSec.offsetTop,
+        };
       }
+      measureTracks();
+
+      const progressOf = (sy, m) => clamp((sy - m.top) / m.span, 0, 1);
+      const isVisible = (sy, m) => sy + M.vh >= m.top - 120 && sy <= m.top + m.height + 120;
 
       let sHeroP = 0, sUnivP = 0, sTimeP = 0, sWallP = 0;
+      let lastActiveHref = '';
 
       function tick(now) {
         lenis?.raf(now);
 
-        const k = reduced ? 1 : 0.14;
-        sHeroP += (pinProgress(heroTrack) - sHeroP) * k;
-        sUnivP += (pinProgress(universeTrack) - sUnivP) * k;
-        sTimeP += (pinProgress(timelineTrack) - sTimeP) * k;
-        sWallP += (pinProgress(wallTrack) - sWallP) * k;
-        sMouseX += (mouseX - sMouseX) * 0.08;
-        sMouseY += (mouseY - sMouseY) * 0.08;
+        const sy = window.scrollY;
+        const k = reduced ? 1 : 0.26;
+        sHeroP += (progressOf(sy, M.hero) - sHeroP) * k;
+        sUnivP += (progressOf(sy, M.univ) - sUnivP) * k;
+        sTimeP += (progressOf(sy, M.time) - sTimeP) * k;
+        sWallP += (progressOf(sy, M.wall) - sWallP) * k;
+        sMouseX += (mouseX - sMouseX) * 0.1;
+        sMouseY += (mouseY - sMouseY) * 0.1;
 
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        scrollBar.style.width = `${(window.scrollY / maxScroll) * 100}%`;
+        scrollBar.style.transform = `scaleX(${clamp(sy / M.maxScroll, 0, 1).toFixed(4)})`;
 
-        let activeHref = '#heroTrack';
-        [
-          ['#heroTrack', heroTrack],
-          ['#universeTrack', universeTrack],
-          ['#timelineTrack', timelineTrack],
-          ['#wallTrack', wallTrack],
-          ['#projects', projectsSec],
-        ].forEach(([href, el]) => {
-          if (el.getBoundingClientRect().top <= window.innerHeight * 0.42) activeHref = href;
-        });
-        navAnchors.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === activeHref));
-
-        // --- ACT 01: HERO SCROLL OUT ---
-        const hExit = range(sHeroP, 0.1, 1);
-        heroWordWrap.style.transform = `translate(calc(-50% + ${(-sMouseX * 26).toFixed(1)}px), calc(-50% + ${(-sMouseY * 14 - hExit * 42).toFixed(1)}px)) scale(${(1 + hExit * 0.42).toFixed(3)})`;
-        heroWordWrap.style.opacity = String(1 - range(sHeroP, 0.44, 0.98));
-        heroPortraitWrap.style.transform = `translate(calc(-50% + ${(sMouseX * 14).toFixed(1)}px), ${(hExit * 56).toFixed(1)}px) scale(${(1 + hExit * 0.12).toFixed(3)})`;
-        heroPortraitWrap.style.opacity = String(1 - range(sHeroP, 0.54, 0.98));
-        heroWelcome.style.opacity = String(1 - range(sHeroP, 0.08, 0.48));
-
-        // --- ACT 02: TRUE 3D ORBITING CREATIVE UNIVERSE ---
-        const uIn = easeOut(range(sUnivP, 0.0, 0.3));
-        const uOut = range(sUnivP, 0.86, 1.0);
-        const uVis = uIn * (1 - uOut);
-        uTitleWrap.style.opacity = String(uVis);
-        uTitleWrap.style.transform = `translate(-50%, ${((1 - uIn) * 30 - uOut * 28).toFixed(1)}px)`;
-        uSilWrap.style.opacity = String(uVis);
-        uSilWrap.style.transform = `translate(-50%, ${((1 - uIn) * 65).toFixed(1)}px) scale(${(0.92 + sUnivP * 0.12).toFixed(3)})`;
-
-        const vwScale = Math.min(1.05, window.innerWidth / 1280);
-        toolEls.forEach(({ el, spec }) => {
-          const fly = easeOut(range(sUnivP, 0.02, 0.45));
-          // Continuous 3D orbital angle driven by both time AND scroll progress!
-          const theta = spec.angle0 + now * spec.speed + sUnivP * 2.1;
-          const x3 = Math.cos(theta) * spec.rx * vwScale * (0.28 + fly * 0.72) - sMouseX * 36;
-          const z3 = Math.sin(theta) * spec.rz; // negative = IN FRONT of silhouette, positive = BEHIND!
-          const y3 = (spec.yBase + Math.sin(theta) * spec.ry) * (0.35 + fly * 0.65) - sMouseY * 20;
-
-          const persp = 680 / (680 + z3);
-          const sc = persp * spec.size * (0.4 + fly * 0.6);
-          const isFront = z3 < 20;
-          el.style.zIndex = isFront ? '7' : '3';
-          const depthBlur = z3 > 55 ? ((z3 - 55) / 140).toFixed(2) : '0';
-          const depthOp = clamp((isFront ? 1 : 0.56) * fly * (1 - uOut), 0, 1);
-          el.style.opacity = String(depthOp);
-          el.style.filter = depthBlur !== '0' ? `blur(${depthBlur}px)` : 'none';
-          el.style.transform = `translate(calc(-50% + ${x3.toFixed(1)}px), calc(-50% + ${y3.toFixed(1)}px)) scale(${sc.toFixed(3)})`;
-        });
-
-        // --- ACT 03: NON-OVERLAPPING GOLDEN CURVED TIMELINE + 00:22 RINGS CRANE ---
-        const tTitleIn = easeOut(range(sTimeP, 0.03, 0.2));
-        const tTitleOut = easeOut(range(sTimeP, 0.56, 0.72));
-        const tCrane = easeOut(range(sTimeP, 0.64, 0.90));
-        tLeftTitle.style.opacity = String(tTitleIn * (1 - tTitleOut));
-        tLeftTitle.style.transform = `translateY(${((1 - tTitleIn) * 24 - tCrane * 44).toFixed(1)}px)`;
-
-        // Lift whole clean row cleanly upward as silhouette rises onto golden rings at 00:22
-        tArcRow.style.transform = `translate(-50%, calc(-50% + ${(10 - tCrane * 185).toFixed(1)}px)) scale(${(1 - tCrane * 0.14).toFixed(3)})`;
-        tSlotEls.forEach(({ el, spec, idx }) => {
-          const kIn = easeOut(range(sTimeP, 0.06 + idx * 0.075, 0.24 + idx * 0.075));
-          el.style.opacity = String(kIn);
-          el.style.transform = `translateY(${(spec.arcOffset + (1 - kIn) * 46).toFixed(1)}px) rotateY(${spec.rotY}deg) scale(${(0.84 + kIn * 0.16).toFixed(3)})`;
-        });
-
-        tRingsHero.style.opacity = String(easeOut(range(sTimeP, 0.56, 0.84)));
-        tRingsHero.style.transform = `translateY(${((1 - tCrane) * 85).toFixed(1)}px)`;
-
-        // --- ACT 04: 3-ROW CONCAVE 3D AMPHITHEATRE (00:23 -> 00:25) ---
-        const wFly = easeOut(range(sWallP, 0.04, 0.50));
-        const wScale = 0.42 + wFly * 0.58;
-        const wTiltX = (1 - wFly) * 16 - sMouseY * 7;
-        const wPanY = -sMouseX * 22;
-        wallRig.style.opacity = String(clamp(wFly * 1.35, 0, 1));
-        wallRig.style.transform = `translateZ(${(40 + wFly * 50).toFixed(0)}px) scale(${wScale.toFixed(3)}) rotateX(${wTiltX.toFixed(2)}deg) rotateY(${wPanY.toFixed(2)}deg)`;
-        wallCaption.style.opacity = String(wFly);
-        wallCaption.style.transform = `translate(-50%, ${((1 - wFly) * 22).toFixed(1)}px)`;
-
-        // Render live canvases
-        if (!reduced) {
-          drawEmbers();
-          drawUniverseCanvases(now, sUnivP);
-          drawClockwork(now, sTimeP);
-        } else {
-          drawUniverseCanvases(1200, 0.6);
-          drawClockwork(1200, 0.45);
+        // Active nav check (zero DOM reads, only toggles when changed!)
+        const probe = sy + M.vh * 0.42;
+        const activeHref =
+          probe >= M.projTop ? '#projects' :
+          probe >= M.wall.top ? '#wallTrack' :
+          probe >= M.time.top ? '#timelineTrack' :
+          probe >= M.univ.top ? '#universeTrack' : '#heroTrack';
+        if (activeHref !== lastActiveHref) {
+          lastActiveHref = activeHref;
+          navAnchors.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === activeHref));
         }
+
+        const heroVis = isVisible(sy, M.hero);
+        const univVis = isVisible(sy, M.univ);
+        const timeVis = isVisible(sy, M.time);
+        const wallVis = isVisible(sy, M.wall);
+
+        // --- ACT 01: HERO SCROLL OUT (only when in view) ---
+        if (heroVis) {
+          const hExit = range(sHeroP, 0.1, 1);
+          heroWordWrap.style.transform = `translate3d(calc(-50% + ${(-sMouseX * 26).toFixed(1)}px), calc(-50% + ${(-sMouseY * 14 - hExit * 42).toFixed(1)}px), 0) scale(${(1 + hExit * 0.42).toFixed(3)})`;
+          heroWordWrap.style.opacity = String(1 - range(sHeroP, 0.44, 0.98));
+          heroPortraitWrap.style.transform = `translate3d(calc(-50% + ${(sMouseX * 14).toFixed(1)}px), ${(hExit * 56).toFixed(1)}px, 0) scale(${(1 + hExit * 0.12).toFixed(3)})`;
+          heroPortraitWrap.style.opacity = String(1 - range(sHeroP, 0.54, 0.98));
+          heroWelcome.style.opacity = String(1 - range(sHeroP, 0.08, 0.48));
+        }
+
+        // --- ACT 02: TRUE 3D ORBITING CREATIVE UNIVERSE (only when in view!) ---
+        if (univVis) {
+          const uIn = easeOut(range(sUnivP, 0.0, 0.3));
+          const uOut = range(sUnivP, 0.86, 1.0);
+          const uVis = uIn * (1 - uOut);
+          uTitleWrap.style.opacity = String(uVis);
+          uTitleWrap.style.transform = `translate3d(-50%, ${((1 - uIn) * 30 - uOut * 28).toFixed(1)}px, 0)`;
+          uSilWrap.style.opacity = String(uVis);
+          uSilWrap.style.transform = `translate3d(-50%, ${((1 - uIn) * 65).toFixed(1)}px, 0) scale(${(0.92 + sUnivP * 0.12).toFixed(3)})`;
+
+          const fly = easeOut(range(sUnivP, 0.02, 0.45));
+          for (let i = 0; i < toolEls.length; i++) {
+            const item = toolEls[i];
+            const spec = item.spec;
+            const theta = spec.angle0 + now * spec.speed + sUnivP * 2.1;
+            const x3 = Math.cos(theta) * spec.rx * M.vwScale * (0.28 + fly * 0.72) - sMouseX * 36;
+            const z3 = Math.sin(theta) * spec.rz;
+            const y3 = (spec.yBase + Math.sin(theta) * spec.ry) * (0.35 + fly * 0.65) - sMouseY * 20;
+
+            const persp = 680 / (680 + z3);
+            const sc = persp * spec.size * (0.4 + fly * 0.6);
+            const isFront = z3 < 20;
+            const zStr = isFront ? '7' : '3';
+            if (item.lastZ !== zStr) {
+              item.lastZ = zStr;
+              item.el.style.zIndex = zStr;
+            }
+            const depthOp = clamp((isFront ? 1 : 0.48) * fly * (1 - uOut), 0, 1);
+            item.el.style.opacity = depthOp.toFixed(3);
+            item.el.style.transform = `translate3d(calc(-50% + ${x3.toFixed(1)}px), calc(-50% + ${y3.toFixed(1)}px), 0) scale(${sc.toFixed(3)})`;
+          }
+          if (!reduced) drawUniverseCanvases(now, sUnivP);
+          else drawUniverseCanvases(1200, 0.6);
+        }
+
+        // --- ACT 03: GOLDEN CURVED TIMELINE + RINGS CRANE (only when in view!) ---
+        if (timeVis) {
+          const tTitleIn = easeOut(range(sTimeP, 0.03, 0.2));
+          const tTitleOut = easeOut(range(sTimeP, 0.56, 0.72));
+          const tCrane = easeOut(range(sTimeP, 0.64, 0.90));
+          tLeftTitle.style.opacity = String(tTitleIn * (1 - tTitleOut));
+          tLeftTitle.style.transform = `translate3d(0, ${((1 - tTitleIn) * 24 - tCrane * 44).toFixed(1)}px, 0)`;
+
+          tArcRow.style.transform = `translate3d(-50%, calc(-50% + ${(10 - tCrane * 185).toFixed(1)}px), 0) scale(${(1 - tCrane * 0.14).toFixed(3)})`;
+          for (let idx = 0; idx < tSlotEls.length; idx++) {
+            const { el, spec } = tSlotEls[idx];
+            const kIn = easeOut(range(sTimeP, 0.06 + idx * 0.075, 0.24 + idx * 0.075));
+            el.style.opacity = kIn.toFixed(3);
+            el.style.transform = `translate3d(0, ${(spec.arcOffset + (1 - kIn) * 46).toFixed(1)}px, 0) rotateY(${spec.rotY}deg) scale(${(0.84 + kIn * 0.16).toFixed(3)})`;
+          }
+
+          tRingsHero.style.opacity = String(easeOut(range(sTimeP, 0.56, 0.84)));
+          tRingsHero.style.transform = `translate3d(0, ${((1 - tCrane) * 85).toFixed(1)}px, 0)`;
+
+          if (!reduced) drawClockwork(now, sTimeP);
+          else drawClockwork(1200, 0.45);
+        }
+
+        // --- ACT 04: 3-ROW CONCAVE 3D AMPHITHEATRE (only when in view!) ---
+        if (wallVis) {
+          const wFly = easeOut(range(sWallP, 0.04, 0.50));
+          const wScale = 0.42 + wFly * 0.58;
+          const wTiltX = (1 - wFly) * 16 - sMouseY * 7;
+          const wPanY = -sMouseX * 22;
+          wallRig.style.opacity = String(clamp(wFly * 1.35, 0, 1));
+          wallRig.style.transform = `translateZ(${(40 + wFly * 50).toFixed(0)}px) scale(${wScale.toFixed(3)}) rotateX(${wTiltX.toFixed(2)}deg) rotateY(${wPanY.toFixed(2)}deg)`;
+          wallCaption.style.opacity = String(wFly);
+          wallCaption.style.transform = `translate3d(-50%, ${((1 - wFly) * 22).toFixed(1)}px, 0)`;
+        }
+
+        if (!reduced) drawEmbers();
+
         requestAnimationFrame(tick);
       }
 
@@ -1918,8 +1922,10 @@
         fitCanvas(rfCanvas);
         cSize = fitCanvas(clkCanvas);
         buildWall();
+        measureTracks();
       });
 
+      window.addEventListener('load', measureTracks);
       requestAnimationFrame(tick);
     })();
   </script>
