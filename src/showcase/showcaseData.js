@@ -22,14 +22,14 @@ export const SHOWCASE_SITES = [
     path: '/samples/folio',
     standaloneUrl: '/samples/folio.html',
     title: 'FOLIO ROOM',
-    subtitle: 'Interactive 3D Book-Orbit Digital Design Library',
+    subtitle: 'Interactive 3D Book-Orbit Indian Subcontinent Library',
     category: 'Interactive 3D Library',
     accent: '#F26B1D',
     glow: 'rgba(242, 107, 29, 0.36)',
     image: '/samples/assets/folio-preview.webp',
-    vfxTags: ['12 CSS-3D Hardcovers', 'Spring Orbit Physics', 'Drag & Throw + Focus', 'Live Search & Grid Morph'],
+    vfxTags: ['12 Indian Subcontinent Classics', 'Spring Orbit Physics', 'Drag & Throw + Focus', 'Live Search & Grid Morph'],
     summary:
-      'Warm paper editorial library where 12 true CSS-3D hardcover books orbit on a spring-physics rounded ring—tilting with your cursor, swinging open to reveal endpapers, and morphing smoothly into a filterable grid.',
+      'Warm paper editorial library where 12 iconic Indian subcontinent hardcovers orbit on a spring-physics rounded ring—tilting with your cursor, swinging open to reveal endpapers, and morphing smoothly into a filterable grid.',
   },
   {
     id: 'depot',

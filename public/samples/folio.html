@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Folio Room — Digital Design-Book Library</title>
+  <title>Folio Room — Indian Subcontinent Book Library</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -1147,7 +1147,7 @@
         z-index: 70;
       }
       .search-wrap { width: min(320px, calc(100vw - 32px)); }
-      .headline { font-size: 10.2vw; }
+      .headline { font-size: 9.1vw; }
       .subline { font-size: 13px; max-width: 280px; }
       .cta-pill { height: 42px; font-size: 13px; margin-top: 16px; }
       .chips { gap: 5px; margin-top: 14px; }
@@ -1197,7 +1197,7 @@
             <circle cx="11" cy="11" r="7.5" />
             <path d="m20 20-3.8-3.8" />
           </svg>
-          <input id="searchInput" type="text" placeholder="Search 2,400 design books" autocomplete="off" spellcheck="false" aria-label="Search 2,400 design books" />
+          <input id="searchInput" type="text" placeholder="Search 2,400 subcontinent books" autocomplete="off" spellcheck="false" aria-label="Search 2,400 subcontinent books" />
           <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">×</button>
           <kbd class="search-kbd">/</kbd>
         </div>
@@ -1242,7 +1242,7 @@
         </span>
       </h1>
 
-      <p class="subline">A digital library of design books for curious creatives.</p>
+      <p class="subline">A digital library of iconic Indian subcontinent books for curious minds.</p>
 
       <button type="button" class="cta-pill" id="ctaPill">
         <span id="ctaLabel">View Collections</span>
@@ -1250,10 +1250,10 @@
       </button>
 
       <div class="chips" id="chipsRow" role="group" aria-label="Filter by category">
-        <button type="button" class="chip" data-cat="Typography">Typography <span>3</span></button>
-        <button type="button" class="chip" data-cat="Branding">Branding <span>3</span></button>
-        <button type="button" class="chip" data-cat="Posters">Posters <span>3</span></button>
-        <button type="button" class="chip" data-cat="Layout">Layout <span>3</span></button>
+        <button type="button" class="chip" data-cat="Fiction">Fiction <span>3</span></button>
+        <button type="button" class="chip" data-cat="Classics">Classics <span>3</span></button>
+        <button type="button" class="chip" data-cat="History">History <span>3</span></button>
+        <button type="button" class="chip" data-cat="Epics & Memoir">Epics &amp; Memoir <span>3</span></button>
       </div>
     </div>
   </section>
@@ -1297,170 +1297,168 @@
   <script>
     (() => {
       // ===================================================================
-      // 1. BOOK CATALOGUE (12 EXACT HIGGSFIELD COVERS & METADATA)
+      // 1. BOOK CATALOGUE (12 ICONIC INDIAN SUBCONTINENT BOOK COVERS)
       // ===================================================================
-      const BASE_PNG = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_';
-      const coverUrl = (id, w = 900) =>
-        `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(`${BASE_PNG}${id}.png`)}&w=${w}&q=85`;
+      const coverUrl = (id) => `/samples/assets/folio/${id}.jpg`;
 
       const BASE_TILTS = [-16, 12, -8, 15, -13, 9, -18, 11, -6, 17, -12, 7];
 
       const RAW_BOOKS = [
         {
-          id: '20261121_033327_214ed3f3-b77e-440f-aba1-a8f6bfef39e1',
-          title: 'GRID',
-          author: 'Ines Vahl',
-          category: 'Layout',
-          pages: 248,
-          year: 2023,
+          id: 'book-01',
+          title: 'Midnight’s Children',
+          author: 'Salman Rushdie',
+          category: 'Fiction',
+          pages: 647,
+          year: 1981,
           score: '4.9',
-          cover: '#ecebe6',
-          spine: '#cfccc4',
-          endpaper: '#1a1a1a',
-          note: 'The modular grid explained without dogma: 60 real layouts rebuilt column by column, from timetables to museum walls.'
+          cover: '#2b0b0b',
+          spine: '#5a1313',
+          endpaper: '#e6b85c',
+          note: 'Born at the exact stroke of India’s independence, Saleem Sinai’s telepathic life mirrors the turbulent birth of a subcontinent.'
         },
         {
-          id: '20261121_033326_84bf819c-5088-4118-894d-254c41530560',
-          title: 'LOUD',
-          author: 'Marco Teller',
-          category: 'Posters',
-          pages: 192,
-          year: 2024,
-          score: '4.7',
-          cover: '#f26b1d',
-          spine: '#c9520f',
-          endpaper: '#141414',
-          note: 'Posters that refuse to whisper. A field guide to scale, contrast and the courage to crop.'
-        },
-        {
-          id: '20261121_033326_08a6f155-e502-4d1d-95a6-60b7769e8b67',
-          title: 'Rules of Marks',
-          author: 'Juno Okafor',
-          category: 'Branding',
-          pages: 212,
-          year: 2024,
-          score: '4.8',
-          cover: '#efe6d4',
-          spine: '#1f4fd6',
-          endpaper: '#f26b1d',
-          note: 'How a circle becomes a company. Logos, symbols and the quiet grammar that makes a mark feel inevitable.'
-        },
-        {
-          id: '20261121_033326_c5a053e3-7715-4568-9125-10dbe94553a2',
-          title: 'Shaping Identity',
-          author: 'Elena Marsh',
-          category: 'Branding',
-          pages: 304,
-          year: 2022,
+          id: 'book-02',
+          title: 'The God of Small Things',
+          author: 'Arundhati Roy',
+          category: 'Fiction',
+          pages: 340,
+          year: 1997,
           score: '4.9',
-          cover: '#1f4a3a',
-          spine: '#163629',
-          endpaper: '#efe6d4',
-          note: 'Identity systems as places people want to belong to — with case files from twelve studios.'
+          cover: '#1d2b24',
+          spine: '#121c17',
+          endpaper: '#eb7a9b',
+          note: 'In rain-drenched Ayemenem, twin siblings navigate memory, caste, and the quiet laws that decide who should be loved, and how much.'
         },
         {
-          id: '20261121_033326_55f0fe07-e4ee-4593-9f95-048d16d00ff6',
-          title: 'Make it Matter',
-          author: 'Theo Brandt',
-          category: 'Typography',
-          pages: 176,
-          year: 2025,
-          score: '4.6',
-          cover: '#c9b8ee',
-          spine: '#a995d8',
-          endpaper: '#f7d23e',
-          note: 'Short essays on type that does a job: signage, protest, packaging and the kindness of legibility.'
-        },
-        {
-          id: '20261121_033326_6b08a110-3b3e-4ec5-bc4b-c74529c150d5',
-          title: 'Type Weather',
-          author: 'Ada Kowal',
-          category: 'Typography',
-          pages: 228,
-          year: 2024,
-          score: '4.8',
-          cover: '#1d4fd6',
-          spine: '#153ba3',
-          endpaper: '#f4f1ea',
-          note: 'Why some letters feel cold and others warm. A mood atlas of 400 typefaces, sorted by climate.'
-        },
-        {
-          id: '20261121_033327_682c9cb0-53ec-4295-be49-f580b5c227df',
-          title: 'Small Ideas, Big Change',
-          author: 'Rui Sato',
-          category: 'Posters',
-          pages: 160,
-          year: 2023,
-          score: '4.5',
-          cover: '#f0491f',
-          spine: '#c23612',
-          endpaper: '#141414',
-          note: 'One idea per page. A pocket manifesto for designers who want to move people, not pixels.'
-        },
-        {
-          id: '20261121_033326_a0acd858-b948-4dfc-ab4e-1c231920b1d3',
-          title: 'Quiet Systems',
-          author: 'Noor Haddad',
-          category: 'Layout',
-          pages: 196,
-          year: 2022,
+          id: 'book-03',
+          title: 'The White Tiger',
+          author: 'Aravind Adiga',
+          category: 'Fiction',
+          pages: 321,
+          year: 2008,
           score: '4.7',
-          cover: '#b9b7b2',
-          spine: '#8f8d88',
-          endpaper: '#141414',
-          note: 'Restraint as a method. Whitespace, rhythm and the systems behind calm interfaces and books.'
+          cover: '#0d0d0d',
+          spine: '#050505',
+          endpaper: '#e03c22',
+          note: 'A razor-sharp, darkly comic confession from a village driver breaking out of the rooster coop into modern Bangalore.'
         },
         {
-          id: '20261121_033349_28c091d1-780b-4588-a455-5005f6e8cf61',
-          title: 'Colour Is a Verb',
-          author: 'Lena Fosse',
-          category: 'Posters',
-          pages: 184,
-          year: 2025,
-          score: '4.6',
-          cover: '#ec3d8c',
-          spine: '#bf2a6c',
-          endpaper: '#ffe066',
-          note: 'Colour as action: 120 palettes that change how a room, a page or a brand behaves.'
-        },
-        {
-          id: '20261121_033349_daee32f0-2cba-4282-9a73-3a9867931dba',
-          title: 'Letters in Motion',
-          author: 'Kai Mendez',
-          category: 'Typography',
-          pages: 220,
-          year: 2025,
-          score: '4.8',
-          cover: '#121212',
-          spine: '#000000',
-          endpaper: '#d7ff3a',
-          note: 'The kinetic type handbook: timing, easing and how to make words move without losing their meaning.'
-        },
-        {
-          id: '20261121_033349_da8b7941-c1f0-47e8-b671-f0e1c4059711',
-          title: 'The Honest Page',
-          author: 'Clara Weiss',
-          category: 'Layout',
+          id: 'book-04',
+          title: 'Malgudi Days',
+          author: 'R. K. Narayan',
+          category: 'Classics',
           pages: 264,
-          year: 2021,
+          year: 1943,
           score: '4.9',
-          cover: '#f4f0e6',
-          spine: '#d8d2c3',
-          endpaper: '#d62b20',
-          note: 'Editorial layout without tricks — hierarchy, measure and the respect a reader deserves.'
+          cover: '#1b1a18',
+          spine: '#d8a32c',
+          endpaper: '#67b8c9',
+          note: 'Thirty-two timeless stories set in the beloved South Indian town of Malgudi—filled with astrologers, dreamers, and gentle ironies.'
         },
         {
-          id: '20261121_033348_9e021045-5de0-46f4-bc5d-c9dda64062c3',
-          title: 'Signal & Noise',
-          author: 'Omar Reyes',
-          category: 'Branding',
-          pages: 236,
-          year: 2024,
-          score: '4.7',
-          cover: '#f5e72d',
-          spine: '#d6c61b',
+          id: 'book-05',
+          title: 'Gitanjali',
+          author: 'Rabindranath Tagore',
+          category: 'Classics',
+          pages: 144,
+          year: 1910,
+          score: '4.9',
+          cover: '#1a1d6e',
+          spine: '#12144f',
+          endpaper: '#f5cf6b',
+          note: 'The Nobel Prize–winning song offerings of devotion, nature, and luminous stillness from Bengal’s greatest polymath.'
+        },
+        {
+          id: 'book-06',
+          title: 'Godaan',
+          author: 'Munshi Premchand',
+          category: 'Classics',
+          pages: 424,
+          year: 1936,
+          score: '4.8',
+          cover: '#f5ebd3',
+          spine: '#b8271c',
+          endpaper: '#d9922b',
+          note: 'Hori’s lifelong longing for a single cow unfolds into Hindustani literature’s most enduring portrait of village dignity and debt.'
+        },
+        {
+          id: 'book-07',
+          title: 'Train to Pakistan',
+          author: 'Khushwant Singh',
+          category: 'History',
+          pages: 192,
+          year: 1956,
+          score: '4.8',
+          cover: '#142636',
+          spine: '#7a1912',
+          endpaper: '#d98c36',
+          note: 'When a ghost train arrives at the quiet border village of Mano Majra in August 1947, loyalty and humanity are tested overnight.'
+        },
+        {
+          id: 'book-08',
+          title: 'The Discovery of India',
+          author: 'Jawaharlal Nehru',
+          category: 'History',
+          pages: 656,
+          year: 1946,
+          score: '4.8',
+          cover: '#089c44',
+          spine: '#067533',
+          endpaper: '#efe8d8',
+          note: 'Written inside Ahmednagar Fort prison, a sweeping meditation on five millennia of Indian philosophy, art, science, and freedom.'
+        },
+        {
+          id: 'book-09',
+          title: 'Mottled Dawn',
+          author: 'Saadat Hasan Manto',
+          category: 'History',
+          pages: 256,
+          year: 1955,
+          score: '4.9',
+          cover: '#7d271c',
+          spine: '#541810',
           endpaper: '#141414',
-          note: 'Branding in a crowded world: how distinct brands cut through without shouting louder.'
+          note: 'Fifty unflinching sketches and Partition stories from Lahore and Bombay—including Toba Tek Singh—told with unmatched moral clarity.'
+        },
+        {
+          id: 'book-10',
+          title: 'The Palace of Illusions',
+          author: 'Chitra Banerjee Divakaruni',
+          category: 'Epics & Memoir',
+          pages: 360,
+          year: 2008,
+          score: '4.8',
+          cover: '#1e5631',
+          spine: '#12381f',
+          endpaper: '#e3b94f',
+          note: 'The Mahabharata reimagined through the fiery eyes of Panchaali—tracing destiny, desire, and survival inside an ancient epic.'
+        },
+        {
+          id: 'book-11',
+          title: 'Wings of Fire',
+          author: 'A. P. J. Abdul Kalam',
+          category: 'Epics & Memoir',
+          pages: 196,
+          year: 1999,
+          score: '4.9',
+          cover: '#9c8578',
+          spine: '#6e5a4f',
+          endpaper: '#18479e',
+          note: 'From a newspaper boy in Rameswaram to India’s Missile Man and President—an inspiring autobiography of grit, science, and dreams.'
+        },
+        {
+          id: 'book-12',
+          title: 'An Autobiography',
+          author: 'M. K. Gandhi',
+          category: 'Epics & Memoir',
+          pages: 464,
+          year: 1927,
+          score: '4.8',
+          cover: '#f2ece1',
+          spine: '#97a8c2',
+          endpaper: '#302a24',
+          note: 'The Story of My Experiments with Truth: a candid chronicle tracing a life of satyagraha, conscience, and quiet revolution.'
         }
       ];
 
