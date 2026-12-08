@@ -1,0 +1,2486 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folio Room — Digital Design-Book Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f4f1ea;
+      --ink: #141414;
+      --mute: #86827a;
+      --line: rgba(20, 20, 20, 0.1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --out: cubic-bezier(0.16, 1, 0.3, 1);
+      --w: 184px;
+      --h: 244px;
+      --d: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Warm paper grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      pointer-events: none;
+      opacity: 0.35;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42  0 0 0 0 0.32  0 0 0 0 0.22  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    button, input { font-family: inherit; color: inherit; }
+
+    /* =====================================================================
+       3D BOOK STAGE
+    ===================================================================== */
+    #stage {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      perspective: 1900px;
+      perspective-origin: 50% 50%;
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    .b-shadow {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--w);
+      height: var(--h);
+      border-radius: 6px;
+      background: rgba(58, 44, 28, 0.34);
+      filter: blur(16px);
+      pointer-events: none;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+
+    .book {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--w);
+      height: var(--h);
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      cursor: grab;
+      will-change: transform, opacity;
+      --open: 0;
+      --gx: 0%;
+    }
+    .book.is-dragging { cursor: grabbing; }
+    .book.is-inactive { pointer-events: none; }
+
+    .b3d {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .face {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform-style: preserve-3d;
+    }
+
+    /* Front cover hinged on left */
+    .face.front {
+      width: var(--w);
+      height: var(--h);
+      margin-left: calc(var(--w) / -2);
+      margin-top: calc(var(--h) / -2);
+      transform-origin: left center;
+      transform: translateZ(calc(var(--d) / 2)) rotateY(calc(var(--open) * -158deg));
+      border-radius: 2px 5px 5px 2px;
+    }
+
+    .cv {
+      position: absolute;
+      inset: 0;
+      border-radius: 2px 5px 5px 2px;
+      background-color: var(--cover);
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14);
+    }
+
+    .cv img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Hinge crease strip at 3.2% from left, 1.6% wide */
+    .cv::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 3.2%;
+      width: 1.6%;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.24), rgba(255, 255, 255, 0.28) 52%, rgba(0, 0, 0, 0.14));
+    }
+
+    /* Moving specular sheen */
+    .cv::after {
+      content: '';
+      position: absolute;
+      inset: -25%;
+      z-index: 4;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+      background: linear-gradient(
+        115deg,
+        transparent 34%,
+        rgba(255, 255, 255, 0.42) 49%,
+        rgba(255, 255, 255, 0.12) 56%,
+        transparent 68%
+      );
+      transform: translateX(var(--gx));
+      transition: opacity 0.2s;
+    }
+
+    /* Inside front cover (endpaper) */
+    .inside {
+      position: absolute;
+      inset: 0;
+      border-radius: 5px 2px 2px 5px;
+      background-color: var(--endpaper);
+      transform: rotateY(180deg);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: inset -12px 0 20px rgba(0, 0, 0, 0.18), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+    .inside::after {
+      content: '';
+      position: absolute;
+      inset: 6%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 2px;
+      opacity: 0.45;
+    }
+
+    /* First inner page revealed when cover swings open */
+    .face.page1 {
+      width: calc(var(--w) - 3px);
+      height: calc(var(--h) - 4px);
+      margin-left: calc((var(--w) - 3px) / -2);
+      margin-top: calc((var(--h) - 4px) / -2);
+      transform: translateZ(calc(var(--d) / 2 - 1.5px));
+      background: #fbf8f1;
+      border-radius: 1px 4px 4px 1px;
+      box-shadow: inset 18px 0 24px -12px rgba(24, 18, 10, 0.28), inset 0 0 0 0.5px rgba(20, 20, 20, 0.08);
+      padding: calc(var(--w) * 0.11) calc(var(--w) * 0.1) calc(var(--w) * 0.09) calc(var(--w) * 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--ink);
+      backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    .p1-cat {
+      font-size: calc(var(--w) * 0.044);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+    .p1-title {
+      font-family: 'Inter Tight', sans-serif;
+      font-size: calc(var(--w) * 0.12);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin-top: calc(var(--w) * 0.045);
+      color: var(--ink);
+    }
+    .p1-rule {
+      width: calc(var(--w) * 0.18);
+      height: 1px;
+      background: rgba(20, 20, 20, 0.2);
+      margin: calc(var(--w) * 0.065) 0;
+    }
+    .p1-note {
+      font-size: calc(var(--w) * 0.056);
+      line-height: 1.48;
+      color: #413e38;
+    }
+    .p1-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: calc(var(--w) * 0.05);
+      border-top: 1px solid rgba(20, 20, 20, 0.1);
+      font-size: calc(var(--w) * 0.048);
+      color: var(--mute);
+    }
+    .p1-foot strong { color: var(--ink); font-weight: 600; }
+
+    /* Back board */
+    .face.back {
+      width: var(--w);
+      height: var(--h);
+      margin-left: calc(var(--w) / -2);
+      margin-top: calc(var(--h) / -2);
+      transform: translateZ(calc(var(--d) / -2)) rotateY(180deg);
+      background-color: var(--spine);
+      border-radius: 5px 2px 2px 5px;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Spine */
+    .face.spine {
+      width: var(--d);
+      height: var(--h);
+      margin-left: calc(var(--d) / -2);
+      margin-top: calc(var(--h) / -2);
+      transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+      background-color: var(--spine);
+      background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18), rgba(255, 255, 255, 0.22) 32%, rgba(0, 0, 0, 0.14) 85%, rgba(0, 0, 0, 0.24));
+      border-radius: 2px;
+    }
+
+    /* Fore-edge (right pages) */
+    .face.fore {
+      width: calc(var(--d) - 2px);
+      height: calc(var(--h) - 6px);
+      margin-left: calc((var(--d) - 2px) / -2);
+      margin-top: calc((var(--h) - 6px) / -2);
+      transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 2px));
+      background: repeating-linear-gradient(90deg, #faf6ed 0 1px, #e3dccb 1px 2px);
+      box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Top and bottom page edges */
+    .face.top {
+      width: calc(var(--w) - 5px);
+      height: calc(var(--d) - 2px);
+      margin-left: calc((var(--w) - 5px) / -2);
+      margin-top: calc((var(--d) - 2px) / -2);
+      transform: rotateX(90deg) translateZ(calc(var(--h) / 2 - 2px));
+      background: repeating-linear-gradient(0deg, #faf6ed 0 1px, #e3dccb 1px 2px);
+    }
+    .face.bottom {
+      width: calc(var(--w) - 5px);
+      height: calc(var(--d) - 2px);
+      margin-left: calc((var(--w) - 5px) / -2);
+      margin-top: calc((var(--d) - 2px) / -2);
+      transform: rotateX(-90deg) translateZ(calc(var(--h) / 2 - 2px));
+      background: repeating-linear-gradient(0deg, #f1eadc 0 1px, #d8d0be 1px 2px);
+    }
+
+    /* =====================================================================
+       TOP BAR
+    ===================================================================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      padding: 20px 28px 0;
+      pointer-events: none;
+    }
+
+    .counter {
+      justify-self: start;
+      align-self: center;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--mute);
+      letter-spacing: -0.01em;
+      padding-top: 8px;
+      transition: opacity 0.45s var(--out), transform 0.45s var(--out);
+    }
+    .counter strong { color: var(--ink); font-weight: 600; }
+
+    .brand-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+      transition: opacity 0.45s var(--out), transform 0.45s var(--out);
+    }
+
+    .wordmark {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 700;
+      font-size: 25px;
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+      text-align: center;
+      color: var(--ink);
+      cursor: pointer;
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Search Pill + Dropdown */
+    .search-wrap {
+      position: relative;
+      width: 340px;
+      max-width: calc(100vw - 40px);
+    }
+    .search-pill {
+      width: 100%;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(251, 250, 246, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 18px rgba(20, 18, 12, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 12px 0 14px;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .search-pill:focus-within {
+      border-color: rgba(20, 20, 20, 0.34);
+      background: rgba(255, 254, 251, 0.96);
+      box-shadow: 0 10px 30px rgba(20, 18, 12, 0.1);
+    }
+    .search-pill svg { flex: 0 0 auto; color: var(--mute); }
+    .search-pill input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    .search-pill input::placeholder { color: var(--mute); }
+    .search-clear {
+      display: none;
+      border: none;
+      background: rgba(20, 20, 20, 0.08);
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.show { display: inline-flex; }
+    .search-kbd {
+      flex: 0 0 auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--mute);
+      border: 1px solid var(--line);
+      background: rgba(20, 20, 20, 0.03);
+      border-radius: 5px;
+      padding: 2px 6px;
+      line-height: 1.1;
+    }
+
+    .search-drop {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: rgba(251, 250, 246, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 18px 44px rgba(20, 16, 10, 0.14);
+      padding: 6px;
+      max-height: 310px;
+      overflow-y: auto;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.2s var(--out), transform 0.2s var(--out);
+    }
+    .search-drop.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .sr-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 7px 9px;
+      border-radius: 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s;
+    }
+    .sr-item:hover, .sr-item.active { background: rgba(20, 20, 20, 0.06); }
+    .sr-thumb {
+      width: 28px;
+      height: 37px;
+      border-radius: 3px;
+      overflow: hidden;
+      flex: 0 0 auto;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+    .sr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sr-info { flex: 1; min-width: 0; }
+    .sr-title {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sr-meta {
+      font-size: 11.5px;
+      color: var(--mute);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sr-item mark {
+      background: #ffe066;
+      color: var(--ink);
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+    .sr-empty {
+      padding: 18px 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--mute);
+    }
+
+    /* Right My Shelf pill + Dropdown */
+    .shelf-wrap {
+      justify-self: end;
+      position: relative;
+      pointer-events: auto;
+    }
+    .shelf-btn {
+      height: 38px;
+      padding: 0 14px 0 15px;
+      border-radius: 999px;
+      background: rgba(251, 250, 246, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 16px rgba(20, 18, 12, 0.05);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.25s var(--spring), background 0.2s, border-color 0.2s;
+    }
+    .shelf-btn:hover { background: #fff; border-color: rgba(20, 20, 20, 0.24); }
+    .shelf-count {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s var(--spring);
+    }
+    .shelf-count.bump { transform: scale(1.42); }
+
+    .shelf-drop {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 280px;
+      background: rgba(251, 250, 246, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 18px 46px rgba(20, 16, 10, 0.14);
+      padding: 14px;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.22s var(--out), transform 0.22s var(--out);
+    }
+    .shelf-drop.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .shelf-drop-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .shelf-card {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: transform 0.2s var(--spring);
+    }
+    .shelf-card:hover { transform: translateY(-3px); }
+    .shelf-card-cov {
+      width: 100%;
+      aspect-ratio: 1 / 1.327;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+    .shelf-card-cov img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shelf-card-name {
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .shelf-empty {
+      padding: 18px 8px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--mute);
+      line-height: 1.5;
+    }
+
+    /* =====================================================================
+       CENTRE HERO COPY
+    ===================================================================== */
+    .hero {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      padding: 20px;
+      transition: transform 0.72s var(--out), opacity 0.45s var(--out);
+      will-change: transform, opacity;
+    }
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateY(16px);
+    }
+
+    body.grid-mode .hero {
+      transform: translateY(-21vh) scale(0.56);
+    }
+    body.focus .hero,
+    body.focus .counter,
+    body.focus .brand-col,
+    body.focus .hints,
+    body.focus .layout-switch {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    body.focus .hero { transform: scale(0.95); }
+
+    .headline {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 500;
+      font-size: clamp(40px, 5.6vw, 92px);
+      letter-spacing: -0.045em;
+      line-height: 1.02;
+      color: var(--ink);
+      pointer-events: none;
+    }
+    .h-mask {
+      display: block;
+      overflow: hidden;
+      padding: 0.08em 0.06em;
+      margin: -0.06em 0;
+    }
+    .h-line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 0.16em;
+      transform: translateY(112%);
+      opacity: 0;
+      animation: lineRise 0.9s var(--out) forwards;
+    }
+    .h-mask:nth-child(1) .h-line { animation-delay: 0.06s; }
+    .h-mask:nth-child(2) .h-line { animation-delay: 0.17s; }
+    @keyframes lineRise {
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Inline 3D Mini Book between "Every" and "Curious" */
+    .mini-book-btn {
+      position: relative;
+      display: inline-block;
+      font-size: inherit;
+      width: 0.62em;
+      height: 0.84em;
+      margin: 0 0.04em;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      perspective: 500px;
+      transform: rotate(-9deg) translateY(-0.02em);
+      transition: transform 0.35s var(--spring);
+      vertical-align: middle;
+    }
+    .mini-book-btn:hover {
+      transform: rotate(-5deg) translateY(-0.05em) scale(1.12);
+    }
+    .mini-book-3d {
+      display: block;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s var(--out);
+    }
+    .mini-face {
+      display: block;
+      position: absolute;
+      inset: 0;
+      border-radius: 2px 5px 5px 2px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 8px 18px rgba(24, 18, 10, 0.24), inset 0 0 0 0.5px rgba(0, 0, 0, 0.14);
+    }
+    .mini-face::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; left: 5%; width: 4%;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.24), rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.12));
+      z-index: 2;
+    }
+    .mini-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mini-face.b {
+      transform: rotateY(180deg);
+    }
+
+    .subline {
+      margin-top: 18px;
+      font-size: clamp(13.5px, 1.15vw, 16px);
+      font-weight: 400;
+      color: var(--mute);
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 0.75s var(--out) 0.32s forwards;
+    }
+
+    .cta-pill {
+      margin-top: 24px;
+      height: 46px;
+      padding: 0 22px 0 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 12px 28px rgba(20, 18, 14, 0.18);
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.75s var(--out) 0.42s forwards;
+      transition: transform 0.3s var(--spring), background 0.2s, box-shadow 0.25s;
+    }
+    .cta-pill:hover {
+      background: #000;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 34px rgba(20, 18, 14, 0.25);
+    }
+    .cta-pill .cta-arrow {
+      display: inline-block;
+      transition: transform 0.3s var(--spring);
+      font-size: 16px;
+      line-height: 1;
+    }
+    .cta-pill:hover .cta-arrow {
+      transform: rotate(-45deg);
+    }
+
+    .chips {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      pointer-events: auto;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.75s var(--out) 0.52s forwards;
+    }
+    .chip {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(251, 250, 246, 0.74);
+      backdrop-filter: blur(10px);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.22s var(--out), color 0.22s var(--out), border-color 0.22s, transform 0.25s var(--spring);
+    }
+    .chip span {
+      font-size: 11px;
+      color: var(--mute);
+      transition: color 0.22s;
+    }
+    .chip:hover {
+      border-color: rgba(20, 20, 20, 0.28);
+      transform: translateY(-1px);
+    }
+    .chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+    .chip.active span { color: rgba(255, 255, 255, 0.65); }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       CORNERS: HINTS + ORBIT/GRID SWITCH + TOAST + HOVER TOOLTIP
+    ===================================================================== */
+    .hints {
+      position: fixed;
+      left: 28px;
+      bottom: 24px;
+      z-index: 50;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mute);
+      letter-spacing: -0.01em;
+      pointer-events: none;
+      transition: opacity 0.4s var(--out);
+    }
+
+    .layout-switch {
+      position: fixed;
+      right: 28px;
+      bottom: 20px;
+      z-index: 55;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(251, 250, 246, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 16px rgba(20, 18, 12, 0.06);
+      transition: opacity 0.4s var(--out);
+    }
+    .sw-btn {
+      position: relative;
+      z-index: 2;
+      height: 30px;
+      padding: 0 14px;
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mute);
+      cursor: pointer;
+      transition: color 0.22s;
+    }
+    .sw-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Hover cursor tooltip */
+    .cursor-tip {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 120;
+      pointer-events: none;
+      background: var(--ink);
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translate3d(-999px, -999px, 0) scale(0.92);
+      transition: opacity 0.18s var(--out);
+    }
+    .cursor-tip strong { font-family: 'Inter Tight', sans-serif; font-weight: 600; margin-right: 6px; }
+    .cursor-tip span { color: rgba(255, 255, 255, 0.65); }
+    .cursor-tip.show { opacity: 1; }
+
+    /* Bottom Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 140;
+      transform: translate(-50%, 16px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      transition: opacity 0.25s var(--out), transform 0.35s var(--spring);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    /* =====================================================================
+       FOCUS VIEW OVERLAY & SIDE PANEL
+    ===================================================================== */
+    .focus-close {
+      position: fixed;
+      left: 28px;
+      top: 22px;
+      z-index: 95;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: scale(0.8);
+      pointer-events: none;
+      transition: opacity 0.35s var(--out), transform 0.45s var(--spring);
+    }
+    body.focus .focus-close {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+    .focus-close:hover { transform: scale(1.08); }
+
+    .focus-arrows {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 95;
+      transform: translate(-50%, 16px);
+      display: flex;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--out), transform 0.45s var(--out);
+    }
+    body.focus .focus-arrows {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+    .f-arr {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(251, 250, 246, 0.9);
+      backdrop-filter: blur(12px);
+      color: var(--ink);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(20, 18, 12, 0.08);
+      transition: transform 0.25s var(--spring), background 0.2s, color 0.2s;
+    }
+    .f-arr:hover { background: var(--ink); color: #fff; transform: scale(1.08); }
+
+    .focus-panel {
+      position: fixed;
+      left: 57%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(440px, 38vw);
+      z-index: 80;
+      pointer-events: none;
+    }
+    body.focus .focus-panel { pointer-events: auto; }
+
+    .focus-panel > * {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s var(--out), transform 0.55s var(--out);
+    }
+    body.focus .focus-panel > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.12s; }
+    body.focus .focus-panel > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.18s; }
+    body.focus .focus-panel > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.24s; }
+    body.focus .focus-panel > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.30s; }
+    body.focus .focus-panel > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.36s; }
+    body.focus .focus-panel > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.42s; }
+
+    .f-kicker {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+    .f-title {
+      margin-top: 10px;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 600;
+      font-size: clamp(34px, 4vw, 62px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .f-author {
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--mute);
+      font-weight: 400;
+    }
+    .f-author strong { color: var(--ink); font-weight: 500; }
+
+    .f-meta {
+      margin-top: 22px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .f-meta-item small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+    .f-meta-item strong {
+      display: block;
+      margin-top: 4px;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .f-note {
+      margin-top: 18px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: #4b4741;
+    }
+
+    .f-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .f-btn-primary {
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring), background 0.2s;
+    }
+    .f-btn-primary:hover { background: #000; transform: translateY(-1px); }
+
+    .f-btn-outline {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 20, 20, 0.22);
+      background: rgba(251, 250, 246, 0.72);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring), background 0.22s, color 0.22s, border-color 0.22s;
+    }
+    .f-btn-outline:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .f-btn-outline.saved {
+      background: #177245;
+      border-color: #177245;
+      color: #fff;
+    }
+
+    /* Flying clone for Add to Shelf */
+    .fly-clone {
+      position: fixed;
+      z-index: 200;
+      border-radius: 4px;
+      overflow: hidden;
+      pointer-events: none;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      will-change: transform, opacity;
+    }
+    .fly-clone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* =====================================================================
+       RESPONSIVE (< 760px)
+    ===================================================================== */
+    @media (max-width: 759px) {
+      .topbar {
+        grid-template-columns: 1fr auto;
+        padding: 14px 16px 0;
+        gap: 8px;
+      }
+      .counter, .hints { display: none; }
+      .brand-col {
+        grid-column: 1 / -1;
+        order: 2;
+        gap: 9px;
+      }
+      .wordmark { font-size: 21px; }
+      .shelf-wrap {
+        position: fixed;
+        top: 14px;
+        right: 16px;
+        z-index: 70;
+      }
+      .search-wrap { width: min(320px, calc(100vw - 32px)); }
+      .headline { font-size: 10.2vw; }
+      .subline { font-size: 13px; max-width: 280px; }
+      .cta-pill { height: 42px; font-size: 13px; margin-top: 16px; }
+      .chips { gap: 5px; margin-top: 14px; }
+      .chip { height: 29px; padding: 0 10px; font-size: 11.5px; }
+
+      .layout-switch {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 16px;
+      }
+
+      .focus-close { left: 16px; top: 14px; width: 38px; height: 38px; }
+      .focus-panel {
+        left: 18px;
+        right: 18px;
+        top: auto;
+        bottom: 74px;
+        width: auto;
+        transform: none;
+        text-align: center;
+      }
+      .f-title { font-size: 30px; margin-top: 6px; }
+      .f-author { margin-top: 6px; font-size: 13.5px; }
+      .f-meta { margin-top: 14px; padding: 10px 0; }
+      .f-note { display: none; }
+      .f-actions { margin-top: 14px; justify-content: center; }
+      .focus-arrows { bottom: 16px; }
+      body.grid-mode .hero { transform: translateY(-23vh) scale(0.54); }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="counter"><strong>2,400</strong> books · <strong>186</strong> curators</div>
+
+    <div class="brand-col">
+      <button type="button" class="wordmark" id="wordmarkBtn" aria-label="Folio Room Home">
+        <span>Folio</span>
+        <span>Room</span>
+      </button>
+
+      <div class="search-wrap" id="searchWrap">
+        <div class="search-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="m20 20-3.8-3.8" />
+          </svg>
+          <input id="searchInput" type="text" placeholder="Search 2,400 design books" autocomplete="off" spellcheck="false" aria-label="Search 2,400 design books" />
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">×</button>
+          <kbd class="search-kbd">/</kbd>
+        </div>
+        <div class="search-drop" id="searchDrop" role="listbox" aria-label="Search results"></div>
+      </div>
+    </div>
+
+    <div class="shelf-wrap" id="shelfWrap">
+      <button type="button" class="shelf-btn" id="shelfBtn" aria-expanded="false" aria-controls="shelfDrop">
+        <span>My Shelf</span>
+        <span class="shelf-count" id="shelfCount">0</span>
+      </button>
+      <div class="shelf-drop" id="shelfDrop" aria-label="Saved books">
+        <div class="shelf-drop-head">
+          <span>Saved Books</span>
+          <span id="shelfDropCount">0 items</span>
+        </div>
+        <div id="shelfDropBody"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3D BOOK STAGE -->
+  <main id="stage" aria-label="Interactive 3D design book orbit"></main>
+
+  <!-- CENTRE HERO COPY -->
+  <section class="hero" aria-label="Folio Room introduction">
+    <div class="hero-inner">
+      <h1 class="headline">
+        <span class="h-mask"><span class="h-line">One Shelf for</span></span>
+        <span class="h-mask">
+          <span class="h-line">
+            <span>Every</span>
+            <button type="button" class="mini-book-btn" id="miniBookBtn" title="Shuffle shelf" aria-label="Shuffle book ring">
+              <span class="mini-book-3d" id="miniBook3d">
+                <span class="mini-face a" id="miniFaceA"><img alt="" /></span>
+                <span class="mini-face b" id="miniFaceB"><img alt="" /></span>
+              </span>
+            </button>
+            <span>Curious Mind.</span>
+          </span>
+        </span>
+      </h1>
+
+      <p class="subline">A digital library of design books for curious creatives.</p>
+
+      <button type="button" class="cta-pill" id="ctaPill">
+        <span id="ctaLabel">View Collections</span>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <div class="chips" id="chipsRow" role="group" aria-label="Filter by category">
+        <button type="button" class="chip" data-cat="Typography">Typography <span>3</span></button>
+        <button type="button" class="chip" data-cat="Branding">Branding <span>3</span></button>
+        <button type="button" class="chip" data-cat="Posters">Posters <span>3</span></button>
+        <button type="button" class="chip" data-cat="Layout">Layout <span>3</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORNERS -->
+  <div class="hints">Drag to throw · Scroll to spin · Click to open</div>
+
+  <div class="layout-switch" role="group" aria-label="Layout mode">
+    <button type="button" class="sw-btn active" id="swOrbit">Orbit</button>
+    <button type="button" class="sw-btn" id="swGrid">Grid</button>
+  </div>
+
+  <!-- FOCUS CONTROLS & PANEL -->
+  <button type="button" class="focus-close" id="focusClose" aria-label="Close focus view">✕</button>
+
+  <aside class="focus-panel" id="focusPanel" aria-live="polite">
+    <div class="f-kicker" id="fKicker"></div>
+    <h2 class="f-title" id="fTitle"></h2>
+    <p class="f-author" id="fAuthor"></p>
+    <div class="f-meta">
+      <div class="f-meta-item"><small>Pages</small><strong id="fPages"></strong></div>
+      <div class="f-meta-item"><small>Edition</small><strong id="fYear"></strong></div>
+      <div class="f-meta-item"><small>Curator Score</small><strong id="fScore"></strong></div>
+    </div>
+    <p class="f-note" id="fNote"></p>
+    <div class="f-actions">
+      <button type="button" class="f-btn-primary" id="fReadBtn">Read sample</button>
+      <button type="button" class="f-btn-outline" id="fShelfBtn">Add to shelf</button>
+    </div>
+  </aside>
+
+  <div class="focus-arrows">
+    <button type="button" class="f-arr" id="fPrev" aria-label="Previous book">←</button>
+    <button type="button" class="f-arr" id="fNext" aria-label="Next book">→</button>
+  </div>
+
+  <!-- HOVER CURSOR TOOLTIP & TOAST -->
+  <div class="cursor-tip" id="cursorTip"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      // ===================================================================
+      // 1. BOOK CATALOGUE (12 EXACT HIGGSFIELD COVERS & METADATA)
+      // ===================================================================
+      const BASE_PNG = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_';
+      const coverUrl = (id, w = 900) =>
+        `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(`${BASE_PNG}${id}.png`)}&w=${w}&q=85`;
+
+      const BASE_TILTS = [-16, 12, -8, 15, -13, 9, -18, 11, -6, 17, -12, 7];
+
+      const RAW_BOOKS = [
+        {
+          id: '20261121_033327_214ed3f3-b77e-440f-aba1-a8f6bfef39e1',
+          title: 'GRID',
+          author: 'Ines Vahl',
+          category: 'Layout',
+          pages: 248,
+          year: 2023,
+          score: '4.9',
+          cover: '#ecebe6',
+          spine: '#cfccc4',
+          endpaper: '#1a1a1a',
+          note: 'The modular grid explained without dogma: 60 real layouts rebuilt column by column, from timetables to museum walls.'
+        },
+        {
+          id: '20261121_033326_84bf819c-5088-4118-894d-254c41530560',
+          title: 'LOUD',
+          author: 'Marco Teller',
+          category: 'Posters',
+          pages: 192,
+          year: 2024,
+          score: '4.7',
+          cover: '#f26b1d',
+          spine: '#c9520f',
+          endpaper: '#141414',
+          note: 'Posters that refuse to whisper. A field guide to scale, contrast and the courage to crop.'
+        },
+        {
+          id: '20261121_033326_08a6f155-e502-4d1d-95a6-60b7769e8b67',
+          title: 'Rules of Marks',
+          author: 'Juno Okafor',
+          category: 'Branding',
+          pages: 212,
+          year: 2024,
+          score: '4.8',
+          cover: '#efe6d4',
+          spine: '#1f4fd6',
+          endpaper: '#f26b1d',
+          note: 'How a circle becomes a company. Logos, symbols and the quiet grammar that makes a mark feel inevitable.'
+        },
+        {
+          id: '20261121_033326_c5a053e3-7715-4568-9125-10dbe94553a2',
+          title: 'Shaping Identity',
+          author: 'Elena Marsh',
+          category: 'Branding',
+          pages: 304,
+          year: 2022,
+          score: '4.9',
+          cover: '#1f4a3a',
+          spine: '#163629',
+          endpaper: '#efe6d4',
+          note: 'Identity systems as places people want to belong to — with case files from twelve studios.'
+        },
+        {
+          id: '20261121_033326_55f0fe07-e4ee-4593-9f95-048d16d00ff6',
+          title: 'Make it Matter',
+          author: 'Theo Brandt',
+          category: 'Typography',
+          pages: 176,
+          year: 2025,
+          score: '4.6',
+          cover: '#c9b8ee',
+          spine: '#a995d8',
+          endpaper: '#f7d23e',
+          note: 'Short essays on type that does a job: signage, protest, packaging and the kindness of legibility.'
+        },
+        {
+          id: '20261121_033326_6b08a110-3b3e-4ec5-bc4b-c74529c150d5',
+          title: 'Type Weather',
+          author: 'Ada Kowal',
+          category: 'Typography',
+          pages: 228,
+          year: 2024,
+          score: '4.8',
+          cover: '#1d4fd6',
+          spine: '#153ba3',
+          endpaper: '#f4f1ea',
+          note: 'Why some letters feel cold and others warm. A mood atlas of 400 typefaces, sorted by climate.'
+        },
+        {
+          id: '20261121_033327_682c9cb0-53ec-4295-be49-f580b5c227df',
+          title: 'Small Ideas, Big Change',
+          author: 'Rui Sato',
+          category: 'Posters',
+          pages: 160,
+          year: 2023,
+          score: '4.5',
+          cover: '#f0491f',
+          spine: '#c23612',
+          endpaper: '#141414',
+          note: 'One idea per page. A pocket manifesto for designers who want to move people, not pixels.'
+        },
+        {
+          id: '20261121_033326_a0acd858-b948-4dfc-ab4e-1c231920b1d3',
+          title: 'Quiet Systems',
+          author: 'Noor Haddad',
+          category: 'Layout',
+          pages: 196,
+          year: 2022,
+          score: '4.7',
+          cover: '#b9b7b2',
+          spine: '#8f8d88',
+          endpaper: '#141414',
+          note: 'Restraint as a method. Whitespace, rhythm and the systems behind calm interfaces and books.'
+        },
+        {
+          id: '20261121_033349_28c091d1-780b-4588-a455-5005f6e8cf61',
+          title: 'Colour Is a Verb',
+          author: 'Lena Fosse',
+          category: 'Posters',
+          pages: 184,
+          year: 2025,
+          score: '4.6',
+          cover: '#ec3d8c',
+          spine: '#bf2a6c',
+          endpaper: '#ffe066',
+          note: 'Colour as action: 120 palettes that change how a room, a page or a brand behaves.'
+        },
+        {
+          id: '20261121_033349_daee32f0-2cba-4282-9a73-3a9867931dba',
+          title: 'Letters in Motion',
+          author: 'Kai Mendez',
+          category: 'Typography',
+          pages: 220,
+          year: 2025,
+          score: '4.8',
+          cover: '#121212',
+          spine: '#000000',
+          endpaper: '#d7ff3a',
+          note: 'The kinetic type handbook: timing, easing and how to make words move without losing their meaning.'
+        },
+        {
+          id: '20261121_033349_da8b7941-c1f0-47e8-b671-f0e1c4059711',
+          title: 'The Honest Page',
+          author: 'Clara Weiss',
+          category: 'Layout',
+          pages: 264,
+          year: 2021,
+          score: '4.9',
+          cover: '#f4f0e6',
+          spine: '#d8d2c3',
+          endpaper: '#d62b20',
+          note: 'Editorial layout without tricks — hierarchy, measure and the respect a reader deserves.'
+        },
+        {
+          id: '20261121_033348_9e021045-5de0-46f4-bc5d-c9dda64062c3',
+          title: 'Signal & Noise',
+          author: 'Omar Reyes',
+          category: 'Branding',
+          pages: 236,
+          year: 2024,
+          score: '4.7',
+          cover: '#f5e72d',
+          spine: '#d6c61b',
+          endpaper: '#141414',
+          note: 'Branding in a crowded world: how distinct brands cut through without shouting louder.'
+        }
+      ];
+
+      // ===================================================================
+      // 2. DOM REFERENCES & VIEWPORT METRICS
+      // ===================================================================
+      const stage = document.getElementById('stage');
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+      const searchDrop = document.getElementById('searchDrop');
+      const searchWrap = document.getElementById('searchWrap');
+      const shelfBtn = document.getElementById('shelfBtn');
+      const shelfCount = document.getElementById('shelfCount');
+      const shelfDrop = document.getElementById('shelfDrop');
+      const shelfDropCount = document.getElementById('shelfDropCount');
+      const shelfDropBody = document.getElementById('shelfDropBody');
+      const shelfWrap = document.getElementById('shelfWrap');
+      const ctaPill = document.getElementById('ctaPill');
+      const ctaLabel = document.getElementById('ctaLabel');
+      const swOrbit = document.getElementById('swOrbit');
+      const swGrid = document.getElementById('swGrid');
+      const chipsRow = document.getElementById('chipsRow');
+      const wordmarkBtn = document.getElementById('wordmarkBtn');
+      const miniBookBtn = document.getElementById('miniBookBtn');
+      const miniBook3d = document.getElementById('miniBook3d');
+      const miniFaceA = document.getElementById('miniFaceA');
+      const miniFaceB = document.getElementById('miniFaceB');
+      const cursorTip = document.getElementById('cursorTip');
+      const toastEl = document.getElementById('toast');
+
+      const focusClose = document.getElementById('focusClose');
+      const fKicker = document.getElementById('fKicker');
+      const fTitle = document.getElementById('fTitle');
+      const fAuthor = document.getElementById('fAuthor');
+      const fPages = document.getElementById('fPages');
+      const fYear = document.getElementById('fYear');
+      const fScore = document.getElementById('fScore');
+      const fNote = document.getElementById('fNote');
+      const fReadBtn = document.getElementById('fReadBtn');
+      const fShelfBtn = document.getElementById('fShelfBtn');
+      const fPrev = document.getElementById('fPrev');
+      const fNext = document.getElementById('fNext');
+
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let isMobile = W < 760;
+      let BW = 180;
+      let BH = 240;
+      let D = 15;
+
+      function computeMetrics() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        isMobile = W < 760;
+        BW = isMobile ? Math.min(W * 0.30, 140) : Math.max(130, Math.min(W * 0.128, 230));
+        BH = BW * 1.327;
+        D = BW * 0.085;
+        const root = document.documentElement.style;
+        root.setProperty('--w', `${BW.toFixed(1)}px`);
+        root.setProperty('--h', `${BH.toFixed(1)}px`);
+        root.setProperty('--d', `${D.toFixed(1)}px`);
+        buildRingLUT();
+      }
+
+      // ===================================================================
+      // 3. ARC-LENGTH PARAMETERISED SUPERELLIPSE RING (720 SAMPLES)
+      // ===================================================================
+      const RING_SAMPLES = 720;
+      let ringPts = [];
+      let ringTotalLen = 1;
+
+      function buildRingLUT() {
+        const cx = W * 0.5;
+        const cy = H * 0.53;
+        const rx = (isMobile ? 0.50 : 0.42) * W;
+        const ry = (isMobile ? 0.42 : 0.43) * H;
+        const raw = [];
+        let acc = 0;
+
+        for (let i = 0; i <= RING_SAMPLES; i++) {
+          const theta = (i / RING_SAMPLES) * Math.PI * 2;
+          const ct = Math.cos(theta);
+          const st = Math.sin(theta);
+          const x = cx + Math.sign(ct) * Math.pow(Math.abs(ct), 0.5) * rx;
+          const y = cy + Math.sign(st) * Math.pow(Math.abs(st), 0.5) * ry;
+          if (i > 0) {
+            const dx = x - raw[i - 1].x;
+            const dy = y - raw[i - 1].y;
+            acc += Math.hypot(dx, dy);
+          }
+          raw.push({ x, y, s: acc });
+        }
+        ringTotalLen = acc || 1;
+        ringPts = raw;
+      }
+
+      function sampleRing(u) {
+        const uu = ((u % 1) + 1) % 1;
+        const target = uu * ringTotalLen;
+        let lo = 0;
+        let hi = RING_SAMPLES;
+        while (lo < hi - 1) {
+          const mid = (lo + hi) >> 1;
+          if (ringPts[mid].s < target) lo = mid;
+          else hi = mid;
+        }
+        const a = ringPts[lo];
+        const b = ringPts[hi];
+        const span = Math.max(1e-6, b.s - a.s);
+        const f = (target - a.s) / span;
+        return {
+          x: a.x + (b.x - a.x) * f,
+          y: a.y + (b.y - a.y) * f
+        };
+      }
+
+      // ===================================================================
+      // 4. BUILD 12 CSS-3D HARDCOVER BOOKS & SPRING STATE
+      // ===================================================================
+      const STIFF = { x: 120, y: 120, z: 140, rx: 160, ry: 160, rz: 120, s: 170, o: 90, open: 110 };
+      const DAMP = { x: 17, y: 17, z: 20, rx: 18, ry: 18, rz: 15, s: 21, o: 19, open: 20 };
+      const KEYS = ['x', 'y', 'z', 'rx', 'ry', 'rz', 's', 'o', 'open'];
+
+      computeMetrics();
+
+      const books = RAW_BOOKS.map((data, i) => {
+        const seed = Math.sin(i * 91.7) * 0.5 + 0.5;
+        const shadowEl = document.createElement('div');
+        shadowEl.className = 'b-shadow';
+        stage.appendChild(shadowEl);
+
+        const el = document.createElement('div');
+        el.className = 'book';
+        el.dataset.idx = String(i);
+        el.style.setProperty('--cover', data.cover);
+        el.style.setProperty('--spine', data.spine);
+        el.style.setProperty('--endpaper', data.endpaper);
+        el.innerHTML = `
+          <div class="b3d">
+            <div class="face back"></div>
+            <div class="face spine"></div>
+            <div class="face fore"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+            <div class="face page1">
+              <div>
+                <div class="p1-cat">${data.category}</div>
+                <div class="p1-title">${data.title}</div>
+                <div class="p1-rule"></div>
+                <p class="p1-note">${data.note}</p>
+              </div>
+              <div class="p1-foot">
+                <strong>${data.author}</strong>
+                <span>${data.year}</span>
+              </div>
+            </div>
+            <div class="face front">
+              <div class="cv">
+                <img src="${coverUrl(data.id, 900)}" alt="${data.title} by ${data.author}" draggable="false" />
+              </div>
+              <div class="inside"></div>
+            </div>
+          </div>
+        `;
+        stage.appendChild(el);
+
+        return {
+          idx: i,
+          data,
+          el,
+          shadowEl,
+          tilt: BASE_TILTS[i],
+          seed,
+          depth: 0.6 + seed * 0.8,
+          order: i,
+          active: true,
+          releaseAt: 0.25 + i * 0.07,
+          p: { x: W * 0.5, y: H * 0.5, z: -20, rx: 0, ry: 0, rz: BASE_TILTS[i] * 1.4, s: 0.15, o: 0, open: 0 },
+          v: { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 0, o: 0, open: 0 },
+          t: { x: W * 0.5, y: H * 0.5, z: 0, rx: 0, ry: 0, rz: BASE_TILTS[i], s: 1, o: 1, open: 0 }
+        };
+      });
+
+      // ===================================================================
+      // 5. INTERACTION STATE
+      // ===================================================================
+      let mode = 'orbit'; // 'orbit' | 'grid'
+      let activeCat = null;
+      let searchQuery = '';
+      let focusedIdx = -1;
+      let focusOpenTarget = 0;
+      let focusOpenTimer = null;
+      let hoveredIdx = -1;
+      let savedIds = new Set();
+
+      let phase = -0.35;
+      let phaseV = 0;
+      let mx = 0.5;
+      let my = 0.5;
+      let pointerX = W * 0.5;
+      let pointerY = H * 0.5;
+      let pointerActive = false;
+
+      // Drag state (book throw OR empty-space orbit spin)
+      let dragBook = null;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragMoved = false;
+      let dragOffX = 0;
+      let dragOffY = 0;
+      let dragLastX = 0;
+      let dragLastY = 0;
+      let dragVx = 0;
+      let dragVy = 0;
+      let bgDragging = false;
+      let bgLastX = 0;
+      let bgLastY = 0;
+
+      const THROW_TOASTS = ['Nice throw.', 'It always comes back.', 'Gravity: optional.'];
+      let throwToastIdx = 0;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+      }
+
+      const norm = (str) =>
+        str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+      function matchesBook(b, q, cat) {
+        if (cat && b.data.category !== cat) return false;
+        if (!q) return true;
+        const nq = norm(q);
+        return (
+          norm(b.data.title).includes(nq) ||
+          norm(b.data.author).includes(nq) ||
+          norm(b.data.category).includes(nq)
+        );
+      }
+
+      function applyFilters() {
+        books.forEach((b) => {
+          const ok = matchesBook(b, searchQuery, activeCat);
+          b.active = ok;
+          b.el.classList.toggle('is-inactive', !ok);
+        });
+      }
+
+      function setMode(next) {
+        if (mode === next) return;
+        mode = next;
+        document.body.classList.toggle('grid-mode', mode === 'grid');
+        swOrbit.classList.toggle('active', mode === 'orbit');
+        swGrid.classList.toggle('active', mode === 'grid');
+        ctaLabel.textContent = mode === 'grid' ? 'Back to Orbit' : 'View Collections';
+
+        // Kick velocity on layout switch for energetic morph
+        books.forEach((b) => {
+          b.v.rz += (Math.random() - 0.5) * 420;
+          b.v.z += 160 + Math.random() * 220;
+        });
+      }
+
+      // ===================================================================
+      // 6. FOCUS VIEW (OPEN / CLOSE / PREV / NEXT / READ / ADD TO SHELF)
+      // ===================================================================
+      function updateFocusPanel(b) {
+        fKicker.textContent = `${b.data.category} · ${b.data.year}`;
+        fTitle.textContent = b.data.title;
+        fAuthor.innerHTML = `by <strong>${b.data.author}</strong>`;
+        fPages.textContent = `${b.data.pages}`;
+        fYear.textContent = `${b.data.year}`;
+        fScore.textContent = `${b.data.score} / 5`;
+        fNote.textContent = b.data.note;
+        syncShelfButton(b.data.id);
+        syncReadButton();
+      }
+
+      function syncReadButton() {
+        fReadBtn.textContent = focusOpenTarget > 0.5 ? 'Close cover' : 'Read sample';
+      }
+
+      function syncShelfButton(id) {
+        const isSaved = savedIds.has(id);
+        fShelfBtn.classList.toggle('saved', isSaved);
+        fShelfBtn.textContent = isSaved ? 'On your shelf ✓' : 'Add to shelf';
+      }
+
+      function openFocus(idx) {
+        const b = books[idx];
+        if (!b) return;
+        focusedIdx = idx;
+        focusOpenTarget = 0;
+        clearTimeout(focusOpenTimer);
+        hoveredIdx = -1;
+        cursorTip.classList.remove('show');
+        closeSearchDrop();
+        closeShelfDrop();
+
+        document.body.classList.add('focus');
+        updateFocusPanel(b);
+
+        // Swing cover open after 650 ms
+        focusOpenTimer = setTimeout(() => {
+          if (focusedIdx === idx) {
+            focusOpenTarget = 0.92;
+            syncReadButton();
+          }
+        }, 650);
+      }
+
+      function closeFocus() {
+        if (focusedIdx === -1) return;
+        clearTimeout(focusOpenTimer);
+        focusedIdx = -1;
+        focusOpenTarget = 0;
+        document.body.classList.remove('focus');
+      }
+
+      function stepFocus(dir) {
+        if (focusedIdx === -1) return;
+        const activeList = books.filter((b) => b.active).sort((a, b) => a.order - b.order);
+        const pool = activeList.length ? activeList : books;
+        const pos = pool.findIndex((b) => b.idx === focusedIdx);
+        const nextBook = pool[(pos + dir + pool.length) % pool.length];
+        if (nextBook) openFocus(nextBook.idx);
+      }
+
+      fReadBtn.addEventListener('click', () => {
+        if (focusedIdx === -1) return;
+        clearTimeout(focusOpenTimer);
+        focusOpenTarget = focusOpenTarget > 0.5 ? 0.06 : 0.92;
+        syncReadButton();
+      });
+
+      focusClose.addEventListener('click', closeFocus);
+      fPrev.addEventListener('click', () => stepFocus(-1));
+      fNext.addEventListener('click', () => stepFocus(1));
+
+      // Add to shelf + 900ms parabolic flying cover clone
+      function renderShelfDrop() {
+        const items = books.filter((b) => savedIds.has(b.data.id));
+        shelfCount.textContent = String(items.length);
+        shelfDropCount.textContent = `${items.length} ${items.length === 1 ? 'book' : 'books'}`;
+        if (!items.length) {
+          shelfDropBody.innerHTML = '<div class="shelf-empty">Your reading shelf is empty.<br/>Open any book to save it here.</div>';
+          return;
+        }
+        shelfDropBody.innerHTML = `<div class="shelf-grid">${items
+          .map(
+            (b) => `
+          <button type="button" class="shelf-card" data-open="${b.idx}">
+            <div class="shelf-card-cov" style="background:${b.data.cover}">
+              <img src="${coverUrl(b.data.id, 200)}" alt="${b.data.title}" />
+            </div>
+            <span class="shelf-card-name">${b.data.title}</span>
+          </button>`
+          )
+          .join('')}</div>`;
+      }
+      renderShelfDrop();
+
+      shelfDropBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open]');
+        if (!btn) return;
+        openFocus(Number(btn.dataset.open));
+      });
+
+      function flyCoverToShelf(b) {
+        const rect = b.el.getBoundingClientRect();
+        const targetRect = shelfCount.getBoundingClientRect();
+        const sx = rect.left + rect.width * 0.5;
+        const sy = rect.top + rect.height * 0.5;
+        const ex = targetRect.left + targetRect.width * 0.5;
+        const ey = targetRect.top + targetRect.height * 0.5;
+        const cx = (sx + ex) * 0.5 + 40;
+        const cy = Math.min(sy, ey) - 130;
+
+        const w0 = Math.min(180, rect.width || BW);
+        const h0 = w0 * 1.327;
+        const clone = document.createElement('div');
+        clone.className = 'fly-clone';
+        clone.style.width = `${w0}px`;
+        clone.style.height = `${h0}px`;
+        clone.style.backgroundColor = b.data.cover;
+        clone.innerHTML = `<img src="${coverUrl(b.data.id, 300)}" alt="" />`;
+        document.body.appendChild(clone);
+
+        const start = performance.now();
+        const dur = 900;
+        function step(now) {
+          const raw = Math.min(1, (now - start) / dur);
+          // Ease-in-out cubic
+          const t = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+          const mt = 1 - t;
+          const x = mt * mt * sx + 2 * mt * t * cx + t * t * ex;
+          const y = mt * mt * sy + 2 * mt * t * cy + t * t * ey;
+          const sc = 1 - t * 0.92; // scales to 0.08
+          const rot = t * 340;
+          clone.style.transform = `translate3d(${(x - w0 / 2).toFixed(1)}px, ${(y - h0 / 2).toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+          clone.style.opacity = raw > 0.85 ? String((1 - raw) / 0.15) : '1';
+          if (raw < 1) {
+            requestAnimationFrame(step);
+          } else {
+            clone.remove();
+            shelfCount.classList.remove('bump');
+            void shelfCount.offsetWidth;
+            shelfCount.classList.add('bump');
+            setTimeout(() => shelfCount.classList.remove('bump'), 360);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      fShelfBtn.addEventListener('click', () => {
+        if (focusedIdx === -1) return;
+        const b = books[focusedIdx];
+        if (savedIds.has(b.data.id)) {
+          savedIds.delete(b.data.id);
+          syncShelfButton(b.data.id);
+          renderShelfDrop();
+          showToast(`Removed “${b.data.title}” from shelf`);
+        } else {
+          savedIds.add(b.data.id);
+          syncShelfButton(b.data.id);
+          renderShelfDrop();
+          flyCoverToShelf(b);
+          showToast(`Added “${b.data.title}” to My Shelf`);
+        }
+      });
+
+      function closeShelfDrop() {
+        shelfDrop.classList.remove('open');
+        shelfBtn.setAttribute('aria-expanded', 'false');
+      }
+      shelfBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const next = !shelfDrop.classList.contains('open');
+        closeSearchDrop();
+        shelfDrop.classList.toggle('open', next);
+        shelfBtn.setAttribute('aria-expanded', String(next));
+      });
+
+      // ===================================================================
+      // 7. SEARCH DROPDOWN (#ffe066 HIGHLIGHTS, ARROW KEYS, / SHORTCUT)
+      // ===================================================================
+      let srIdx = -1;
+      let srMatches = [];
+
+      function highlightMatch(text, query) {
+        if (!query.trim()) return text;
+        const nText = norm(text);
+        const nQuery = norm(query);
+        const pos = nText.indexOf(nQuery);
+        if (pos === -1) return text;
+        return (
+          text.slice(0, pos) +
+          '<mark>' +
+          text.slice(pos, pos + query.trim().length) +
+          '</mark>' +
+          text.slice(pos + query.trim().length)
+        );
+      }
+
+      function renderSearchDrop() {
+        const q = searchInput.value.trim();
+        searchClear.classList.toggle('show', q.length > 0);
+        if (!q) {
+          closeSearchDrop();
+          return;
+        }
+        srMatches = books.filter((b) => matchesBook(b, q, null));
+        srIdx = srMatches.length ? 0 : -1;
+        if (!srMatches.length) {
+          searchDrop.innerHTML = `<div class="sr-empty">No books match “${q.replace(/</g, '&lt;')}”…</div>`;
+        } else {
+          searchDrop.innerHTML = srMatches
+            .map(
+              (b, i) => `
+            <button type="button" class="sr-item ${i === srIdx ? 'active' : ''}" data-book="${b.idx}" role="option">
+              <div class="sr-thumb" style="background:${b.data.cover}">
+                <img src="${coverUrl(b.data.id, 120)}" alt="" />
+              </div>
+              <div class="sr-info">
+                <div class="sr-title">${highlightMatch(b.data.title, q)}</div>
+                <div class="sr-meta">${highlightMatch(b.data.author, q)} · ${highlightMatch(b.data.category, q)}</div>
+              </div>
+            </button>`
+            )
+            .join('');
+        }
+        searchDrop.classList.add('open');
+      }
+
+      function closeSearchDrop() {
+        searchDrop.classList.remove('open');
+        srIdx = -1;
+      }
+
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        applyFilters();
+        renderSearchDrop();
+      });
+
+      searchInput.addEventListener('focus', () => {
+        closeShelfDrop();
+        if (searchInput.value.trim()) renderSearchDrop();
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        if (!searchDrop.classList.contains('open')) return;
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (srMatches.length) {
+            srIdx = (srIdx + 1) % srMatches.length;
+            updateSrActive();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (srMatches.length) {
+            srIdx = (srIdx - 1 + srMatches.length) % srMatches.length;
+            updateSrActive();
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          if (srIdx >= 0 && srMatches[srIdx]) {
+            openFocus(srMatches[srIdx].idx);
+            searchInput.blur();
+          }
+        } else if (e.key === 'Escape') {
+          closeSearchDrop();
+          searchInput.blur();
+        }
+      });
+
+      function updateSrActive() {
+        searchDrop.querySelectorAll('.sr-item').forEach((el, i) => {
+          el.classList.toggle('active', i === srIdx);
+          if (i === srIdx) el.scrollIntoView({ block: 'nearest' });
+        });
+      }
+
+      searchDrop.addEventListener('click', (e) => {
+        const item = e.target.closest('[data-book]');
+        if (!item) return;
+        openFocus(Number(item.dataset.book));
+      });
+
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        searchClear.classList.remove('show');
+        applyFilters();
+        closeSearchDrop();
+        searchInput.focus();
+      });
+
+      // ===================================================================
+      // 8. CHIPS, CTA, SWITCH, WORDMARK & MINI BOOK SHUFFLE
+      // ===================================================================
+      chipsRow.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        const cat = btn.dataset.cat;
+        activeCat = activeCat === cat ? null : cat;
+        chipsRow.querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c.dataset.cat === activeCat));
+        applyFilters();
+      });
+
+      ctaPill.addEventListener('click', () => setMode(mode === 'orbit' ? 'grid' : 'orbit'));
+      swOrbit.addEventListener('click', () => setMode('orbit'));
+      swGrid.addEventListener('click', () => setMode('grid'));
+
+      wordmarkBtn.addEventListener('click', () => {
+        closeFocus();
+        setMode('orbit');
+        activeCat = null;
+        searchQuery = '';
+        searchInput.value = '';
+        chipsRow.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+        applyFilters();
+        closeSearchDrop();
+      });
+
+      // Inline Mini 3D Book flip every 2.6s + click to shuffle ring
+      let miniIdx = 0;
+      let miniAngle = 0;
+      let miniShowingA = true;
+      miniFaceA.style.backgroundColor = RAW_BOOKS[0].cover;
+      miniFaceA.querySelector('img').src = coverUrl(RAW_BOOKS[0].id, 160);
+      miniFaceB.style.backgroundColor = RAW_BOOKS[1].cover;
+      miniFaceB.querySelector('img').src = coverUrl(RAW_BOOKS[1].id, 160);
+
+      setInterval(() => {
+        miniIdx = (miniIdx + 1) % RAW_BOOKS.length;
+        const nextBook = RAW_BOOKS[miniIdx];
+        miniAngle += 180;
+        const hiddenFace = miniShowingA ? miniFaceB : miniFaceA;
+        hiddenFace.style.backgroundColor = nextBook.cover;
+        hiddenFace.querySelector('img').src = coverUrl(nextBook.id, 160);
+        miniBook3d.style.transform = `rotateY(${miniAngle}deg)`;
+        miniShowingA = !miniShowingA;
+      }, 2600);
+
+      miniBookBtn.addEventListener('click', () => {
+        const perm = books.map((_, i) => i);
+        for (let i = perm.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [perm[i], perm[j]] = [perm[j], perm[i]];
+        }
+        books.forEach((b, i) => {
+          b.order = perm[i];
+          b.tilt = (Math.random() - 0.5) * 34;
+          b.v.rz += (Math.random() - 0.5) * 520;
+          b.v.z += 180 + Math.random() * 240;
+          b.v.x += (Math.random() - 0.5) * 480;
+          b.v.y += (Math.random() - 0.5) * 480;
+        });
+        showToast('Shelf shuffled');
+      });
+
+      // ===================================================================
+      // 9. POINTER, WHEEL & KEYBOARD CONTROLS
+      // ===================================================================
+      stage.addEventListener('pointerdown', (e) => {
+        closeSearchDrop();
+        closeShelfDrop();
+
+        const bookEl = e.target.closest('.book');
+        if (focusedIdx !== -1) {
+          if (!bookEl || Number(bookEl.dataset.idx) !== focusedIdx) {
+            closeFocus();
+          } else {
+            // Clicking the focused book toggles cover open/closed
+            clearTimeout(focusOpenTimer);
+            focusOpenTarget = focusOpenTarget > 0.5 ? 0.06 : 0.92;
+            syncReadButton();
+          }
+          return;
+        }
+
+        if (bookEl && !bookEl.classList.contains('is-inactive')) {
+          const b = books[Number(bookEl.dataset.idx)];
+          dragBook = b;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          dragLastX = e.clientX;
+          dragLastY = e.clientY;
+          dragOffX = b.p.x - e.clientX;
+          dragOffY = b.p.y - e.clientY;
+          dragMoved = false;
+          dragVx = 0;
+          dragVy = 0;
+          b.el.classList.add('is-dragging');
+          stage.setPointerCapture(e.pointerId);
+        } else {
+          bgDragging = true;
+          bgLastX = e.clientX;
+          bgLastY = e.clientY;
+          stage.setPointerCapture(e.pointerId);
+        }
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        pointerActive = true;
+        mx = e.clientX / Math.max(1, W);
+        my = e.clientY / Math.max(1, H);
+
+        if (dragBook) {
+          const dx = e.clientX - dragLastX;
+          const dy = e.clientY - dragLastY;
+          dragVx = dragVx * 0.45 + dx * 0.55;
+          dragVy = dragVy * 0.45 + dy * 0.55;
+          dragLastX = e.clientX;
+          dragLastY = e.clientY;
+
+          if (!dragMoved && Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY) >= 6) {
+            dragMoved = true;
+            cursorTip.classList.remove('show');
+          }
+          if (dragMoved) {
+            dragBook.p.x = e.clientX + dragOffX;
+            dragBook.p.y = e.clientY + dragOffY;
+          }
+          return;
+        }
+
+        if (bgDragging && mode === 'orbit' && focusedIdx === -1) {
+          const dx = e.clientX - bgLastX;
+          const dy = e.clientY - bgLastY;
+          const cx = W * 0.5;
+          const cy = H * 0.53;
+          const rx = e.clientX - cx;
+          const ry = e.clientY - cy;
+          const cross = rx * dy - ry * dx;
+          const r2 = Math.max(12000, rx * rx + ry * ry);
+          phaseV += (cross / r2) * 1.8;
+          bgLastX = e.clientX;
+          bgLastY = e.clientY;
+          return;
+        }
+
+        // Hover detection & tooltip positioning
+        if (focusedIdx === -1) {
+          const over = document.elementFromPoint(e.clientX, e.clientY);
+          const bookEl = over ? over.closest('.book') : null;
+          if (bookEl && !bookEl.classList.contains('is-inactive')) {
+            const idx = Number(bookEl.dataset.idx);
+            if (hoveredIdx !== idx) {
+              hoveredIdx = idx;
+              const d = books[idx].data;
+              cursorTip.innerHTML = `<strong>${d.title}</strong><span>${d.author}</span>`;
+            }
+            cursorTip.classList.add('show');
+            cursorTip.style.transform = `translate3d(${(e.clientX + 16).toFixed(1)}px, ${(e.clientY - 18).toFixed(1)}px, 0)`;
+          } else {
+            hoveredIdx = -1;
+            cursorTip.classList.remove('show');
+          }
+        }
+      }, { passive: true });
+
+      function endDrag() {
+        if (dragBook) {
+          const b = dragBook;
+          b.el.classList.remove('is-dragging');
+          if (!dragMoved) {
+            openFocus(b.idx);
+          } else {
+            b.v.x = dragVx * 60;
+            b.v.y = dragVy * 60;
+            b.v.rz = dragVx * 26;
+            if (Math.hypot(dragVx, dragVy) > 5) {
+              showToast(THROW_TOASTS[throwToastIdx % THROW_TOASTS.length]);
+              throwToastIdx++;
+            }
+          }
+          dragBook = null;
+        }
+        bgDragging = false;
+      }
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      window.addEventListener('wheel', (e) => {
+        if (focusedIdx !== -1 || mode !== 'orbit') return;
+        if (searchDrop.classList.contains('open') || shelfDrop.classList.contains('open')) return;
+        const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        phaseV += delta * 0.00009;
+      }, { passive: true });
+
+      window.addEventListener('click', (e) => {
+        if (!searchWrap.contains(e.target)) closeSearchDrop();
+        if (!shelfWrap.contains(e.target)) closeShelfDrop();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        const tag = document.activeElement?.tagName;
+        if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && focusedIdx === -1) {
+          e.preventDefault();
+          searchInput.focus();
+          return;
+        }
+        if (focusedIdx !== -1) {
+          if (e.key === 'Escape') closeFocus();
+          else if (e.key === 'ArrowRight') stepFocus(1);
+          else if (e.key === 'ArrowLeft') stepFocus(-1);
+        } else if (e.key === 'Escape') {
+          closeSearchDrop();
+          closeShelfDrop();
+        }
+      });
+
+      window.addEventListener('resize', computeMetrics);
+
+      // ===================================================================
+      // 10. SINGLE rAF SPRING PHYSICS & CHOREOGRAPHY LOOP
+      // ===================================================================
+      const startTime = performance.now();
+      let lastTime = startTime;
+
+      function tick(now) {
+        const rawDt = Math.min(0.033, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+        const elapsed = (now - startTime) / 1000;
+
+        // Orbit drift & momentum decay (.93 per 60Hz frame)
+        if (focusedIdx === -1 && mode === 'orbit') {
+          phase += 0.035 * rawDt + phaseV;
+        }
+        phaseV *= Math.pow(0.93, rawDt * 60);
+
+        const activeBooks = books.filter((b) => b.active).sort((a, b) => a.order - b.order);
+        const nActive = Math.max(1, activeBooks.length);
+        const activeRank = new Map();
+        activeBooks.forEach((b, k) => activeRank.set(b.idx, k));
+
+        // Compute target state for every book
+        books.forEach((b, i) => {
+          const t = b.t;
+
+          // Staggered intro release (.25s + i*.07s)
+          if (elapsed < b.releaseAt) {
+            t.x = W * 0.5;
+            t.y = H * 0.5;
+            t.z = -30;
+            t.rx = 0;
+            t.ry = 0;
+            t.rz = b.tilt * 1.2;
+            t.s = 0.15;
+            t.o = 0;
+            t.open = 0;
+            return;
+          }
+
+          // --- FOCUS VIEW ---
+          if (focusedIdx !== -1) {
+            if (b.idx === focusedIdx) {
+              if (isMobile) {
+                const sc = Math.min(1.18, (0.33 * H) / BH);
+                t.s = sc;
+                t.x = W * 0.5 + (focusOpenTarget > 0.5 ? BW * sc * 0.36 : 0);
+                t.y = 0.34 * H;
+              } else {
+                const sc = Math.min(1.6, (0.56 * H) / BH);
+                t.s = sc;
+                t.x = Math.max(BW * sc * 1.5 + 30, 0.53 * W - (BW * sc) / 2 - 24);
+                t.y = 0.5 * H;
+              }
+              t.z = 120;
+              t.rz = 0;
+              t.rx = (my - 0.5) * -7;
+              t.ry = -12 + (mx - 0.5) * 10;
+              t.o = 1;
+              t.open = focusOpenTarget;
+            } else {
+              const ang = Math.atan2(b.p.y - H * 0.5, b.p.x - W * 0.5);
+              t.x = W * 0.5 + Math.cos(ang) * 0.62 * W * 1.45;
+              t.y = H * 0.5 + Math.sin(ang) * 0.62 * H * 1.45;
+              t.z = -80;
+              t.rx = 0;
+              t.ry = 0;
+              t.rz = b.tilt * 1.6;
+              t.s = 0.72;
+              t.o = 0;
+              t.open = 0;
+            }
+            return;
+          }
+
+          // --- INACTIVE / FILTERED OUT ---
+          if (!b.active) {
+            t.x = b.p.x;
+            t.y = H + 1.2 * BH;
+            t.z = -60;
+            t.rx = 18;
+            t.ry = -12;
+            t.rz = b.tilt + 42;
+            t.s = 0.72;
+            t.o = 0;
+            t.open = 0;
+            return;
+          }
+
+          // --- CURRENTLY DRAGGED ---
+          if (dragBook === b && dragMoved) {
+            t.x = b.p.x;
+            t.y = b.p.y;
+            t.z = 110;
+            t.s = 1.1;
+            t.rz = b.tilt + dragVx * 2.2;
+            t.ry = Math.max(-42, Math.min(42, dragVx * 3));
+            t.rx = Math.max(-42, Math.min(42, -dragVy * 3));
+            t.o = 1;
+            t.open = 0.04;
+            return;
+          }
+
+          const k = activeRank.get(b.idx) ?? 0;
+
+          // --- GRID MODE ---
+          if (mode === 'grid') {
+            const cols = isMobile ? 3 : Math.min(6, nActive);
+            const rows = Math.ceil(nActive / cols);
+            const col = k % cols;
+            const row = Math.floor(k / cols);
+            const sc = Math.min(0.78, (0.24 * H) / BH);
+            const gapX = BW * sc * (isMobile ? 1.18 : 1.24);
+            const gapY = BH * sc * 1.18;
+            const rowCount = row === rows - 1 ? nActive - row * cols : cols;
+
+            let gx = W * 0.5 + (col - (rowCount - 1) * 0.5) * gapX;
+            let gy = H * 0.66 + (row - (rows - 1) * 0.5) * gapY;
+            gx += (mx - 0.5) * -14 * b.depth;
+            gy += (my - 0.5) * -10 * b.depth;
+
+            const isHov = hoveredIdx === b.idx;
+            t.x = gx;
+            t.y = gy;
+            t.z = isHov ? 70 : 0;
+            t.s = isHov ? sc * 1.1 : sc;
+            t.rz = 0;
+            t.rx = (my - 0.5) * -12;
+            t.ry = (mx - 0.5) * 16;
+            t.o = 1;
+            t.open = isHov ? 0.06 : 0;
+            return;
+          }
+
+          // --- ORBIT MODE (DEFAULT) ---
+          const u = phase / (Math.PI * 2) + k / nActive;
+          const pt = sampleRing(u);
+
+          let ox = pt.x;
+          let oy = pt.y;
+          let osc = 1;
+
+          // Top clearance: books crossing top centre rise and shrink 25% so wordmark & search stay clear
+          const dxCentre = Math.abs(ox - W * 0.5);
+          const clearZone = (isMobile ? 0.36 : 0.22) * W;
+          if (oy < H * 0.5 && dxCentre < clearZone) {
+            const c = Math.cos((dxCentre / clearZone) * (Math.PI * 0.5));
+            const clear = c * c;
+            oy -= ((isMobile ? 0.22 : 0.17) * H + 0.35 * BH) * clear;
+            osc *= 1 - 0.25 * clear;
+          }
+
+          // Parallax + organic bob + gentle rz sway
+          ox += (mx - 0.5) * -38 * b.depth;
+          oy += (my - 0.5) * -26 * b.depth + Math.sin(elapsed * 0.7 + i * 1.7) * 5;
+          const sway = Math.sin(elapsed * 0.55 + i * 1.3) * 2.2;
+
+          // Cursor repel for nearby non-hovered books within 1.25 * BW (up to .35 * BW)
+          const isHov = hoveredIdx === b.idx;
+          if (pointerActive && !isHov && !isMobile) {
+            const rdx = ox - pointerX;
+            const rdy = oy - pointerY;
+            const dist = Math.hypot(rdx, rdy);
+            const radius = 1.25 * BW;
+            if (dist > 1 && dist < radius) {
+              const force = Math.pow(1 - dist / radius, 1.5) * 0.35 * BW;
+              ox += (rdx / dist) * force;
+              oy += (rdy / dist) * force;
+            }
+          }
+
+          t.x = ox;
+          t.y = oy;
+          t.z = isHov ? 70 : (b.seed - 0.5) * 26;
+          t.s = isHov ? osc * 1.07 : osc;
+          t.rz = isHov ? b.tilt * 0.45 : b.tilt + sway;
+          t.rx = (my - 0.5) * -16;
+          t.ry = (mx - 0.5) * 22;
+          t.o = 1;
+          t.open = isHov ? 0.06 : 0;
+        });
+
+        // 4-substep spring integration
+        const subDt = rawDt / 4;
+        for (let step = 0; step < 4; step++) {
+          for (let i = 0; i < books.length; i++) {
+            const b = books[i];
+            const isDraggingThis = dragBook === b && dragMoved;
+            for (let ki = 0; ki < KEYS.length; ki++) {
+              const k = KEYS[ki];
+              if (isDraggingThis && (k === 'x' || k === 'y')) {
+                b.v[k] = 0;
+                continue;
+              }
+              const acc = STIFF[k] * (b.t[k] - b.p[k]) - DAMP[k] * b.v[k];
+              b.v[k] += acc * subDt;
+              b.p[k] += b.v[k] * subDt;
+            }
+          }
+        }
+
+        // Sort z-index cleanly by depth (z), keeping dragged & focused book strictly on top
+        const sorted = books.slice().sort((a, b) => {
+          const za = a.p.z + (a.idx === focusedIdx ? 500 : dragBook === a ? 400 : 0);
+          const zb = b.p.z + (b.idx === focusedIdx ? 500 : dragBook === b ? 400 : 0);
+          return za - zb;
+        });
+
+        for (let rank = 0; rank < sorted.length; rank++) {
+          const b = sorted[rank];
+          const p = b.p;
+          const zIdx = 10 + rank * 2;
+          b.el.style.zIndex = String(zIdx);
+          b.shadowEl.style.zIndex = String(zIdx - 1);
+
+          b.el.style.transform =
+            `translate3d(${(p.x - BW * 0.5).toFixed(2)}px, ${(p.y - BH * 0.5).toFixed(2)}px, ${p.z.toFixed(2)}px) ` +
+            `rotateZ(${p.rz.toFixed(2)}deg) rotateX(${p.rx.toFixed(2)}deg) rotateY(${p.ry.toFixed(2)}deg) scale(${Math.max(0.01, p.s).toFixed(4)})`;
+          b.el.style.opacity = Math.max(0, Math.min(1, p.o)).toFixed(3);
+          b.el.style.setProperty('--open', Math.max(0, Math.min(1, p.open)).toFixed(4));
+          b.el.style.setProperty('--gx', `${(-p.ry * 1.45).toFixed(1)}%`);
+
+          // Separate blurred floor shadow shifting away and softening as book lifts in z
+          const lift = Math.max(0, p.z + 25);
+          const shX = p.x - BW * 0.5 + 10 + lift * 0.16;
+          const shY = p.y - BH * 0.5 + 16 + lift * 0.24;
+          const shScale = Math.max(0.01, p.s * (0.94 + lift * 0.0007));
+          const shOp = Math.max(0, Math.min(1, p.o)) * Math.max(0.18, 0.72 - lift * 0.0028);
+          b.shadowEl.style.transform =
+            `translate3d(${shX.toFixed(2)}px, ${shY.toFixed(2)}px, 0) rotateZ(${p.rz.toFixed(2)}deg) scale(${shScale.toFixed(4)})`;
+          b.shadowEl.style.opacity = shOp.toFixed(3);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

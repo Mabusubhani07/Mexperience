@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { SHOWCASE_SITES } from './showcaseData'
 
 export default function ShowcaseHub({ onNavigatePath }) {
@@ -30,10 +30,6 @@ export default function ShowcaseHub({ onNavigatePath }) {
 
       <div className="mxv-hub__inner">
         <div className="mxv-hub__hero">
-          <span className="mxv-hub__kicker">
-            <Sparkles size={13} aria-hidden="true" />
-            Mexperience Studio
-          </span>
           <h1 className="mxv-hub__title">
             A Few Samples of How We Design.
           </h1>

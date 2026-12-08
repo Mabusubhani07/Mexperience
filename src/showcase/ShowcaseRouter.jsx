@@ -18,7 +18,9 @@ export default function ShowcaseRouter({ pathname, onNavigatePath }) {
       ? 'thalia'
       : slug === 'kova'
         ? 'depot'
-        : slug
+        : slug === 'velva'
+          ? 'folio'
+          : slug
   const sample = resolvedSlug ? SHOWCASE_BY_SLUG[resolvedSlug] : null
 
   if (sample && sample.standaloneUrl) {
