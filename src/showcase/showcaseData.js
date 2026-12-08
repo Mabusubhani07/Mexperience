@@ -79,6 +79,22 @@ export const SHOWCASE_SITES = [
     summary:
       'Real-time Three.js refractive hot-sauce bottle pinned across 4 smooth-scrolling sections—bending outline headlines, chillies, and photography through backlit sauce with SOLAR/FLARE liquid shader switching.',
   },
+  {
+    id: 'vikram',
+    number: '06',
+    slug: 'vikram',
+    path: '/samples/vikram',
+    standaloneUrl: '/samples/vikram.html',
+    title: 'VIKRAM',
+    subtitle: '5-Act Cinematic Creative Director Portfolio',
+    category: 'Cinematic Portfolio',
+    accent: '#E31E14',
+    glow: 'rgba(227, 30, 20, 0.42)',
+    image: '/samples/assets/vikram/preview.webp',
+    vfxTags: ['Crimson Blockbuster Hero', 'Creative Universe Ribbons', 'Golden Clockwork Timeline', 'Curved 3D Cinema Wall'],
+    summary:
+      'Dark obsidian 5-act creative director flagship opening with a crimson portrait depth reveal, orbiting 3D tool cosmos, golden astronomical timeline (2021–2026), interactive curved cinema wall, and glowing projects showcase.',
+  },
 ]
 
 export const SHOWCASE_BY_SLUG = Object.fromEntries(
