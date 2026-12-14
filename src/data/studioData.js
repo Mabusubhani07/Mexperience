@@ -227,7 +227,7 @@ export const SERVICES_DATA = [
     description:
       'Visual film production, camera direction, shot composition, lighting design, and narrative cinematography.',
     approach:
-      'Drawing emotional inspiration from India’s rich independent cinema tradition, we design lighting and camera movement to serve mood, character, and place.',
+      'Drawing emotional inspiration from India’s rich cinema tradition, we design lighting and camera movement to serve mood, character, and place.',
     accent: '#E0B284',
     mood: 'rgba(224, 178, 132, 0.15)',
     image: '/media/india-jaisalmer-cinema.webp',

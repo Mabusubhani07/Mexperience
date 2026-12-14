@@ -175,7 +175,7 @@ export default function HeroSection({ onNavigate, introReady = true }) {
           <div className="hero__bottom-grid">
             <div className="hero-reveal">
               <p className="hero__support">
-                An independent creative studio bringing words, visuals and motion together to tell
+                A creative studio bringing words, visuals and motion together to tell
                 stories that stay.
               </p>
               <p className="hero__alt-statement">

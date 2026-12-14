@@ -302,7 +302,7 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
             <span className="cine-board__bg-m" aria-hidden="true">M</span>
 
             <div className="cine-board__topmeta">
-              <span>Independent Studio</span>
+              <span>Maab Tech Studio</span>
               <span>Web · Software · Craft</span>
             </div>
 
@@ -369,7 +369,7 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
         </div>
 
         <div className="cine-a2__center">
-          <span className="cine-a2__kicker">Independent Digital Craft</span>
+          <span className="cine-a2__kicker">Digital Craft</span>
           <div className="cine-mask">
             <p className="cine-a2__word">Designed</p>
           </div>
