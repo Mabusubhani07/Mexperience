@@ -260,9 +260,7 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
     <div
       ref={rootRef}
       className={`cine-intro ${isExiting ? 'is-exiting' : ''}`}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Welcome to Maab Tech Studio"
+      aria-hidden="true"
     >
       {/* Left & Right Studio Doors (part cleanly at the end) */}
       <div className="cine-door cine-door--left" aria-hidden="true" />

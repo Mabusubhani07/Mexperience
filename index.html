@@ -12,24 +12,74 @@
       name="keywords"
       content="Maab Tech Studio, web development, software studio, interactive web design, creative studio, content writing, photography, video editing, short film scriptwriting, creative direction"
     />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
     <meta name="theme-color" content="#F5EFE6" />
     <link rel="canonical" href="https://mexperiencestudio.vercel.app/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mexperiencestudio.vercel.app/" />
     <meta property="og:title" content="Maab Tech Studio — Where Stories Become Experiences" />
     <meta
       property="og:description"
       content="A tech and creative studio crafting web software, interactive experiences, words, visuals, and motion."
     />
     <meta property="og:site_name" content="Maab Tech Studio" />
+    <meta
+      property="og:image"
+      content="https://mexperiencestudio.vercel.app/media/india-varanasi-ghat.webp"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Maab Tech Studio — Where Stories Become Experiences" />
     <meta
       name="twitter:description"
       content="We create. We write. We capture. We bring imagination to life."
     />
+    <meta
+      name="twitter:image"
+      content="https://mexperiencestudio.vercel.app/media/india-varanasi-ghat.webp"
+    />
+
+    <!-- Structured Data for Google Search -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Maab Tech Studio",
+            "alternateName": ["Maab Tech", "Mexperience Studio"],
+            "url": "https://mexperiencestudio.vercel.app/"
+          },
+          {
+            "@type": "ProfessionalService",
+            "name": "Maab Tech Studio",
+            "url": "https://mexperiencestudio.vercel.app/",
+            "email": "01.mabhusubhani@gmail.com",
+            "telephone": "+91-98831-26212",
+            "description": "Maab Tech Studio is a multidisciplinary tech, web software, and creative production studio in Bengaluru specializing in custom websites, interactive 3D web experiences, content writing, video editing, and short-film scripting.",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Yelahanka",
+              "addressLocality": "Bengaluru",
+              "addressRegion": "Karnataka",
+              "postalCode": "560064",
+              "addressCountry": "IN"
+            },
+            "sameAs": [
+              "https://github.com/Mabusubhani07",
+              "https://www.linkedin.com/in/d-mabusubhani-25a815371",
+              "https://www.instagram.com/the_mabusubhani",
+              "https://medium.com/@01.mabhusubhani"
+            ]
+          }
+        ]
+      }
+    </script>
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -44,6 +94,20 @@
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Maab Tech Studio — Web Software &amp; Creative Studio in Bengaluru</h1>
+        <p>
+          Maab Tech Studio designs and builds custom websites, interactive web experiences,
+          content writing, books, editorial articles, photography, video editing, short-film
+          scripting, cinematography, and creative direction in Bengaluru, India.
+        </p>
+        <p>
+          <a href="/samples">Explore Interactive Samples</a> ·
+          <a href="mailto:01.mabhusubhani@gmail.com">Contact Maab Tech Studio</a>
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
