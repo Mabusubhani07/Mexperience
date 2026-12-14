@@ -326,7 +326,6 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
                 Thoughtful software, sharp websites, and digital craft built from scratch —
                 step inside and explore our work.
               </p>
-              <span className="cine-board__mark" aria-hidden="true">↗</span>
             </div>
           </div>
         </div>

@@ -105,20 +105,6 @@ export default function Footer({ onNavigate, onOpenShowcase }) {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="/samples"
-                  className="mx-footer__link"
-                  style={{ color: 'var(--accent)', fontWeight: 600 }}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    onOpenShowcase?.()
-                  }}
-                >
-                  <span>Samples</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              </li>
             </ul>
           </div>
         </div>
