@@ -106,7 +106,7 @@ export default function HeroSection({ onNavigate }) {
 
   return (
     <>
-      <section id="home" ref={sectionRef} className="hero" aria-label="MStudio Introduction">
+      <section id="home" ref={sectionRef} className="hero" aria-label="Maab Tech Studio Introduction">
         {/* Moving Cinematic Montage Backdrop */}
         <div ref={backdropRef} className="hero__backdrop" aria-hidden="true">
           {HERO_SCENES.map((scene, idx) => (
@@ -229,7 +229,7 @@ export default function HeroSection({ onNavigate }) {
                   lineHeight: 1.4,
                 }}
               >
-                Visual mood reference (not shot by MStudio) · Photo:{' '}
+                Visual mood reference (not shot by Maab Tech Studio) · Photo:{' '}
                 {HERO_SCENES[(activeScene + 1) % HERO_SCENES.length].credit}
               </div>
             </aside>
@@ -243,7 +243,7 @@ export default function HeroSection({ onNavigate }) {
             e.preventDefault()
             onNavigate('about')
           }}
-          aria-label="Scroll to About MStudio"
+          aria-label="Scroll to About Maab Tech Studio"
         >
           <span>Scroll</span>
           <span className="hero__scroll-line" aria-hidden="true" />

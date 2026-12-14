@@ -96,7 +96,7 @@ export default function ProjectModal({ project, onClose, onEnquire }) {
                     >
                       <Info size={16} color="var(--accent)" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
                       <span>
-                        {project.note} MStudio never claims third-party photography or
+                        {project.note} Maab Tech Studio never claims third-party photography or
                         unreleased writings as past commissions—this page communicates the artistic
                         tone we build for original client projects.
                       </span>

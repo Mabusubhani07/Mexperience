@@ -1,5 +1,5 @@
 /**
- * Central configuration for MStudio (by Mabusubhani) contact details, location, and social profiles.
+ * Central configuration for Maab Tech Studio contact details, location, and social profiles.
  * Uses supplied studio details as defaults and allows overrides via Vite environment variables.
  */
 
@@ -16,7 +16,7 @@ const whatsappIntl =
   rawWhatsappDigits.length === 10 ? `91${rawWhatsappDigits}` : rawWhatsappDigits
 
 export const studioConfig = {
-  brandName: 'MStudio',
+  brandName: 'Maab Tech Studio',
   tagline: 'Where Stories Become Experiences.',
   contactEndpoint: readEnv(import.meta.env.VITE_CONTACT_ENDPOINT, ''),
   email: readEnv(import.meta.env.VITE_STUDIO_EMAIL, '01.mabhusubhani@gmail.com'),
@@ -24,7 +24,7 @@ export const studioConfig = {
   whatsappDisplay: '+91 98831 26212',
   whatsappUrl: whatsappIntl
     ? `https://wa.me/${whatsappIntl}?text=${encodeURIComponent(
-        'Hello MStudio, I would like to discuss a creative project.'
+        'Hello Maab Tech Studio, I would like to discuss a project.'
       )}`
     : '',
   address: readEnv(

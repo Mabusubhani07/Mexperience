@@ -18,7 +18,7 @@ export default function ShowcaseHud({ activeSlug, onNavigatePath, extraRight }) 
           className="mxv-pill"
           onClick={() => onNavigatePath('/')}
         >
-          <span>MStudio</span>
+          <span>Maab Tech Studio</span>
         </button>
       </div>
 

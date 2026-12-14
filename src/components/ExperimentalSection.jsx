@@ -239,7 +239,7 @@ export default function ExperimentalSection() {
                     <div className="morph-cinema__chromatic" aria-hidden="true" />
                   </div>
                   <div className="morph-cinema__bars">
-                    <span>NOT SHOT BY MSTUDIO</span>
+                    <span>NOT SHOT BY MAAB TECH STUDIO</span>
                     <span>PHOTO: PARAMANU SARKAR (CC BY-SA 4.0)</span>
                   </div>
                 </motion.div>

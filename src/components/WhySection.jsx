@@ -12,7 +12,7 @@ export default function WhySection() {
       <div className="mx-container">
         <div className="why__header">
           <div>
-            <span className="mx-eyebrow">Why MStudio</span>
+            <span className="mx-eyebrow">Why Maab Tech Studio</span>
             <h2 id="why-heading" className="mx-heading" style={{ marginTop: '1rem' }}>
               Different Mediums.
               <br />

@@ -132,7 +132,7 @@ export default function PortfolioSection({ onSelectProject }) {
             <Info size={16} color="var(--accent)" style={{ flexShrink: 0 }} aria-hidden="true" />
             <span>
               <strong>Transparent Archive Notice:</strong> All visuals below are credited Indian
-              mood references—not photos shot or stories published by MStudio. Our
+              mood references—not photos shot or stories published by Maab Tech Studio. Our
               original client works will replace these as commissions release.
             </span>
           </div>

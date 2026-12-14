@@ -72,14 +72,14 @@ export default function Navbar({ activeSection, onNavigate, onOpenShowcase }) {
           href="#home"
           className="mx-wordmark"
           onClick={(e) => handleLinkClick(e, 'home')}
-          aria-label="MStudio Home"
+          aria-label="Maab Tech Studio Home"
         >
           <span className="mx-wordmark__emblem" aria-hidden="true">
             M
           </span>
           <span className="mx-wordmark__text">
-            <span className="mx-wordmark__primary">MStudio</span>
-            <span className="mx-wordmark__sub">by Mabusubhani</span>
+            <span className="mx-wordmark__primary">MAAB</span>
+            <span className="mx-wordmark__sub">Tech Studio</span>
           </span>
         </a>
 
@@ -155,8 +155,8 @@ export default function Navbar({ activeSection, onNavigate, onOpenShowcase }) {
                   M
                 </span>
                 <span className="mx-wordmark__text">
-                  <span className="mx-wordmark__primary">MStudio</span>
-                  <span className="mx-wordmark__sub">by Mabusubhani</span>
+                  <span className="mx-wordmark__primary">MAAB</span>
+                  <span className="mx-wordmark__sub">Tech Studio</span>
                 </span>
               </div>
 
