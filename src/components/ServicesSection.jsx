@@ -1,61 +1,71 @@
-import { lazy, Suspense, useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Plus } from 'lucide-react'
 import { SERVICES_DATA } from '../data/studioData'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
-const ServiceOrb3D = lazy(() => import('./ServiceOrb3D'))
-
 export default function ServicesSection({ onSelectService }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const prefersReducedMotion = useReducedMotion()
+
   const activeService = SERVICES_DATA[activeIndex]
 
   return (
-    <section id="services" className="services-3d" aria-labelledby="services-heading">
+    <section id="services" className="mx-section services" aria-labelledby="services-heading">
+      {/* Dynamic Animated Ambient Wash reacting to active service */}
+      <div
+        className="services__ambient"
+        style={{
+          background: `radial-gradient(circle at 78% 36%, ${activeService.mood}, transparent 54%)`,
+        }}
+        aria-hidden="true"
+      />
+
       <div className="mx-container">
-        <div className="services-3d__head">
+        <div className="services__header">
           <div>
-            <span className="mx-eyebrow">Capabilities — 08 Disciplines</span>
-            <h2 id="services-heading" className="services-3d__title">
-              Engineered With Depth.
+            <span className="mx-eyebrow">Services — What We Create</span>
+            <h2 id="services-heading" className="mx-heading" style={{ marginTop: '1rem' }}>
+              Eight Disciplines.
               <br />
-              <em>Designed To Stay.</em>
+              <span className="mx-serif-italic" style={{ color: 'var(--accent)' }}>
+                Singular Craft.
+              </span>
             </h2>
           </div>
 
-          <p className="services-3d__lead">
-            Hover or click any discipline to transform the 3D studio sculpture and inspect how we
-            approach every build from software to film.
+          <p className="mx-lead" style={{ maxWidth: '46ch' }}>
+            From literary manuscripts and editorial journalism to fine-art photography, cinema
+            production, and experimental direction—explore each discipline below.
           </p>
         </div>
 
-        <div className="services-3d__layout">
-          {/* Smooth Curved Capability Cards */}
-          <div className="srv-pill-list" role="list">
+        <div className="services__layout">
+          {/* Interactive Oversized Services List */}
+          <div className="services__list" role="list">
             {SERVICES_DATA.map((service, idx) => {
               const isActive = idx === activeIndex
               return (
                 <article
                   key={service.id}
                   role="listitem"
-                  className={`srv-card-row ${isActive ? 'is-active' : ''}`}
+                  className={`service-row ${isActive ? 'is-active' : ''}`}
                   onMouseEnter={() => setActiveIndex(idx)}
                 >
                   <button
                     type="button"
-                    className="srv-card-row__trigger"
+                    className="service-row__trigger"
                     aria-expanded={isActive}
                     onClick={() => setActiveIndex(idx)}
                     data-cursor="EXPLORE"
                   >
-                    <span className="srv-card-row__num">{service.number}</span>
-                    <span>
-                      <span className="srv-card-row__name">{service.title}</span>
-                      <span className="srv-card-row__tag">{service.tagline}</span>
+                    <span className="service-row__num">{service.number}</span>
+                    <span className="service-row__title-wrap">
+                      <span className="service-row__title">{service.title}</span>
+                      <span className="service-row__tagline">{service.tagline}</span>
                     </span>
-                    <span className="srv-card-row__plus" aria-hidden="true">
-                      <Plus size={16} />
+                    <span className="service-row__icon" aria-hidden="true">
+                      <Plus size={18} />
                     </span>
                   </button>
 
@@ -63,26 +73,37 @@ export default function ServicesSection({ onSelectService }) {
                     {isActive ? (
                       <motion.div
                         key="details"
-                        className="srv-card-row__expand"
+                        className="service-row__expand"
                         initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.45, ease: [0.19, 1, 0.22, 1] }}
                       >
-                        <p className="srv-card-row__desc">{service.description}</p>
-                        <div className="srv-card-row__chips">
+                        <div className="service-row__mobile-img">
+                          <img
+                            src={service.image}
+                            alt={service.imageAlt}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+
+                        <p className="service-row__desc">{service.description}</p>
+
+                        <div className="service-row__chips" aria-label={`${service.title} capabilities`}>
                           {service.deliverables.map((item) => (
-                            <span key={item} className="srv-pill-chip">
+                            <span key={item} className="service-chip">
                               {item}
                             </span>
                           ))}
                         </div>
+
                         <button
                           type="button"
-                          className="srv-card-row__cta"
+                          className="service-row__cta"
                           onClick={() => onSelectService(service)}
                         >
-                          <span>Inspect Full Scope</span>
+                          <span>Explore Service</span>
                           <ArrowUpRight size={15} aria-hidden="true" />
                         </button>
                       </motion.div>
@@ -93,30 +114,63 @@ export default function ServicesSection({ onSelectService }) {
             })}
           </div>
 
-          {/* Sticky Live Morphing Three.js 3D Sculpture Stage */}
-          <aside className="srv-3d-stage" aria-live="polite" aria-label="Interactive 3D capability visual">
-            <div className="srv-3d-stage__canvas">
-              <span className="srv-3d-stage__badge">
-                {activeService.number} · {activeService.shortTitle}
-              </span>
-              {!prefersReducedMotion ? (
-                <Suspense fallback={null}>
-                  <ServiceOrb3D activeIndex={activeIndex} />
-                </Suspense>
-              ) : null}
-            </div>
+          {/* Sticky Cinematic Visual Stage (Desktop) */}
+          <aside className="services__stage" aria-live="polite" aria-label="Selected service visual showcase">
+            <div
+              className="services__stage-frame glow-border"
+              onClick={() => onSelectService(activeService)}
+              style={{ cursor: 'pointer' }}
+              data-cursor="INSPECT"
+            >
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeService.id}
+                  src={activeService.image}
+                  alt={activeService.imageAlt}
+                  initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.09, filter: 'blur(6px)' }}
+                  animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.65, ease: [0.19, 1, 0.22, 1] }}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </AnimatePresence>
 
-            <div className="srv-3d-stage__body">
-              <h3>{activeService.title}</h3>
-              <p>{activeService.approach}</p>
-              <button
-                type="button"
-                className="mx-btn mx-btn--terracotta"
-                onClick={() => onSelectService(activeService)}
-              >
-                <span>Open Service Brief</span>
-                <ArrowUpRight size={15} className="btn-arrow" aria-hidden="true" />
-              </button>
+              <div className="services__stage-overlay">
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', alignItems: 'flex-start' }}>
+                  <span className="services__stage-badge">
+                    Discipline {activeService.number} / 08
+                  </span>
+                  <span
+                    style={{
+                      fontSize: '0.68rem',
+                      color: 'rgba(255,255,255,0.62)',
+                      background: 'rgba(8,8,8,0.62)',
+                      padding: '0.28rem 0.65rem',
+                      borderRadius: '999px',
+                      border: '1px solid rgba(255,255,255,0.12)',
+                    }}
+                  >
+                    Mood Ref: {activeService.imageLocation} · Photo: {activeService.imageCredit}
+                  </span>
+                </div>
+
+                <div className="services__stage-info">
+                  <h3>{activeService.title}</h3>
+                  <p>{activeService.description}</p>
+                  <button
+                    type="button"
+                    className="mx-btn mx-btn--primary"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      onSelectService(activeService)
+                    }}
+                  >
+                    <span>Explore Service</span>
+                    <ArrowUpRight size={16} className="btn-arrow" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
             </div>
           </aside>
         </div>

@@ -34,14 +34,12 @@ export default function Footer({ onNavigate, onOpenShowcase }) {
               </span>
             </a>
 
-            <p className="mx-footer__tagline" style={{ color: '#F39A80' }}>
-              &ldquo;{studioConfig.tagline}&rdquo;
+            <p className="mx-footer__tagline">&ldquo;{studioConfig.tagline}&rdquo;</p>
+            <p style={{ marginTop: '0.85rem', fontSize: '0.88rem', color: 'var(--muted)', maxWidth: '38ch' }}>
+              Multidisciplinary creative freelancing &amp; multimedia production across writing,
+              books, photography, cinematography, editing, and visual direction.
             </p>
-            <p style={{ marginTop: '0.85rem', fontSize: '0.88rem', color: 'rgba(255,255,255,0.64)', maxWidth: '38ch' }}>
-              Independent Bengaluru tech &amp; creative studio crafting custom websites, web
-              software, 3D motion, content writing, video editing, and short-film scripts.
-            </p>
-            <div style={{ marginTop: '1.1rem', display: 'grid', gap: '0.35rem', fontSize: '0.84rem', color: 'rgba(255,255,255,0.84)' }}>
+            <div style={{ marginTop: '1.1rem', display: 'grid', gap: '0.35rem', fontSize: '0.84rem', color: 'var(--text)' }}>
               <span>{studioConfig.address}</span>
               <a href={`mailto:${studioConfig.email}`} className="mx-footer__link">
                 {studioConfig.email}
@@ -127,16 +125,24 @@ export default function Footer({ onNavigate, onOpenShowcase }) {
 
         <div
           style={{
-            paddingBlock: '1.1rem',
-            borderBottom: '1px solid rgba(245,239,230,0.12)',
-            fontSize: '0.75rem',
-            color: 'rgba(245,239,230,0.52)',
-            lineHeight: 1.6,
+            paddingBlock: '1.5rem',
+            borderBottom: '1px solid var(--border)',
+            fontSize: '0.78rem',
+            color: 'var(--muted)',
+            lineHeight: 1.65,
           }}
         >
-          <details>
-            <summary style={{ cursor: 'pointer', color: 'rgba(245,239,230,0.72)', fontWeight: 500 }}>
-              Open-license Wikimedia Commons photography attributions ({PHOTO_CREDITS.length})
+          <strong style={{ color: 'var(--accent)', fontWeight: 500 }}>
+            Visual Honesty &amp; Photography Attribution:
+          </strong>{' '}
+          All photographs featured across this website are authentic Indian atmospheric references
+          sourced under open Creative Commons licenses via Wikimedia Commons—they were{' '}
+          <em>not</em> photographed by Maab Tech Studio, and no sample writings or fictional
+          commissions are presented as past work. Original commissioned portfolio works will be
+          published as projects release.
+          <details style={{ marginTop: '0.6rem' }}>
+            <summary style={{ cursor: 'pointer', color: 'var(--text)', fontWeight: 500 }}>
+              View all Wikimedia Commons photographer credits ({PHOTO_CREDITS.length} Indian locations)
             </summary>
             <div
               style={{
@@ -144,7 +150,7 @@ export default function Footer({ onNavigate, onOpenShowcase }) {
                 display: 'flex',
                 flexWrap: 'wrap',
                 gap: '0.4rem 1.25rem',
-                fontSize: '0.72rem',
+                fontSize: '0.74rem',
               }}
             >
               {PHOTO_CREDITS.map((credit) => (
@@ -156,13 +162,9 @@ export default function Footer({ onNavigate, onOpenShowcase }) {
           </details>
         </div>
 
-        <div className="mx-footer__bottom" style={{ color: 'rgba(255,255,255,0.58)' }}>
+        <div className="mx-footer__bottom">
           <span>© 2026 Maab Tech Studio. All Rights Reserved.</span>
-          <span>Bengaluru, India · Custom Web Software &amp; Creative Craft</span>
-        </div>
-
-        <div className="mx-footer__giant-sign" aria-hidden="true">
-          MAAB TECH STUDIO
+          <span>We create. We write. We capture. We bring imagination to life.</span>
         </div>
       </div>
     </footer>

@@ -28,7 +28,7 @@
   top: 0;
   bottom: 0;
   width: 50.5%;
-  background: #1f2e5c;
+  background: #171311;
   z-index: 1;
   will-change: transform;
 }
@@ -100,8 +100,8 @@
    ========================================================================== */
 .cine-act--1 {
   z-index: 5;
-  background: #ffffff;
-  color: #1f2e5c;
+  background: #f5efe6;
+  color: #1c1815;
 }
 
 .cine-draft-grid {
@@ -147,7 +147,7 @@
   letter-spacing: 0.34em;
   text-indent: 0.34em;
   text-transform: uppercase;
-  color: #e27657;
+  color: #a65830;
   margin-bottom: clamp(1rem, 2.4vh, 1.75rem);
 }
 
@@ -159,7 +159,7 @@
   line-height: 0.98;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: #1f2e5c;
+  color: #1c1815;
   will-change: transform, opacity;
 }
 
@@ -169,7 +169,7 @@
   font-weight: 500;
   text-transform: none;
   letter-spacing: -0.015em;
-  color: #e27657;
+  color: #a65830;
   font-size: clamp(2.6rem, 7.9vw, 6.9rem);
 }
 
@@ -187,8 +187,8 @@
    ========================================================================== */
 .cine-act--2 {
   z-index: 4;
-  background: #e27657;
-  color: #ffffff;
+  background: #a65830;
+  color: #f5efe6;
 }
 
 .cine-marquee-bg {
@@ -212,7 +212,7 @@
   letter-spacing: -0.03em;
   text-transform: uppercase;
   color: transparent;
-  -webkit-text-stroke: 1.5px #ffffff;
+  -webkit-text-stroke: 1.5px #f5efe6;
   will-change: transform;
 }
 
@@ -255,7 +255,7 @@
   text-transform: none;
   letter-spacing: 0.01em;
   font-size: clamp(3rem, 9.2vw, 8rem);
-  color: #1f2e5c;
+  color: #1c1815;
 }
 
 .cine-a2__underline {
@@ -272,8 +272,8 @@
    ========================================================================== */
 .cine-act--3 {
   z-index: 3;
-  background: #1f2e5c;
-  color: #ffffff;
+  background: #171311;
+  color: #f5efe6;
 }
 
 .cine-a3__monolith {
@@ -322,7 +322,7 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(2rem, 3vw, 2.6rem);
-  color: #ffffff;
+  color: #f5efe6;
   line-height: 1;
 }
 
@@ -337,7 +337,7 @@
   letter-spacing: 0.16em;
   text-indent: 0.16em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #f5efe6;
 }
 
 .cine-a3__char {
@@ -353,7 +353,7 @@
   font-size: clamp(1.55rem, 3.2vw, 2.75rem);
   letter-spacing: 0.18em;
   text-indent: 0.18em;
-  color: #e27657;
+  color: #d68555;
 }
 
 .cine-a3__line {
@@ -387,13 +387,12 @@
   width: min(860px, 92vw);
   display: grid;
   grid-template-columns: clamp(92px, 16vw, 152px) 1fr;
-  background: #ffffff;
-  color: #1f2e5c;
-  border-radius: 26px;
-  border: 1px solid rgba(31, 46, 92, 0.14);
+  background: #f5efe6;
+  color: #1c1815;
+  border: 1.5px solid #1c1815;
   box-shadow:
-    0 34px 90px rgba(15, 24, 52, 0.44),
-    0 0 0 1px rgba(255, 255, 255, 0.12);
+    14px 14px 0 #a65830,
+    0 36px 90px rgba(0, 0, 0, 0.58);
   overflow: hidden;
   will-change: transform, opacity;
 }
@@ -401,14 +400,14 @@
 /* Left Solid Terracotta Architectural Spine */
 .cine-board__spine {
   position: relative;
-  background: linear-gradient(165deg, #ea8264 0%, #e27657 100%);
-  color: #ffffff;
+  background: #a65830;
+  color: #f5efe6;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(1.25rem, 2.6vw, 2rem) 0.75rem;
-  border-right: none;
+  padding: clamp(1.1rem, 2.5vw, 1.85rem) 0.75rem;
+  border-right: 1.5px solid #1c1815;
   overflow: hidden;
 }
 
@@ -447,7 +446,7 @@
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  fill: #ffffff;
+  fill: #f5efe6;
 }
 
 .cine-board__stamp-m {
@@ -525,7 +524,7 @@
   line-height: 0.9;
   letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: #1f2e5c;
+  color: #1c1815;
 }
 
 .cine-board__to {
@@ -534,16 +533,15 @@
   font-weight: 500;
   font-size: clamp(1.75rem, 3.8vw, 3.1rem);
   line-height: 1;
-  color: #e27657;
+  color: #a65830;
 }
 
-/* High-Contrast Solid Deep Navy Title Ribbon */
+/* High-Contrast Solid Espresso Ink Title Ribbon */
 .cine-board__ribbon {
   display: inline-block;
-  border-radius: 14px;
-  padding: clamp(0.45rem, 1vw, 0.72rem) clamp(0.95rem, 2vw, 1.5rem);
-  background: #1f2e5c;
-  color: #ffffff;
+  padding: clamp(0.45rem, 1vw, 0.72rem) clamp(0.9rem, 2vw, 1.45rem);
+  background: #1c1815;
+  color: #f5efe6;
   will-change: clip-path, transform;
 }
 
@@ -555,7 +553,7 @@
   line-height: 1.04;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #f5efe6;
 }
 
 .cine-board__foot {
@@ -584,22 +582,23 @@
   font-style: italic;
   font-size: clamp(1.3rem, 2vw, 1.7rem);
   line-height: 1;
-  color: #e27657;
+  color: #a65830;
 }
 
 /* Mobile Tuning */
 @media (max-width: 640px) {
   .cine-board {
     grid-template-columns: 1fr;
-    border-radius: 22px;
-    box-shadow: 0 28px 70px rgba(15, 24, 52, 0.44);
+    box-shadow:
+      9px 9px 0 #a65830,
+      0 28px 70px rgba(0, 0, 0, 0.55);
   }
 
   .cine-board__spine {
     flex-direction: row;
-    padding: 0.85rem 1.25rem;
+    padding: 0.75rem 1.15rem;
     border-right: none;
-    border-bottom: none;
+    border-bottom: 1.5px solid #1c1815;
   }
 
   .cine-board__spine-label {

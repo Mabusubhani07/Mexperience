@@ -1,33 +1,26 @@
 :root {
-  /* Bold Studio Editorial Luxury Palette — Terracotta, Deep Navy & Crisp White (Zero Black, Zero Sand) */
-  --bg: #ffffff;
-  --surface: #f4f7fc;
-  --surface-elevated: #eaf0f8;
-  --surface-tint: #eef3fa;
-  --navy: #1f2e5c;
-  --navy-deep: #152145;
-  --navy-soft: #2a3d75;
-  --terracotta: #e27657;
-  --terracotta-deep: #cf6243;
-  --sky: #8fc3e6;
-  --mustard: #e0a93b;
-  --text: #1f2e5c;
-  --muted: #55648a;
-  --muted-soft: rgba(31, 46, 92, 0.64);
-  --accent: #e27657;
-  --accent-bright: #ee896c;
-  --accent-soft: rgba(226, 118, 87, 0.14);
-  --accent-secondary: #1f2e5c;
-  --accent-secondary-soft: rgba(31, 46, 92, 0.1);
-  --border: rgba(31, 46, 92, 0.12);
-  --border-strong: rgba(31, 46, 92, 0.22);
-  --glass: rgba(255, 255, 255, 0.82);
-  --glass-dark: rgba(31, 46, 92, 0.86);
+  /* Warm Indian Editorial Palette — Khadi Ivory, Sandstone, Terracotta & Deep Ink (No Black) */
+  --bg: #f5efe6;
+  --surface: #fbf8f3;
+  --surface-elevated: #ece3d5;
+  --surface-tint: #efe7da;
+  --text: #1c1815;
+  --muted: #5f554c;
+  --muted-soft: rgba(28, 24, 21, 0.62);
+  --accent: #a65830;
+  --accent-bright: #c97a4b;
+  --accent-soft: rgba(166, 88, 48, 0.14);
+  --accent-secondary: #48496c;
+  --accent-secondary-soft: rgba(72, 73, 108, 0.14);
+  --border: rgba(28, 24, 21, 0.13);
+  --border-strong: rgba(28, 24, 21, 0.24);
+  --glass: rgba(251, 248, 243, 0.74);
+  --glass-dark: rgba(34, 28, 26, 0.74);
 
-  /* Cinema Accent Tokens (Deep Navy, Never Black) */
-  --twilight: #1f2e5c;
-  --twilight-soft: #293c73;
-  --ink-on-media: #ffffff;
+  /* Twilight Cinema Accent (for Hero & Media Overlays — Warm Sepia/Indigo, Not Black) */
+  --twilight: #221d24;
+  --twilight-soft: #2e2629;
+  --ink-on-media: #fbf7f0;
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -45,17 +38,17 @@
   --text-3xl: clamp(2.55rem, 1.75rem + 3.6vw, 4.9rem);
   --text-hero: clamp(2.8rem, 1.65rem + 5.8vw, 7.6rem);
 
-  /* Spacing & Layout */
-  --container-max: 1380px;
+  /* Spacing & Layout — Tight, Balanced Editorial Rhythm (No Empty Voids) */
+  --container-max: 1400px;
   --gutter: clamp(1.25rem, 4vw, 4rem);
-  --section-pad-y: clamp(4.5rem, 8vw, 7.2rem);
+  --section-pad-y: clamp(3.75rem, 6.5vw, 5.75rem);
 
-  /* Smooth Apple/Awwwards Spring Motion */
-  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion */
+  --ease-cinema: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-silk: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --radius-sm: 12px;
-  --radius-md: 20px;
-  --radius-lg: 28px;
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
   --radius-pill: 9999px;
 
   /* Z-index Hierarchy */

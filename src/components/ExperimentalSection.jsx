@@ -11,31 +11,31 @@ const ExperimentalCanvas3D = lazy(() => import('./ExperimentalCanvas3D'))
 
 const EXPERIMENTAL_ACTS = [
   {
-    id: 'architecture',
-    code: 'ACT I · CODE & ARCHITECTURE',
-    label: '01 Architecture',
-    kicker: 'BLANK EDITOR → CLEAN SYSTEMS',
-    title: 'Software Shaped Around Real People.',
+    id: 'writing',
+    code: 'ACT I · THE WRITTEN WORD',
+    label: '01 Writing',
+    kicker: 'FIRST THOUGHT → STORY BLUEPRINT',
+    title: 'An Idea Finds Its Voice On Paper.',
     description:
-      'Every project begins with structure — stripping away bloated templates to build fast, reliable, custom-coded websites and web software from first principles.',
+      'Like a quiet courtyard evening by warm lamplight, every project begins with honest words—shaping rhythm, emotion, and narrative structure before a camera ever rolls.',
   },
   {
-    id: 'interactive',
-    code: 'ACT II · INTERACTIVE 3D',
-    label: '02 Interactive 3D',
-    kicker: 'WEBGL & PHYSICS → TACTILE DEPTH',
-    title: 'Interfaces That Respond Like Physical Objects.',
+    id: 'photography',
+    code: 'ACT II · STILL LIGHT',
+    label: '02 Photography',
+    kicker: 'NATURAL LIGHT → HUMAN STILLNESS',
+    title: 'Atmosphere Held Inside The Frame.',
     description:
-      'Spring physics, real-time Three.js scenes, and 60 FPS scroll choreography that turn passive pages into living digital spaces without ever lagging.',
+      'From Udaipur’s amber twilight over water to early morning fog, we study how natural Indian light holds silence, longing, and memory in a single frame.',
   },
   {
-    id: 'story',
-    code: 'ACT III · WORDS & MOTION',
-    label: '03 Story & Film',
-    kicker: 'COPY · SCRIPTS · EDITING',
-    title: 'Engineering Paired With Human Storytelling.',
+    id: 'filmmaking',
+    code: 'ACT III · MOVING CINEMA',
+    label: '03 Filmmaking',
+    kicker: '2.39:1 SCOPE → LIVING MOTION',
+    title: 'Stillness Awakens Into Cinema.',
     description:
-      'When your product also needs sharp copy, a launch edit, or a short-film script, we write and cut with the same restraint and precision as our code.',
+      'Monsoon rain beneath a lonely streetlamp, gentle pacing, and soulful sound design—transforming written emotion into moving-image experiences.',
   },
 ]
 
@@ -103,11 +103,11 @@ export default function ExperimentalSection() {
       <div className="mx-container experimental__inner">
         <div className="experimental__top">
           <div>
-            <span className="mx-eyebrow">Studio Lab — Inside The Craft</span>
+            <span className="mx-eyebrow">Experimental Reel — One Continuous Story</span>
             <h2 id="experimental-heading" className="mx-heading" style={{ marginTop: '1rem' }}>
-              Code. Motion.
+              Word. Lens.
               <span className="mx-serif-italic" style={{ color: 'var(--accent)', marginLeft: '0.28em' }}>
-                Story.
+                Motion.
               </span>
             </h2>
           </div>
@@ -130,9 +130,9 @@ export default function ExperimentalSection() {
 
         <div className="experimental__stage glow-border">
           <div className="experimental__hud" aria-hidden="true">
-            <span>MAAB TECH LAB</span>
+            <span>CREATIVE JOURNEY · CONCEPT VISUALIZER</span>
             <span>{current.code}</span>
-            <span>BENGALURU · 2026</span>
+            <span>INDIAN MOOD REFERENCES</span>
           </div>
 
           {/* Left Narrative */}
@@ -180,10 +180,11 @@ export default function ExperimentalSection() {
                   exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.06, filter: 'blur(6px)' }}
                   transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
                 >
-                  <div className="morph-screenplay__slug">ARCHITECTURE — ZERO-TEMPLATE ENGINEERING</div>
+                  <div className="morph-screenplay__slug">CONCEPT ILLUSTRATION — HOW A STORY BEGINS</div>
                   <p className="morph-screenplay__body">
-                    Clean typography, tactile grids, fast load budgets, and custom component systems
-                    written specifically for your product — never recycled from generic kits.
+                    Your idea arrives as a quiet memory, a notebook margin, or an untold Indian
+                    story. Together we shape it into clear prose, poetry, or a screenplay ready for
+                    the screen.
                   </p>
                   <div className="morph-screenplay__pages" aria-hidden="true">
                     <span className="morph-screenplay__page-sheet" />
@@ -200,26 +201,19 @@ export default function ExperimentalSection() {
                   exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.18, filter: 'blur(8px)' }}
                   transition={{ duration: 0.62, ease: [0.19, 1, 0.22, 1] }}
                 >
-                  <div className="morph-lens" style={{ borderColor: 'rgba(255,255,255,0.24)', background: '#1f2e5c' }}>
-                    <span className="morph-lens__ring" aria-hidden="true" style={{ borderColor: '#E27657' }} />
-                    <div
-                      className="morph-lens__photo"
-                      style={{
-                        display: 'grid',
-                        placeItems: 'center',
-                        background: 'radial-gradient(circle at 35% 30%, #2d4280 0%, #1f2e5c 100%)',
-                      }}
-                    >
-                      <svg viewBox="0 0 180 180" style={{ width: '74%', height: '74%' }} fill="none">
-                        <ellipse cx="90" cy="90" rx="68" ry="24" transform="rotate(-24 90 90)" stroke="rgba(143,195,230,0.6)" strokeWidth="1.4" />
-                        <ellipse cx="90" cy="90" rx="68" ry="24" transform="rotate(24 90 90)" stroke="#E27657" strokeWidth="1.8" />
-                        <polygon points="90,26 142,56 142,124 90,154 38,124 38,56" stroke="#ffffff" strokeWidth="1.5" />
-                        <circle cx="90" cy="90" r="8" fill="#E27657" />
-                      </svg>
+                  <div className="morph-lens">
+                    <span className="morph-lens__ring" aria-hidden="true" />
+                    <div className="morph-lens__photo">
+                      <img
+                        src="/media/india-udaipur-pichola.webp"
+                        alt="Evening twilight on Lake Pichola in Udaipur — credited Indian visual mood reference"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
                   </div>
-                  <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.68)', textAlign: 'center', letterSpacing: '0.16em', textTransform: 'uppercase' }}>
-                    Three.js · Spring Physics · 60 FPS WebGL
+                  <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.52)', textAlign: 'center' }}>
+                    Mood Reference: Lake Pichola, Udaipur · Photo: Kandukuru Nagarjun (CC BY 2.0)
                   </span>
                 </motion.div>
               ) : (
@@ -232,27 +226,21 @@ export default function ExperimentalSection() {
                   transition={{ duration: 0.65, ease: [0.19, 1, 0.22, 1] }}
                 >
                   <div className="morph-cinema__bars">
-                    <span>2.39:1 SCOPE · STORY &amp; MOTION</span>
-                    <span>MAAB TECH STUDIO</span>
+                    <span>MOOD REFERENCE · 2.39:1 SCOPE</span>
+                    <span>KOLKATA MONSOON NIGHT</span>
                   </div>
-                  <div
-                    className="morph-cinema__viewport"
-                    style={{
-                      display: 'grid',
-                      placeItems: 'center',
-                      background:
-                        'radial-gradient(circle at 50% 50%, rgba(226,118,87,0.22) 0%, #1f2e5c 72%)',
-                    }}
-                  >
-                    <svg viewBox="0 0 320 140" style={{ width: '82%', height: 'auto' }} fill="none">
-                      <rect x="18" y="20" width="284" height="100" rx="14" stroke="rgba(255,255,255,0.34)" strokeWidth="1.4" />
-                      <circle cx="160" cy="70" r="30" fill="rgba(226,118,87,0.22)" stroke="#E27657" strokeWidth="1.8" />
-                      <polygon points="152,58 176,70 152,82" fill="#ffffff" />
-                    </svg>
+                  <div className="morph-cinema__viewport">
+                    <img
+                      src="/media/india-kolkata-rain.webp"
+                      alt="Monsoon rain under a night streetlamp in Kolkata — credited Indian visual mood reference"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="morph-cinema__chromatic" aria-hidden="true" />
                   </div>
                   <div className="morph-cinema__bars">
-                    <span>COPY · SCRIPTS · EDITING</span>
-                    <span>BUILT FROM SCRATCH</span>
+                    <span>NOT SHOT BY MAAB TECH STUDIO</span>
+                    <span>PHOTO: PARAMANU SARKAR (CC BY-SA 4.0)</span>
                   </div>
                 </motion.div>
               )}
