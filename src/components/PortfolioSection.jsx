@@ -275,17 +275,6 @@ export default function PortfolioSection({ onSelectProject }) {
             </span>
 
             <div className="portfolio-reel__controls">
-              <span
-                style={{
-                  fontSize: '0.72rem',
-                  letterSpacing: '0.16em',
-                  color: 'var(--muted)',
-                  textTransform: 'uppercase',
-                  marginRight: '0.35rem',
-                }}
-              >
-                Drag, swipe, or use arrows
-              </span>
               <button
                 type="button"
                 className="reel-nav-btn"

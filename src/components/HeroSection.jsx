@@ -240,45 +240,7 @@ export default function HeroSection({ onNavigate, introReady = true }) {
             </aside>
           </div>
         </div>
-
-        <a
-          href="#about"
-          className="hero__scroll-indicator"
-          onClick={(e) => {
-            e.preventDefault()
-            onNavigate('about')
-          }}
-          aria-label="Scroll to About Maab Tech Studio"
-        >
-          <span>Scroll</span>
-          <span className="hero__scroll-line" aria-hidden="true" />
-        </a>
       </section>
-
-      {/* Atmospheric Discipline Marquee */}
-      <div className="cinema-marquee" aria-hidden="true">
-        <div className="cinema-marquee__track">
-          {[0, 1].map((dup) => (
-            <div key={dup} style={{ display: 'flex', gap: '2.75rem' }}>
-              {[
-                'Content Writing & Copywriting',
-                'Books & Literary Craft',
-                'Editorial & Journalism',
-                'Fine-Art Photography',
-                'Cinematic Video Editing',
-                'Short Film & Scriptwriting',
-                'Cinematography & Filmmaking',
-                'Creative Direction',
-              ].map((item) => (
-                <span key={`${dup}-${item}`} className="cinema-marquee__item">
-                  <span>{item}</span>
-                  <span className="cinema-marquee__dot" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
     </>
   )
 }
