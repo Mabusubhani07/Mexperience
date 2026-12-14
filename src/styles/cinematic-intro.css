@@ -374,7 +374,8 @@
 }
 
 /* ==========================================================================
-   ACT IV — PHYSICAL IVORY EDITORIAL WELCOME BOARD (ON MATTE ESPRESSO DOORS)
+   ACT IV — ASYMMETRIC ARCHITECTURAL WELCOME BOARD (TACTILE MODERNIST POSTER)
+   Bold solid terracotta spine + spinning SVG studio stamp + ink title ribbon
    ========================================================================== */
 .cine-act--4 {
   z-index: 2;
@@ -383,126 +384,238 @@
 
 .cine-board {
   position: relative;
-  width: min(740px, 90vw);
+  width: min(860px, 92vw);
+  display: grid;
+  grid-template-columns: clamp(92px, 16vw, 152px) 1fr;
   background: #f5efe6;
   color: #1c1815;
-  border-radius: 6px;
-  padding: clamp(1.6rem, 4.2vw, 3.2rem) clamp(1.5rem, 4.5vw, 3.6rem);
+  border: 1.5px solid #1c1815;
   box-shadow:
-    0 36px 90px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(28, 24, 21, 0.08);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+    14px 14px 0 #a65830,
+    0 36px 90px rgba(0, 0, 0, 0.58);
+  overflow: hidden;
   will-change: transform, opacity;
 }
 
-/* Classic double-ruled editorial gallery border inside the board */
-.cine-board__frame {
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(28, 24, 21, 0.16);
-  pointer-events: none;
-}
-
-.cine-board__topbar {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: clamp(0.85rem, 1.8vh, 1.25rem);
-  border-bottom: 1px solid rgba(28, 24, 21, 0.14);
-  font-family: var(--font-display);
-  font-size: clamp(0.6rem, 0.8vw, 0.7rem);
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: #5f554c;
-}
-
-.cine-board__seal {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid #a65830;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 0.95rem;
-  letter-spacing: 0;
-  color: #a65830;
-}
-
-.cine-board__body {
-  padding: clamp(1.5rem, 3.6vh, 2.5rem) 0 clamp(1.3rem, 3vh, 2.1rem);
+/* Left Solid Terracotta Architectural Spine */
+.cine-board__spine {
+  position: relative;
+  background: #a65830;
+  color: #f5efe6;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
+  padding: clamp(1.1rem, 2.5vw, 1.85rem) 0.75rem;
+  border-right: 1.5px solid #1c1815;
+  overflow: hidden;
+}
+
+.cine-board__spine-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-size: clamp(0.62rem, 0.8vw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(245, 239, 230, 0.88);
+}
+
+/* Rotating Circular Typographic Studio Seal */
+.cine-board__stamp {
+  position: relative;
+  width: clamp(72px, 9vw, 98px);
+  height: clamp(72px, 9vw, 98px);
+  display: grid;
+  place-items: center;
+}
+
+.cine-board__stamp-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  will-change: transform;
+}
+
+.cine-board__stamp-text {
+  font-family: var(--font-display);
+  font-size: 9.2px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  fill: #f5efe6;
+}
+
+.cine-board__stamp-m {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.55rem, 2.3vw, 2.1rem);
+  line-height: 1;
+  color: #fbf7f0;
+}
+
+/* Right Main Khadi Ivory Editorial Canvas */
+.cine-board__main {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4.4vw, 3.4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  gap: clamp(1rem, 2.4vh, 1.75rem);
+}
+
+/* Subtle architectural drafting diagonal watermark inside the ivory canvas */
+.cine-board__bg-m {
+  position: absolute;
+  right: -0.06em;
+  bottom: -0.18em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(11rem, 24vw, 18rem);
+  line-height: 0.8;
+  color: rgba(28, 24, 21, 0.045);
+  pointer-events: none;
+  user-select: none;
+}
+
+.cine-board__topmeta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.62rem, 0.82vw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #5f554c;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(28, 24, 21, 0.14);
+}
+
+.cine-board__headline-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.cine-board__welcome-row {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(0.45rem, 1.1vw, 0.85rem);
+  flex-wrap: wrap;
 }
 
 .cine-board__welcome {
   margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6.4vw, 5.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #1c1815;
+}
+
+.cine-board__to {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 500;
-  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  font-size: clamp(1.75rem, 3.8vw, 3.1rem);
+  line-height: 1;
   color: #a65830;
 }
 
+/* High-Contrast Solid Espresso Ink Title Ribbon */
+.cine-board__ribbon {
+  display: inline-block;
+  padding: clamp(0.45rem, 1vw, 0.72rem) clamp(0.9rem, 2vw, 1.45rem);
+  background: #1c1815;
+  color: #f5efe6;
+  will-change: clip-path, transform;
+}
+
 .cine-board__title {
-  margin: 0.2rem 0 0;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.1rem, 5.2vw, 3.9rem);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.35rem, 3.2vw, 2.55rem);
+  line-height: 1.04;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #1c1815;
+  color: #f5efe6;
+}
+
+.cine-board__foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(28, 24, 21, 0.14);
 }
 
 .cine-board__copy {
-  margin: clamp(0.95rem, 2vh, 1.35rem) 0 0;
-  max-width: 44ch;
+  margin: 0;
+  max-width: 42ch;
   font-family: var(--font-sans);
-  font-size: clamp(0.88rem, 1.15vw, 1.02rem);
-  line-height: 1.65;
-  color: #534a42;
+  font-size: clamp(0.84rem, 1.08vw, 0.98rem);
+  line-height: 1.6;
+  color: #4f463e;
 }
 
-.cine-board__bottombar {
-  width: 100%;
-  padding-top: clamp(0.85rem, 1.8vh, 1.2rem);
-  border-top: 1px solid rgba(28, 24, 21, 0.14);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  font-family: var(--font-display);
-  font-size: clamp(0.62rem, 0.82vw, 0.72rem);
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: #1c1815;
-}
-
-.cine-board__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #a65830;
+.cine-board__mark {
+  flex-shrink: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  line-height: 1;
+  color: #a65830;
 }
 
 /* Mobile Tuning */
-@media (max-width: 600px) {
-  .cine-board__frame {
-    inset: 8px;
+@media (max-width: 640px) {
+  .cine-board {
+    grid-template-columns: 1fr;
+    box-shadow:
+      9px 9px 0 #a65830,
+      0 28px 70px rgba(0, 0, 0, 0.55);
   }
 
-  .cine-board__topbar {
-    font-size: 0.56rem;
-    letter-spacing: 0.16em;
+  .cine-board__spine {
+    flex-direction: row;
+    padding: 0.75rem 1.15rem;
+    border-right: none;
+    border-bottom: 1.5px solid #1c1815;
+  }
+
+  .cine-board__spine-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+    letter-spacing: 0.22em;
+  }
+
+  .cine-board__stamp {
+    width: 58px;
+    height: 58px;
+  }
+
+  .cine-board__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
   }
 
   .cine-a3__brand {

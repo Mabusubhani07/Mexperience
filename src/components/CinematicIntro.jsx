@@ -113,12 +113,14 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       const a3Line = act3.querySelector('.cine-a3__line')
       const a3Meta = act3.querySelector('.cine-a3__meta')
 
-      // Act IV (Welcome Board) refs
+      // Act IV (Asymmetric Architectural Welcome Board) refs
       const act4 = root.querySelector('.cine-act--4')
       const board = act4.querySelector('.cine-board')
-      const boardParts = act4.querySelectorAll(
-        '.cine-board__topbar, .cine-board__welcome, .cine-board__title, .cine-board__copy, .cine-board__bottombar'
-      )
+      const stampSvg = act4.querySelector('.cine-board__stamp-svg')
+      const welcomeWord = act4.querySelector('.cine-board__welcome')
+      const welcomeTo = act4.querySelector('.cine-board__to')
+      const ribbon = act4.querySelector('.cine-board__ribbon')
+      const boardMeta = act4.querySelectorAll('.cine-board__topmeta, .cine-board__foot')
 
       // Initial states
       gsap.set(regs, { color: 'rgba(28, 24, 21, 0.32)', opacity: 0 })
@@ -141,8 +143,12 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       gsap.set(a3Meta, { y: 14, opacity: 0 })
 
       gsap.set(act4, { autoAlpha: 0 })
-      gsap.set(board, { y: 42, scale: 0.94, opacity: 0 })
-      gsap.set(boardParts, { y: 16, opacity: 0 })
+      gsap.set(board, { y: 46, scale: 0.94, opacity: 0 })
+      gsap.set([welcomeWord, welcomeTo], { yPercent: 115 })
+      gsap.set(ribbon, { clipPath: 'inset(0% 100% 0% 0%)' })
+      gsap.set(boardMeta, { y: 14, opacity: 0 })
+
+      gsap.to(stampSvg, { rotation: 360, duration: 16, repeat: -1, ease: 'none' })
 
       const tl = gsap.timeline()
 
@@ -227,19 +233,22 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
         .set(act3, { autoAlpha: 0 }, 10.35)
 
       // =====================================================================
-      // ACT IV (10.15s -> 13.85s): Tactile Ivory Welcome Board -> Studio Doors Open
+      // ACT IV (10.15s -> 13.85s): Asymmetric Architectural Welcome Board
       // =====================================================================
       tl.set(act4, { autoAlpha: 1 }, 10.15)
-        .to(board, { y: 0, scale: 1, opacity: 1, duration: 0.92, ease: 'power4.out' }, 10.22)
+        .to(board, { y: 0, scale: 1, opacity: 1, duration: 0.88, ease: 'power4.out' }, 10.22)
+        .to(welcomeWord, { yPercent: 0, duration: 0.82, ease: 'power4.out' }, 10.48)
+        .to(welcomeTo, { yPercent: 0, duration: 0.72, ease: 'power4.out' }, 10.62)
         .to(
-          boardParts,
-          { y: 0, opacity: 1, duration: 0.7, stagger: 0.11, ease: 'power3.out' },
-          10.48
+          ribbon,
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.78, ease: 'power4.inOut' },
+          10.82
         )
+        .to(boardMeta, { y: 0, opacity: 1, duration: 0.65, stagger: 0.12, ease: 'power3.out' }, 11.1)
         // Generous reading hold on the Welcome Board, then open the studio doors
         .add(() => {
           triggerExit()
-        }, 13.8)
+        }, 13.9)
     }, root)
 
     return () => ctx.revert()
@@ -265,29 +274,60 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       <span className="cine-reg cine-reg--bl" aria-hidden="true">+</span>
       <span className="cine-reg cine-reg--br" aria-hidden="true">+</span>
 
-      {/* ACT IV: Tactile Ivory Gallery Welcome Board (sits above the parting espresso doors) */}
+      {/* ACT IV: Asymmetric Architectural Welcome Board */}
       <section className="cine-act cine-act--4" aria-label="Welcome Board">
         <div className="cine-board">
-          <div className="cine-board__frame" aria-hidden="true" />
+          <div className="cine-board__spine" aria-hidden="true">
+            <span className="cine-board__spine-label">Bengaluru · 2026</span>
 
-          <div className="cine-board__topbar">
-            <span>Bengaluru · India</span>
-            <span className="cine-board__seal" aria-hidden="true">M</span>
-            <span>Web &amp; Software</span>
+            <div className="cine-board__stamp">
+              <svg className="cine-board__stamp-svg" viewBox="0 0 120 120">
+                <defs>
+                  <path
+                    id="cineStampCircle"
+                    d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
+                  />
+                </defs>
+                <text className="cine-board__stamp-text">
+                  <textPath href="#cineStampCircle">
+                    MAAB TECH STUDIO · WEB &amp; SOFTWARE ·
+                  </textPath>
+                </text>
+              </svg>
+              <span className="cine-board__stamp-m">M</span>
+            </div>
           </div>
 
-          <div className="cine-board__body">
-            <p className="cine-board__welcome">Welcome to</p>
-            <h2 className="cine-board__title">Maab Tech Studio</h2>
-            <p className="cine-board__copy">
-              Thoughtful software, sharp websites, and digital craft built from scratch —
-              step inside and explore our studio.
-            </p>
-          </div>
+          <div className="cine-board__main">
+            <span className="cine-board__bg-m" aria-hidden="true">M</span>
 
-          <div className="cine-board__bottombar">
-            <span className="cine-board__dot" aria-hidden="true" />
-            <span>Opening Studio Doors</span>
+            <div className="cine-board__topmeta">
+              <span>Independent Studio</span>
+              <span>Web · Software · Craft</span>
+            </div>
+
+            <div className="cine-board__headline-wrap">
+              <div className="cine-board__welcome-row">
+                <div className="cine-mask">
+                  <p className="cine-board__welcome">Welcome</p>
+                </div>
+                <div className="cine-mask">
+                  <span className="cine-board__to">to</span>
+                </div>
+              </div>
+
+              <div className="cine-board__ribbon">
+                <h2 className="cine-board__title">Maab Tech Studio</h2>
+              </div>
+            </div>
+
+            <div className="cine-board__foot">
+              <p className="cine-board__copy">
+                Thoughtful software, sharp websites, and digital craft built from scratch —
+                step inside and explore our work.
+              </p>
+              <span className="cine-board__mark" aria-hidden="true">↗</span>
+            </div>
           </div>
         </div>
       </section>
