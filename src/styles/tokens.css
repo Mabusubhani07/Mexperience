@@ -1,27 +1,32 @@
 :root {
-  /* Architectural Royal Blueprint Navy, Pure White, Glacier Mist & Signal Vermilion (Zero Black, Zero Sand) */
+  /* Bold Studio Editorial Luxury Palette — Terracotta, Deep Navy & Crisp White (Zero Black, Zero Sand) */
   --bg: #ffffff;
-  --surface: #f3f6fb;
-  --surface-elevated: #e7eef8;
+  --surface: #f4f7fc;
+  --surface-elevated: #eaf0f8;
   --surface-tint: #eef3fa;
-  --obsidian: #0e1d42;
-  --obsidian-soft: #152957;
-  --text: #0e1d42;
-  --muted: #4a5b82;
-  --muted-soft: rgba(14, 29, 66, 0.64);
-  --accent: #ff3b1d;
-  --accent-bright: #ff5438;
-  --accent-soft: rgba(255, 59, 29, 0.12);
-  --accent-secondary: #1b3b8c;
-  --accent-secondary-soft: rgba(27, 59, 140, 0.12);
-  --border: rgba(14, 29, 66, 0.15);
-  --border-strong: rgba(14, 29, 66, 0.28);
-  --glass: rgba(255, 255, 255, 0.88);
-  --glass-dark: rgba(14, 29, 66, 0.9);
+  --navy: #1f2e5c;
+  --navy-deep: #152145;
+  --navy-soft: #2a3d75;
+  --terracotta: #e27657;
+  --terracotta-deep: #cf6243;
+  --sky: #8fc3e6;
+  --mustard: #e0a93b;
+  --text: #1f2e5c;
+  --muted: #55648a;
+  --muted-soft: rgba(31, 46, 92, 0.64);
+  --accent: #e27657;
+  --accent-bright: #ee896c;
+  --accent-soft: rgba(226, 118, 87, 0.14);
+  --accent-secondary: #1f2e5c;
+  --accent-secondary-soft: rgba(31, 46, 92, 0.1);
+  --border: rgba(31, 46, 92, 0.12);
+  --border-strong: rgba(31, 46, 92, 0.22);
+  --glass: rgba(255, 255, 255, 0.82);
+  --glass-dark: rgba(31, 46, 92, 0.86);
 
-  /* High-Contrast Blueprint Cinema Tokens (Deep Royal Navy, Never Black) */
-  --twilight: #0e1d42;
-  --twilight-soft: #162c5e;
+  /* Cinema Accent Tokens (Deep Navy, Never Black) */
+  --twilight: #1f2e5c;
+  --twilight-soft: #293c73;
   --ink-on-media: #ffffff;
 
   /* Typography */
@@ -41,16 +46,16 @@
   --text-hero: clamp(2.8rem, 1.65rem + 5.8vw, 7.6rem);
 
   /* Spacing & Layout */
-  --container-max: 1400px;
+  --container-max: 1380px;
   --gutter: clamp(1.25rem, 4vw, 4rem);
-  --section-pad-y: clamp(4.2rem, 7.5vw, 6.8rem);
+  --section-pad-y: clamp(4.5rem, 8vw, 7.2rem);
 
-  /* Motion */
-  --ease-cinema: cubic-bezier(0.19, 1, 0.22, 1);
+  /* Smooth Apple/Awwwards Spring Motion */
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-silk: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --radius-sm: 4px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
   --radius-pill: 9999px;
 
   /* Z-index Hierarchy */

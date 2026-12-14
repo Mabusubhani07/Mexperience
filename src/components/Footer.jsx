@@ -34,7 +34,7 @@ export default function Footer({ onNavigate, onOpenShowcase }) {
               </span>
             </a>
 
-            <p className="mx-footer__tagline" style={{ color: '#FF3B1D' }}>
+            <p className="mx-footer__tagline" style={{ color: '#F39A80' }}>
               &ldquo;{studioConfig.tagline}&rdquo;
             </p>
             <p style={{ marginTop: '0.85rem', fontSize: '0.88rem', color: 'rgba(255,255,255,0.64)', maxWidth: '38ch' }}>

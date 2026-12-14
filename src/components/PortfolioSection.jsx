@@ -1,119 +1,132 @@
 import { ArrowUpRight } from 'lucide-react'
 
-const CRAFT_SYSTEMS = [
+const CRAFT_TILES = [
   {
-    id: 'web-architecture',
+    id: 'web-software',
     num: '01',
     tag: 'Web Software',
     title: 'Bespoke Websites & Web Apps',
-    desc: 'Custom-coded React, Next.js, and full-stack software built for real speed, crisp typography, and zero bloat.',
+    desc: 'Custom-coded React, Next.js, and full-stack software built for real speed, tactile smoothness, and unmistakable identity.',
     wide: true,
-    demo: 'ui',
+    tone: 'navy',
+    visual: 'browser',
   },
   {
     id: '3d-motion',
     num: '02',
     tag: '3D & WebGL',
-    title: 'Interactive 3D & Physics Motion',
-    desc: 'Three.js objects, spring physics, and scroll-choreographed product launches running cleanly at 60 FPS.',
+    title: 'Real-Time 3D & Spring Physics',
+    desc: 'Interactive Three.js sculptures, scroll choreography, and silky 60 FPS browser motion that elevates every launch.',
     wide: true,
-    demo: 'cube',
+    tone: 'terracotta',
+    visual: 'orbs',
   },
   {
     id: 'writing-scripts',
     num: '03',
     tag: 'Writing & Scripts',
-    title: 'Content, Copy & Short Film Scripts',
-    desc: 'Human website copy, articles, books, and original screenplays written with voice and clarity.',
+    title: 'Content, Books & Film Scripts',
+    desc: 'Clear website copy, long-form articles, books, and original short-film screenplays with genuine human voice.',
     wide: false,
-    demo: 'script',
+    tone: 'light',
+    visual: 'pages',
   },
   {
     id: 'video-editing',
     num: '04',
     tag: 'Post-Production',
     title: 'Video Editing & Rhythm',
-    desc: 'Clean cuts, launch films, reels, colour balance, and sound pacing that hold attention effortlessly.',
+    desc: 'Clean cinematic edits, launch reels, colour balance, and sound pacing crafted frame by frame.',
     wide: false,
-    demo: 'timeline',
+    tone: 'light',
+    visual: 'timeline',
   },
   {
     id: 'design-systems',
     num: '05',
-    tag: 'Systems',
-    title: 'Brand & UI Architecture',
-    desc: 'Cohesive type scales, layout grids, and reusable UI systems built so every page feels intentional.',
+    tag: 'Design Systems',
+    title: 'Cohesive Digital Identities',
+    desc: 'Thoughtful typography, colour architecture, and reusable UI systems built so every touchpoint feels unified.',
     wide: false,
-    demo: 'tokens',
+    tone: 'light',
+    visual: 'palette',
   },
 ]
 
-function CraftDemo({ type }) {
-  if (type === 'ui') {
+function CraftVisual({ kind }) {
+  if (kind === 'browser') {
     return (
-      <div className="craft-demo" aria-hidden="true">
-        <div className="demo-ui">
-          <div className="demo-ui__block demo-ui__block--tall" />
-          <div className="demo-ui__block demo-ui__block--accent" />
-          <div className="demo-ui__block" />
-        </div>
-      </div>
-    )
-  }
-
-  if (type === 'cube') {
-    return (
-      <div className="craft-demo demo-cube-wrap" aria-hidden="true">
-        <div className="demo-cube">
-          <span className="demo-cube__face" />
-          <span className="demo-cube__face" />
-          <span className="demo-cube__face" />
-          <span className="demo-cube__face" />
-          <span className="demo-cube__face" />
-          <span className="demo-cube__face" />
-        </div>
-      </div>
-    )
-  }
-
-  if (type === 'script') {
-    return (
-      <div className="craft-demo" aria-hidden="true">
-        <div className="demo-script">
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-      </div>
-    )
-  }
-
-  if (type === 'timeline') {
-    return (
-      <div className="craft-demo" aria-hidden="true">
-        <div className="demo-timeline">
-          <div className="demo-timeline__track">
-            <span className="demo-timeline__clip" style={{ flex: 2 }} />
-            <span className="demo-timeline__clip demo-timeline__clip--red" style={{ flex: 3 }} />
-            <span className="demo-timeline__clip" style={{ flex: 1.5 }} />
+      <div className="craft-visual" aria-hidden="true">
+        <div className="vis-browser">
+          <div className="vis-browser__dots">
+            <span style={{ background: '#E27657' }} />
+            <span style={{ background: '#E0A93B' }} />
+            <span style={{ background: '#8FC3E6' }} />
           </div>
-          <div className="demo-timeline__track">
-            <span className="demo-timeline__clip" style={{ flex: 3.5 }} />
-            <span className="demo-timeline__clip" style={{ flex: 2.5 }} />
+          <div className="vis-browser__grid">
+            <div className="vis-browser__card" />
+            <div className="vis-browser__stack">
+              <div className="vis-browser__bar" />
+              <div className="vis-browser__bar" style={{ width: '74%' }} />
+            </div>
           </div>
-          <span className="demo-timeline__head" />
+        </div>
+      </div>
+    )
+  }
+
+  if (kind === 'orbs') {
+    return (
+      <div className="craft-visual" aria-hidden="true">
+        <div className="vis-3d-orbs">
+          <span className="vis-orb vis-orb--sat2" />
+          <span className="vis-orb vis-orb--main" />
+          <span className="vis-orb vis-orb--sat1" />
+        </div>
+      </div>
+    )
+  }
+
+  if (kind === 'pages') {
+    return (
+      <div className="craft-visual" aria-hidden="true">
+        <div className="vis-pages">
+          <div className="vis-page vis-page--back" />
+          <div className="vis-page vis-page--front">
+            <span className="vis-page__line" style={{ width: '48%', background: '#E27657' }} />
+            <span className="vis-page__line" style={{ width: '92%' }} />
+            <span className="vis-page__line" style={{ width: '76%' }} />
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (kind === 'timeline') {
+    return (
+      <div className="craft-visual" aria-hidden="true">
+        <div className="vis-timeline">
+          <div className="vis-track">
+            <span className="vis-clip vis-clip--navy" style={{ flex: 2 }} />
+            <span className="vis-clip vis-clip--terra" style={{ flex: 3 }} />
+            <span className="vis-clip" style={{ flex: 1.5 }} />
+          </div>
+          <div className="vis-track">
+            <span className="vis-clip" style={{ flex: 3 }} />
+            <span className="vis-clip vis-clip--navy" style={{ flex: 2 }} />
+          </div>
+          <span className="vis-playhead" />
         </div>
       </div>
     )
   }
 
   return (
-    <div className="craft-demo" aria-hidden="true">
-      <div className="demo-tokens">
-        <span className="demo-tokens__swatch" style={{ background: '#0E1D42' }} />
-        <span className="demo-tokens__swatch" style={{ background: '#FF3B1D' }} />
-        <span className="demo-tokens__swatch" style={{ background: '#FFFFFF' }} />
+    <div className="craft-visual" aria-hidden="true">
+      <div className="vis-palette">
+        <span className="vis-swatch" style={{ background: '#E27657' }} />
+        <span className="vis-swatch" style={{ background: '#1F2E5C' }} />
+        <span className="vis-swatch" style={{ background: '#8FC3E6' }} />
       </div>
     </div>
   )
@@ -121,81 +134,88 @@ function CraftDemo({ type }) {
 
 export default function PortfolioSection({ onOpenShowcase }) {
   return (
-    <section id="work" className="craft-matrix" aria-labelledby="portfolio-heading">
+    <section id="work" className="craft-apple" aria-labelledby="portfolio-heading">
       <div className="mx-container">
-        <div className="craft-matrix__head">
+        <div className="craft-apple__head">
           <div>
             <span className="mx-eyebrow">Our Craft — Inside The Studio</span>
             <h2 id="portfolio-heading" className="mx-heading" style={{ marginTop: '0.95rem' }}>
-              Systems Built To
+              Built With Tactile
               <br />
               <span className="mx-serif-italic" style={{ color: 'var(--accent)' }}>
-                Move &amp; Perform.
+                Depth &amp; Motion.
               </span>
             </h2>
           </div>
 
-          <p className="mx-lead" style={{ maxWidth: '46ch' }}>
-            Hover any card to inspect the mechanics behind what we build — from live UI grids and
-            3D WebGL geometry to editorial scripts and post-production timelines.
+          <p className="mx-lead" style={{ maxWidth: '45ch' }}>
+            Smooth interfaces, real 3D geometry, and crisp human storytelling engineered together
+            so every digital product feels alive.
           </p>
         </div>
 
-        <div className="craft-bento">
-          {CRAFT_SYSTEMS.map((item) => (
+        <div className="craft-apple__grid">
+          {CRAFT_TILES.map((item) => (
             <article
               key={item.id}
-              className={`craft-card ${item.wide ? 'craft-card--wide' : ''}`}
+              className={`craft-tile ${item.wide ? 'craft-tile--wide' : ''} ${
+                item.tone === 'navy'
+                  ? 'craft-tile--navy'
+                  : item.tone === 'terracotta'
+                    ? 'craft-tile--terracotta'
+                    : ''
+              }`}
             >
-              <div className="craft-card__top">
+              <div className="craft-tile__top">
                 <span>{item.num}</span>
                 <span>{item.tag}</span>
               </div>
 
-              <CraftDemo type={item.demo} />
+              <CraftVisual kind={item.visual} />
 
               <div>
-                <h3 className="craft-card__title">{item.title}</h3>
-                <p className="craft-card__desc">{item.desc}</p>
+                <h3 className="craft-tile__title">{item.title}</h3>
+                <p className="craft-tile__desc">{item.desc}</p>
               </div>
             </article>
           ))}
         </div>
 
-        <div className="craft-matrix__cta-strip">
+        <div className="craft-apple__banner">
           <div>
             <span
               style={{
                 display: 'block',
                 fontFamily: 'var(--font-display)',
-                fontSize: '0.68rem',
-                letterSpacing: '0.24em',
+                fontSize: '0.72rem',
+                fontWeight: 600,
+                letterSpacing: '0.18em',
                 textTransform: 'uppercase',
-                color: '#FF3B1D',
-                marginBottom: '0.25rem',
+                color: '#F39A80',
+                marginBottom: '0.3rem',
               }}
             >
-              Dedicated Showcase
+              Dedicated Samples Gallery
             </span>
             <span
               style={{
                 fontFamily: 'var(--font-serif)',
                 fontStyle: 'italic',
-                fontSize: '1.25rem',
+                fontSize: 'clamp(1.2rem, 2vw, 1.55rem)',
                 color: '#ffffff',
               }}
             >
-              Want to test our standalone interactive builds live?
+              Explore our standalone interactive builds inside the Samples room.
             </span>
           </div>
 
           <button
             type="button"
-            className="mx-btn mx-btn--primary"
+            className="mx-btn mx-btn--terracotta"
             onClick={onOpenShowcase}
             data-cursor="OPEN"
           >
-            <span>Visit Samples Gallery</span>
+            <span>Open Samples Gallery</span>
             <ArrowUpRight size={15} className="btn-arrow" aria-hidden="true" />
           </button>
         </div>

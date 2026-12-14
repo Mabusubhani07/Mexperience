@@ -2,37 +2,35 @@ import { PROCESS_STAGES } from '../data/studioData'
 
 export default function ProcessSection() {
   return (
-    <section id="process" className="process-blueprint" aria-labelledby="process-heading">
+    <section id="process" className="process-terracotta" aria-labelledby="process-heading">
       <div className="mx-container">
-        <div className="process-blueprint__head">
+        <div className="process-terracotta__head">
           <div>
             <span className="mx-eyebrow">How We Work</span>
-            <h2 id="process-heading" className="mx-heading" style={{ marginTop: '0.95rem' }}>
-              From Blank Editor
+            <h2 id="process-heading" className="process-terracotta__title">
+              From First Spark
               <br />
-              <span className="mx-serif-italic" style={{ color: 'var(--accent)' }}>
-                To Live Launch.
-              </span>
+              <em>To Live Launch.</em>
             </h2>
           </div>
 
-          <p className="mx-lead" style={{ maxWidth: '44ch' }}>
-            Four direct, disciplined stages — no bloated agency layers, no endless decks, just
-            clear decisions and fast execution.
+          <p style={{ maxWidth: '44ch', fontSize: '1rem', lineHeight: 1.65, color: 'rgba(255,255,255,0.92)' }}>
+            Four clear, focused stages — direct collaboration, zero agency friction, and high-craft
+            engineering from start to ship.
           </p>
         </div>
 
-        <div className="process-blueprint__grid" role="list">
+        <div className="process-terracotta__grid" role="list">
           {PROCESS_STAGES.map((stage) => (
-            <article key={stage.number} className="process-cell" role="listitem">
+            <article key={stage.number} className="process-pill-card" role="listitem">
               <div>
-                <div className="process-cell__num">{stage.number}</div>
-                <div className="process-cell__sub">{stage.subtitle}</div>
-                <h3 className="process-cell__title">{stage.title}</h3>
-                <p className="process-cell__desc">{stage.description}</p>
+                <div className="process-pill-card__num">{stage.number}</div>
+                <div className="process-pill-card__sub">{stage.subtitle}</div>
+                <h3 className="process-pill-card__title">{stage.title}</h3>
+                <p className="process-pill-card__desc">{stage.description}</p>
               </div>
 
-              <p className="process-cell__detail">{stage.detail}</p>
+              <p className="process-pill-card__detail">{stage.detail}</p>
             </article>
           ))}
         </div>

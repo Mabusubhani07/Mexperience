@@ -28,7 +28,7 @@
   top: 0;
   bottom: 0;
   width: 50.5%;
-  background: #0e1d42;
+  background: #1f2e5c;
   z-index: 1;
   will-change: transform;
 }
@@ -101,7 +101,7 @@
 .cine-act--1 {
   z-index: 5;
   background: #ffffff;
-  color: #0e1d42;
+  color: #1f2e5c;
 }
 
 .cine-draft-grid {
@@ -147,7 +147,7 @@
   letter-spacing: 0.34em;
   text-indent: 0.34em;
   text-transform: uppercase;
-  color: #ff3b1d;
+  color: #e27657;
   margin-bottom: clamp(1rem, 2.4vh, 1.75rem);
 }
 
@@ -159,7 +159,7 @@
   line-height: 0.98;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: #0e1d42;
+  color: #1f2e5c;
   will-change: transform, opacity;
 }
 
@@ -169,7 +169,7 @@
   font-weight: 500;
   text-transform: none;
   letter-spacing: -0.015em;
-  color: #ff3b1d;
+  color: #e27657;
   font-size: clamp(2.6rem, 7.9vw, 6.9rem);
 }
 
@@ -187,7 +187,7 @@
    ========================================================================== */
 .cine-act--2 {
   z-index: 4;
-  background: #ff3b1d;
+  background: #e27657;
   color: #ffffff;
 }
 
@@ -255,7 +255,7 @@
   text-transform: none;
   letter-spacing: 0.01em;
   font-size: clamp(3rem, 9.2vw, 8rem);
-  color: #0e1d42;
+  color: #1f2e5c;
 }
 
 .cine-a2__underline {
@@ -272,7 +272,7 @@
    ========================================================================== */
 .cine-act--3 {
   z-index: 3;
-  background: #0e1d42;
+  background: #1f2e5c;
   color: #ffffff;
 }
 
@@ -353,7 +353,7 @@
   font-size: clamp(1.55rem, 3.2vw, 2.75rem);
   letter-spacing: 0.18em;
   text-indent: 0.18em;
-  color: #ff3b1d;
+  color: #e27657;
 }
 
 .cine-a3__line {
@@ -388,26 +388,27 @@
   display: grid;
   grid-template-columns: clamp(92px, 16vw, 152px) 1fr;
   background: #ffffff;
-  color: #0e1d42;
-  border: 1.5px solid #0e1d42;
+  color: #1f2e5c;
+  border-radius: 26px;
+  border: 1px solid rgba(31, 46, 92, 0.14);
   box-shadow:
-    14px 14px 0 #ff3b1d,
-    0 36px 90px rgba(14, 29, 66, 0.42);
+    0 34px 90px rgba(15, 24, 52, 0.44),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
   overflow: hidden;
   will-change: transform, opacity;
 }
 
-/* Left Solid Signal Vermilion Architectural Spine */
+/* Left Solid Terracotta Architectural Spine */
 .cine-board__spine {
   position: relative;
-  background: #ff3b1d;
+  background: linear-gradient(165deg, #ea8264 0%, #e27657 100%);
   color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(1.1rem, 2.5vw, 1.85rem) 0.75rem;
-  border-right: 1.5px solid #0e1d42;
+  padding: clamp(1.25rem, 2.6vw, 2rem) 0.75rem;
+  border-right: none;
   overflow: hidden;
 }
 
@@ -524,7 +525,7 @@
   line-height: 0.9;
   letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: #0e1d42;
+  color: #1f2e5c;
 }
 
 .cine-board__to {
@@ -533,14 +534,15 @@
   font-weight: 500;
   font-size: clamp(1.75rem, 3.8vw, 3.1rem);
   line-height: 1;
-  color: #ff3b1d;
+  color: #e27657;
 }
 
-/* High-Contrast Solid Royal Navy Title Ribbon */
+/* High-Contrast Solid Deep Navy Title Ribbon */
 .cine-board__ribbon {
   display: inline-block;
-  padding: clamp(0.45rem, 1vw, 0.72rem) clamp(0.9rem, 2vw, 1.45rem);
-  background: #0e1d42;
+  border-radius: 14px;
+  padding: clamp(0.45rem, 1vw, 0.72rem) clamp(0.95rem, 2vw, 1.5rem);
+  background: #1f2e5c;
   color: #ffffff;
   will-change: clip-path, transform;
 }
@@ -582,23 +584,22 @@
   font-style: italic;
   font-size: clamp(1.3rem, 2vw, 1.7rem);
   line-height: 1;
-  color: #ff3b1d;
+  color: #e27657;
 }
 
 /* Mobile Tuning */
 @media (max-width: 640px) {
   .cine-board {
     grid-template-columns: 1fr;
-    box-shadow:
-      9px 9px 0 #ff3b1d,
-      0 28px 70px rgba(0, 0, 0, 0.55);
+    border-radius: 22px;
+    box-shadow: 0 28px 70px rgba(15, 24, 52, 0.44);
   }
 
   .cine-board__spine {
     flex-direction: row;
-    padding: 0.75rem 1.15rem;
+    padding: 0.85rem 1.25rem;
     border-right: none;
-    border-bottom: 1.5px solid #0e1d42;
+    border-bottom: none;
   }
 
   .cine-board__spine-label {

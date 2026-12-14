@@ -23,25 +23,21 @@ const MANIFESTO_WORDS = [
   { text: 'custom', accent: false },
   { text: 'web', accent: false },
   { text: 'software,', accent: false },
-  { text: 'tactile', accent: true },
+  { text: 'fluid', accent: true },
   { text: '3D', accent: false },
   { text: 'motion,', accent: false },
   { text: 'and', accent: false },
-  { text: 'sharp', accent: false },
-  { text: 'human', accent: true },
-  { text: 'storytelling', accent: false },
+  { text: 'honest', accent: true },
+  { text: 'creative', accent: false },
+  { text: 'work', accent: false },
   { text: 'from', accent: false },
-  { text: 'a', accent: false },
-  { text: 'blank', accent: false },
-  { text: 'screen.', accent: false },
+  { text: 'scratch.', accent: false },
 ]
 
 export default function AboutSection() {
-  const sectionRef = useRef(null)
   const textRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
 
-  // Scroll-scrubbed word-by-word ink illumination
   useEffect(() => {
     const container = textRef.current
     if (!container || prefersReducedMotion) return
@@ -69,11 +65,11 @@ export default function AboutSection() {
   }, [prefersReducedMotion])
 
   return (
-    <section id="about" ref={sectionRef} className="about-gallery" aria-labelledby="about-heading">
+    <section id="about" className="about-luxury" aria-labelledby="about-heading">
       <div className="mx-container">
-        <div className="about-gallery__top">
-          <span className="mx-eyebrow">About — The Studio Philosophy</span>
-          <span className="about-gallery__coord">13.10° N · 77.59° E · BENGALURU</span>
+        <div className="about-luxury__top">
+          <span className="mx-eyebrow">About — Our Studio</span>
+          <span className="about-luxury__loc">Independent · Bengaluru, India</span>
         </div>
 
         <h2 id="about-heading" ref={textRef} className="about-scroll-text">
@@ -87,41 +83,41 @@ export default function AboutSection() {
           ))}
         </h2>
 
-        <div className="about-tiles" aria-label="Core studio pillars">
-          <article className="about-tile">
+        <div className="about-cards" aria-label="Core studio pillars">
+          <article className="about-card about-card--navy">
             <div>
-              <span className="about-tile__num">01 / ENGINEERING</span>
-              <h3 className="about-tile__title">Custom Web Software</h3>
-              <p className="about-tile__desc">
-                Production web applications, SaaS interfaces, e-commerce platforms, and fast
-                full-stack architectures built cleanly from scratch.
+              <span className="about-card__badge">01 · Engineering</span>
+              <h3 className="about-card__title">Custom Web Software</h3>
+              <p className="about-card__desc">
+                Fast, custom-engineered websites, SaaS platforms, and e-commerce builds crafted
+                around real product goals and clean architecture.
               </p>
             </div>
-            <div className="about-tile__foot">React · Next.js · Node · Performance</div>
+            <div className="about-card__foot">React · Next.js · Full-Stack</div>
           </article>
 
-          <article className="about-tile">
+          <article className="about-card about-card--terracotta">
             <div>
-              <span className="about-tile__num">02 / INTERACTION</span>
-              <h3 className="about-tile__title">3D &amp; Kinetic Motion</h3>
-              <p className="about-tile__desc">
-                Real-time Three.js scenes, GPU-efficient scroll choreography, and physics-driven
-                micro-interactions that feel unmistakable.
+              <span className="about-card__badge">02 · 3D &amp; Motion</span>
+              <h3 className="about-card__title">Interactive WebGL Worlds</h3>
+              <p className="about-card__desc">
+                Sculpted Three.js scenes, tactile spring physics, and buttery 60 FPS scroll
+                choreography that make launches feel unforgettable.
               </p>
             </div>
-            <div className="about-tile__foot">Three.js · WebGL · GSAP · 60 FPS</div>
+            <div className="about-card__foot">Three.js · GSAP · Physics</div>
           </article>
 
-          <article className="about-tile">
+          <article className="about-card about-card--ice">
             <div>
-              <span className="about-tile__num">03 / NARRATIVE</span>
-              <h3 className="about-tile__title">Writing, Editing &amp; Film</h3>
-              <p className="about-tile__desc">
-                Human website copy, long-form articles, short-film scripts, crisp video editing,
-                and cohesive creative direction under one roof.
+              <span className="about-card__badge">03 · Story &amp; Media</span>
+              <h3 className="about-card__title">Writing, Editing &amp; Film</h3>
+              <p className="about-card__desc">
+                Human website copy, articles, books, short-film scripts, and sharp video editing —
+                bringing tech and storytelling together seamlessly.
               </p>
             </div>
-            <div className="about-tile__foot">Copy · Scripts · Post-Production</div>
+            <div className="about-card__foot">Copy · Scripts · Post-Production</div>
           </article>
         </div>
       </div>
