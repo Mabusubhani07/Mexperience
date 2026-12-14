@@ -1,6 +1,9 @@
 /* ==========================================================================
-   MAAB TECH STUDIO — HIGH-LEVEL VISUAL CINEMATIC INTRO
-   GPU-composited anamorphic cinema sequence + split-shutter curtain reveal
+   MAAB TECH STUDIO — 4-SCENE HIGH-LEVEL VISUAL CINEMATIC INTRO (~9.2s)
+   Scene 1: 3D Perspective Horizon Grid
+   Scene 2: 3D Geodesic Core & Orbital Rings
+   Scene 3: Monogram Crest Forge & Shockwave
+   Scene 4: Grand Welcome Board -> Split Cinema-Shutter Reveal
    ========================================================================== */
 
 .cine-intro {
@@ -18,7 +21,7 @@
   pointer-events: none;
 }
 
-/* Split Cinema Shutter Blades (Top & Bottom) */
+/* Split Cinema Shutter Blades (Seamless before exit, crisp gold edge on split) */
 .cine-shutter {
   position: absolute;
   left: 0;
@@ -33,9 +36,9 @@
   transform-origin: top center;
   background: radial-gradient(
     ellipse 85% 130% at 50% 100%,
-    rgba(44, 28, 25, 0.99) 0%,
-    #110d10 62%,
-    #090708 100%
+    rgba(42, 27, 24, 0.99) 0%,
+    #100c0f 62%,
+    #080608 100%
   );
 }
 
@@ -44,21 +47,21 @@
   transform-origin: bottom center;
   background: radial-gradient(
     ellipse 85% 130% at 50% 0%,
-    rgba(44, 28, 25, 0.99) 0%,
-    #110d10 62%,
-    #090708 100%
+    rgba(42, 27, 24, 0.99) 0%,
+    #100c0f 62%,
+    #080608 100%
   );
 }
 
 .cine-intro.is-exiting .cine-shutter--top {
-  border-bottom: 1px solid rgba(230, 186, 134, 0.28);
+  border-bottom: 1px solid rgba(230, 186, 134, 0.32);
 }
 
 .cine-intro.is-exiting .cine-shutter--bottom {
-  border-top: 1px solid rgba(230, 186, 134, 0.28);
+  border-top: 1px solid rgba(230, 186, 134, 0.32);
 }
 
-/* Real-time Volumetric 3D Orbital Core Canvas */
+/* Full-Bleed Real-Time Multi-Scene Canvas */
 .cine-canvas {
   position: absolute;
   inset: 0;
@@ -69,24 +72,24 @@
   will-change: transform, opacity;
 }
 
-/* Subtle Film Vignette & Anamorphic Atmosphere */
+/* Subtle Film Vignette */
 .cine-vignette {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
   background:
-    radial-gradient(circle at 50% 50%, transparent 32%, rgba(8, 6, 8, 0.72) 100%),
-    linear-gradient(180deg, rgba(10, 7, 9, 0.6) 0%, transparent 18%, transparent 82%, rgba(10, 7, 9, 0.65) 100%);
+    radial-gradient(circle at 50% 50%, transparent 30%, rgba(7, 5, 8, 0.74) 100%),
+    linear-gradient(180deg, rgba(8, 6, 8, 0.58) 0%, transparent 18%, transparent 82%, rgba(8, 6, 8, 0.62) 100%);
 }
 
-/* Anamorphic 2.35:1 Letterbox Cinema Bars */
+/* Anamorphic 2.35:1 Cinema Letterbox Bars */
 .cine-bar {
   position: absolute;
   left: 0;
   right: 0;
-  height: clamp(22px, 5.5vh, 56px);
-  background: #080607;
+  height: clamp(20px, 5vh, 52px);
+  background: #070507;
   z-index: 6;
   pointer-events: none;
   will-change: transform;
@@ -102,7 +105,7 @@
   border-top: 1px solid rgba(223, 196, 152, 0.08);
 }
 
-/* Central Luminous Horizon Seam */
+/* Scene Transition Light Flash & Horizon Seam */
 .cine-seam {
   position: absolute;
   left: 50%;
@@ -114,20 +117,20 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(201, 122, 75, 0.25) 14%,
-    rgba(246, 219, 173, 0.95) 50%,
-    rgba(201, 122, 75, 0.25) 86%,
+    rgba(201, 122, 75, 0.28) 14%,
+    rgba(255, 236, 198, 0.96) 50%,
+    rgba(201, 122, 75, 0.28) 86%,
     transparent 100%
   );
   box-shadow:
-    0 0 22px rgba(201, 122, 75, 0.65),
-    0 0 60px rgba(223, 196, 152, 0.32);
+    0 0 24px rgba(201, 122, 75, 0.7),
+    0 0 64px rgba(223, 196, 152, 0.35);
   z-index: 4;
   pointer-events: none;
   will-change: transform, opacity;
 }
 
-/* Center Stage Container */
+/* Stage Container Holding All 4 Scenes Stacked */
 .cine-stage {
   position: relative;
   z-index: 5;
@@ -136,27 +139,148 @@
   display: grid;
   place-items: center;
   padding: clamp(1.25rem, 4vw, 3rem);
-  will-change: transform, opacity;
+  will-change: transform, opacity, filter;
 }
 
-.cine-core {
-  position: relative;
+.cine-scene {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  max-width: 960px;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  pointer-events: none;
+  will-change: transform, opacity, filter;
 }
 
-/* Precision Reticle & Monogram Crest */
+.cine-kicker {
+  font-family: var(--font-display);
+  font-size: clamp(0.68rem, 0.95vw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+  color: #e6ba86;
+  margin-bottom: clamp(0.75rem, 1.8vh, 1.25rem);
+}
+
+.cine-mask {
+  overflow: hidden;
+  padding: 0.08em 0.14em;
+}
+
+/* -------------------- SCENE 1: ENGINEERING STATEMENT -------------------- */
+.cine-s1__line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.35rem, 6.6vw, 5.6rem);
+  line-height: 1.02;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fffdf8 0%, #f0e1c6 68%, #caa073 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cine-s1__line--italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: clamp(2.6rem, 7.2vw, 6.2rem);
+  background: linear-gradient(135deg, #fff6e5 0%, #e8be85 55%, #c97a4b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cine-s1__sub {
+  margin-top: clamp(0.9rem, 2vh, 1.4rem);
+  max-width: 44ch;
+  font-family: var(--font-sans);
+  font-size: clamp(0.86rem, 1.15vw, 1.02rem);
+  line-height: 1.65;
+  color: rgba(251, 247, 240, 0.68);
+}
+
+/* -------------------- SCENE 2: CAPABILITY PILLARS -------------------- */
+.cine-s2__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.85rem, 2vw, 1.75rem);
+  width: min(940px, 92vw);
+  margin-top: 0.35rem;
+}
+
+.cine-s2__card {
+  position: relative;
+  padding: clamp(1.15rem, 2.4vw, 1.85rem) clamp(1rem, 2vw, 1.5rem);
+  border-radius: 16px;
+  border: 1px solid rgba(230, 186, 134, 0.22);
+  background: linear-gradient(
+    160deg,
+    rgba(28, 21, 26, 0.72) 0%,
+    rgba(15, 11, 15, 0.84) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-align: left;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.cine-s2__card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(246, 219, 173, 0.75) 50%,
+    transparent 100%
+  );
+}
+
+.cine-s2__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.26em;
+  color: #d99562;
+  margin-bottom: 0.65rem;
+}
+
+.cine-s2__title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.65vw, 1.38rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fbf7f0;
+}
+
+.cine-s2__desc {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.78rem, 0.95vw, 0.86rem);
+  line-height: 1.55;
+  color: rgba(251, 247, 240, 0.64);
+}
+
+/* -------------------- SCENE 3: MONOGRAM CREST & WORDMARK -------------------- */
 .cine-crest {
   position: relative;
-  width: clamp(118px, 16vw, 156px);
-  height: clamp(118px, 16vw, 156px);
+  width: clamp(122px, 16vw, 160px);
+  height: clamp(122px, 16vw, 160px);
   display: grid;
   place-items: center;
-  margin-bottom: clamp(1.25rem, 2.8vh, 2.2rem);
+  margin-bottom: clamp(1.1rem, 2.5vh, 1.85rem);
   will-change: transform, opacity;
 }
 
@@ -170,7 +294,7 @@
 
 .cine-crest__ring-outer {
   fill: none;
-  stroke: rgba(223, 196, 152, 0.34);
+  stroke: rgba(223, 196, 152, 0.36);
   stroke-width: 1;
   stroke-dasharray: 4 7;
   transform-origin: center;
@@ -178,22 +302,22 @@
 
 .cine-crest__ring-mid {
   fill: none;
-  stroke: rgba(201, 122, 75, 0.72);
-  stroke-width: 1.25;
+  stroke: rgba(201, 122, 75, 0.8);
+  stroke-width: 1.3;
   stroke-dasharray: 340;
   stroke-dashoffset: 340;
   transform-origin: center;
 }
 
 .cine-crest__ring-inner {
-  fill: rgba(24, 17, 19, 0.56);
-  stroke: rgba(246, 224, 186, 0.55);
+  fill: rgba(24, 17, 19, 0.6);
+  stroke: rgba(246, 224, 186, 0.58);
   stroke-width: 1;
   transform-origin: center;
 }
 
 .cine-crest__ticks {
-  stroke: rgba(246, 224, 186, 0.65);
+  stroke: rgba(246, 224, 186, 0.68);
   stroke-width: 1.25;
   transform-origin: center;
 }
@@ -204,27 +328,13 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 500;
-  font-size: clamp(2.8rem, 4.4vw, 3.85rem);
+  font-size: clamp(2.9rem, 4.5vw, 3.95rem);
   line-height: 1;
   background: linear-gradient(135deg, #fff8ec 0%, #e7c288 48%, #c97a4b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 24px rgba(201, 122, 75, 0.45));
-  will-change: transform, opacity, filter;
-}
-
-/* Monumental Wordmark Reveal */
-.cine-wordmark {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.cine-title-mask {
-  overflow: hidden;
-  padding: 0.08em 0.14em;
+  filter: drop-shadow(0 0 26px rgba(201, 122, 75, 0.5));
 }
 
 .cine-title {
@@ -234,12 +344,11 @@
   gap: clamp(0.14em, 0.22em, 0.26em);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.85rem, 8.2vw, 6.9rem);
+  font-size: clamp(2.85rem, 8.2vw, 6.8rem);
   line-height: 0.95;
   letter-spacing: 0.24em;
   text-indent: 0.24em;
   text-transform: uppercase;
-  color: #fbf7f0;
 }
 
 .cine-char {
@@ -251,98 +360,189 @@
   will-change: transform, opacity, filter;
 }
 
-.cine-subtitle-mask {
-  overflow: hidden;
-  padding: 0.12em 0.2em;
-}
-
 .cine-subtitle {
-  margin: 0;
+  margin: 0.3rem 0 0;
   font-family: var(--font-editorial);
   font-style: italic;
   font-weight: 500;
-  font-size: clamp(1.3rem, 2.5vw, 2.15rem);
+  font-size: clamp(1.35rem, 2.5vw, 2.15rem);
   letter-spacing: 0.22em;
   text-indent: 0.22em;
   color: #e6ba86;
+}
+
+/* -------------------- SCENE 4: GRAND WELCOME BOARD -------------------- */
+.cine-welcome-board {
+  position: relative;
+  width: min(720px, 90vw);
+  padding: clamp(2rem, 4.8vw, 3.4rem) clamp(1.5rem, 4.5vw, 3.6rem);
+  border-radius: 22px;
+  border: 1px solid rgba(235, 198, 146, 0.32);
+  background: linear-gradient(
+    155deg,
+    rgba(30, 22, 24, 0.84) 0%,
+    rgba(16, 12, 15, 0.92) 55%,
+    rgba(24, 17, 19, 0.88) 100%
+  );
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.58),
+    0 0 60px rgba(201, 122, 75, 0.14),
+    inset 0 1px 0 rgba(255, 242, 219, 0.22);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
   will-change: transform, opacity;
 }
 
-.cine-rule {
-  width: clamp(130px, 24vw, 240px);
+/* Metallic light sheen sweep across the Welcome Board */
+.cine-welcome-board__sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 236, 200, 0.14) 50%,
+    transparent 62%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Architectural Gold Corner Brackets on Welcome Board */
+.cine-welcome-board__corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(235, 198, 146, 0.65);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.cine-welcome-board__corner--tl {
+  top: 14px;
+  left: 14px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.cine-welcome-board__corner--tr {
+  top: 14px;
+  right: 14px;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.cine-welcome-board__corner--bl {
+  bottom: 14px;
+  left: 14px;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.cine-welcome-board__corner--br {
+  bottom: 14px;
+  right: 14px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.cine-welcome-board__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(235, 198, 146, 0.28);
+  background: rgba(201, 122, 75, 0.1);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #ebd0a6;
+  margin-bottom: clamp(1rem, 2.2vh, 1.55rem);
+}
+
+.cine-welcome-board__emblem {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 198, 146, 0.65);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  color: #fff6e5;
+}
+
+.cine-welcome-board__eyebrow {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #e6ba86;
+}
+
+.cine-welcome-board__heading {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.15rem, 5.2vw, 3.85rem);
+  line-height: 1.04;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fffdf8 0%, #f3e4cb 65%, #cfa06d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cine-welcome-board__rule {
+  width: clamp(120px, 24vw, 220px);
   height: 1px;
-  margin: clamp(0.9rem, 2vh, 1.45rem) 0 clamp(0.75rem, 1.6vh, 1.15rem);
+  margin: clamp(1rem, 2.2vh, 1.45rem) 0;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(223, 196, 152, 0.72) 50%,
+    rgba(235, 198, 146, 0.78) 50%,
     transparent 100%
   );
   transform-origin: center;
-  will-change: transform, opacity;
 }
 
-.cine-disciplines {
-  display: flex;
+.cine-welcome-board__copy {
+  margin: 0;
+  max-width: 44ch;
+  font-family: var(--font-sans);
+  font-size: clamp(0.86rem, 1.15vw, 1.02rem);
+  line-height: 1.65;
+  color: rgba(251, 247, 240, 0.78);
+}
+
+.cine-welcome-board__footer {
+  margin-top: clamp(1.15rem, 2.4vh, 1.65rem);
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.65rem 1.1rem;
+  gap: 0.55rem;
   font-family: var(--font-display);
-  font-size: clamp(0.64rem, 0.9vw, 0.78rem);
-  font-weight: 500;
+  font-size: 0.68rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: rgba(251, 247, 240, 0.68);
-  will-change: transform, opacity;
+  color: rgba(235, 198, 146, 0.82);
 }
 
-.cine-disciplines__dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #c97a4b;
-  box-shadow: 0 0 10px rgba(201, 122, 75, 0.85);
-}
-
-/* Precision Corner HUD Telemetry */
-.cine-hud {
-  position: absolute;
-  z-index: 7;
-  font-family: var(--font-display);
-  font-size: clamp(0.62rem, 0.85vw, 0.72rem);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(251, 247, 240, 0.56);
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  pointer-events: none;
-  will-change: opacity, transform;
-}
-
-.cine-hud--tl {
-  top: clamp(28px, 6.6vh, 66px);
-  left: clamp(1rem, 3.2vw, 2.8rem);
-}
-
-.cine-hud--tr {
-  top: clamp(28px, 6.6vh, 66px);
-  right: clamp(1rem, 3.2vw, 2.8rem);
-}
-
-.cine-hud--bl {
-  bottom: clamp(28px, 6.6vh, 66px);
-  left: clamp(1rem, 3.2vw, 2.8rem);
-}
-
-.cine-hud__pulse {
+.cine-welcome-board__dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #df9b62;
-  box-shadow: 0 0 12px rgba(223, 155, 98, 0.95);
-  animation: cinePulse 1.4s ease-in-out infinite;
+  background: #e6a166;
+  box-shadow: 0 0 12px rgba(230, 161, 102, 0.9);
+  animation: cinePulse 1.3s ease-in-out infinite;
 }
 
 @keyframes cinePulse {
@@ -353,57 +553,57 @@
   }
   50% {
     opacity: 0.35;
-    transform: scale(0.75);
+    transform: scale(0.72);
   }
 }
 
-/* Progress Counter + Micro Bar */
-.cine-progress {
+/* Minimal Cinema Reel Scene Indicator (Bottom-Left) */
+.cine-reel {
+  position: absolute;
+  z-index: 7;
+  bottom: clamp(26px, 6.2vh, 62px);
+  left: clamp(1rem, 3.2vw, 2.8rem);
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.5rem;
+  pointer-events: none;
+  will-change: opacity, transform;
 }
 
-.cine-progress__track {
-  width: clamp(64px, 12vw, 130px);
-  height: 1.5px;
-  background: rgba(251, 247, 240, 0.14);
-  overflow: hidden;
+.cine-reel__seg {
+  position: relative;
+  width: clamp(22px, 3.4vw, 38px);
+  height: 2px;
   border-radius: 999px;
+  background: rgba(251, 247, 240, 0.16);
+  overflow: hidden;
 }
 
-.cine-progress__fill {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, #a65830 0%, #f1cf9b 100%);
+.cine-reel__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #b8683b 0%, #f4d6a2 100%);
   transform-origin: left center;
   transform: scaleX(0);
   will-change: transform;
 }
 
-.cine-progress__num {
-  min-width: 3.4ch;
-  font-variant-numeric: tabular-nums;
-  color: rgba(251, 247, 240, 0.88);
-  font-weight: 600;
-}
-
-/* Skip Intro Interactive Pill */
+/* Skip Intro Interactive Pill (Bottom-Right) */
 .cine-skip {
   position: absolute;
   z-index: 8;
-  bottom: clamp(26px, 6.3vh, 62px);
+  bottom: clamp(22px, 5.8vh, 56px);
   right: clamp(1rem, 3.2vw, 2.8rem);
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
   padding: 0.55rem 1.05rem;
   border-radius: 999px;
-  border: 1px solid rgba(230, 186, 134, 0.34);
-  background: rgba(18, 13, 16, 0.62);
+  border: 1px solid rgba(230, 186, 134, 0.36);
+  background: rgba(18, 13, 16, 0.64);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  color: rgba(251, 247, 240, 0.84);
+  color: rgba(251, 247, 240, 0.86);
   font-family: var(--font-display);
   font-size: 0.68rem;
   font-weight: 500;
@@ -420,8 +620,8 @@
 
 .cine-skip:hover,
 .cine-skip:focus-visible {
-  border-color: rgba(246, 219, 173, 0.82);
-  background: rgba(201, 122, 75, 0.22);
+  border-color: rgba(246, 219, 173, 0.85);
+  background: rgba(201, 122, 75, 0.24);
   color: #fffdf8;
   transform: translateY(-1px);
   outline: none;
@@ -436,24 +636,24 @@
   transform: translateX(3px);
 }
 
-/* Responsive Refinements */
-@media (max-width: 640px) {
-  .cine-hud--tr {
+/* Responsive */
+@media (max-width: 760px) {
+  .cine-s2__grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    gap: 0.7rem;
+  }
+
+  .cine-s2__card {
+    padding: 0.9rem 1.05rem;
+  }
+
+  .cine-s2__desc {
     display: none;
   }
 
   .cine-title {
     letter-spacing: 0.16em;
     text-indent: 0.16em;
-  }
-
-  .cine-subtitle {
-    letter-spacing: 0.16em;
-    text-indent: 0.16em;
-  }
-
-  .cine-disciplines {
-    letter-spacing: 0.18em;
-    gap: 0.45rem 0.7rem;
   }
 }
