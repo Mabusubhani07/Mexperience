@@ -1,17 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowUpRight, CheckCircle2, Mail, MapPin, MessageCircle, Send } from 'lucide-react'
 import { BUDGET_RANGES, SERVICES_DATA } from '../data/studioData'
 import { studioConfig } from '../config/studioConfig'
-import { useReducedMotion } from '../hooks/useReducedMotion'
+import { useAuth } from '../context/useAuth'
+import { supabase } from '../lib/supabaseClient'
 
 export default function ContactSection({ selectedService, onServiceChange }) {
-  const canvasRef = useRef(null)
   const formRef = useRef(null)
-  const prefersReducedMotion = useReducedMotion()
+  const { user, logActivity } = useAuth()
 
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
+    name: null,
+    email: null,
     budget: '',
     description: '',
   })
@@ -19,73 +19,8 @@ export default function ContactSection({ selectedService, onServiceChange }) {
   const [status, setStatus] = useState({ type: '', message: '', whatsappBriefUrl: '', mailtoBriefUrl: '' })
 
   const activeService = selectedService || SERVICES_DATA[0].title
-
-  // Subtle floating film-dust particles background
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas || prefersReducedMotion) return
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-
-    let width = (canvas.width = canvas.offsetWidth)
-    let height = (canvas.height = canvas.offsetHeight)
-    const particles = Array.from({ length: 34 }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 1.8 + 0.5,
-      vx: (Math.random() - 0.5) * 0.22,
-      vy: -Math.random() * 0.35 - 0.08,
-      alpha: Math.random() * 0.45 + 0.12,
-      amber: Math.random() > 0.35,
-    }))
-
-    let isVisible = true
-    const observer = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true
-      },
-      { threshold: 0.05 }
-    )
-    observer.observe(canvas)
-
-    const onResize = () => {
-      width = canvas.width = canvas.offsetWidth
-      height = canvas.height = canvas.offsetHeight
-    }
-    window.addEventListener('resize', onResize)
-
-    let rafId = 0
-    const render = () => {
-      rafId = requestAnimationFrame(render)
-      if (!isVisible) return
-
-      ctx.clearRect(0, 0, width, height)
-      for (const p of particles) {
-        p.x += p.vx
-        p.y += p.vy
-        if (p.y < -10) {
-          p.y = height + 10
-          p.x = Math.random() * width
-        }
-        if (p.x < -10) p.x = width + 10
-        if (p.x > width + 10) p.x = -10
-
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fillStyle = p.amber
-          ? `rgba(166, 88, 48, ${p.alpha * 0.7})`
-          : `rgba(72, 73, 108, ${p.alpha * 0.6})`
-        ctx.fill()
-      }
-    }
-    render()
-
-    return () => {
-      cancelAnimationFrame(rafId)
-      observer.disconnect()
-      window.removeEventListener('resize', onResize)
-    }
-  }, [prefersReducedMotion])
+  const nameValue = formData.name ?? (user?.user_metadata?.full_name || user?.user_metadata?.name || '')
+  const emailValue = formData.email ?? (user?.email || '')
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -100,8 +35,8 @@ export default function ContactSection({ selectedService, onServiceChange }) {
   const handleSubmit = async (e) => {
     e.preventDefault()
 
-    const trimmedName = formData.name.trim()
-    const trimmedEmail = formData.email.trim()
+    const trimmedName = nameValue.trim()
+    const trimmedEmail = emailValue.trim()
     const trimmedDesc = formData.description.trim()
 
     if (!trimmedName || !trimmedEmail || !trimmedDesc) {
@@ -160,50 +95,63 @@ export default function ContactSection({ selectedService, onServiceChange }) {
       : ''
 
     try {
-      if (studioConfig.contactEndpoint) {
-        const response = await fetch(studioConfig.contactEndpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify(payload),
-        })
+      const endpoint = studioConfig.contactEndpoint || '/api/contact'
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      })
 
-        if (!response.ok) {
-          throw new Error('Submission endpoint returned an error.')
-        }
-
-        setStatus({
-          type: 'success',
-          message:
-            'Thank you. Your project enquiry has been received by Maab Tech Studio — we will respond shortly.',
-          whatsappBriefUrl,
-          mailtoBriefUrl,
-        })
-        setFormData({
-          name: '',
-          email: '',
-          budget: '',
-          description: '',
-        })
-        onServiceChange?.(SERVICES_DATA[0].title)
-      } else {
-        setStatus({
-          type: 'success',
-          message: `Thank you, ${trimmedName}. Your brief is ready — send it directly via Email or WhatsApp below so it reaches Maab Tech Studio immediately.`,
-          whatsappBriefUrl,
-          mailtoBriefUrl,
-        })
-        if (mailtoBriefUrl) {
-          window.location.href = mailtoBriefUrl
-        }
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok || result?.ok === false) {
+        throw new Error(result?.error || 'Could not send email right now.')
       }
+
+      // Also archive in Supabase so it appears in the private Owner Dashboard
+      if (supabase) {
+        supabase
+          .from('contact_messages')
+          .insert({
+            user_id: user?.id || null,
+            name: payload.name,
+            email: payload.email,
+            service: payload.service,
+            budget: payload.budget,
+            description: payload.description,
+          })
+          .then(() => {})
+          .catch(() => {})
+      }
+
+      if (user) {
+        logActivity({
+          eventType: 'contact_submit',
+          pagePath: '/#contact',
+          detail: `Submitted enquiry for ${payload.service}`,
+        })
+      }
+
+      setStatus({
+        type: 'success',
+        message: `Thank you, ${trimmedName}. Your project enquiry has been sent directly to Maab Tech Studio's inbox — we will reply shortly.`,
+        whatsappBriefUrl,
+        mailtoBriefUrl,
+      })
+      setFormData({
+        name: null,
+        email: null,
+        budget: '',
+        description: '',
+      })
+      onServiceChange?.(SERVICES_DATA[0].title)
     } catch {
       setStatus({
         type: 'error',
         message:
-          'We could not reach the submission service right now. You can send your brief directly via Email or WhatsApp below.',
+          'We could not deliver automatically right now — click Email or WhatsApp below to send your brief directly.',
         whatsappBriefUrl,
         mailtoBriefUrl,
       })
@@ -218,8 +166,6 @@ export default function ContactSection({ selectedService, onServiceChange }) {
 
   return (
     <section id="contact" className="mx-section contact" aria-labelledby="contact-heading">
-      <canvas ref={canvasRef} className="contact__particles" aria-hidden="true" />
-
       <div className="mx-container contact__grid">
         {/* Left Editorial Prompt */}
         <div className="contact__intro">
@@ -316,7 +262,7 @@ export default function ContactSection({ selectedService, onServiceChange }) {
                   autoComplete="name"
                   placeholder="Your full name"
                   className="mx-input"
-                  value={formData.name}
+                  value={nameValue}
                   onChange={handleChange}
                 />
               </div>
@@ -331,7 +277,7 @@ export default function ContactSection({ selectedService, onServiceChange }) {
                   autoComplete="email"
                   placeholder="you@domain.com"
                   className="mx-input"
-                  value={formData.email}
+                  value={emailValue}
                   onChange={handleChange}
                 />
               </div>

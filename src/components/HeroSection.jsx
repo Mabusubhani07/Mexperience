@@ -132,8 +132,6 @@ export default function HeroSection({ onNavigate, introReady = true }) {
         </div>
 
         <div className="hero__veil" aria-hidden="true" />
-        <div className="hero__ambient-orb hero__ambient-orb--1" aria-hidden="true" />
-        <div className="hero__ambient-orb hero__ambient-orb--2" aria-hidden="true" />
 
         <div ref={innerRef} className="mx-container hero__inner">
           {/* Top Scene Telemetry */}

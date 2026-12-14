@@ -35,12 +35,6 @@ export default function ProcessSection() {
 
   return (
     <section id="process" ref={sectionRef} className="mx-section process" aria-labelledby="process-heading">
-      <div
-        className="light-leak light-leak--violet"
-        style={{ width: 420, height: 420, top: '12%', left: '-12%', opacity: 0.2 }}
-        aria-hidden="true"
-      />
-
       <div className="mx-container">
         <div className="process__header">
           <span className="mx-eyebrow">The Creative Process</span>

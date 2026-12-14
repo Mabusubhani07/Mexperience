@@ -3,12 +3,6 @@ import { WHY_PILLARS } from '../data/studioData'
 export default function WhySection() {
   return (
     <section id="why" className="mx-section why" aria-labelledby="why-heading">
-      <div
-        className="light-leak light-leak--amber"
-        style={{ width: 380, height: 380, bottom: '-8%', right: '-6%', opacity: 0.25 }}
-        aria-hidden="true"
-      />
-
       <div className="mx-container">
         <div className="why__header">
           <div>

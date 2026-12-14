@@ -109,25 +109,6 @@ export default function ExperimentalCanvas3D({ activeAct }) {
     }
     rig.add(framesGroup)
 
-    // Atmospheric Film Dust Particles
-    const particleCount = 150
-    const positions = new Float32Array(particleCount * 3)
-    for (let i = 0; i < particleCount; i += 1) {
-      positions[i * 3] = (Math.random() - 0.5) * 14
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 8.5
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 7
-    }
-    const particleGeo = new THREE.BufferGeometry()
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-    const particleMat = new THREE.PointsMaterial({
-      color: 0xd6a77a,
-      size: 0.045,
-      transparent: true,
-      opacity: 0.55,
-    })
-    const particles = new THREE.Points(particleGeo, particleMat)
-    scene.add(particles)
-
     // Pointer Parallax
     let pointerX = 0
     let pointerY = 0
@@ -175,7 +156,6 @@ export default function ExperimentalCanvas3D({ activeAct }) {
       opticalGlass.rotation.x = t * 0.18
       framesGroup.rotation.y = t * 0.16 + actOffset
       framesGroup.rotation.z = Math.sin(t * 0.35) * 0.12
-      particles.rotation.y = t * 0.03
 
       renderer.render(scene, camera)
     }
@@ -186,8 +166,6 @@ export default function ExperimentalCanvas3D({ activeAct }) {
       observer.disconnect()
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('resize', onResize)
-      particleGeo.dispose()
-      particleMat.dispose()
       frameGeo.dispose()
       renderer.dispose()
       if (renderer.domElement.parentNode === host) {

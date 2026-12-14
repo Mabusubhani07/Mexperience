@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, LogIn, LogOut, Menu, ShieldCheck, X } from 'lucide-react'
 import { HERO_SCENES, NAV_LINKS } from '../data/studioData'
 import { studioConfig } from '../config/studioConfig'
+import { useAuth } from '../context/useAuth'
 
 const overlayVariants = {
   hidden: { opacity: 0, clipPath: 'inset(0 0 100% 0)' },
@@ -34,10 +35,11 @@ const itemVariants = {
   },
 }
 
-export default function Navbar({ activeSection, onNavigate, onOpenShowcase }) {
+export default function Navbar({ activeSection, onNavigate, onOpenShowcase, onOpenAdmin }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [hoveredPreview, setHoveredPreview] = useState(0)
+  const { user, isOwner, openAuthModal, signOut } = useAuth()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36)
@@ -113,6 +115,42 @@ export default function Navbar({ activeSection, onNavigate, onOpenShowcase }) {
         </nav>
 
         <div className="mx-nav__actions">
+          {isOwner ? (
+            <button
+              type="button"
+              className="mx-nav__menu-btn"
+              onClick={onOpenAdmin}
+              style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
+              aria-label="Open private owner dashboard"
+            >
+              <ShieldCheck size={15} aria-hidden="true" />
+              <span>Owner</span>
+            </button>
+          ) : null}
+
+          {user ? (
+            <button
+              type="button"
+              className="mx-nav__menu-btn"
+              onClick={signOut}
+              title={`Signed in as ${user.email}`}
+              aria-label="Sign out"
+            >
+              <LogOut size={14} aria-hidden="true" />
+              <span>Sign Out</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="mx-nav__menu-btn"
+              onClick={openAuthModal}
+              aria-label="Sign in"
+            >
+              <LogIn size={14} aria-hidden="true" />
+              <span>Sign In</span>
+            </button>
+          )}
+
           <a
             href="#contact"
             className="mx-btn mx-btn--accent-outline mx-nav__cta"

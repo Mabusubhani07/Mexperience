@@ -29,7 +29,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!sitemap\\.xml$|robots\\.txt$|favicon\\.svg$|assets/|media/|.*\\.(?:xml|txt|html|js|mjs|css|svg|png|jpg|jpeg|webp|gif|ico|woff|woff2|mp4|json)$).*)",
+      "source": "/((?!api/|sitemap\\.xml$|robots\\.txt$|favicon\\.svg$|assets/|media/|.*\\.(?:xml|txt|html|js|mjs|css|svg|png|jpg|jpeg|webp|gif|ico|woff|woff2|mp4|json)$).*)",
       "destination": "/index.html"
     }
   ]

@@ -51,12 +51,6 @@ export default function AboutSection() {
 
   return (
     <section id="about" ref={sectionRef} className="mx-section about" aria-labelledby="about-heading">
-      <div
-        className="light-leak light-leak--amber"
-        style={{ width: 420, height: 420, top: '8%', right: '-10%', opacity: 0.22 }}
-        aria-hidden="true"
-      />
-
       <div className="mx-container about__grid">
         {/* Editorial Narrative */}
         <div className="about__content">

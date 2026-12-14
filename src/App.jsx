@@ -1,5 +1,9 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
+import { AuthProvider } from './context/AuthContext'
+import { useAuth } from './context/useAuth'
+import AuthModal from './components/AuthModal'
+import AdminDashboard from './components/AdminDashboard'
 import CustomCursor from './components/CustomCursor'
 import CinematicIntro from './components/CinematicIntro'
 import FilmAtmosphere from './components/FilmAtmosphere'
@@ -20,6 +24,7 @@ import { NAV_LINKS, SERVICES_DATA } from './data/studioData'
 const ShowcaseRouter = lazy(() => import('./showcase/ShowcaseRouter'))
 
 const isShowcaseRoute = (path) => path.startsWith('/samples')
+const isAdminRoute = (path) => path.startsWith('/admin')
 
 const CATEGORY_TO_SERVICE = {
   'Writing & Editorial': SERVICES_DATA[2].title,
@@ -31,15 +36,20 @@ const CATEGORY_TO_SERVICE = {
   'Creative Direction': SERVICES_DATA[7].title,
 }
 
-export default function App() {
+function AppContent() {
+  const { user, logActivity } = useAuth()
   const [pathname, setPathname] = useState(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
   )
   const [showIntro, setShowIntro] = useState(() =>
-    typeof window !== 'undefined' ? !isShowcaseRoute(window.location.pathname) : true
+    typeof window !== 'undefined'
+      ? !isShowcaseRoute(window.location.pathname) && !isAdminRoute(window.location.pathname)
+      : true
   )
   const [heroReady, setHeroReady] = useState(() =>
-    typeof window !== 'undefined' ? isShowcaseRoute(window.location.pathname) : false
+    typeof window !== 'undefined'
+      ? isShowcaseRoute(window.location.pathname) || isAdminRoute(window.location.pathname)
+      : false
   )
   const [activeSection, setActiveSection] = useState('home')
   const [selectedService, setSelectedService] = useState(null)
@@ -117,13 +127,38 @@ export default function App() {
     setShowIntro(false)
   }, [])
 
+  // Log page / sample views for signed-in visitors so owner can see what each user viewed
+  useEffect(() => {
+    if (!user || isAdminRoute(pathname)) return
+    const isSample = isShowcaseRoute(pathname)
+    logActivity({
+      eventType: isSample ? 'sample_view' : 'page_view',
+      pagePath: pathname,
+      detail: isSample ? `Opened ${pathname}` : 'Viewed studio homepage',
+    })
+  }, [user, pathname, logActivity])
+
+  // Log section visits on homepage for signed-in visitors
+  useEffect(() => {
+    if (!user || isShowcaseRoute(pathname) || isAdminRoute(pathname) || !activeSection) return
+    logActivity({
+      eventType: 'section_view',
+      pagePath: `/#${activeSection}`,
+      detail: `Viewed ${activeSection} section`,
+    })
+  }, [user, pathname, activeSection, logActivity])
+
   const inShowcase = isShowcaseRoute(pathname)
+  const inAdmin = isAdminRoute(pathname)
 
   return (
     <MotionConfig reducedMotion="user">
       <CustomCursor />
+      <AuthModal />
 
-      {inShowcase ? (
+      {inAdmin ? (
+        <AdminDashboard onBackHome={() => navigatePath('/')} />
+      ) : inShowcase ? (
         <Suspense
           fallback={
             <div
@@ -158,6 +193,7 @@ export default function App() {
             activeSection={activeSection}
             onNavigate={handleNavigate}
             onOpenShowcase={() => navigatePath('/samples')}
+            onOpenAdmin={() => navigatePath('/admin')}
           />
 
           <main id="main-content">
@@ -193,5 +229,13 @@ export default function App() {
         </>
       )}
     </MotionConfig>
+  )
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   )
 }
