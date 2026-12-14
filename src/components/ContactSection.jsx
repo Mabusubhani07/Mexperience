@@ -74,7 +74,7 @@ export default function ContactSection({ selectedService, onServiceChange }) {
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
         ctx.fillStyle = p.amber
           ? `rgba(255, 59, 29, ${p.alpha * 0.55})`
-          : `rgba(12, 12, 14, ${p.alpha * 0.35})`
+          : `rgba(14, 29, 66, ${p.alpha * 0.35})`
         ctx.fill()
       }
     }

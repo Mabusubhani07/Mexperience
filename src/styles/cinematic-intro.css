@@ -28,7 +28,7 @@
   top: 0;
   bottom: 0;
   width: 50.5%;
-  background: #0c0c0e;
+  background: #0e1d42;
   z-index: 1;
   will-change: transform;
 }
@@ -101,7 +101,7 @@
 .cine-act--1 {
   z-index: 5;
   background: #ffffff;
-  color: #0c0c0e;
+  color: #0e1d42;
 }
 
 .cine-draft-grid {
@@ -159,7 +159,7 @@
   line-height: 0.98;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: #0c0c0e;
+  color: #0e1d42;
   will-change: transform, opacity;
 }
 
@@ -212,7 +212,7 @@
   letter-spacing: -0.03em;
   text-transform: uppercase;
   color: transparent;
-  -webkit-text-stroke: 1.5px #f5efe6;
+  -webkit-text-stroke: 1.5px #ffffff;
   will-change: transform;
 }
 
@@ -255,7 +255,7 @@
   text-transform: none;
   letter-spacing: 0.01em;
   font-size: clamp(3rem, 9.2vw, 8rem);
-  color: #1c1815;
+  color: #0e1d42;
 }
 
 .cine-a2__underline {
@@ -272,7 +272,7 @@
    ========================================================================== */
 .cine-act--3 {
   z-index: 3;
-  background: #0c0c0e;
+  background: #0e1d42;
   color: #ffffff;
 }
 
@@ -322,7 +322,7 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(2rem, 3vw, 2.6rem);
-  color: #f5efe6;
+  color: #ffffff;
   line-height: 1;
 }
 
@@ -337,7 +337,7 @@
   letter-spacing: 0.16em;
   text-indent: 0.16em;
   text-transform: uppercase;
-  color: #f5efe6;
+  color: #ffffff;
 }
 
 .cine-a3__char {
@@ -388,11 +388,11 @@
   display: grid;
   grid-template-columns: clamp(92px, 16vw, 152px) 1fr;
   background: #ffffff;
-  color: #0c0c0e;
-  border: 1.5px solid #0c0c0e;
+  color: #0e1d42;
+  border: 1.5px solid #0e1d42;
   box-shadow:
     14px 14px 0 #ff3b1d,
-    0 36px 90px rgba(0, 0, 0, 0.58);
+    0 36px 90px rgba(14, 29, 66, 0.42);
   overflow: hidden;
   will-change: transform, opacity;
 }
@@ -407,7 +407,7 @@
   align-items: center;
   justify-content: space-between;
   padding: clamp(1.1rem, 2.5vw, 1.85rem) 0.75rem;
-  border-right: 1.5px solid #0c0c0e;
+  border-right: 1.5px solid #0e1d42;
   overflow: hidden;
 }
 
@@ -446,7 +446,7 @@
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  fill: #f5efe6;
+  fill: #ffffff;
 }
 
 .cine-board__stamp-m {
@@ -524,7 +524,7 @@
   line-height: 0.9;
   letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: #1c1815;
+  color: #0e1d42;
 }
 
 .cine-board__to {
@@ -536,11 +536,11 @@
   color: #ff3b1d;
 }
 
-/* High-Contrast Solid Obsidian Title Ribbon */
+/* High-Contrast Solid Royal Navy Title Ribbon */
 .cine-board__ribbon {
   display: inline-block;
   padding: clamp(0.45rem, 1vw, 0.72rem) clamp(0.9rem, 2vw, 1.45rem);
-  background: #0c0c0e;
+  background: #0e1d42;
   color: #ffffff;
   will-change: clip-path, transform;
 }
@@ -553,7 +553,7 @@
   line-height: 1.04;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #f5efe6;
+  color: #ffffff;
 }
 
 .cine-board__foot {
@@ -598,7 +598,7 @@
     flex-direction: row;
     padding: 0.75rem 1.15rem;
     border-right: none;
-    border-bottom: 1.5px solid #1c1815;
+    border-bottom: 1.5px solid #0e1d42;
   }
 
   .cine-board__spine-label {

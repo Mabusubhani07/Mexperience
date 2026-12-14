@@ -1,27 +1,27 @@
 :root {
-  /* Crisp Architectural Monochrome & Signal Vermilion Palette (Zero Sand / Zero Beige) */
+  /* Architectural Royal Blueprint Navy, Pure White, Glacier Mist & Signal Vermilion (Zero Black, Zero Sand) */
   --bg: #ffffff;
-  --surface: #f4f4f2;
-  --surface-elevated: #eaeae6;
-  --surface-tint: #f0f0ed;
-  --obsidian: #0c0c0e;
-  --obsidian-soft: #151518;
-  --text: #0c0c0e;
-  --muted: #55555c;
-  --muted-soft: rgba(12, 12, 14, 0.62);
+  --surface: #f3f6fb;
+  --surface-elevated: #e7eef8;
+  --surface-tint: #eef3fa;
+  --obsidian: #0e1d42;
+  --obsidian-soft: #152957;
+  --text: #0e1d42;
+  --muted: #4a5b82;
+  --muted-soft: rgba(14, 29, 66, 0.64);
   --accent: #ff3b1d;
   --accent-bright: #ff5438;
   --accent-soft: rgba(255, 59, 29, 0.12);
-  --accent-secondary: #0c0c0e;
-  --accent-secondary-soft: rgba(12, 12, 14, 0.08);
-  --border: rgba(12, 12, 14, 0.14);
-  --border-strong: rgba(12, 12, 14, 0.28);
-  --glass: rgba(255, 255, 255, 0.86);
-  --glass-dark: rgba(12, 12, 14, 0.86);
+  --accent-secondary: #1b3b8c;
+  --accent-secondary-soft: rgba(27, 59, 140, 0.12);
+  --border: rgba(14, 29, 66, 0.15);
+  --border-strong: rgba(14, 29, 66, 0.28);
+  --glass: rgba(255, 255, 255, 0.88);
+  --glass-dark: rgba(14, 29, 66, 0.9);
 
-  /* High-Contrast Cinema Ink Tokens */
-  --twilight: #0c0c0e;
-  --twilight-soft: #16161a;
+  /* High-Contrast Blueprint Cinema Tokens (Deep Royal Navy, Never Black) */
+  --twilight: #0e1d42;
+  --twilight-soft: #162c5e;
   --ink-on-media: #ffffff;
 
   /* Typography */

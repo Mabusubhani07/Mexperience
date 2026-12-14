@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { useReducedMotion } from '../hooks/useReducedMotion'
@@ -15,31 +15,10 @@ function AnimatedChars({ text, className = '' }) {
   )
 }
 
-function getBengaluruTime() {
-  try {
-    return new Intl.DateTimeFormat('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false,
-    }).format(new Date())
-  } catch {
-    return 'IST'
-  }
-}
-
 export default function HeroSection({ onNavigate, introReady = true }) {
   const sectionRef = useRef(null)
   const canvasRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
-  const [istTime, setIstTime] = useState(getBengaluruTime)
-
-  // Live Bengaluru IST studio clock
-  useEffect(() => {
-    const id = window.setInterval(() => setIstTime(getBengaluruTime()), 1000)
-    return () => window.clearInterval(id)
-  }, [])
 
   // Interactive cursor-rippling kinetic wave-matrix canvas (60 FPS, zero generic orbs)
   useEffect(() => {
@@ -197,12 +176,12 @@ export default function HeroSection({ onNavigate, introReady = true }) {
         <canvas ref={canvasRef} className="hero-kinetic__canvas" aria-hidden="true" />
 
         <div className="mx-container hero-kinetic__inner">
-          {/* Top Studio Telemetry */}
+          {/* Top Studio Header Strip */}
           <div className="hero-kinetic__meta hero-reveal">
             <span>MAAB TECH STUDIO · BENGALURU</span>
             <span className="hero-kinetic__live">
               <span className="hero-kinetic__dot" aria-hidden="true" />
-              <span>{istTime} IST · ACCEPTING PROJECTS</span>
+              <span>ACCEPTING PROJECTS</span>
             </span>
           </div>
 

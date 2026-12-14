@@ -200,14 +200,14 @@ export default function ExperimentalSection() {
                   exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.18, filter: 'blur(8px)' }}
                   transition={{ duration: 0.62, ease: [0.19, 1, 0.22, 1] }}
                 >
-                  <div className="morph-lens" style={{ borderColor: 'rgba(255,255,255,0.22)', background: '#0c0c0e' }}>
+                  <div className="morph-lens" style={{ borderColor: 'rgba(255,255,255,0.24)', background: '#0e1d42' }}>
                     <span className="morph-lens__ring" aria-hidden="true" style={{ borderColor: '#FF3B1D' }} />
                     <div
                       className="morph-lens__photo"
                       style={{
                         display: 'grid',
                         placeItems: 'center',
-                        background: '#0c0c0e',
+                        background: '#0e1d42',
                       }}
                     >
                       <svg viewBox="0 0 180 180" style={{ width: '74%', height: '74%' }} fill="none">
@@ -241,7 +241,7 @@ export default function ExperimentalSection() {
                       display: 'grid',
                       placeItems: 'center',
                       background:
-                        'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px), #0c0c0e',
+                        'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px), #0e1d42',
                       backgroundSize: '28px 28px',
                     }}
                   >

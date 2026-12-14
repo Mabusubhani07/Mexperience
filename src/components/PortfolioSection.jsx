@@ -111,7 +111,7 @@ function CraftDemo({ type }) {
   return (
     <div className="craft-demo" aria-hidden="true">
       <div className="demo-tokens">
-        <span className="demo-tokens__swatch" style={{ background: '#0C0C0E' }} />
+        <span className="demo-tokens__swatch" style={{ background: '#0E1D42' }} />
         <span className="demo-tokens__swatch" style={{ background: '#FF3B1D' }} />
         <span className="demo-tokens__swatch" style={{ background: '#FFFFFF' }} />
       </div>

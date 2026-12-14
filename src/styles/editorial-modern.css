@@ -1,8 +1,8 @@
 /* ==========================================================================
-   MAAB TECH STUDIO — MONOLITH ARCHITECTURAL DESIGN SYSTEM
-   Zero sand, zero beige, zero AI purple-glow clichés, zero homepage samples.
-   Palette: Deep Obsidian (#0C0C0E) · Pure Gallery White (#FFFFFF)
-            Cool Concrete (#F2F2F0) · Signal Vermilion (#FF3B1D)
+   MAAB TECH STUDIO — ARCHITECTURAL BLUEPRINT DESIGN SYSTEM
+   Zero black, zero sand, zero AI purple-glow clichés, zero homepage samples.
+   Palette: Deep Royal Navy (#0E1D42) · Pure White (#FFFFFF)
+            Glacier Mist (#F3F6FB) · Signal Vermilion (#FF3B1D)
    ========================================================================== */
 
 /* Kill generic ambient blur orbs & AI glow borders */
@@ -47,15 +47,15 @@
 
 .mx-btn--primary:hover {
   background: #ffffff !important;
-  color: #0c0c0e !important;
+  color: #0e1d42 !important;
   border-color: #ffffff !important;
   transform: translateY(-2px) !important;
 }
 
 .mx-btn--ink {
-  background: #0c0c0e !important;
+  background: #0e1d42 !important;
   color: #ffffff !important;
-  border: 1.5px solid #0c0c0e !important;
+  border: 1.5px solid #0e1d42 !important;
 }
 
 .mx-btn--ink:hover {
@@ -68,24 +68,24 @@
 .mx-btn--ghost {
   background: transparent !important;
   color: #ffffff !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.36) !important;
 }
 
 .mx-btn--ghost:hover {
   background: #ffffff !important;
-  color: #0c0c0e !important;
+  color: #0e1d42 !important;
   border-color: #ffffff !important;
   transform: translateY(-2px) !important;
 }
 
 .mx-btn--ghost-dark {
   background: transparent !important;
-  color: #0c0c0e !important;
-  border: 1.5px solid #0c0c0e !important;
+  color: #0e1d42 !important;
+  border: 1.5px solid #0e1d42 !important;
 }
 
 .mx-btn--ghost-dark:hover {
-  background: #0c0c0e !important;
+  background: #0e1d42 !important;
   color: #ffffff !important;
   transform: translateY(-2px) !important;
 }
@@ -109,20 +109,20 @@
 }
 
 /* ==========================================================================
-   1. SLEEK OBSIDIAN ARCHITECTURAL NAVBAR
+   1. SLEEK ROYAL NAVY ARCHITECTURAL NAVBAR
    ========================================================================== */
 .mx-nav {
-  background: rgba(12, 12, 14, 0.84) !important;
+  background: rgba(14, 29, 66, 0.88) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
   color: #ffffff !important;
 }
 
 .mx-nav.is-scrolled {
-  background: rgba(12, 12, 14, 0.96) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28) !important;
+  background: rgba(14, 29, 66, 0.97) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 12px 32px rgba(14, 29, 66, 0.25) !important;
 }
 
 .mx-nav .mx-wordmark__primary {
@@ -166,29 +166,29 @@
 
 .mx-nav .mx-nav__samples-btn:hover {
   background: #ffffff !important;
-  color: #0c0c0e !important;
+  color: #0e1d42 !important;
   border-color: #ffffff !important;
 }
 
 .mx-nav .mx-nav__menu-btn {
   border-radius: 2px !important;
-  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   color: #ffffff !important;
   background: transparent !important;
 }
 
 .mx-nav .mx-nav__menu-btn:hover {
   background: #ffffff !important;
-  color: #0c0c0e !important;
+  color: #0e1d42 !important;
 }
 
 /* ==========================================================================
-   2. HERO — DEEP OBSIDIAN KINETIC WAVE-MESH & MONUMENTAL TYPE
+   2. HERO — ROYAL BLUEPRINT NAVY KINETIC WAVE-MESH & MONUMENTAL TYPE
    ========================================================================== */
 .hero-kinetic {
   position: relative;
   min-height: 100svh;
-  background: #0c0c0e;
+  background: linear-gradient(150deg, #0e1d42 0%, #152b63 58%, #0c1a3d 100%);
   color: #ffffff;
   padding: clamp(6.6rem, 12vh, 8.8rem) 0 clamp(3rem, 6vh, 4.5rem);
   display: flex;
@@ -331,7 +331,7 @@
 }
 
 .cinema-marquee__dot {
-  background: #0c0c0e !important;
+  background: #0e1d42 !important;
   width: 7px !important;
   height: 7px !important;
 }
@@ -342,9 +342,9 @@
 .about-gallery {
   position: relative;
   background: #ffffff;
-  color: #0c0c0e;
+  color: #0e1d42;
   padding-block: clamp(5rem, 10vh, 8.5rem);
-  border-bottom: 1px solid rgba(12, 12, 14, 0.14);
+  border-bottom: 1px solid rgba(14, 29, 66, 0.14);
 }
 
 .about-gallery__top {
@@ -362,7 +362,7 @@
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #6e6e77;
+  color: #53668e;
 }
 
 /* Giant Scroll-Scrubbed Illuminating Statement */
@@ -374,7 +374,7 @@
   line-height: 1.18;
   letter-spacing: -0.03em;
   max-width: 28ch;
-  color: #0c0c0e;
+  color: #0e1d42;
 }
 
 .about-scroll-word {
@@ -396,14 +396,14 @@
   margin-top: clamp(3rem, 6.5vh, 5rem);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1.5px solid #0c0c0e;
+  border: 1.5px solid #0e1d42;
 }
 
 .about-tile {
   padding: clamp(1.6rem, 3.2vw, 2.6rem);
-  border-right: 1.5px solid #0c0c0e;
+  border-right: 1.5px solid #0e1d42;
   background: #ffffff;
-  color: #0c0c0e;
+  color: #0e1d42;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -416,7 +416,7 @@
 }
 
 .about-tile:hover {
-  background: #0c0c0e;
+  background: #0e1d42;
   color: #ffffff;
 }
 
@@ -440,36 +440,36 @@
   margin: 0;
   font-size: 0.92rem;
   line-height: 1.62;
-  color: #55555c;
+  color: #4a5b82;
   transition: color 0.28s ease;
 }
 
 .about-tile:hover .about-tile__desc {
-  color: rgba(255, 255, 255, 0.74);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .about-tile__foot {
   padding-top: 1rem;
-  border-top: 1px solid rgba(12, 12, 14, 0.14);
+  border-top: 1px solid rgba(14, 29, 66, 0.14);
   font-family: var(--font-display);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #6e6e77;
+  color: #53668e;
   transition: border-color 0.28s ease, color 0.28s ease;
 }
 
 .about-tile:hover .about-tile__foot {
-  border-top-color: rgba(255, 255, 255, 0.18);
+  border-top-color: rgba(255, 255, 255, 0.2);
   color: #ff3b1d;
 }
 
 /* ==========================================================================
-   4. SERVICES — OBSIDIAN INTERACTIVE LEDGER + LIVE GENERATIVE ART STAGE
+   4. SERVICES — ROYAL NAVY INTERACTIVE LEDGER + LIVE GENERATIVE ART STAGE
    ========================================================================== */
 .services-monolith {
-  background: #0c0c0e;
+  background: #0e1d42;
   color: #ffffff;
   padding-block: clamp(5rem, 9vh, 7.8rem);
 }
@@ -524,7 +524,7 @@
 }
 
 .srv-row.is-active {
-  background: #141418;
+  background: #142758;
   border-top-color: #ff3b1d;
 }
 
@@ -625,19 +625,19 @@
   color: #ffffff;
 }
 
-/* Sticky Generative Geometric Visualizer Stage (Zero Stock Photos) */
+/* Sticky Generative Blueprint Stage (Zero Stock Photos) */
 .srv-stage {
   position: sticky;
   top: 6.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: #121216;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #142758;
   display: flex;
   flex-direction: column;
 }
 
 .srv-stage__head {
   padding: 0.85rem 1.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -646,7 +646,7 @@
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.64);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .srv-stage__art {
@@ -655,9 +655,9 @@
   display: grid;
   place-items: center;
   background:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    #0e0e11;
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    #10214b;
   background-size: 36px 36px;
   overflow: hidden;
   padding: 1.5rem;
@@ -694,9 +694,9 @@
    ========================================================================== */
 .craft-matrix {
   background: #ffffff;
-  color: #0c0c0e;
+  color: #0e1d42;
   padding-block: clamp(5rem, 9vh, 7.8rem);
-  border-bottom: 1px solid rgba(12, 12, 14, 0.14);
+  border-bottom: 1px solid rgba(14, 29, 66, 0.14);
 }
 
 .craft-matrix__head {
@@ -717,8 +717,8 @@
 .craft-card {
   position: relative;
   grid-column: span 4;
-  border: 1.5px solid #0c0c0e;
-  background: #f4f4f2;
+  border: 1.5px solid #0e1d42;
+  background: #f3f6fb;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
@@ -737,7 +737,7 @@
 }
 
 .craft-card:hover {
-  background: #0c0c0e;
+  background: #0e1d42;
   color: #ffffff;
   transform: translateY(-4px);
   box-shadow: 8px 8px 0 #ff3b1d;
@@ -758,7 +758,7 @@
 /* Interactive Kinetic Blueprint Micro-Visuals inside each Bento Card */
 .craft-demo {
   height: 132px;
-  border: 1px solid rgba(12, 12, 14, 0.14);
+  border: 1px solid rgba(14, 29, 66, 0.14);
   background: #ffffff;
   display: grid;
   place-items: center;
@@ -768,8 +768,8 @@
 }
 
 .craft-card:hover .craft-demo {
-  background: #16161a;
-  border-color: rgba(255, 255, 255, 0.18);
+  background: #162c5e;
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 /* Micro-demo 1: Animated UI Grid Wireframe */
@@ -782,14 +782,14 @@
 
 .demo-ui__block {
   height: 22px;
-  background: #e4e4e0;
+  background: #dbe4f3;
   transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.3s ease;
 }
 
 .demo-ui__block--tall {
   grid-row: span 2;
   height: 52px;
-  background: #0c0c0e;
+  background: #0e1d42;
 }
 
 .demo-ui__block--accent {
@@ -831,7 +831,7 @@
 .demo-cube__face {
   position: absolute;
   inset: 0;
-  border: 1.5px solid #0c0c0e;
+  border: 1.5px solid #0e1d42;
   background: rgba(255, 59, 29, 0.08);
   transition: border-color 0.28s ease;
 }
@@ -858,7 +858,7 @@
 .demo-script span {
   display: block;
   height: 4px;
-  background: #0c0c0e;
+  background: #0e1d42;
   transform-origin: left center;
   transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.28s ease;
 }
@@ -896,7 +896,7 @@
 }
 
 .demo-timeline__clip {
-  background: #1c1c21;
+  background: #1b326b;
   height: 100%;
   transition: transform 0.4s ease, background-color 0.28s ease;
 }
@@ -937,7 +937,7 @@
 .demo-tokens__swatch {
   width: 34px;
   height: 34px;
-  border: 1.5px solid #0c0c0e;
+  border: 1.5px solid #0e1d42;
   transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1), border-radius 0.35s ease;
 }
 
@@ -959,18 +959,18 @@
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.58;
-  color: #55555c;
+  color: #4a5b82;
   transition: color 0.28s ease;
 }
 
 .craft-card:hover .craft-card__desc {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.76);
 }
 
 .craft-matrix__cta-strip {
   margin-top: 2rem;
   padding: 1.45rem 1.75rem;
-  background: #0c0c0e;
+  background: #0e1d42;
   color: #ffffff;
   display: flex;
   flex-wrap: wrap;
@@ -980,13 +980,13 @@
 }
 
 /* ==========================================================================
-   6. PROCESS — COOL ARCHITECTURAL CONCRETE (#F2F2F0) BLUEPRINT
+   6. PROCESS — GLACIER MIST (#F3F6FB) ARCHITECTURAL BLUEPRINT
    ========================================================================== */
 .process-blueprint {
-  background: #f2f2f0;
-  color: #0c0c0e;
+  background: #f3f6fb;
+  color: #0e1d42;
   padding-block: clamp(5rem, 9vh, 7.6rem);
-  border-bottom: 1px solid rgba(12, 12, 14, 0.14);
+  border-bottom: 1px solid rgba(14, 29, 66, 0.14);
 }
 
 .process-blueprint__head {
@@ -1001,14 +1001,14 @@
 .process-blueprint__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1.5px solid #0c0c0e;
+  border: 1.5px solid #0e1d42;
   background: #ffffff;
 }
 
 .process-cell {
   position: relative;
   padding: clamp(1.5rem, 2.8vw, 2.25rem);
-  border-right: 1.5px solid #0c0c0e;
+  border-right: 1.5px solid #0e1d42;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1021,7 +1021,7 @@
 }
 
 .process-cell:hover {
-  background: #0c0c0e;
+  background: #0e1d42;
   color: #ffffff;
 }
 
@@ -1040,7 +1040,7 @@
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #6e6e77;
+  color: #53668e;
   margin-bottom: 0.45rem;
 }
 
@@ -1060,44 +1060,44 @@
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #55555c;
+  color: #4a5b82;
 }
 
 .process-cell:hover .process-cell__desc {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.84);
 }
 
 .process-cell__detail {
   padding-top: 0.95rem;
-  border-top: 1px solid rgba(12, 12, 14, 0.14);
+  border-top: 1px solid rgba(14, 29, 66, 0.14);
   font-size: 0.8rem;
   line-height: 1.55;
-  color: #6e6e77;
+  color: #53668e;
 }
 
 .process-cell:hover .process-cell__detail {
-  border-top-color: rgba(255, 255, 255, 0.18);
-  color: rgba(255, 255, 255, 0.68);
+  border-top-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* ==========================================================================
-   7. LAB, WHY, CONTACT & MONUMENTAL FOOTER
+   7. LAB, WHY, CONTACT & MONUMENTAL ROYAL NAVY FOOTER
    ========================================================================== */
 .experimental {
-  background: #0c0c0e !important;
+  background: #0e1d42 !important;
   color: #ffffff !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
 .experimental__stage {
   border-radius: 2px !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  background: #131317 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  background: #142758 !important;
 }
 
 .experimental__act-btn {
   border-radius: 2px !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
   font-weight: 600 !important;
 }
 
@@ -1109,32 +1109,32 @@
 
 .why {
   background: #ffffff !important;
-  color: #0c0c0e !important;
-  border-bottom: 1px solid rgba(12, 12, 14, 0.14) !important;
+  color: #0e1d42 !important;
+  border-bottom: 1px solid rgba(14, 29, 66, 0.14) !important;
 }
 
 .why__manifesto {
   border-left: 4px solid #ff3b1d !important;
-  background: #f4f4f2 !important;
+  background: #f3f6fb !important;
   padding: 1.4rem 1.6rem !important;
-  border-top: 1.5px solid #0c0c0e;
-  border-right: 1.5px solid #0c0c0e;
-  border-bottom: 1.5px solid #0c0c0e;
-  box-shadow: 6px 6px 0 #0c0c0e;
+  border-top: 1.5px solid #0e1d42;
+  border-right: 1.5px solid #0e1d42;
+  border-bottom: 1.5px solid #0e1d42;
+  box-shadow: 6px 6px 0 #0e1d42;
 }
 
 .why-pillar {
-  border-top: 1.5px solid #0c0c0e !important;
+  border-top: 1.5px solid #0e1d42 !important;
   padding-inline: clamp(0.75rem, 2vw, 1.5rem) !important;
   transition: background-color 0.22s ease, color 0.22s ease !important;
 }
 
 .why-pillar:last-child {
-  border-bottom: 1.5px solid #0c0c0e !important;
+  border-bottom: 1.5px solid #0e1d42 !important;
 }
 
 .why-pillar:hover {
-  background: #0c0c0e !important;
+  background: #0e1d42 !important;
   color: #ffffff !important;
 }
 
@@ -1144,29 +1144,29 @@
 }
 
 .why-pillar:hover .why-pillar__medium {
-  color: rgba(255, 255, 255, 0.72) !important;
+  color: rgba(255, 255, 255, 0.76) !important;
 }
 
 .contact {
-  background: #f2f2f0 !important;
-  color: #0c0c0e !important;
-  border-bottom: 1px solid rgba(12, 12, 14, 0.14) !important;
+  background: #f3f6fb !important;
+  color: #0e1d42 !important;
+  border-bottom: 1px solid rgba(14, 29, 66, 0.14) !important;
 }
 
 .contact__form-card,
 .contact__info-card {
   border-radius: 2px !important;
-  border: 1.5px solid #0c0c0e !important;
+  border: 1.5px solid #0e1d42 !important;
   background: #ffffff !important;
-  box-shadow: 8px 8px 0 #0c0c0e !important;
+  box-shadow: 8px 8px 0 #0e1d42 !important;
 }
 
 .contact__input,
 .contact__select,
 .contact__textarea {
   border-radius: 2px !important;
-  border: 1.5px solid rgba(12, 12, 14, 0.24) !important;
-  background: #f8f8f6 !important;
+  border: 1.5px solid rgba(14, 29, 66, 0.24) !important;
+  background: #f7f9fd !important;
 }
 
 .contact__input:focus,
@@ -1177,7 +1177,7 @@
 }
 
 .mx-footer {
-  background: #0c0c0e !important;
+  background: #0e1d42 !important;
   color: #ffffff !important;
   border-top: none !important;
 }
@@ -1248,7 +1248,7 @@
 
   .process-cell:nth-child(1),
   .process-cell:nth-child(2) {
-    border-bottom: 1.5px solid #0c0c0e;
+    border-bottom: 1.5px solid #0e1d42;
   }
 }
 
@@ -1261,7 +1261,7 @@
   .about-tile,
   .process-cell {
     border-right: none;
-    border-bottom: 1.5px solid #0c0c0e;
+    border-bottom: 1.5px solid #0e1d42;
   }
 
   .about-tile:last-child,
