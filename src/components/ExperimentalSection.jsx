@@ -200,18 +200,25 @@ export default function ExperimentalSection() {
                   exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.18, filter: 'blur(8px)' }}
                   transition={{ duration: 0.62, ease: [0.19, 1, 0.22, 1] }}
                 >
-                  <div className="morph-lens">
-                    <span className="morph-lens__ring" aria-hidden="true" />
-                    <div className="morph-lens__photo">
-                      <img
-                        src="/samples/assets/depot-preview.webp"
-                        alt="Interactive 3D container-crane web architecture by Maab Tech Studio"
-                        loading="lazy"
-                        decoding="async"
-                      />
+                  <div className="morph-lens" style={{ borderColor: 'rgba(255,255,255,0.22)', background: '#0c0c0e' }}>
+                    <span className="morph-lens__ring" aria-hidden="true" style={{ borderColor: '#FF3B1D' }} />
+                    <div
+                      className="morph-lens__photo"
+                      style={{
+                        display: 'grid',
+                        placeItems: 'center',
+                        background: '#0c0c0e',
+                      }}
+                    >
+                      <svg viewBox="0 0 180 180" style={{ width: '74%', height: '74%' }} fill="none">
+                        <ellipse cx="90" cy="90" rx="68" ry="24" transform="rotate(-24 90 90)" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2" />
+                        <ellipse cx="90" cy="90" rx="68" ry="24" transform="rotate(24 90 90)" stroke="#FF3B1D" strokeWidth="1.6" />
+                        <polygon points="90,26 142,56 142,124 90,154 38,124 38,56" stroke="#ffffff" strokeWidth="1.5" />
+                        <circle cx="90" cy="90" r="7" fill="#FF3B1D" />
+                      </svg>
                     </div>
                   </div>
-                  <span style={{ fontSize: '0.72rem', color: 'rgba(245,239,230,0.68)', textAlign: 'center', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+                  <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.68)', textAlign: 'center', letterSpacing: '0.16em', textTransform: 'uppercase' }}>
                     Three.js · Spring Physics · 60 FPS WebGL
                   </span>
                 </motion.div>
@@ -228,18 +235,27 @@ export default function ExperimentalSection() {
                     <span>2.39:1 SCOPE · STORY &amp; MOTION</span>
                     <span>MAAB TECH STUDIO</span>
                   </div>
-                  <div className="morph-cinema__viewport">
-                    <img
-                      src="/samples/assets/vikram/preview.webp"
-                      alt="Cinematic 5-act interactive web showcase built by Maab Tech Studio"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="morph-cinema__chromatic" aria-hidden="true" />
+                  <div
+                    className="morph-cinema__viewport"
+                    style={{
+                      display: 'grid',
+                      placeItems: 'center',
+                      background:
+                        'linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px), #0c0c0e',
+                      backgroundSize: '28px 28px',
+                    }}
+                  >
+                    <svg viewBox="0 0 320 140" style={{ width: '82%', height: 'auto' }} fill="none">
+                      <rect x="18" y="20" width="284" height="100" stroke="rgba(255,255,255,0.28)" strokeWidth="1.2" />
+                      <line x1="18" y1="70" x2="302" y2="70" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
+                      <line x1="160" y1="20" x2="160" y2="120" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
+                      <circle cx="160" cy="70" r="28" stroke="#FF3B1D" strokeWidth="1.8" />
+                      <polygon points="152,58 176,70 152,82" fill="#ffffff" />
+                    </svg>
                   </div>
                   <div className="morph-cinema__bars">
-                    <span>INTERACTIVE CINEMA</span>
-                    <span>CUSTOM BUILT FROM SCRATCH</span>
+                    <span>COPY · SCRIPTS · EDITING</span>
+                    <span>BUILT FROM SCRATCH</span>
                   </div>
                 </motion.div>
               )}

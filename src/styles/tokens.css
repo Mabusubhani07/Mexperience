@@ -1,26 +1,28 @@
 :root {
-  /* Warm Indian Editorial Palette — Khadi Ivory, Sandstone, Terracotta & Deep Ink (No Black) */
-  --bg: #f5efe6;
-  --surface: #fbf8f3;
-  --surface-elevated: #ece3d5;
-  --surface-tint: #efe7da;
-  --text: #1c1815;
-  --muted: #5f554c;
-  --muted-soft: rgba(28, 24, 21, 0.62);
-  --accent: #a65830;
-  --accent-bright: #c97a4b;
-  --accent-soft: rgba(166, 88, 48, 0.14);
-  --accent-secondary: #48496c;
-  --accent-secondary-soft: rgba(72, 73, 108, 0.14);
-  --border: rgba(28, 24, 21, 0.13);
-  --border-strong: rgba(28, 24, 21, 0.24);
-  --glass: rgba(251, 248, 243, 0.74);
-  --glass-dark: rgba(34, 28, 26, 0.74);
+  /* Crisp Architectural Monochrome & Signal Vermilion Palette (Zero Sand / Zero Beige) */
+  --bg: #ffffff;
+  --surface: #f4f4f2;
+  --surface-elevated: #eaeae6;
+  --surface-tint: #f0f0ed;
+  --obsidian: #0c0c0e;
+  --obsidian-soft: #151518;
+  --text: #0c0c0e;
+  --muted: #55555c;
+  --muted-soft: rgba(12, 12, 14, 0.62);
+  --accent: #ff3b1d;
+  --accent-bright: #ff5438;
+  --accent-soft: rgba(255, 59, 29, 0.12);
+  --accent-secondary: #0c0c0e;
+  --accent-secondary-soft: rgba(12, 12, 14, 0.08);
+  --border: rgba(12, 12, 14, 0.14);
+  --border-strong: rgba(12, 12, 14, 0.28);
+  --glass: rgba(255, 255, 255, 0.86);
+  --glass-dark: rgba(12, 12, 14, 0.86);
 
-  /* Twilight Cinema Accent (for Hero & Media Overlays — Warm Sepia/Indigo, Not Black) */
-  --twilight: #221d24;
-  --twilight-soft: #2e2629;
-  --ink-on-media: #fbf7f0;
+  /* High-Contrast Cinema Ink Tokens */
+  --twilight: #0c0c0e;
+  --twilight-soft: #16161a;
+  --ink-on-media: #ffffff;
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -38,17 +40,17 @@
   --text-3xl: clamp(2.55rem, 1.75rem + 3.6vw, 4.9rem);
   --text-hero: clamp(2.8rem, 1.65rem + 5.8vw, 7.6rem);
 
-  /* Spacing & Layout — Tight, Balanced Editorial Rhythm (No Empty Voids) */
+  /* Spacing & Layout */
   --container-max: 1400px;
   --gutter: clamp(1.25rem, 4vw, 4rem);
-  --section-pad-y: clamp(3.75rem, 6.5vw, 5.75rem);
+  --section-pad-y: clamp(4.2rem, 7.5vw, 6.8rem);
 
   /* Motion */
   --ease-cinema: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-silk: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --radius-sm: 6px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
   --radius-pill: 9999px;
 
   /* Z-index Hierarchy */

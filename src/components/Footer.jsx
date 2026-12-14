@@ -34,14 +34,14 @@ export default function Footer({ onNavigate, onOpenShowcase }) {
               </span>
             </a>
 
-            <p className="mx-footer__tagline" style={{ color: '#e6a16d' }}>
+            <p className="mx-footer__tagline" style={{ color: '#FF3B1D' }}>
               &ldquo;{studioConfig.tagline}&rdquo;
             </p>
-            <p style={{ marginTop: '0.85rem', fontSize: '0.88rem', color: 'rgba(245,239,230,0.68)', maxWidth: '38ch' }}>
+            <p style={{ marginTop: '0.85rem', fontSize: '0.88rem', color: 'rgba(255,255,255,0.64)', maxWidth: '38ch' }}>
               Independent Bengaluru tech &amp; creative studio crafting custom websites, web
               software, 3D motion, content writing, video editing, and short-film scripts.
             </p>
-            <div style={{ marginTop: '1.1rem', display: 'grid', gap: '0.35rem', fontSize: '0.84rem', color: 'rgba(245,239,230,0.84)' }}>
+            <div style={{ marginTop: '1.1rem', display: 'grid', gap: '0.35rem', fontSize: '0.84rem', color: 'rgba(255,255,255,0.84)' }}>
               <span>{studioConfig.address}</span>
               <a href={`mailto:${studioConfig.email}`} className="mx-footer__link">
                 {studioConfig.email}
@@ -156,7 +156,7 @@ export default function Footer({ onNavigate, onOpenShowcase }) {
           </details>
         </div>
 
-        <div className="mx-footer__bottom" style={{ color: 'rgba(245,239,230,0.62)' }}>
+        <div className="mx-footer__bottom" style={{ color: 'rgba(255,255,255,0.58)' }}>
           <span>© 2026 Maab Tech Studio. All Rights Reserved.</span>
           <span>Bengaluru, India · Custom Web Software &amp; Creative Craft</span>
         </div>

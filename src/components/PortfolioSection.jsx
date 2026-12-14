@@ -1,69 +1,168 @@
 import { ArrowUpRight } from 'lucide-react'
-import { SHOWCASE_SITES } from '../showcase/showcaseData'
 
-export default function PortfolioSection({ onOpenSample, onOpenShowcase }) {
+const CRAFT_SYSTEMS = [
+  {
+    id: 'web-architecture',
+    num: '01',
+    tag: 'Web Software',
+    title: 'Bespoke Websites & Web Apps',
+    desc: 'Custom-coded React, Next.js, and full-stack software built for real speed, crisp typography, and zero bloat.',
+    wide: true,
+    demo: 'ui',
+  },
+  {
+    id: '3d-motion',
+    num: '02',
+    tag: '3D & WebGL',
+    title: 'Interactive 3D & Physics Motion',
+    desc: 'Three.js objects, spring physics, and scroll-choreographed product launches running cleanly at 60 FPS.',
+    wide: true,
+    demo: 'cube',
+  },
+  {
+    id: 'writing-scripts',
+    num: '03',
+    tag: 'Writing & Scripts',
+    title: 'Content, Copy & Short Film Scripts',
+    desc: 'Human website copy, articles, books, and original screenplays written with voice and clarity.',
+    wide: false,
+    demo: 'script',
+  },
+  {
+    id: 'video-editing',
+    num: '04',
+    tag: 'Post-Production',
+    title: 'Video Editing & Rhythm',
+    desc: 'Clean cuts, launch films, reels, colour balance, and sound pacing that hold attention effortlessly.',
+    wide: false,
+    demo: 'timeline',
+  },
+  {
+    id: 'design-systems',
+    num: '05',
+    tag: 'Systems',
+    title: 'Brand & UI Architecture',
+    desc: 'Cohesive type scales, layout grids, and reusable UI systems built so every page feels intentional.',
+    wide: false,
+    demo: 'tokens',
+  },
+]
+
+function CraftDemo({ type }) {
+  if (type === 'ui') {
+    return (
+      <div className="craft-demo" aria-hidden="true">
+        <div className="demo-ui">
+          <div className="demo-ui__block demo-ui__block--tall" />
+          <div className="demo-ui__block demo-ui__block--accent" />
+          <div className="demo-ui__block" />
+        </div>
+      </div>
+    )
+  }
+
+  if (type === 'cube') {
+    return (
+      <div className="craft-demo demo-cube-wrap" aria-hidden="true">
+        <div className="demo-cube">
+          <span className="demo-cube__face" />
+          <span className="demo-cube__face" />
+          <span className="demo-cube__face" />
+          <span className="demo-cube__face" />
+          <span className="demo-cube__face" />
+          <span className="demo-cube__face" />
+        </div>
+      </div>
+    )
+  }
+
+  if (type === 'script') {
+    return (
+      <div className="craft-demo" aria-hidden="true">
+        <div className="demo-script">
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+    )
+  }
+
+  if (type === 'timeline') {
+    return (
+      <div className="craft-demo" aria-hidden="true">
+        <div className="demo-timeline">
+          <div className="demo-timeline__track">
+            <span className="demo-timeline__clip" style={{ flex: 2 }} />
+            <span className="demo-timeline__clip demo-timeline__clip--red" style={{ flex: 3 }} />
+            <span className="demo-timeline__clip" style={{ flex: 1.5 }} />
+          </div>
+          <div className="demo-timeline__track">
+            <span className="demo-timeline__clip" style={{ flex: 3.5 }} />
+            <span className="demo-timeline__clip" style={{ flex: 2.5 }} />
+          </div>
+          <span className="demo-timeline__head" />
+        </div>
+      </div>
+    )
+  }
+
   return (
-    <section id="work" className="work-terracotta" aria-labelledby="portfolio-heading">
+    <div className="craft-demo" aria-hidden="true">
+      <div className="demo-tokens">
+        <span className="demo-tokens__swatch" style={{ background: '#0C0C0E' }} />
+        <span className="demo-tokens__swatch" style={{ background: '#FF3B1D' }} />
+        <span className="demo-tokens__swatch" style={{ background: '#FFFFFF' }} />
+      </div>
+    </div>
+  )
+}
+
+export default function PortfolioSection({ onOpenShowcase }) {
+  return (
+    <section id="work" className="craft-matrix" aria-labelledby="portfolio-heading">
       <div className="mx-container">
-        <div className="work-terracotta__head">
+        <div className="craft-matrix__head">
           <div>
-            <span className="mx-eyebrow">Selected Work — Live Interactive Builds</span>
-            <h2 id="portfolio-heading" className="work-terracotta__title">
-              A Few Samples
+            <span className="mx-eyebrow">Our Craft — Inside The Studio</span>
+            <h2 id="portfolio-heading" className="mx-heading" style={{ marginTop: '0.95rem' }}>
+              Systems Built To
               <br />
-              <em>How We Design.</em>
+              <span className="mx-serif-italic" style={{ color: 'var(--accent)' }}>
+                Move &amp; Perform.
+              </span>
             </h2>
           </div>
 
-          <p className="work-terracotta__lead">
-            Every build below is a live, interactive website engineered from scratch — from
-            scroll-choreographed product cinema and 3D physics libraries to custom Three.js worlds.
+          <p className="mx-lead" style={{ maxWidth: '46ch' }}>
+            Hover any card to inspect the mechanics behind what we build — from live UI grids and
+            3D WebGL geometry to editorial scripts and post-production timelines.
           </p>
         </div>
 
-        {/* 6 Live Studio Samples as Crisp Architectural Specimen Cards */}
-        <div className="work-samples-grid">
-          {SHOWCASE_SITES.map((site) => (
+        <div className="craft-bento">
+          {CRAFT_SYSTEMS.map((item) => (
             <article
-              key={site.id}
-              className="work-sample-card"
-              role="button"
-              tabIndex={0}
-              onClick={() => onOpenSample?.(site.path)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault()
-                  onOpenSample?.(site.path)
-                }
-              }}
-              aria-label={`Open interactive sample: ${site.title}`}
-              data-cursor="LAUNCH"
+              key={item.id}
+              className={`craft-card ${item.wide ? 'craft-card--wide' : ''}`}
             >
-              <div className="work-sample-card__media">
-                <img
-                  src={site.image}
-                  alt={`${site.title} — ${site.subtitle}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="work-sample-card__num">{site.number}</span>
+              <div className="craft-card__top">
+                <span>{item.num}</span>
+                <span>{item.tag}</span>
               </div>
 
-              <div className="work-sample-card__body">
-                <span className="work-sample-card__cat">{site.category}</span>
-                <h3 className="work-sample-card__title">{site.title}</h3>
-                <p className="work-sample-card__desc">{site.subtitle}</p>
-                <div className="work-sample-card__foot">
-                  <span>Open Live Experience</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </div>
+              <CraftDemo type={item.demo} />
+
+              <div>
+                <h3 className="craft-card__title">{item.title}</h3>
+                <p className="craft-card__desc">{item.desc}</p>
               </div>
             </article>
           ))}
         </div>
 
-        {/* Matte Espresso Action Strip */}
-        <div className="work-terracotta__bar">
+        <div className="craft-matrix__cta-strip">
           <div>
             <span
               style={{
@@ -72,31 +171,31 @@ export default function PortfolioSection({ onOpenSample, onOpenShowcase }) {
                 fontSize: '0.68rem',
                 letterSpacing: '0.24em',
                 textTransform: 'uppercase',
-                color: '#e6a16d',
+                color: '#FF3B1D',
                 marginBottom: '0.25rem',
               }}
             >
-              Interactive Showcase Hub
+              Dedicated Showcase
             </span>
             <span
               style={{
                 fontFamily: 'var(--font-serif)',
                 fontStyle: 'italic',
                 fontSize: '1.25rem',
-                color: '#fbf7f0',
+                color: '#ffffff',
               }}
             >
-              Want to switch between all live samples in one place?
+              Want to test our standalone interactive builds live?
             </span>
           </div>
 
           <button
             type="button"
-            className="mx-btn mx-btn--ivory"
+            className="mx-btn mx-btn--primary"
             onClick={onOpenShowcase}
-            data-cursor="GALLERY"
+            data-cursor="OPEN"
           >
-            <span>Open Full Samples Hub</span>
+            <span>Visit Samples Gallery</span>
             <ArrowUpRight size={15} className="btn-arrow" aria-hidden="true" />
           </button>
         </div>

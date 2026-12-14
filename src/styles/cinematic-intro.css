@@ -28,7 +28,7 @@
   top: 0;
   bottom: 0;
   width: 50.5%;
-  background: #171311;
+  background: #0c0c0e;
   z-index: 1;
   will-change: transform;
 }
@@ -100,8 +100,8 @@
    ========================================================================== */
 .cine-act--1 {
   z-index: 5;
-  background: #f5efe6;
-  color: #1c1815;
+  background: #ffffff;
+  color: #0c0c0e;
 }
 
 .cine-draft-grid {
@@ -147,7 +147,7 @@
   letter-spacing: 0.34em;
   text-indent: 0.34em;
   text-transform: uppercase;
-  color: #a65830;
+  color: #ff3b1d;
   margin-bottom: clamp(1rem, 2.4vh, 1.75rem);
 }
 
@@ -159,7 +159,7 @@
   line-height: 0.98;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: #1c1815;
+  color: #0c0c0e;
   will-change: transform, opacity;
 }
 
@@ -169,7 +169,7 @@
   font-weight: 500;
   text-transform: none;
   letter-spacing: -0.015em;
-  color: #a65830;
+  color: #ff3b1d;
   font-size: clamp(2.6rem, 7.9vw, 6.9rem);
 }
 
@@ -187,8 +187,8 @@
    ========================================================================== */
 .cine-act--2 {
   z-index: 4;
-  background: #a65830;
-  color: #f5efe6;
+  background: #ff3b1d;
+  color: #ffffff;
 }
 
 .cine-marquee-bg {
@@ -272,8 +272,8 @@
    ========================================================================== */
 .cine-act--3 {
   z-index: 3;
-  background: #171311;
-  color: #f5efe6;
+  background: #0c0c0e;
+  color: #ffffff;
 }
 
 .cine-a3__monolith {
@@ -353,7 +353,7 @@
   font-size: clamp(1.55rem, 3.2vw, 2.75rem);
   letter-spacing: 0.18em;
   text-indent: 0.18em;
-  color: #d68555;
+  color: #ff3b1d;
 }
 
 .cine-a3__line {
@@ -387,27 +387,27 @@
   width: min(860px, 92vw);
   display: grid;
   grid-template-columns: clamp(92px, 16vw, 152px) 1fr;
-  background: #f5efe6;
-  color: #1c1815;
-  border: 1.5px solid #1c1815;
+  background: #ffffff;
+  color: #0c0c0e;
+  border: 1.5px solid #0c0c0e;
   box-shadow:
-    14px 14px 0 #a65830,
+    14px 14px 0 #ff3b1d,
     0 36px 90px rgba(0, 0, 0, 0.58);
   overflow: hidden;
   will-change: transform, opacity;
 }
 
-/* Left Solid Terracotta Architectural Spine */
+/* Left Solid Signal Vermilion Architectural Spine */
 .cine-board__spine {
   position: relative;
-  background: #a65830;
-  color: #f5efe6;
+  background: #ff3b1d;
+  color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   padding: clamp(1.1rem, 2.5vw, 1.85rem) 0.75rem;
-  border-right: 1.5px solid #1c1815;
+  border-right: 1.5px solid #0c0c0e;
   overflow: hidden;
 }
 
@@ -533,15 +533,15 @@
   font-weight: 500;
   font-size: clamp(1.75rem, 3.8vw, 3.1rem);
   line-height: 1;
-  color: #a65830;
+  color: #ff3b1d;
 }
 
-/* High-Contrast Solid Espresso Ink Title Ribbon */
+/* High-Contrast Solid Obsidian Title Ribbon */
 .cine-board__ribbon {
   display: inline-block;
   padding: clamp(0.45rem, 1vw, 0.72rem) clamp(0.9rem, 2vw, 1.45rem);
-  background: #1c1815;
-  color: #f5efe6;
+  background: #0c0c0e;
+  color: #ffffff;
   will-change: clip-path, transform;
 }
 
@@ -582,7 +582,7 @@
   font-style: italic;
   font-size: clamp(1.3rem, 2vw, 1.7rem);
   line-height: 1;
-  color: #a65830;
+  color: #ff3b1d;
 }
 
 /* Mobile Tuning */
@@ -590,7 +590,7 @@
   .cine-board {
     grid-template-columns: 1fr;
     box-shadow:
-      9px 9px 0 #a65830,
+      9px 9px 0 #ff3b1d,
       0 28px 70px rgba(0, 0, 0, 0.55);
   }
 

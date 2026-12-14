@@ -163,13 +163,11 @@ export default function App() {
           <main id="main-content">
             <HeroSection
               onNavigate={handleNavigate}
-              onOpenShowcase={() => navigatePath('/samples')}
               introReady={heroReady}
             />
             <AboutSection />
             <ServicesSection onSelectService={setSelectedService} />
             <PortfolioSection
-              onOpenSample={(samplePath) => navigatePath(samplePath)}
               onOpenShowcase={() => navigatePath('/samples')}
             />
             <ProcessSection />
