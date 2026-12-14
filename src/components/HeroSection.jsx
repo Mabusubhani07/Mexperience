@@ -23,7 +23,7 @@ function AnimatedChars({ text, className = '' }) {
   )
 }
 
-export default function HeroSection({ onNavigate }) {
+export default function HeroSection({ onNavigate, introReady = true }) {
   const sectionRef = useRef(null)
   const backdropRef = useRef(null)
   const innerRef = useRef(null)
@@ -48,25 +48,30 @@ export default function HeroSection({ onNavigate }) {
       const chars = section.querySelectorAll('.hero__char')
       const revealEls = section.querySelectorAll('.hero-reveal')
 
-      const introTl = gsap.timeline({ defaults: { ease: 'power4.out' } })
-      introTl
-        .fromTo(
-          chars,
-          { yPercent: 115, opacity: 0, filter: 'blur(14px)' },
-          {
-            yPercent: 0,
-            opacity: 1,
-            filter: 'blur(0px)',
-            duration: 1.15,
-            stagger: 0.022,
-          }
-        )
-        .fromTo(
-          revealEls,
-          { y: 26, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.95, stagger: 0.1 },
-          '-=0.72'
-        )
+      if (!introReady) {
+        gsap.set(chars, { yPercent: 115, opacity: 0, filter: 'blur(14px)' })
+        gsap.set(revealEls, { y: 26, opacity: 0 })
+      } else {
+        const introTl = gsap.timeline({ defaults: { ease: 'power4.out' } })
+        introTl
+          .fromTo(
+            chars,
+            { yPercent: 115, opacity: 0, filter: 'blur(14px)' },
+            {
+              yPercent: 0,
+              opacity: 1,
+              filter: 'blur(0px)',
+              duration: 1.15,
+              stagger: 0.022,
+            }
+          )
+          .fromTo(
+            revealEls,
+            { y: 26, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.95, stagger: 0.1 },
+            '-=0.72'
+          )
+      }
 
       // Parallax depth & cinematic transition into next section
       if (backdropRef.current) {
@@ -100,7 +105,7 @@ export default function HeroSection({ onNavigate }) {
     }, section)
 
     return () => ctx.revert()
-  }, [prefersReducedMotion])
+  }, [prefersReducedMotion, introReady])
 
   const currentScene = HERO_SCENES[activeScene]
 

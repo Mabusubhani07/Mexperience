@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import CustomCursor from './components/CustomCursor'
+import CinematicIntro from './components/CinematicIntro'
 import FilmAtmosphere from './components/FilmAtmosphere'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
@@ -33,6 +34,12 @@ const CATEGORY_TO_SERVICE = {
 export default function App() {
   const [pathname, setPathname] = useState(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
+  )
+  const [showIntro, setShowIntro] = useState(() =>
+    typeof window !== 'undefined' ? !isShowcaseRoute(window.location.pathname) : true
+  )
+  const [heroReady, setHeroReady] = useState(() =>
+    typeof window !== 'undefined' ? isShowcaseRoute(window.location.pathname) : false
   )
   const [activeSection, setActiveSection] = useState('home')
   const [selectedService, setSelectedService] = useState(null)
@@ -101,6 +108,15 @@ export default function App() {
     return () => observer.disconnect()
   }, [pathname])
 
+  const handleIntroRevealStart = useCallback(() => {
+    setHeroReady(true)
+  }, [])
+
+  const handleIntroComplete = useCallback(() => {
+    setHeroReady(true)
+    setShowIntro(false)
+  }, [])
+
   const inShowcase = isShowcaseRoute(pathname)
 
   return (
@@ -129,6 +145,13 @@ export default function App() {
         </Suspense>
       ) : (
         <>
+          {showIntro && (
+            <CinematicIntro
+              onRevealStart={handleIntroRevealStart}
+              onComplete={handleIntroComplete}
+            />
+          )}
+
           <FilmAtmosphere />
 
           <Navbar
@@ -138,7 +161,7 @@ export default function App() {
           />
 
           <main id="main-content">
-            <HeroSection onNavigate={handleNavigate} />
+            <HeroSection onNavigate={handleNavigate} introReady={heroReady} />
             <AboutSection />
             <ServicesSection onSelectService={setSelectedService} />
             <PortfolioSection onSelectProject={setSelectedProject} />
