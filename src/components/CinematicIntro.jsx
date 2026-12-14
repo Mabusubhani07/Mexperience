@@ -4,30 +4,56 @@ import { useReducedMotion } from '../hooks/useReducedMotion'
 
 const BRAND_LETTERS = ['M', 'A', 'A', 'B']
 
-const PILLARS = [
+const FEATURED_WORLDS = [
   {
-    num: '01',
-    title: 'Web Software',
-    desc: 'High-speed platforms, custom web apps & engineered digital products.',
+    id: 'thalia',
+    title: 'THALÏA',
+    tag: 'Fine Jewellery Cinema',
+    desc: '481-frame scroll-driven camera choreography.',
+    image: '/samples/thalia/frames/d/c001.webp',
+    accent: '#2BF0EE',
+    glow: 'rgba(43, 240, 238, 0.28)',
+    tiltY: 11,
   },
   {
-    num: '02',
-    title: 'Interactive 3D',
-    desc: 'WebGL worlds, spatial motion & cinema-grade browser experiences.',
+    id: 'folio',
+    title: 'FOLIO ROOM',
+    tag: '3D Book-Orbit Library',
+    desc: 'Spring-physics 3D Indian literary archive.',
+    image: '/samples/assets/folio-preview.webp',
+    accent: '#E5B85C',
+    glow: 'rgba(229, 184, 92, 0.28)',
+    tiltY: 4,
   },
   {
-    num: '03',
-    title: 'Creative Systems',
-    desc: 'Editorial direction, brand identity, writing & visual storytelling.',
+    id: 'depot',
+    title: 'TECH DEPOT',
+    tag: 'Three.js Gantry 3D',
+    desc: 'Interactive container crane & hoist physics.',
+    image: '/samples/assets/depot-preview.webp',
+    accent: '#E27657',
+    glow: 'rgba(226, 118, 87, 0.3)',
+    tiltY: -4,
+  },
+  {
+    id: 'vikram',
+    title: 'VIKRAM',
+    tag: '5-Act Interactive Film',
+    desc: 'Crimson blockbuster portfolio & 3D cinema wall.',
+    image: '/samples/assets/vikram/preview.webp',
+    accent: '#E31E14',
+    glow: 'rgba(227, 30, 20, 0.32)',
+    tiltY: -11,
   },
 ]
 
 /**
- * 4-Scene (~9.2s) Visual Cinematic Pre-Entry Sequence for Maab Tech Studio.
- *  - Scene 1 (0.0s -> 2.3s): 3D Perspective Architectural Grid + Horizon Flare ("Where Code Meets Craft")
- *  - Scene 2 (2.3s -> 4.6s): 3D Geodesic Core + Gyroscopic Orbits (3 Capability Pillar Cards)
- *  - Scene 3 (4.6s -> 6.8s): Radiant Vortex + Concentric Monogram Forge ("M" + "MAAB Tech Studio")
- *  - Scene 4 (6.8s -> 9.2s): Starlit Ember Atmosphere + Grand Welcome Board -> Split Shutter Reveal
+ * Unskippable 4-Scene (~14.4s) Bespoke Cinema Pre-Entry Sequence for Maab Tech Studio.
+ *  - Pure full-bleed widescreen cinema (zero skip button, zero progress bars)
+ *  - Scene 1 (0.0s -> 3.5s): 3D Architectural Grid + Monogram Ignition ("We Engineer Living Websites")
+ *  - Scene 2 (3.5s -> 7.4s): Real Maab Tech Studio Project Worlds in 3D Perspective + Prism Field
+ *  - Scene 3 (7.4s -> 10.9s): 3D Geodesic Core + Radiant Corona + Monumental "MAAB Tech Studio"
+ *  - Scene 4 (10.9s -> 14.4s): Starlit Embers + Grand Welcome Board -> Split Cinema-Shutter Reveal
  */
 export default function CinematicIntro({ onRevealStart, onComplete }) {
   const prefersReducedMotion = useReducedMotion()
@@ -36,13 +62,14 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
   const timelineRef = useRef(null)
   const hasExitedRef = useRef(false)
   const [isExiting, setIsExiting] = useState(false)
+  const [scene2Live, setScene2Live] = useState(false)
 
-  // Shared real-time canvas weights smoothly morphed across the 4 scenes by GSAP
+  // Shared real-time canvas state morphed across all 4 visual worlds
   const sceneStateRef = useRef({
-    gridWeight: 0,      // Scene 1: 3D perspective architectural horizon grid
-    coreWeight: 0,      // Scene 2: 3D geodesic icosahedron + gyroscopic rings
-    vortexWeight: 0,    // Scene 3: Concentric golden wave rings & radiant forge
-    welcomeWeight: 0,   // Scene 4: Warm regal starlit ember atmosphere
+    gridWeight: 0,     // Scene 1: 3D perspective copper architectural grid
+    prismWeight: 0,    // Scene 2: Multi-project cyan/gold/terracotta/crimson prism nebula
+    coreWeight: 0,     // Scene 3: 3D geodesic icosahedron + radiant corona & harmonic waves
+    welcomeWeight: 0,  // Scene 4: Warm regal starlight & rising gold embers
     flareIntensity: 0,
     shockwave: 0,
     warpSpeed: 1,
@@ -51,7 +78,7 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
     pointerY: 0,
   })
 
-  // Lock page scrolling during cinematic intro
+  // Lock page scrolling during the unskippable intro
   useEffect(() => {
     const prevHtmlOverflow = document.documentElement.style.overflow
     const prevBodyOverflow = document.body.style.overflow
@@ -63,14 +90,14 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
     }
   }, [])
 
-  // Instant entry for reduced-motion users
+  // Respect prefers-reduced-motion accessibility preference
   useEffect(() => {
     if (!prefersReducedMotion) return
     onRevealStart?.()
     onComplete?.()
   }, [prefersReducedMotion, onRevealStart, onComplete])
 
-  // Real-time 4-Scene Canvas Engine (60 FPS, DPR capped at 1.75)
+  // Real-Time 4-Scene Canvas Engine (60 FPS, DPR capped at 1.75)
   useEffect(() => {
     if (prefersReducedMotion) return
     const canvas = canvasRef.current
@@ -99,7 +126,7 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
     }
     window.addEventListener('pointermove', onPointerMove, { passive: true })
 
-    // Geodesic icosahedron vertices + edges (Scene 2)
+    // 3D Geodesic icosahedron vertices & edges (Scene 3)
     const phi = (1 + Math.sqrt(5)) / 2
     const rawVerts = [
       [-1, phi, 0],
@@ -131,8 +158,8 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       }
     }
 
-    // Floating depth-sorted embers & starfield (shared across scenes)
-    const particleCount = width < 640 ? 75 : 145
+    // Floating depth-sorted embers & spatial dust
+    const particleCount = width < 640 ? 75 : 150
     const particles = Array.from({ length: particleCount }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
@@ -140,7 +167,7 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       radius: 0.24 + Math.random() * 0.85,
       yOffset: (Math.random() - 0.5) * 0.9,
       speed: (0.14 + Math.random() * 0.34) * (i % 2 === 0 ? 1 : -1),
-      driftY: 0.015 + Math.random() * 0.035,
+      driftY: 0.015 + Math.random() * 0.036,
       size: 0.75 + Math.random() * 2.0,
       warmth: Math.random(),
       phase: Math.random() * Math.PI * 2,
@@ -179,83 +206,108 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       ctx.globalAlpha = st.fadeOut
 
       // -----------------------------------------------------------------------
-      // SCENE 1 VISUALS: 3D Perspective Architectural Grid & Horizon Flare
+      // SCENE 1: 3D Perspective Architectural Runway & Horizon Beam
       // -----------------------------------------------------------------------
       if (st.gridWeight > 0.01) {
         const gw = st.gridWeight
-        const horizonY = height * 0.54 + smoothPy * 10
+        const horizonY = height * 0.56 + smoothPy * 10
 
-        // Warm horizon glow
-        const hGlow = ctx.createRadialGradient(cx, horizonY, 6, cx, horizonY, width * 0.52)
-        hGlow.addColorStop(0, `rgba(242, 204, 146, ${0.26 * gw})`)
-        hGlow.addColorStop(0.36, `rgba(201, 122, 75, ${0.14 * gw})`)
+        const hGlow = ctx.createRadialGradient(cx, horizonY, 6, cx, horizonY, width * 0.54)
+        hGlow.addColorStop(0, `rgba(244, 206, 148, ${0.28 * gw})`)
+        hGlow.addColorStop(0.36, `rgba(201, 122, 75, ${0.15 * gw})`)
         hGlow.addColorStop(1, 'rgba(12, 9, 11, 0)')
         ctx.fillStyle = hGlow
         ctx.fillRect(0, 0, width, height)
 
-        // Floor perspective lines radiating from vanishing point
         const vLines = 18
         ctx.lineWidth = 1
         for (let i = -vLines; i <= vLines; i++) {
           const spread = i / vLines
           const bx = cx + spread * width * 1.45
           const edgeFade = 1 - Math.min(1, Math.abs(spread) * 0.92)
-          ctx.strokeStyle = `rgba(223, 185, 138, ${0.22 * edgeFade * gw})`
+          ctx.strokeStyle = `rgba(226, 188, 140, ${0.24 * edgeFade * gw})`
           ctx.beginPath()
           ctx.moveTo(cx + spread * width * 0.06, horizonY)
           ctx.lineTo(bx, height + 20)
           ctx.stroke()
 
-          // Mirrored subtle upper ceiling architecture lines
-          ctx.strokeStyle = `rgba(118, 120, 168, ${0.1 * edgeFade * gw})`
+          ctx.strokeStyle = `rgba(116, 120, 168, ${0.1 * edgeFade * gw})`
           ctx.beginPath()
           ctx.moveTo(cx + spread * width * 0.06, horizonY)
           ctx.lineTo(bx, -20)
           ctx.stroke()
         }
 
-        // Gliding horizontal depth rungs rushing toward viewer
         const rungCount = 13
-        const scrollOffset = (t * 0.95) % 1
+        const scrollOffset = (t * 0.85) % 1
         for (let r = 0; r < rungCount; r++) {
           const norm = (r + scrollOffset) / rungCount
-          const depth = norm * norm // exponential perspective spacing
+          const depth = norm * norm
           const ry = horizonY + depth * (height - horizonY + 30)
-          const alpha = Math.sin(norm * Math.PI) * 0.32 * gw
-          ctx.strokeStyle = `rgba(232, 192, 140, ${alpha})`
+          const alpha = Math.sin(norm * Math.PI) * 0.34 * gw
+          ctx.strokeStyle = `rgba(235, 195, 142, ${alpha})`
           ctx.beginPath()
           ctx.moveTo(0, ry)
           ctx.lineTo(width, ry)
           ctx.stroke()
         }
 
-        // Sharp horizon optical beam
-        const beamW = width * 0.85
+        const beamW = width * 0.88
         const beamGrad = ctx.createLinearGradient(cx - beamW * 0.5, horizonY, cx + beamW * 0.5, horizonY)
         beamGrad.addColorStop(0, 'rgba(201, 122, 75, 0)')
-        beamGrad.addColorStop(0.5, `rgba(255, 236, 200, ${0.72 * gw})`)
+        beamGrad.addColorStop(0.5, `rgba(255, 238, 204, ${0.76 * gw})`)
         beamGrad.addColorStop(1, 'rgba(201, 122, 75, 0)')
         ctx.fillStyle = beamGrad
         ctx.fillRect(cx - beamW * 0.5, horizonY - 1, beamW, 2)
       }
 
       // -----------------------------------------------------------------------
-      // SCENE 2 VISUALS: 3D Rotating Geodesic Lattice & Dual Gyroscopic Rings
+      // SCENE 2: Multi-Project Prism Atmosphere (THALÏA Cyan / Folio Gold / Depot Terracotta / Vikram Crimson)
+      // -----------------------------------------------------------------------
+      if (st.prismWeight > 0.01) {
+        const pw = st.prismWeight
+        const orbs = [
+          { x: width * 0.18, y: height * 0.52, r: minDim * 0.44, rgb: '43, 240, 238', a: 0.14 },
+          { x: width * 0.42, y: height * 0.48, r: minDim * 0.42, rgb: '229, 184, 92', a: 0.14 },
+          { x: width * 0.64, y: height * 0.52, r: minDim * 0.42, rgb: '226, 118, 87', a: 0.16 },
+          { x: width * 0.84, y: height * 0.48, r: minDim * 0.44, rgb: '227, 30, 20', a: 0.15 },
+        ]
+        for (let i = 0; i < orbs.length; i++) {
+          const o = orbs[i]
+          const driftX = Math.sin(t * 0.6 + i * 1.4) * 28
+          const driftY = Math.cos(t * 0.5 + i * 1.2) * 18
+          const g = ctx.createRadialGradient(o.x + driftX, o.y + driftY, 4, o.x + driftX, o.y + driftY, o.r)
+          g.addColorStop(0, `rgba(${o.rgb}, ${o.a * pw})`)
+          g.addColorStop(1, 'rgba(10, 8, 12, 0)')
+          ctx.fillStyle = g
+          ctx.fillRect(0, 0, width, height)
+        }
+
+        // Subtle sweeping cinema arc behind project cards
+        ctx.strokeStyle = `rgba(235, 198, 146, ${0.14 * pw})`
+        ctx.lineWidth = 1
+        ctx.beginPath()
+        ctx.ellipse(cx, cy, width * 0.46, minDim * 0.34, Math.sin(t * 0.25) * 0.08, 0, Math.PI * 2)
+        ctx.stroke()
+      }
+
+      // -----------------------------------------------------------------------
+      // SCENE 3: 3D Geodesic Core + Gyroscopic Rings + Molten-Gold Corona
       // -----------------------------------------------------------------------
       if (st.coreWeight > 0.01) {
         const cw = st.coreWeight
-        const baseRadius = minDim * 0.36 * (0.78 + cw * 0.25)
+        const baseRadius = minDim * 0.37 * (0.82 + cw * 0.2)
 
-        // Indigo-to-Copper atmospheric nebula behind the geodesic core
-        const nebula = ctx.createRadialGradient(cx, cy, 8, cx, cy, minDim * 0.65)
-        nebula.addColorStop(0, `rgba(232, 186, 134, ${0.2 * cw})`)
-        nebula.addColorStop(0.45, `rgba(72, 73, 118, ${0.22 * cw})`)
-        nebula.addColorStop(1, 'rgba(10, 8, 12, 0)')
-        ctx.fillStyle = nebula
+        const corona = ctx.createRadialGradient(cx, cy, 4, cx, cy, minDim * 0.62)
+        corona.addColorStop(0, `rgba(255, 232, 184, ${0.32 * cw})`)
+        corona.addColorStop(0.28, `rgba(206, 128, 76, ${0.19 * cw})`)
+        corona.addColorStop(0.62, `rgba(72, 73, 118, ${0.14 * cw})`)
+        corona.addColorStop(1, 'rgba(10, 8, 10, 0)')
+        ctx.fillStyle = corona
         ctx.fillRect(0, 0, width, height)
 
-        const rotY = t * 0.52 * st.warpSpeed + smoothPx * 0.5
-        const rotX = t * 0.28 * st.warpSpeed + smoothPy * 0.35
+        const rotY = t * 0.48 * st.warpSpeed + smoothPx * 0.48
+        const rotX = t * 0.25 * st.warpSpeed + smoothPy * 0.32
         const cosY = Math.cos(rotY)
         const sinY = Math.sin(rotY)
         const cosX = Math.cos(rotX)
@@ -273,8 +325,8 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
         for (let i = 0; i < edges.length; i++) {
           const a = projected[edges[i][0]]
           const b = projected[edges[i][1]]
-          const depthA = Math.max(0.08, Math.min(0.48, ((a.z + b.z) * 0.5 + 1.35) * 0.24))
-          ctx.strokeStyle = `rgba(232, 195, 146, ${depthA * cw})`
+          const depthA = Math.max(0.08, Math.min(0.46, ((a.z + b.z) * 0.5 + 1.35) * 0.23))
+          ctx.strokeStyle = `rgba(235, 198, 150, ${depthA * cw})`
           ctx.beginPath()
           ctx.moveTo(a.sx, a.sy)
           ctx.lineTo(b.sx, b.sy)
@@ -283,10 +335,10 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
 
         for (let i = 0; i < projected.length; i++) {
           const p = projected[i]
-          const na = Math.max(0.18, Math.min(0.9, (p.z + 1.2) * 0.45)) * cw
+          const na = Math.max(0.18, Math.min(0.88, (p.z + 1.2) * 0.44)) * cw
           ctx.fillStyle = `rgba(255, 238, 206, ${na})`
           ctx.beginPath()
-          ctx.arc(p.sx, p.sy, Math.max(1.3, 2.5 * p.scale), 0, Math.PI * 2)
+          ctx.arc(p.sx, p.sy, Math.max(1.3, 2.4 * p.scale), 0, Math.PI * 2)
           ctx.fill()
         }
 
@@ -310,76 +362,40 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
           ctx.stroke()
         }
 
-        drawGyro(1.38, 1.06 + smoothPy * 0.14, 0.38 + t * 0.14, 0.36, '235, 200, 152', 0.28)
-        drawGyro(1.66, -0.94 + smoothPx * 0.14, -0.44 - t * 0.1, -0.26, '201, 122, 75', 0.24)
-      }
+        drawGyro(1.38, 1.06 + smoothPy * 0.14, 0.36 + t * 0.12, 0.34, '235, 200, 152', 0.28)
+        drawGyro(1.66, -0.92 + smoothPx * 0.14, -0.42 - t * 0.09, -0.24, '201, 122, 75', 0.24)
 
-      // -----------------------------------------------------------------------
-      // SCENE 3 VISUALS: Molten-Gold Concentric Wave Forge & Solar Corona
-      // -----------------------------------------------------------------------
-      if (st.vortexWeight > 0.01) {
-        const vw = st.vortexWeight
-        const corona = ctx.createRadialGradient(cx, cy, 4, cx, cy, minDim * 0.58)
-        corona.addColorStop(0, `rgba(255, 232, 184, ${0.34 * vw})`)
-        corona.addColorStop(0.28, `rgba(206, 128, 76, ${0.2 * vw})`)
-        corona.addColorStop(0.65, `rgba(74, 48, 42, ${0.1 * vw})`)
-        corona.addColorStop(1, 'rgba(10, 8, 10, 0)')
-        ctx.fillStyle = corona
-        ctx.fillRect(0, 0, width, height)
-
-        // Concentric expanding harmonic rings
-        const ringTotal = 6
-        for (let r = 0; r < ringTotal; r++) {
-          const prog = ((t * 0.38) + r / ringTotal) % 1
-          const rad = minDim * (0.09 + prog * 0.56)
-          const alpha = Math.sin(prog * Math.PI) * 0.3 * vw
+        // Concentric harmonic wave rings
+        for (let r = 0; r < 5; r++) {
+          const prog = (t * 0.32 + r / 5) % 1
+          const rad = minDim * (0.1 + prog * 0.56)
+          const alpha = Math.sin(prog * Math.PI) * 0.26 * cw
           ctx.strokeStyle = `rgba(242, 206, 152, ${alpha})`
-          ctx.lineWidth = 1.15
+          ctx.lineWidth = 1.1
           ctx.beginPath()
           ctx.arc(cx, cy, rad, 0, Math.PI * 2)
           ctx.stroke()
         }
-
-        // Subtle radial light rays rotating slowly behind the M crest
-        const rayCount = 12
-        ctx.save()
-        ctx.translate(cx, cy)
-        ctx.rotate(t * 0.12)
-        for (let i = 0; i < rayCount; i++) {
-          const angle = (i / rayCount) * Math.PI * 2
-          const len = minDim * (0.34 + 0.08 * Math.sin(t * 2 + i))
-          const grad = ctx.createLinearGradient(0, 0, Math.cos(angle) * len, Math.sin(angle) * len)
-          grad.addColorStop(0, `rgba(255, 232, 186, ${0.14 * vw})`)
-          grad.addColorStop(1, 'rgba(255, 232, 186, 0)')
-          ctx.strokeStyle = grad
-          ctx.lineWidth = 1.2
-          ctx.beginPath()
-          ctx.moveTo(0, 0)
-          ctx.lineTo(Math.cos(angle) * len, Math.sin(angle) * len)
-          ctx.stroke()
-        }
-        ctx.restore()
       }
 
       // -----------------------------------------------------------------------
-      // SCENE 4 VISUALS: Regal Warm Starlight & Rising Gold Embers (Welcome Board)
+      // SCENE 4: Regal Warm Starlight & Rising Gold Embers (Welcome Board)
       // -----------------------------------------------------------------------
       if (st.welcomeWeight > 0.01) {
         const ww = st.welcomeWeight
-        const ambient = ctx.createRadialGradient(cx, cy, 12, cx, cy, minDim * 0.72)
-        ambient.addColorStop(0, `rgba(235, 186, 130, ${0.24 * ww})`)
-        ambient.addColorStop(0.42, `rgba(148, 86, 52, ${0.14 * ww})`)
+        const ambient = ctx.createRadialGradient(cx, cy, 12, cx, cy, minDim * 0.74)
+        ambient.addColorStop(0, `rgba(235, 186, 130, ${0.26 * ww})`)
+        ambient.addColorStop(0.42, `rgba(148, 86, 52, ${0.15 * ww})`)
         ambient.addColorStop(1, 'rgba(10, 8, 10, 0)')
         ctx.fillStyle = ambient
         ctx.fillRect(0, 0, width, height)
 
-        // Subtle slow-drifting golden embers rising behind the Welcome Board
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i]
-          const py = ((p.y - t * p.driftY) % 1 + 1) % 1
+          const py = (((p.y - t * p.driftY) % 1) + 1) % 1
           const px = p.x + Math.sin(t * 0.6 + p.phase) * 0.015 + smoothPx * 0.012
           const twinkle = 0.4 + 0.6 * Math.sin(t * 2.4 + p.phase)
-          const alpha = twinkle * 0.65 * ww
+          const alpha = twinkle * 0.68 * ww
           const rgb = p.warmth > 0.45 ? '248, 220, 170' : '212, 134, 82'
           ctx.fillStyle = `rgba(${rgb}, ${alpha})`
           ctx.beginPath()
@@ -389,10 +405,10 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       }
 
       // -----------------------------------------------------------------------
-      // SHARED: Anamorphic Flare + Orbital Dust (Scenes 1–3) + Shockwave
+      // SHARED: Anamorphic Lens Flare + Orbital Sparks + Shockwave
       // -----------------------------------------------------------------------
       if (st.flareIntensity > 0.02) {
-        const streakW = width * (0.62 + st.flareIntensity * 0.4)
+        const streakW = width * (0.64 + st.flareIntensity * 0.4)
         const streakH = Math.max(2, minDim * 0.0045)
         const streakGrad = ctx.createLinearGradient(cx - streakW * 0.5, cy, cx + streakW * 0.5, cy)
         streakGrad.addColorStop(0, 'rgba(201, 122, 75, 0)')
@@ -404,7 +420,7 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
         ctx.fillRect(cx - streakW * 0.5, cy - streakH * 0.5, streakW, streakH)
       }
 
-      const orbitDustAlpha = Math.max(st.gridWeight * 0.65, st.coreWeight, st.vortexWeight * 0.8)
+      const orbitDustAlpha = Math.max(st.gridWeight * 0.65, st.prismWeight * 0.72, st.coreWeight)
       if (orbitDustAlpha > 0.02) {
         const fieldScale = Math.max(width, height) * 0.58
         for (let i = 0; i < particles.length; i++) {
@@ -416,7 +432,8 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
           const pt = project(px, py, pz, cx, cy, fieldScale, fov)
           if (pt.sx < -20 || pt.sx > width + 20 || pt.sy < -20 || pt.sy > height + 20) continue
           const twinkle = 0.45 + 0.55 * Math.sin(t * 2.2 + p.phase)
-          const alpha = Math.max(0.05, Math.min(0.75, (pt.z + 1.1) * 0.38)) * twinkle * orbitDustAlpha
+          const alpha =
+            Math.max(0.05, Math.min(0.75, (pt.z + 1.1) * 0.38)) * twinkle * orbitDustAlpha
           const rgb = p.warmth > 0.45 ? '242, 210, 155' : '201, 122, 75'
           ctx.fillStyle = `rgba(${rgb}, ${alpha})`
           ctx.beginPath()
@@ -427,9 +444,9 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
 
       if (st.shockwave > 0.005 && st.shockwave < 0.995) {
         const waveR = minDim * (0.08 + st.shockwave * 0.78)
-        const waveAlpha = (1 - st.shockwave) * 0.62
+        const waveAlpha = (1 - st.shockwave) * 0.65
         ctx.strokeStyle = `rgba(250, 224, 178, ${waveAlpha})`
-        ctx.lineWidth = 1.8 * (1 - st.shockwave * 0.72)
+        ctx.lineWidth = 1.9 * (1 - st.shockwave * 0.72)
         ctx.beginPath()
         ctx.arc(cx, cy, waveR, 0, Math.PI * 2)
         ctx.stroke()
@@ -448,13 +465,11 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
     }
   }, [prefersReducedMotion])
 
-  // Split Cinema-Shutter Exit
+  // Final Split Cinema-Shutter Reveal
   const triggerExit = useCallback(() => {
     if (hasExitedRef.current) return
     hasExitedRef.current = true
     setIsExiting(true)
-
-    timelineRef.current?.kill()
 
     const root = rootRef.current
     if (!root) {
@@ -470,21 +485,19 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
     const bottomBar = root.querySelector('.cine-bar--bottom')
     const stage = root.querySelector('.cine-stage')
     const seam = root.querySelector('.cine-seam')
-    const controls = root.querySelectorAll('.cine-reel, .cine-skip')
 
     const exitTl = gsap.timeline({
       onComplete: () => onComplete?.(),
     })
 
     exitTl
-      .to(controls, { opacity: 0, duration: 0.28, ease: 'power2.out' }, 0)
       .to(
         stage,
         {
           scale: 1.07,
           opacity: 0,
           filter: 'blur(8px)',
-          duration: 0.46,
+          duration: 0.52,
           ease: 'power3.in',
         },
         0
@@ -494,27 +507,27 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
         {
           warpSpeed: 2.8,
           fadeOut: 0,
-          duration: 0.52,
+          duration: 0.55,
           ease: 'power3.in',
         },
         0
       )
       .fromTo(
         seam,
-        { scaleX: 0.12, opacity: 0.96 },
-        { scaleX: 1, opacity: 0, duration: 0.56, ease: 'power3.out' },
-        0.08
+        { scaleX: 0.1, opacity: 0.98 },
+        { scaleX: 1, opacity: 0, duration: 0.6, ease: 'power3.out' },
+        0.1
       )
       .add(() => {
         onRevealStart?.()
-      }, 0.24)
-      .to(topShutter, { yPercent: -102, duration: 0.88, ease: 'power4.inOut' }, 0.18)
-      .to(bottomShutter, { yPercent: 102, duration: 0.88, ease: 'power4.inOut' }, 0.18)
-      .to(topBar, { yPercent: -105, duration: 0.6, ease: 'power3.inOut' }, 0.12)
-      .to(bottomBar, { yPercent: 105, duration: 0.6, ease: 'power3.inOut' }, 0.12)
+      }, 0.28)
+      .to(topShutter, { yPercent: -102, duration: 0.95, ease: 'power4.inOut' }, 0.22)
+      .to(bottomShutter, { yPercent: 102, duration: 0.95, ease: 'power4.inOut' }, 0.22)
+      .to(topBar, { yPercent: -105, duration: 0.65, ease: 'power3.inOut' }, 0.16)
+      .to(bottomBar, { yPercent: 105, duration: 0.65, ease: 'power3.inOut' }, 0.16)
   }, [onComplete, onRevealStart])
 
-  // Master 4-Scene (~9.2s) GSAP Director's Timeline
+  // Master 4-Scene (~14.4s) Comfortably Readable Director's Timeline
   useEffect(() => {
     if (prefersReducedMotion) return
     const root = rootRef.current
@@ -524,21 +537,20 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       const st = sceneStateRef.current
 
       const seam = root.querySelector('.cine-seam')
-      const reelFills = root.querySelectorAll('.cine-reel__fill')
-      const controls = root.querySelectorAll('.cine-reel, .cine-skip')
 
-      // Scene 1 elements
+      // Scene 1
       const s1 = root.querySelector('.cine-scene--1')
+      const s1Crest = s1.querySelector('.cine-s1__crest')
       const s1Kicker = s1.querySelector('.cine-kicker')
       const s1Lines = s1.querySelectorAll('.cine-s1__line')
       const s1Sub = s1.querySelector('.cine-s1__sub')
 
-      // Scene 2 elements
+      // Scene 2 (Real Project Showcase)
       const s2 = root.querySelector('.cine-scene--2')
-      const s2Kicker = s2.querySelector('.cine-kicker')
-      const s2Cards = s2.querySelectorAll('.cine-s2__card')
+      const s2Header = s2.querySelector('.cine-s2__header')
+      const s2Cards = s2.querySelectorAll('.cine-proj')
 
-      // Scene 3 elements
+      // Scene 3 (Geodesic Core & Brand Reveal)
       const s3 = root.querySelector('.cine-scene--3')
       const crest = s3.querySelector('.cine-crest')
       const ringOuter = s3.querySelector('.cine-crest__ring-outer')
@@ -547,8 +559,9 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       const monogram = s3.querySelector('.cine-crest__monogram')
       const chars = s3.querySelectorAll('.cine-char')
       const subtitle = s3.querySelector('.cine-subtitle')
+      const s3Tags = s3.querySelector('.cine-s3__tags')
 
-      // Scene 4 (Welcome Board) elements
+      // Scene 4 (Grand Welcome Board)
       const s4 = root.querySelector('.cine-scene--4')
       const board = s4.querySelector('.cine-welcome-board')
       const sheen = s4.querySelector('.cine-welcome-board__sheen')
@@ -559,50 +572,54 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
 
       // Initial hidden states
       gsap.set([s1, s2, s3, s4], { autoAlpha: 0 })
-      gsap.set(controls, { opacity: 0, y: 10 })
-      gsap.set(s1Lines, { yPercent: 115, opacity: 0, filter: 'blur(10px)' })
-      gsap.set([s1Kicker, s1Sub], { y: 16, opacity: 0 })
-      gsap.set(s2Kicker, { y: 14, opacity: 0 })
-      gsap.set(s2Cards, { y: 34, opacity: 0, scale: 0.94 })
+      gsap.set(s1Crest, { scale: 0.65, opacity: 0 })
+      gsap.set(s1Lines, { yPercent: 118, opacity: 0, filter: 'blur(10px)' })
+      gsap.set([s1Kicker, s1Sub], { y: 18, opacity: 0 })
+
+      gsap.set(s2Header, { y: 20, opacity: 0 })
+      s2Cards.forEach((card, idx) => {
+        const tiltY = FEATURED_WORLDS[idx]?.tiltY || 0
+        gsap.set(card, { y: 54, opacity: 0, scale: 0.9, rotateY: tiltY })
+      })
+
       gsap.set([crest, ringInner], { scale: 0.7, opacity: 0 })
       gsap.set(monogram, { opacity: 0, scale: 0.78, filter: 'blur(12px)' })
       gsap.set(chars, { yPercent: 118, opacity: 0, filter: 'blur(10px)' })
       gsap.set(subtitle, { yPercent: 115, opacity: 0 })
-      gsap.set(board, { scale: 0.92, y: 24, opacity: 0 })
+      gsap.set(s3Tags, { y: 16, opacity: 0 })
+
+      gsap.set(board, { scale: 0.92, y: 26, opacity: 0 })
       gsap.set(boardRule, { scaleX: 0, opacity: 0 })
-      gsap.set(boardItems, { y: 16, opacity: 0 })
+      gsap.set(boardItems, { y: 18, opacity: 0 })
 
       gsap.to(ringOuter, { rotation: 360, duration: 22, repeat: -1, ease: 'none' })
 
       const tl = gsap.timeline()
       timelineRef.current = tl
 
-      // Controls fade in
-      tl.to(controls, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.2)
-
       // =====================================================================
-      // SCENE 1 (0.0s -> 2.35s): 3D Perspective Grid — "WHERE CODE MEETS CRAFT"
+      // SCENE 1 (0.0s -> 3.55s): Opening Signal — "WE ENGINEER LIVING WEBSITES"
       // =====================================================================
       tl.set(s1, { autoAlpha: 1 }, 0)
-        .to(reelFills[0], { scaleX: 1, duration: 2.3, ease: 'none' }, 0.05)
-        .to(seam, { scaleX: 1, opacity: 0.85, duration: 0.65, ease: 'power3.inOut' }, 0.02)
-        .to(seam, { opacity: 0, duration: 0.4, ease: 'power2.out' }, 0.65)
-        .to(st, { gridWeight: 1, flareIntensity: 0.9, duration: 0.95, ease: 'power3.out' }, 0.05)
-        .to(s1Kicker, { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out' }, 0.25)
+        .to(seam, { scaleX: 1, opacity: 0.88, duration: 0.75, ease: 'power3.inOut' }, 0.02)
+        .to(seam, { opacity: 0, duration: 0.45, ease: 'power2.out' }, 0.75)
+        .to(st, { gridWeight: 1, flareIntensity: 0.95, duration: 1.05, ease: 'power3.out' }, 0.05)
+        .to(s1Crest, { scale: 1, opacity: 1, duration: 0.78, ease: 'back.out(1.5)' }, 0.2)
+        .to(s1Kicker, { y: 0, opacity: 1, duration: 0.62, ease: 'power3.out' }, 0.4)
         .to(
           s1Lines,
           {
             yPercent: 0,
             opacity: 1,
             filter: 'blur(0px)',
-            duration: 0.85,
-            stagger: 0.14,
+            duration: 0.95,
+            stagger: 0.16,
             ease: 'power4.out',
           },
-          0.35
+          0.52
         )
-        .to(s1Sub, { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' }, 0.82)
-        // Scene 1 -> Scene 2 cut
+        .to(s1Sub, { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out' }, 1.1)
+        // Generous readable hold (1.85s -> 3.1s), then clean exit
         .to(
           s1,
           {
@@ -610,134 +627,118 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
             scale: 1.04,
             opacity: 0,
             filter: 'blur(8px)',
-            duration: 0.42,
+            duration: 0.48,
             ease: 'power3.in',
           },
-          1.98
+          3.1
         )
-        .set(s1, { autoAlpha: 0 }, 2.42)
-        .to(st, { gridWeight: 0, flareIntensity: 0.25, duration: 0.55, ease: 'power2.inOut' }, 2.0)
+        .set(s1, { autoAlpha: 0 }, 3.6)
+        .to(st, { gridWeight: 0, flareIntensity: 0.25, duration: 0.6, ease: 'power2.inOut' }, 3.12)
 
       // =====================================================================
-      // SCENE 2 (2.35s -> 4.65s): 3D Geodesic Core — 3 Capability Pillars
+      // SCENE 2 (3.55s -> 7.5s): Real Maab Tech Studio Project Worlds in 3D
       // =====================================================================
-      tl.set(s2, { autoAlpha: 1 }, 2.35)
-        .to(reelFills[1], { scaleX: 1, duration: 2.3, ease: 'none' }, 2.35)
-        .to(st, { coreWeight: 1, flareIntensity: 0.65, duration: 0.75, ease: 'power3.out' }, 2.32)
-        .to(s2Kicker, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 2.45)
+      tl.set(s2, { autoAlpha: 1 }, 3.55)
+        .add(() => setScene2Live(true), 3.6)
+        .to(st, { prismWeight: 1, flareIntensity: 0.55, duration: 0.85, ease: 'power3.out' }, 3.5)
+        .to(s2Header, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }, 3.62)
         .to(
           s2Cards,
           {
             y: 0,
             opacity: 1,
             scale: 1,
-            duration: 0.72,
-            stagger: 0.14,
+            rotateY: 0,
+            duration: 0.92,
+            stagger: 0.13,
             ease: 'power4.out',
           },
-          2.55
+          3.8
         )
-        // Scene 2 -> Scene 3 warp cut
+        // Generous readable hold (4.8s -> 7.0s), then warp zoom transition
         .to(
           s2,
           {
             scale: 1.08,
             opacity: 0,
-            filter: 'blur(8px)',
-            duration: 0.42,
+            filter: 'blur(9px)',
+            duration: 0.5,
             ease: 'power3.in',
           },
-          4.25
+          7.0
         )
-        .set(s2, { autoAlpha: 0 }, 4.7)
-        .to(st, { coreWeight: 0, warpSpeed: 1.9, duration: 0.5, ease: 'power2.inOut' }, 4.25)
+        .set(s2, { autoAlpha: 0 }, 7.52)
+        .to(st, { prismWeight: 0, warpSpeed: 2.0, duration: 0.55, ease: 'power2.inOut' }, 7.0)
 
       // =====================================================================
-      // SCENE 3 (4.65s -> 6.9s): Radiant Vortex — Monogram Crest & MAAB Wordmark
+      // SCENE 3 (7.5s -> 11.05s): 3D Geodesic Core + Monogram Crest & MAAB Title
       // =====================================================================
-      tl.set(s3, { autoAlpha: 1 }, 4.65)
-        .to(reelFills[2], { scaleX: 1, duration: 2.25, ease: 'none' }, 4.65)
+      tl.set(s3, { autoAlpha: 1 }, 7.5)
         .to(
           st,
-          { vortexWeight: 1, flareIntensity: 1.1, warpSpeed: 1, duration: 0.75, ease: 'power3.out' },
-          4.62
+          { coreWeight: 1, flareIntensity: 1.05, warpSpeed: 1, duration: 0.85, ease: 'power3.out' },
+          7.48
         )
-        .to(crest, { scale: 1, opacity: 1, duration: 0.72, ease: 'power3.out' }, 4.72)
-        .to(
-          ringMid,
-          { strokeDashoffset: 0, rotation: 90, duration: 0.9, ease: 'power3.inOut' },
-          4.76
-        )
-        .to(ringInner, { scale: 1, opacity: 1, duration: 0.55, ease: 'back.out(1.4)' }, 4.92)
+        .to(crest, { scale: 1, opacity: 1, duration: 0.78, ease: 'power3.out' }, 7.58)
+        .to(ringMid, { strokeDashoffset: 0, rotation: 90, duration: 1.0, ease: 'power3.inOut' }, 7.64)
+        .to(ringInner, { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.4)' }, 7.82)
         .to(
           monogram,
-          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.68, ease: 'power4.out' },
-          4.98
+          { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.75, ease: 'power4.out' },
+          7.9
         )
-        .fromTo(st, { shockwave: 0 }, { shockwave: 1, duration: 1.05, ease: 'power2.out' }, 5.06)
+        .fromTo(st, { shockwave: 0 }, { shockwave: 1, duration: 1.15, ease: 'power2.out' }, 8.0)
         .to(
           chars,
           {
             yPercent: 0,
             opacity: 1,
             filter: 'blur(0px)',
-            duration: 0.78,
-            stagger: 0.065,
+            duration: 0.88,
+            stagger: 0.075,
             ease: 'power4.out',
           },
-          5.22
+          8.18
         )
-        .to(subtitle, { yPercent: 0, opacity: 1, duration: 0.62, ease: 'power3.out' }, 5.62)
-        // Scene 3 -> Scene 4 transition
+        .to(subtitle, { yPercent: 0, opacity: 1, duration: 0.68, ease: 'power3.out' }, 8.65)
+        .to(s3Tags, { y: 0, opacity: 1, duration: 0.68, ease: 'power3.out' }, 8.95)
+        // Generous readable hold (9.5s -> 10.55s), then dissolve into Welcome Board
         .to(
           s3,
           {
-            y: -22,
+            y: -24,
             scale: 0.95,
             opacity: 0,
             filter: 'blur(8px)',
-            duration: 0.44,
+            duration: 0.48,
             ease: 'power3.in',
           },
-          6.48
+          10.58
         )
-        .set(s3, { autoAlpha: 0 }, 6.94)
-        .to(st, { vortexWeight: 0, flareIntensity: 0.35, duration: 0.55, ease: 'power2.inOut' }, 6.5)
+        .set(s3, { autoAlpha: 0 }, 11.08)
+        .to(st, { coreWeight: 0, flareIntensity: 0.35, duration: 0.58, ease: 'power2.inOut' }, 10.6)
 
       // =====================================================================
-      // SCENE 4 (6.9s -> 9.25s): Grand Welcome Board -> Split Shutter Exit
+      // SCENE 4 (11.05s -> 14.4s): Grand Welcome Board -> Split Shutter Reveal
       // =====================================================================
-      tl.set(s4, { autoAlpha: 1 }, 6.9)
-        .to(reelFills[3], { scaleX: 1, duration: 2.3, ease: 'none' }, 6.9)
-        .to(st, { welcomeWeight: 1, flareIntensity: 0.5, duration: 0.85, ease: 'power3.out' }, 6.88)
-        .to(board, { scale: 1, y: 0, opacity: 1, duration: 0.82, ease: 'power4.out' }, 6.96)
+      tl.set(s4, { autoAlpha: 1 }, 11.05)
+        .to(st, { welcomeWeight: 1, flareIntensity: 0.5, duration: 0.9, ease: 'power3.out' }, 11.02)
+        .to(board, { scale: 1, y: 0, opacity: 1, duration: 0.9, ease: 'power4.out' }, 11.12)
         .to(
           boardItems,
-          { y: 0, opacity: 1, duration: 0.65, stagger: 0.09, ease: 'power3.out' },
-          7.16
+          { y: 0, opacity: 1, duration: 0.72, stagger: 0.1, ease: 'power3.out' },
+          11.35
         )
-        .to(boardRule, { scaleX: 1, opacity: 1, duration: 0.65, ease: 'power3.out' }, 7.42)
-        .to(sheen, { x: '130%', duration: 1.25, ease: 'power2.inOut' }, 7.55)
-        // Hold gracefully so the Welcome Board lands, then open cinema shutters
+        .to(boardRule, { scaleX: 1, opacity: 1, duration: 0.7, ease: 'power3.out' }, 11.68)
+        .to(sheen, { x: '135%', duration: 1.45, ease: 'power2.inOut' }, 11.85)
+        // Comfortable full-read hold (~2.5s after board lands), then open studio doors
         .add(() => {
           triggerExit()
-        }, 9.2)
+        }, 14.35)
     }, root)
 
     return () => ctx.revert()
   }, [prefersReducedMotion, triggerExit])
-
-  // Keyboard shortcuts to skip
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
-        e.preventDefault()
-        triggerExit()
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [triggerExit])
 
   if (prefersReducedMotion) return null
 
@@ -764,37 +765,66 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
       {/* Horizon Light Seam */}
       <div className="cine-seam" aria-hidden="true" />
 
-      {/* Stacked 4-Scene Stage */}
+      {/* Pure Full-Bleed 4-Scene Cinema Stage */}
       <div className="cine-stage">
-        {/* SCENE 1: Engineering Statement */}
+        {/* SCENE 1: Opening Signal */}
         <div className="cine-scene cine-scene--1">
-          <span className="cine-kicker">Engineering The Web</span>
+          <div className="cine-s1__crest" aria-hidden="true">
+            <span>M</span>
+          </div>
+          <span className="cine-kicker">Maab Tech Studio Presents</span>
           <div className="cine-mask">
-            <p className="cine-s1__line">Where Code</p>
+            <p className="cine-s1__line">We Engineer</p>
           </div>
           <div className="cine-mask">
-            <p className="cine-s1__line cine-s1__line--italic">Meets Craft.</p>
+            <p className="cine-s1__line cine-s1__line--italic">Living Websites.</p>
           </div>
           <p className="cine-s1__sub">
-            Modern web software, interactive 3D architecture, and stories built to stay.
+            Interactive web software, real-time 3D architecture, and cinema-grade digital worlds.
           </p>
         </div>
 
-        {/* SCENE 2: Capability Pillars */}
-        <div className="cine-scene cine-scene--2">
-          <span className="cine-kicker">What We Build</span>
-          <div className="cine-s2__grid">
-            {PILLARS.map((pillar) => (
-              <div key={pillar.num} className="cine-s2__card">
-                <span className="cine-s2__num">{pillar.num}</span>
-                <h2 className="cine-s2__title">{pillar.title}</h2>
-                <p className="cine-s2__desc">{pillar.desc}</p>
+        {/* SCENE 2: Real Maab Tech Studio Project Worlds */}
+        <div className={`cine-scene cine-scene--2 ${scene2Live ? 'is-live' : ''}`}>
+          <div className="cine-s2__header">
+            <span className="cine-kicker">Signature Interactive Worlds</span>
+            <h2 className="cine-s2__headline">
+              Crafted in <em>3D, Motion &amp; Code</em>
+            </h2>
+          </div>
+
+          <div className="cine-s2__gallery">
+            {FEATURED_WORLDS.map((proj) => (
+              <div
+                key={proj.id}
+                className="cine-proj"
+                style={{
+                  '--proj-accent': proj.accent,
+                  '--proj-glow': proj.glow,
+                }}
+              >
+                <div className="cine-proj__media">
+                  <img
+                    src={proj.image}
+                    alt={`${proj.title} — ${proj.tag}`}
+                    className="cine-proj__img"
+                    loading="eager"
+                    decoding="async"
+                  />
+                  <div className="cine-proj__shade" aria-hidden="true" />
+                  <div className="cine-proj__accent-bar" aria-hidden="true" />
+                  <div className="cine-proj__meta">
+                    <span className="cine-proj__tag">{proj.tag}</span>
+                    <h3 className="cine-proj__title">{proj.title}</h3>
+                    <p className="cine-proj__desc">{proj.desc}</p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* SCENE 3: Monogram Forge & Brand Reveal */}
+        {/* SCENE 3: Geodesic Core & Brand Reveal */}
         <div className="cine-scene cine-scene--3">
           <div className="cine-crest" aria-hidden="true">
             <svg className="cine-crest__svg" viewBox="0 0 140 140">
@@ -823,6 +853,16 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
           <div className="cine-mask">
             <p className="cine-subtitle">Tech Studio</p>
           </div>
+
+          <div className="cine-s3__tags">
+            <span>Web Software</span>
+            <span className="cine-s3__dot" aria-hidden="true" />
+            <span>3D WebGL</span>
+            <span className="cine-s3__dot" aria-hidden="true" />
+            <span>Creative Systems</span>
+            <span className="cine-s3__dot" aria-hidden="true" />
+            <span>Visual Stories</span>
+          </div>
         </div>
 
         {/* SCENE 4: Grand Welcome Board */}
@@ -847,39 +887,17 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
             <div className="cine-welcome-board__rule" aria-hidden="true" />
 
             <p className="cine-welcome-board__copy">
-              Web software, interactive 3D experiences, and thoughtful creative craft —
-              step inside and explore what we build.
+              Step inside our world of high-craft web software, interactive 3D architecture,
+              and stories built to stay.
             </p>
 
             <div className="cine-welcome-board__footer">
               <span className="cine-welcome-board__dot" aria-hidden="true" />
-              <span>Entering Studio</span>
+              <span>Opening Studio Doors</span>
             </div>
           </div>
         </div>
       </div>
-
-      {/* Minimal 4-Scene Cinema Reel Progress */}
-      <div className="cine-reel" aria-hidden="true">
-        {[0, 1, 2, 3].map((idx) => (
-          <span key={idx} className="cine-reel__seg">
-            <span className="cine-reel__fill" />
-          </span>
-        ))}
-      </div>
-
-      {/* Skip Intro Button */}
-      <button
-        type="button"
-        className="cine-skip"
-        onClick={triggerExit}
-        aria-label="Skip cinematic introduction"
-      >
-        <span>Enter Studio</span>
-        <span className="cine-skip__arrow" aria-hidden="true">
-          →
-        </span>
-      </button>
     </div>
   )
 }
