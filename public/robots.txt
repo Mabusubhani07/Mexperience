@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mexperiencestudio.vercel.app/sitemap.xml
+Sitemap: https://maabtechstudio.vercel.app/sitemap.xml
