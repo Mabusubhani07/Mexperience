@@ -110,6 +110,19 @@ export function AuthProvider({ children }) {
     return { data, error }
   }, [])
 
+  const signInWithMagicLink = useCallback(async ({ email }) => {
+    if (!supabase) {
+      return { error: new Error('Supabase Auth is not configured yet in environment variables.') }
+    }
+    return supabase.auth.signInWithOtp({
+      email,
+      options: {
+        emailRedirectTo:
+          typeof window !== 'undefined' ? `${window.location.origin}/` : undefined,
+      },
+    })
+  }, [])
+
   const signInWithGoogle = useCallback(async () => {
     if (!supabase) {
       return { error: new Error('Supabase Auth is not configured yet in environment variables.') }
@@ -139,6 +152,7 @@ export function AuthProvider({ children }) {
       closeAuthModal: () => setAuthModalOpen(false),
       signInWithEmail,
       signUpWithEmail,
+      signInWithMagicLink,
       signInWithGoogle,
       signOut,
       logActivity,
@@ -150,6 +164,7 @@ export function AuthProvider({ children }) {
       authModalOpen,
       signInWithEmail,
       signUpWithEmail,
+      signInWithMagicLink,
       signInWithGoogle,
       signOut,
       logActivity,

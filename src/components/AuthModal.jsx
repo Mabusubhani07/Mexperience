@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Lock, LogIn, Mail, User, UserPlus, X } from 'lucide-react'
+import { Lock, LogIn, Mail, Sparkles, User, UserPlus, X } from 'lucide-react'
 import { useAuth } from '../context/useAuth'
+import { supabasePublishableKey, supabaseUrl } from '../lib/supabaseClient'
 
 export default function AuthModal() {
   const {
@@ -9,14 +10,16 @@ export default function AuthModal() {
     isSupabaseConfigured,
     signInWithEmail,
     signUpWithEmail,
+    signInWithMagicLink,
     signInWithGoogle,
   } = useAuth()
 
-  const [mode, setMode] = useState('signin')
+  const [mode, setMode] = useState('signin') // 'signin' | 'signup' | 'magic'
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [googleEnabled, setGoogleEnabled] = useState(false)
   const [feedback, setFeedback] = useState({ type: '', text: '' })
 
   useEffect(() => {
@@ -28,6 +31,25 @@ export default function AuthModal() {
     return () => window.removeEventListener('keydown', onKey)
   }, [authModalOpen, closeAuthModal])
 
+  // Auto-detect whether Google OAuth is enabled in Supabase so visitors never hit a 400 error
+  useEffect(() => {
+    if (!authModalOpen || !isSupabaseConfigured) return undefined
+    let active = true
+    fetch(`${supabaseUrl}/auth/v1/settings`, {
+      headers: { apikey: supabasePublishableKey },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data?.external) {
+          setGoogleEnabled(Boolean(data.external.google))
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [authModalOpen, isSupabaseConfigured])
+
   if (!authModalOpen) return null
 
   const handleSubmit = async (e) => {
@@ -35,8 +57,12 @@ export default function AuthModal() {
     setFeedback({ type: '', text: '' })
 
     const cleanEmail = email.trim()
-    if (!cleanEmail || !password) {
-      setFeedback({ type: 'error', text: 'Please enter both email and password.' })
+    if (!cleanEmail) {
+      setFeedback({ type: 'error', text: 'Please enter your email address.' })
+      return
+    }
+    if (mode !== 'magic' && !password) {
+      setFeedback({ type: 'error', text: 'Please enter your password.' })
       return
     }
     if (mode === 'signup' && password.length < 6) {
@@ -46,7 +72,17 @@ export default function AuthModal() {
 
     setSubmitting(true)
     try {
-      if (mode === 'signin') {
+      if (mode === 'magic') {
+        const { error } = await signInWithMagicLink({ email: cleanEmail })
+        if (error) {
+          setFeedback({ type: 'error', text: error.message || 'Could not send sign-in link.' })
+        } else {
+          setFeedback({
+            type: 'success',
+            text: `Sign-in link sent to ${cleanEmail}. Open your inbox and click the link to sign in.`,
+          })
+        }
+      } else if (mode === 'signin') {
         const { error } = await signInWithEmail({ email: cleanEmail, password })
         if (error) {
           setFeedback({ type: 'error', text: error.message || 'Invalid login credentials.' })
@@ -142,91 +178,121 @@ export default function AuthModal() {
             marginBottom: '0.35rem',
           }}
         >
-          {mode === 'signin' ? 'Sign In' : 'Create Account'}
-        </h2>
-        <p style={{ fontSize: '0.88rem', color: 'var(--muted)', marginBottom: '1.35rem' }}>
           {mode === 'signin'
-            ? 'Sign in with your verified account to continue.'
-            : 'Create a real account to access Maab Tech Studio.'}
+            ? 'Sign In'
+            : mode === 'signup'
+              ? 'Create Account'
+              : 'Email Sign-In Link'}
+        </h2>
+        <p style={{ fontSize: '0.88rem', color: 'var(--muted)', marginBottom: '1.25rem' }}>
+          {mode === 'signin'
+            ? 'Sign in with your verified email account to continue.'
+            : mode === 'signup'
+              ? 'Create a real account to access Maab Tech Studio.'
+              : 'Enter your email and we will send a 1-click sign-in link.'}
         </p>
 
-        {!isSupabaseConfigured ? (
-          <div
-            style={{
-              padding: '0.9rem 1rem',
-              borderRadius: '10px',
-              background: 'rgba(166, 88, 48, 0.1)',
-              border: '1px solid rgba(166, 88, 48, 0.35)',
-              fontSize: '0.82rem',
-              color: 'var(--text)',
-              marginBottom: '1rem',
-              lineHeight: 1.55,
-            }}
-          >
-            <strong>Setup required:</strong> Add <code>VITE_SUPABASE_URL</code> and{' '}
-            <code>VITE_SUPABASE_ANON_KEY</code> in your Vercel Environment Variables to activate
-            live authentication.
-          </div>
-        ) : null}
-
-        <button
-          type="button"
-          onClick={handleGoogle}
-          disabled={!isSupabaseConfigured || submitting}
-          style={{
-            width: '100%',
-            padding: '0.78rem 1rem',
-            borderRadius: '10px',
-            border: '1px solid var(--border-strong)',
-            background: '#ffffff',
-            color: '#1c1815',
-            fontWeight: 600,
-            fontSize: '0.88rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '0.55rem',
-            marginBottom: '1rem',
-            opacity: !isSupabaseConfigured ? 0.55 : 1,
-          }}
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              fill="#4285F4"
-              d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"
-            />
-            <path
-              fill="#34A853"
-              d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.15-4.05 1.15-3.12 0-5.76-2.11-6.7-4.94H1.29v3.09A12 12 0 0 0 12 24Z"
-            />
-            <path
-              fill="#FBBC05"
-              d="M5.3 14.3a7.18 7.18 0 0 1 0-4.6V6.61H1.29a12 12 0 0 0 0 10.78l4.01-3.09Z"
-            />
-            <path
-              fill="#EA4335"
-              d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.61l4.01 3.09c.94-2.83 3.58-4.94 6.7-4.94Z"
-            />
-          </svg>
-          <span>Continue with Google</span>
-        </button>
-
+        {/* Mode Switcher */}
         <div
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.75rem',
-            margin: '0.85rem 0 1rem',
-            fontSize: '0.72rem',
-            letterSpacing: '0.16em',
-            textTransform: 'uppercase',
-            color: 'var(--muted)',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: '0.35rem',
+            padding: '0.28rem',
+            borderRadius: '10px',
+            background: 'var(--bg)',
+            border: '1px solid var(--border)',
+            marginBottom: '1.1rem',
           }}
         >
-          <span style={{ flex: 1, height: '1px', background: 'var(--border)' }} />
-          <span>or with email</span>
-          <span style={{ flex: 1, height: '1px', background: 'var(--border)' }} />
+          {[
+            { id: 'signin', label: 'Sign In' },
+            { id: 'signup', label: 'Sign Up' },
+            { id: 'magic', label: 'Magic Link' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                setMode(tab.id)
+                setFeedback({ type: '', text: '' })
+              }}
+              style={{
+                padding: '0.45rem 0.5rem',
+                borderRadius: '7px',
+                fontSize: '0.78rem',
+                fontWeight: 600,
+                background: mode === tab.id ? 'var(--text)' : 'transparent',
+                color: mode === tab.id ? 'var(--bg)' : 'var(--muted)',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
+
+        {googleEnabled ? (
+          <>
+            <button
+              type="button"
+              onClick={handleGoogle}
+              disabled={!isSupabaseConfigured || submitting}
+              style={{
+                width: '100%',
+                padding: '0.78rem 1rem',
+                borderRadius: '10px',
+                border: '1px solid var(--border-strong)',
+                background: '#ffffff',
+                color: '#1c1815',
+                fontWeight: 600,
+                fontSize: '0.88rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '0.55rem',
+                marginBottom: '0.9rem',
+              }}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#4285F4"
+                  d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.15-4.05 1.15-3.12 0-5.76-2.11-6.7-4.94H1.29v3.09A12 12 0 0 0 12 24Z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.3 14.3a7.18 7.18 0 0 1 0-4.6V6.61H1.29a12 12 0 0 0 0 10.78l4.01-3.09Z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.61l4.01 3.09c.94-2.83 3.58-4.94 6.7-4.94Z"
+                />
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.75rem',
+                margin: '0.75rem 0 0.9rem',
+                fontSize: '0.72rem',
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                color: 'var(--muted)',
+              }}
+            >
+              <span style={{ flex: 1, height: '1px', background: 'var(--border)' }} />
+              <span>or with email</span>
+              <span style={{ flex: 1, height: '1px', background: 'var(--border)' }} />
+            </div>
+          </>
+        ) : null}
 
         <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '0.85rem' }}>
           {mode === 'signup' ? (
@@ -292,37 +358,39 @@ export default function AuthModal() {
             </div>
           </label>
 
-          <label style={{ display: 'grid', gap: '0.35rem', fontSize: '0.8rem', fontWeight: 500 }}>
-            <span>Password</span>
-            <div style={{ position: 'relative' }}>
-              <Lock
-                size={15}
-                style={{
-                  position: 'absolute',
-                  left: '0.85rem',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  color: 'var(--muted)',
-                }}
-              />
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                required
-                minLength={6}
-                autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-                style={{
-                  width: '100%',
-                  padding: '0.72rem 0.85rem 0.72rem 2.4rem',
-                  borderRadius: '10px',
-                  border: '1px solid var(--border-strong)',
-                  background: 'var(--bg)',
-                }}
-              />
-            </div>
-          </label>
+          {mode !== 'magic' ? (
+            <label style={{ display: 'grid', gap: '0.35rem', fontSize: '0.8rem', fontWeight: 500 }}>
+              <span>Password</span>
+              <div style={{ position: 'relative' }}>
+                <Lock
+                  size={15}
+                  style={{
+                    position: 'absolute',
+                    left: '0.85rem',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    color: 'var(--muted)',
+                  }}
+                />
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  required
+                  minLength={6}
+                  autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
+                  style={{
+                    width: '100%',
+                    padding: '0.72rem 0.85rem 0.72rem 2.4rem',
+                    borderRadius: '10px',
+                    border: '1px solid var(--border-strong)',
+                    background: 'var(--bg)',
+                  }}
+                />
+              </div>
+            </label>
+          ) : null}
 
           {feedback.text ? (
             <div
@@ -352,55 +420,24 @@ export default function AuthModal() {
             className="mx-btn mx-btn--primary"
             style={{ width: '100%', justifyContent: 'center', marginTop: '0.25rem' }}
           >
-            {mode === 'signin' ? <LogIn size={16} /> : <UserPlus size={16} />}
+            {mode === 'signin' ? (
+              <LogIn size={16} />
+            ) : mode === 'signup' ? (
+              <UserPlus size={16} />
+            ) : (
+              <Sparkles size={16} />
+            )}
             <span>
               {submitting
                 ? 'Please wait...'
                 : mode === 'signin'
                   ? 'Sign In'
-                  : 'Create Account'}
+                  : mode === 'signup'
+                    ? 'Create Account'
+                    : 'Send 1-Click Sign-In Link'}
             </span>
           </button>
         </form>
-
-        <div
-          style={{
-            marginTop: '1.15rem',
-            textAlign: 'center',
-            fontSize: '0.84rem',
-            color: 'var(--muted)',
-          }}
-        >
-          {mode === 'signin' ? (
-            <>
-              New here?{' '}
-              <button
-                type="button"
-                onClick={() => {
-                  setMode('signup')
-                  setFeedback({ type: '', text: '' })
-                }}
-                style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'underline' }}
-              >
-                Create an account
-              </button>
-            </>
-          ) : (
-            <>
-              Already have an account?{' '}
-              <button
-                type="button"
-                onClick={() => {
-                  setMode('signin')
-                  setFeedback({ type: '', text: '' })
-                }}
-                style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'underline' }}
-              >
-                Sign in
-              </button>
-            </>
-          )}
-        </div>
       </div>
     </div>
   )
