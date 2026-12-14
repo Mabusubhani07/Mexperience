@@ -1,5 +1,6 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { AuthProvider } from './context/AuthContext'
 import { useAuth } from './context/useAuth'
 import AuthModal from './components/AuthModal'
@@ -23,6 +24,8 @@ import { NAV_LINKS, SERVICES_DATA } from './data/studioData'
 
 const ShowcaseRouter = lazy(() => import('./showcase/ShowcaseRouter'))
 
+const INTRO_SEEN_KEY = 'maab_intro_seen_for'
+
 const isShowcaseRoute = (path) => path.startsWith('/samples')
 const isAdminRoute = (path) => path.startsWith('/admin')
 
@@ -36,25 +39,44 @@ const CATEGORY_TO_SERVICE = {
   'Creative Direction': SERVICES_DATA[7].title,
 }
 
-function AppContent() {
-  const { user, logActivity } = useAuth()
+function hasSeenIntroThisSession(userId) {
+  if (!userId || typeof window === 'undefined') return false
+  try {
+    return window.sessionStorage.getItem(INTRO_SEEN_KEY) === userId
+  } catch {
+    return false
+  }
+}
+
+function markIntroSeenThisSession(userId) {
+  if (!userId || typeof window === 'undefined') return
+  try {
+    window.sessionStorage.setItem(INTRO_SEEN_KEY, userId)
+  } catch {
+    // Ignore private-mode storage errors
+  }
+}
+
+function SignedInStudio({ user, logActivity }) {
   const [pathname, setPathname] = useState(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
   )
-  const [showIntro, setShowIntro] = useState(() =>
-    typeof window !== 'undefined'
-      ? !isShowcaseRoute(window.location.pathname) && !isAdminRoute(window.location.pathname)
-      : true
-  )
-  const [heroReady, setHeroReady] = useState(() =>
-    typeof window !== 'undefined'
-      ? isShowcaseRoute(window.location.pathname) || isAdminRoute(window.location.pathname)
-      : false
-  )
+
+  // Play the cinematic intro strictly ONCE after login (never on /admin, /samples, or page reloads)
+  const [showIntro, setShowIntro] = useState(() => {
+    const path = typeof window !== 'undefined' ? window.location.pathname : '/'
+    if (isShowcaseRoute(path) || isAdminRoute(path)) return false
+    if (hasSeenIntroThisSession(user.id)) return false
+    markIntroSeenThisSession(user.id)
+    return true
+  })
+
+  const [heroReady, setHeroReady] = useState(() => !showIntro)
   const [activeSection, setActiveSection] = useState('home')
   const [selectedService, setSelectedService] = useState(null)
   const [selectedProject, setSelectedProject] = useState(null)
   const [enquiryService, setEnquiryService] = useState(SERVICES_DATA[0].title)
+  const loggedSectionsRef = useRef(new Set())
 
   const navigatePath = useCallback((nextPath) => {
     if (typeof window === 'undefined') return
@@ -95,20 +117,21 @@ function AppContent() {
     [handleNavigate]
   )
 
-  // Track active navigation link via IntersectionObserver
+  // Only attach scroll observer after intro completes so scrolling stays 60fps smooth
   useEffect(() => {
-    if (isShowcaseRoute(pathname)) return
+    if (showIntro || isShowcaseRoute(pathname) || isAdminRoute(pathname)) return undefined
     const ids = NAV_LINKS.map((l) => l.id)
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean)
-    if (!sections.length) return
+    if (!sections.length) return undefined
 
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible[0]?.target?.id) {
-          setActiveSection(visible[0].target.id)
+        const nextId = visible[0]?.target?.id
+        if (nextId) {
+          setActiveSection((prev) => (prev === nextId ? prev : nextId))
         }
       },
       { rootMargin: '-32% 0px -48% 0px', threshold: [0.1, 0.35, 0.6] }
@@ -116,45 +139,59 @@ function AppContent() {
 
     sections.forEach((sec) => observer.observe(sec))
     return () => observer.disconnect()
-  }, [pathname])
+  }, [pathname, showIntro])
 
   const handleIntroRevealStart = useCallback(() => {
     setHeroReady(true)
   }, [])
 
   const handleIntroComplete = useCallback(() => {
+    markIntroSeenThisSession(user.id)
+    document.documentElement.style.overflow = ''
+    document.body.style.overflow = ''
     setHeroReady(true)
     setShowIntro(false)
-  }, [])
+    window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh()
+    })
+  }, [user.id])
 
-  // Log page / sample views for signed-in visitors so owner can see what each user viewed
+  // Log route / sample visits once per navigation
   useEffect(() => {
-    if (!user || isAdminRoute(pathname)) return
+    if (isAdminRoute(pathname)) return
     const isSample = isShowcaseRoute(pathname)
     logActivity({
       eventType: isSample ? 'sample_view' : 'page_view',
       pagePath: pathname,
       detail: isSample ? `Opened ${pathname}` : 'Viewed studio homepage',
     })
-  }, [user, pathname, logActivity])
+  }, [pathname, logActivity])
 
-  // Log section visits on homepage for signed-in visitors
+  // Debounced & deduplicated section logging so scrolling never causes network/render jank
   useEffect(() => {
-    if (!user || isShowcaseRoute(pathname) || isAdminRoute(pathname) || !activeSection) return
-    logActivity({
-      eventType: 'section_view',
-      pagePath: `/#${activeSection}`,
-      detail: `Viewed ${activeSection} section`,
-    })
-  }, [user, pathname, activeSection, logActivity])
+    if (showIntro || isShowcaseRoute(pathname) || isAdminRoute(pathname) || !activeSection) {
+      return undefined
+    }
+    if (loggedSectionsRef.current.has(activeSection)) return undefined
+
+    const timer = window.setTimeout(() => {
+      loggedSectionsRef.current.add(activeSection)
+      logActivity({
+        eventType: 'section_view',
+        pagePath: `/#${activeSection}`,
+        detail: `Viewed ${activeSection} section`,
+      })
+    }, 1000)
+
+    return () => window.clearTimeout(timer)
+  }, [pathname, activeSection, showIntro, logActivity])
 
   const inShowcase = isShowcaseRoute(pathname)
   const inAdmin = isAdminRoute(pathname)
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <CustomCursor />
-      <AuthModal />
 
       {inAdmin ? (
         <AdminDashboard onBackHome={() => navigatePath('/')} />
@@ -180,12 +217,12 @@ function AppContent() {
         </Suspense>
       ) : (
         <>
-          {showIntro && (
+          {showIntro ? (
             <CinematicIntro
               onRevealStart={handleIntroRevealStart}
               onComplete={handleIntroComplete}
             />
-          )}
+          ) : null}
 
           <FilmAtmosphere />
 
@@ -198,22 +235,28 @@ function AppContent() {
 
           <main id="main-content">
             <HeroSection onNavigate={handleNavigate} introReady={heroReady} />
-            <AboutSection />
-            <ServicesSection onSelectService={setSelectedService} />
-            <PortfolioSection onSelectProject={setSelectedProject} />
-            <ProcessSection />
-            <ExperimentalSection />
-            <WhySection />
-            <ContactSection
-              selectedService={enquiryService}
-              onServiceChange={setEnquiryService}
-            />
+            {!showIntro ? (
+              <>
+                <AboutSection />
+                <ServicesSection onSelectService={setSelectedService} />
+                <PortfolioSection onSelectProject={setSelectedProject} />
+                <ProcessSection />
+                <ExperimentalSection />
+                <WhySection />
+                <ContactSection
+                  selectedService={enquiryService}
+                  onServiceChange={setEnquiryService}
+                />
+              </>
+            ) : null}
           </main>
 
-          <Footer
-            onNavigate={handleNavigate}
-            onOpenShowcase={() => navigatePath('/samples')}
-          />
+          {!showIntro ? (
+            <Footer
+              onNavigate={handleNavigate}
+              onOpenShowcase={() => navigatePath('/samples')}
+            />
+          ) : null}
 
           <ServiceModal
             service={selectedService}
@@ -228,14 +271,52 @@ function AppContent() {
           />
         </>
       )}
-    </MotionConfig>
+    </>
   )
+}
+
+function AppContent() {
+  const { user, loading, logActivity } = useAuth()
+
+  if (loading) {
+    return (
+      <div
+        style={{
+          minHeight: '100svh',
+          display: 'grid',
+          placeItems: 'center',
+          background: 'var(--bg)',
+          color: 'var(--text)',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <span className="mx-wordmark__emblem" aria-hidden="true">
+            M
+          </span>
+          <span className="mx-wordmark__text">
+            <span className="mx-wordmark__primary">MAAB</span>
+            <span className="mx-wordmark__sub">Tech Studio</span>
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  // Gate entry: require real sign-in BEFORE playing the cinematic intro or entering the studio
+  if (!user) {
+    return <AuthModal fullPage />
+  }
+
+  // Keyed by user.id so a fresh sign-in gets a clean studio mount & single intro play
+  return <SignedInStudio key={user.id} user={user} logActivity={logActivity} />
 }
 
 export default function App() {
   return (
-    <AuthProvider>
-      <AppContent />
-    </AuthProvider>
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </MotionConfig>
   )
 }

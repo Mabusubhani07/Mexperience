@@ -2,11 +2,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { isSupabaseConfigured, STUDIO_OWNER_EMAIL, supabase } from '../lib/supabaseClient'
 import { AuthContext } from './useAuth'
 
+const INTRO_SEEN_KEY = 'maab_intro_seen_for'
+
+function isSameUser(prev, next) {
+  if (!prev && !next) return true
+  if (!prev || !next) return false
+  return prev.id === next.id && prev.email === next.email
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(isSupabaseConfigured)
   const [authModalOpen, setAuthModalOpen] = useState(false)
+  const userRef = useRef(null)
   const lastLoggedRef = useRef({ key: '', ts: 0 })
+  const signedInLoggedRef = useRef(null)
 
   const isOwner = Boolean(
     user?.email && user.email.trim().toLowerCase() === STUDIO_OWNER_EMAIL
@@ -14,13 +24,13 @@ export function AuthProvider({ children }) {
 
   const logActivity = useCallback(
     async ({ eventType = 'page_view', pagePath = '/', detail = '' }, overrideUser = null) => {
-      const targetUser = overrideUser || user
+      const targetUser = overrideUser || userRef.current
       if (!supabase || !targetUser) return
 
-      // Deduplicate rapid identical events within 8 seconds
+      // Deduplicate identical events within 15 seconds so scrolling/re-renders never spam requests
       const dedupeKey = `${targetUser.id}:${eventType}:${pagePath}:${detail}`
       const now = Date.now()
-      if (lastLoggedRef.current.key === dedupeKey && now - lastLoggedRef.current.ts < 8000) {
+      if (lastLoggedRef.current.key === dedupeKey && now - lastLoggedRef.current.ts < 15000) {
         return
       }
       lastLoggedRef.current = { key: dedupeKey, ts: now }
@@ -45,7 +55,7 @@ export function AuthProvider({ children }) {
         // Silent fail so tracking never interrupts browsing
       }
     },
-    [user]
+    []
   )
 
   useEffect(() => {
@@ -53,18 +63,45 @@ export function AuthProvider({ children }) {
 
     let active = true
 
+    const applySessionUser = (nextUser) => {
+      userRef.current = nextUser
+      setUser((prev) => (isSameUser(prev, nextUser) ? prev : nextUser))
+    }
+
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return
       const sessionUser = data?.session?.user || null
-      setUser(sessionUser)
+      applySessionUser(sessionUser)
       setLoading(false)
+
+      // Strip OAuth #access_token hash cleanly so scrolling and routing stay spotless
+      if (
+        sessionUser &&
+        typeof window !== 'undefined' &&
+        (window.location.hash.includes('access_token=') ||
+          window.location.search.includes('code='))
+      ) {
+        window.history.replaceState({}, document.title, window.location.pathname)
+      }
     })
 
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
       if (!active) return
       const nextUser = session?.user || null
-      setUser(nextUser)
-      if (event === 'SIGNED_IN' && nextUser) {
+      applySessionUser(nextUser)
+      setLoading(false)
+
+      if (
+        nextUser &&
+        typeof window !== 'undefined' &&
+        (window.location.hash.includes('access_token=') ||
+          window.location.search.includes('code='))
+      ) {
+        window.history.replaceState({}, document.title, window.location.pathname)
+      }
+
+      if (event === 'SIGNED_IN' && nextUser && signedInLoggedRef.current !== nextUser.id) {
+        signedInLoggedRef.current = nextUser.id
         logActivity(
           {
             eventType: 'sign_in',
@@ -73,6 +110,10 @@ export function AuthProvider({ children }) {
           },
           nextUser
         )
+      }
+
+      if (event === 'SIGNED_OUT') {
+        signedInLoggedRef.current = null
       }
     })
 
@@ -137,9 +178,19 @@ export function AuthProvider({ children }) {
 
   const signOut = useCallback(async () => {
     if (!supabase) return
+    try {
+      window.sessionStorage.removeItem(INTRO_SEEN_KEY)
+    } catch {
+      // Ignore storage errors
+    }
+    signedInLoggedRef.current = null
     await supabase.auth.signOut()
+    userRef.current = null
     setUser(null)
   }, [])
+
+  const openAuthModal = useCallback(() => setAuthModalOpen(true), [])
+  const closeAuthModal = useCallback(() => setAuthModalOpen(false), [])
 
   const value = useMemo(
     () => ({
@@ -148,8 +199,8 @@ export function AuthProvider({ children }) {
       isOwner,
       isSupabaseConfigured,
       authModalOpen,
-      openAuthModal: () => setAuthModalOpen(true),
-      closeAuthModal: () => setAuthModalOpen(false),
+      openAuthModal,
+      closeAuthModal,
       signInWithEmail,
       signUpWithEmail,
       signInWithMagicLink,
@@ -162,6 +213,8 @@ export function AuthProvider({ children }) {
       loading,
       isOwner,
       authModalOpen,
+      openAuthModal,
+      closeAuthModal,
       signInWithEmail,
       signUpWithEmail,
       signInWithMagicLink,

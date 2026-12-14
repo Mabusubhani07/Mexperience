@@ -3,7 +3,7 @@ import { Lock, LogIn, Mail, Sparkles, User, UserPlus, X } from 'lucide-react'
 import { useAuth } from '../context/useAuth'
 import { supabasePublishableKey, supabaseUrl } from '../lib/supabaseClient'
 
-export default function AuthModal() {
+export default function AuthModal({ fullPage = false }) {
   const {
     authModalOpen,
     closeAuthModal,
@@ -14,26 +14,28 @@ export default function AuthModal() {
     signInWithGoogle,
   } = useAuth()
 
+  const isVisible = fullPage || authModalOpen
+
   const [mode, setMode] = useState('signin') // 'signin' | 'signup' | 'magic'
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [googleEnabled, setGoogleEnabled] = useState(false)
+  const [googleEnabled, setGoogleEnabled] = useState(true)
   const [feedback, setFeedback] = useState({ type: '', text: '' })
 
   useEffect(() => {
-    if (!authModalOpen) return undefined
+    if (!isVisible || fullPage) return undefined
     const onKey = (e) => {
       if (e.key === 'Escape') closeAuthModal()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [authModalOpen, closeAuthModal])
+  }, [isVisible, fullPage, closeAuthModal])
 
-  // Auto-detect whether Google OAuth is enabled in Supabase so visitors never hit a 400 error
+  // Auto-detect whether Google OAuth is enabled in Supabase
   useEffect(() => {
-    if (!authModalOpen || !isSupabaseConfigured) return undefined
+    if (!isVisible || !isSupabaseConfigured) return undefined
     let active = true
     fetch(`${supabaseUrl}/auth/v1/settings`, {
       headers: { apikey: supabasePublishableKey },
@@ -48,9 +50,9 @@ export default function AuthModal() {
     return () => {
       active = false
     }
-  }, [authModalOpen, isSupabaseConfigured])
+  }, [isVisible, isSupabaseConfigured])
 
-  if (!authModalOpen) return null
+  if (!isVisible) return null
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -79,7 +81,7 @@ export default function AuthModal() {
         } else {
           setFeedback({
             type: 'success',
-            text: `Sign-in link sent to ${cleanEmail}. Open your inbox and click the link to sign in.`,
+            text: `Sign-in link sent to ${cleanEmail}. Open your inbox and click the link to enter.`,
           })
         }
       } else if (mode === 'signin') {
@@ -109,86 +111,127 @@ export default function AuthModal() {
 
   const handleGoogle = async () => {
     setFeedback({ type: '', text: '' })
+    setSubmitting(true)
     const { error } = await signInWithGoogle()
     if (error) {
+      setSubmitting(false)
       setFeedback({ type: 'error', text: error.message || 'Google sign-in could not start.' })
     }
   }
 
   return (
     <div
-      className="mx-modal-backdrop"
-      role="dialog"
-      aria-modal="true"
+      className={fullPage ? 'mx-login-gate' : 'mx-modal-backdrop'}
+      role={fullPage ? 'main' : 'dialog'}
+      aria-modal={fullPage ? undefined : 'true'}
       aria-label="Sign in to Maab Tech Studio"
       onClick={(e) => {
-        if (e.target === e.currentTarget) closeAuthModal()
+        if (!fullPage && e.target === e.currentTarget) closeAuthModal()
       }}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 96,
-        background: 'rgba(20, 16, 14, 0.72)',
-        backdropFilter: 'blur(8px)',
-        display: 'grid',
-        placeItems: 'center',
-        padding: '1.25rem',
-      }}
+      style={
+        fullPage
+          ? {
+              minHeight: '100svh',
+              width: '100%',
+              background: 'var(--bg)',
+              color: 'var(--text)',
+              display: 'grid',
+              placeItems: 'center',
+              padding: 'clamp(1.25rem, 4vw, 2.5rem)',
+            }
+          : {
+              position: 'fixed',
+              inset: 0,
+              zIndex: 96,
+              background: 'rgba(20, 16, 14, 0.72)',
+              backdropFilter: 'blur(8px)',
+              display: 'grid',
+              placeItems: 'center',
+              padding: '1.25rem',
+            }
+      }
     >
       <div
         style={{
           position: 'relative',
-          width: 'min(440px, 100%)',
+          width: 'min(450px, 100%)',
           background: 'var(--surface)',
           color: 'var(--text)',
           border: '1px solid var(--border-strong)',
           borderRadius: '18px',
-          padding: 'clamp(1.6rem, 4vw, 2.25rem)',
-          boxShadow: '0 28px 80px rgba(0, 0, 0, 0.35)',
+          padding: 'clamp(1.75rem, 4.5vw, 2.5rem)',
+          boxShadow: fullPage
+            ? '0 24px 64px rgba(28, 24, 21, 0.08)'
+            : '0 28px 80px rgba(0, 0, 0, 0.35)',
         }}
       >
-        <button
-          type="button"
-          onClick={closeAuthModal}
-          aria-label="Close sign in dialog"
-          style={{
-            position: 'absolute',
-            top: '1rem',
-            right: '1rem',
-            width: '34px',
-            height: '34px',
-            borderRadius: '50%',
-            border: '1px solid var(--border)',
-            display: 'grid',
-            placeItems: 'center',
-            color: 'var(--text)',
-          }}
-        >
-          <X size={16} />
-        </button>
+        {!fullPage ? (
+          <button
+            type="button"
+            onClick={closeAuthModal}
+            aria-label="Close sign in dialog"
+            style={{
+              position: 'absolute',
+              top: '1rem',
+              right: '1rem',
+              width: '34px',
+              height: '34px',
+              borderRadius: '50%',
+              border: '1px solid var(--border)',
+              display: 'grid',
+              placeItems: 'center',
+              color: 'var(--text)',
+            }}
+          >
+            <X size={16} />
+          </button>
+        ) : null}
 
-        <span className="mx-eyebrow" style={{ marginBottom: '0.65rem' }}>
-          Maab Tech Studio Account
-        </span>
-        <h2
+        {fullPage ? (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.75rem',
+              marginBottom: '1.35rem',
+              paddingBottom: '1.15rem',
+              borderBottom: '1px solid var(--border)',
+            }}
+          >
+            <span className="mx-wordmark__emblem" aria-hidden="true">
+              M
+            </span>
+            <span className="mx-wordmark__text">
+              <span className="mx-wordmark__primary">MAAB</span>
+              <span className="mx-wordmark__sub">Tech Studio</span>
+            </span>
+          </div>
+        ) : (
+          <span className="mx-eyebrow" style={{ marginBottom: '0.65rem' }}>
+            Maab Tech Studio Account
+          </span>
+        )}
+
+        <h1
           style={{
             fontFamily: 'var(--font-serif)',
-            fontSize: '1.75rem',
+            fontSize: 'clamp(1.65rem, 3.2vw, 2rem)',
             fontWeight: 500,
             marginBottom: '0.35rem',
+            lineHeight: 1.15,
           }}
         >
           {mode === 'signin'
-            ? 'Sign In'
+            ? 'Sign In to Enter'
             : mode === 'signup'
-              ? 'Create Account'
+              ? 'Create Your Account'
               : 'Email Sign-In Link'}
-        </h2>
+        </h1>
         <p style={{ fontSize: '0.88rem', color: 'var(--muted)', marginBottom: '1.25rem' }}>
           {mode === 'signin'
-            ? 'Sign in with your verified email account to continue.'
+            ? 'Verify with Google or email to enter Maab Tech Studio.'
             : mode === 'signup'
-              ? 'Create a real account to access Maab Tech Studio.'
+              ? 'Create a verified account to explore Maab Tech Studio.'
               : 'Enter your email and we will send a 1-click sign-in link.'}
         </p>
 
@@ -240,7 +283,7 @@ export default function AuthModal() {
               disabled={!isSupabaseConfigured || submitting}
               style={{
                 width: '100%',
-                padding: '0.78rem 1rem',
+                padding: '0.82rem 1rem',
                 borderRadius: '10px',
                 border: '1px solid var(--border-strong)',
                 background: '#ffffff',
@@ -252,6 +295,7 @@ export default function AuthModal() {
                 justifyContent: 'center',
                 gap: '0.55rem',
                 marginBottom: '0.9rem',
+                cursor: submitting ? 'wait' : 'pointer',
               }}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
@@ -272,7 +316,7 @@ export default function AuthModal() {
                   d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.61l4.01 3.09c.94-2.83 3.58-4.94 6.7-4.94Z"
                 />
               </svg>
-              <span>Continue with Google</span>
+              <span>{submitting ? 'Connecting to Google...' : 'Continue with Google'}</span>
             </button>
 
             <div

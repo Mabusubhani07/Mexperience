@@ -19,15 +19,13 @@ export default function CinematicIntro({ onRevealStart, onComplete }) {
   const hasExitedRef = useRef(false)
   const [isExiting, setIsExiting] = useState(false)
 
-  // Lock page scrolling during the unskippable intro
+  // Lock page scrolling during the unskippable intro, always unlock cleanly on exit
   useEffect(() => {
-    const prevHtmlOverflow = document.documentElement.style.overflow
-    const prevBodyOverflow = document.body.style.overflow
     document.documentElement.style.overflow = 'hidden'
     document.body.style.overflow = 'hidden'
     return () => {
-      document.documentElement.style.overflow = prevHtmlOverflow
-      document.body.style.overflow = prevBodyOverflow
+      document.documentElement.style.overflow = ''
+      document.body.style.overflow = ''
     }
   }, [])
 
