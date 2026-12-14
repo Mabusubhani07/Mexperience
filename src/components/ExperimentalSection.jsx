@@ -11,31 +11,31 @@ const ExperimentalCanvas3D = lazy(() => import('./ExperimentalCanvas3D'))
 
 const EXPERIMENTAL_ACTS = [
   {
-    id: 'writing',
-    code: 'ACT I · THE WRITTEN WORD',
-    label: '01 Writing',
-    kicker: 'FIRST THOUGHT → STORY BLUEPRINT',
-    title: 'An Idea Finds Its Voice On Paper.',
+    id: 'architecture',
+    code: 'ACT I · CODE & ARCHITECTURE',
+    label: '01 Architecture',
+    kicker: 'BLANK EDITOR → CLEAN SYSTEMS',
+    title: 'Software Shaped Around Real People.',
     description:
-      'Like a quiet courtyard evening by warm lamplight, every project begins with honest words—shaping rhythm, emotion, and narrative structure before a camera ever rolls.',
+      'Every project begins with structure — stripping away bloated templates to build fast, reliable, custom-coded websites and web software from first principles.',
   },
   {
-    id: 'photography',
-    code: 'ACT II · STILL LIGHT',
-    label: '02 Photography',
-    kicker: 'NATURAL LIGHT → HUMAN STILLNESS',
-    title: 'Atmosphere Held Inside The Frame.',
+    id: 'interactive',
+    code: 'ACT II · INTERACTIVE 3D',
+    label: '02 Interactive 3D',
+    kicker: 'WEBGL & PHYSICS → TACTILE DEPTH',
+    title: 'Interfaces That Respond Like Physical Objects.',
     description:
-      'From Udaipur’s amber twilight over water to early morning fog, we study how natural Indian light holds silence, longing, and memory in a single frame.',
+      'Spring physics, real-time Three.js scenes, and 60 FPS scroll choreography that turn passive pages into living digital spaces without ever lagging.',
   },
   {
-    id: 'filmmaking',
-    code: 'ACT III · MOVING CINEMA',
-    label: '03 Filmmaking',
-    kicker: '2.39:1 SCOPE → LIVING MOTION',
-    title: 'Stillness Awakens Into Cinema.',
+    id: 'story',
+    code: 'ACT III · WORDS & MOTION',
+    label: '03 Story & Film',
+    kicker: 'COPY · SCRIPTS · EDITING',
+    title: 'Engineering Paired With Human Storytelling.',
     description:
-      'Monsoon rain beneath a lonely streetlamp, gentle pacing, and soulful sound design—transforming written emotion into moving-image experiences.',
+      'When your product also needs sharp copy, a launch edit, or a short-film script, we write and cut with the same restraint and precision as our code.',
   },
 ]
 
@@ -103,11 +103,11 @@ export default function ExperimentalSection() {
       <div className="mx-container experimental__inner">
         <div className="experimental__top">
           <div>
-            <span className="mx-eyebrow">Experimental Reel — One Continuous Story</span>
+            <span className="mx-eyebrow">Studio Lab — Inside The Craft</span>
             <h2 id="experimental-heading" className="mx-heading" style={{ marginTop: '1rem' }}>
-              Word. Lens.
+              Code. Motion.
               <span className="mx-serif-italic" style={{ color: 'var(--accent)', marginLeft: '0.28em' }}>
-                Motion.
+                Story.
               </span>
             </h2>
           </div>
@@ -130,9 +130,9 @@ export default function ExperimentalSection() {
 
         <div className="experimental__stage glow-border">
           <div className="experimental__hud" aria-hidden="true">
-            <span>CREATIVE JOURNEY · CONCEPT VISUALIZER</span>
+            <span>MAAB TECH LAB</span>
             <span>{current.code}</span>
-            <span>INDIAN MOOD REFERENCES</span>
+            <span>BENGALURU · 2026</span>
           </div>
 
           {/* Left Narrative */}
@@ -180,11 +180,10 @@ export default function ExperimentalSection() {
                   exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.06, filter: 'blur(6px)' }}
                   transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
                 >
-                  <div className="morph-screenplay__slug">CONCEPT ILLUSTRATION — HOW A STORY BEGINS</div>
+                  <div className="morph-screenplay__slug">ARCHITECTURE — ZERO-TEMPLATE ENGINEERING</div>
                   <p className="morph-screenplay__body">
-                    Your idea arrives as a quiet memory, a notebook margin, or an untold Indian
-                    story. Together we shape it into clear prose, poetry, or a screenplay ready for
-                    the screen.
+                    Clean typography, tactile grids, fast load budgets, and custom component systems
+                    written specifically for your product — never recycled from generic kits.
                   </p>
                   <div className="morph-screenplay__pages" aria-hidden="true">
                     <span className="morph-screenplay__page-sheet" />
@@ -205,15 +204,15 @@ export default function ExperimentalSection() {
                     <span className="morph-lens__ring" aria-hidden="true" />
                     <div className="morph-lens__photo">
                       <img
-                        src="/media/india-udaipur-pichola.webp"
-                        alt="Evening twilight on Lake Pichola in Udaipur — credited Indian visual mood reference"
+                        src="/samples/assets/depot-preview.webp"
+                        alt="Interactive 3D container-crane web architecture by Maab Tech Studio"
                         loading="lazy"
                         decoding="async"
                       />
                     </div>
                   </div>
-                  <span style={{ fontSize: '0.7rem', color: 'rgba(255,255,255,0.52)', textAlign: 'center' }}>
-                    Mood Reference: Lake Pichola, Udaipur · Photo: Kandukuru Nagarjun (CC BY 2.0)
+                  <span style={{ fontSize: '0.72rem', color: 'rgba(245,239,230,0.68)', textAlign: 'center', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+                    Three.js · Spring Physics · 60 FPS WebGL
                   </span>
                 </motion.div>
               ) : (
@@ -226,21 +225,21 @@ export default function ExperimentalSection() {
                   transition={{ duration: 0.65, ease: [0.19, 1, 0.22, 1] }}
                 >
                   <div className="morph-cinema__bars">
-                    <span>MOOD REFERENCE · 2.39:1 SCOPE</span>
-                    <span>KOLKATA MONSOON NIGHT</span>
+                    <span>2.39:1 SCOPE · STORY &amp; MOTION</span>
+                    <span>MAAB TECH STUDIO</span>
                   </div>
                   <div className="morph-cinema__viewport">
                     <img
-                      src="/media/india-kolkata-rain.webp"
-                      alt="Monsoon rain under a night streetlamp in Kolkata — credited Indian visual mood reference"
+                      src="/samples/assets/vikram/preview.webp"
+                      alt="Cinematic 5-act interactive web showcase built by Maab Tech Studio"
                       loading="lazy"
                       decoding="async"
                     />
                     <div className="morph-cinema__chromatic" aria-hidden="true" />
                   </div>
                   <div className="morph-cinema__bars">
-                    <span>NOT SHOT BY MAAB TECH STUDIO</span>
-                    <span>PHOTO: PARAMANU SARKAR (CC BY-SA 4.0)</span>
+                    <span>INTERACTIVE CINEMA</span>
+                    <span>CUSTOM BUILT FROM SCRATCH</span>
                   </div>
                 </motion.div>
               )}

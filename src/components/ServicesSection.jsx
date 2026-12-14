@@ -24,19 +24,19 @@ export default function ServicesSection({ onSelectService }) {
       <div className="mx-container">
         <div className="services__header">
           <div>
-            <span className="mx-eyebrow">Services — What We Create</span>
+            <span className="mx-eyebrow">Capabilities — What We Build</span>
             <h2 id="services-heading" className="mx-heading" style={{ marginTop: '1rem' }}>
               Eight Disciplines.
               <br />
               <span className="mx-serif-italic" style={{ color: 'var(--accent)' }}>
-                Singular Craft.
+                Zero Templates.
               </span>
             </h2>
           </div>
 
           <p className="mx-lead" style={{ maxWidth: '46ch' }}>
-            From literary manuscripts and editorial journalism to fine-art photography, cinema
-            production, and experimental direction—explore each discipline below.
+            From custom websites, full-stack web software, and real-time 3D builds to human content
+            writing, video editing, and short-film scripts — inspect every craft below.
           </p>
         </div>
 
@@ -140,18 +140,6 @@ export default function ServicesSection({ onSelectService }) {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', alignItems: 'flex-start' }}>
                   <span className="services__stage-badge">
                     Discipline {activeService.number} / 08
-                  </span>
-                  <span
-                    style={{
-                      fontSize: '0.68rem',
-                      color: 'rgba(255,255,255,0.62)',
-                      background: 'rgba(8,8,8,0.62)',
-                      padding: '0.28rem 0.65rem',
-                      borderRadius: '999px',
-                      border: '1px solid rgba(255,255,255,0.12)',
-                    }}
-                  >
-                    Mood Ref: {activeService.imageLocation} · Photo: {activeService.imageCredit}
                   </span>
                 </div>
 

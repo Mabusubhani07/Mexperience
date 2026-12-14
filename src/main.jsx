@@ -4,6 +4,7 @@ import './styles/tokens.css'
 import './styles/base.css'
 import './styles/effects.css'
 import './styles/sections.css'
+import './styles/editorial-modern.css'
 import './styles/cinematic-intro.css'
 import App from './App.jsx'
 

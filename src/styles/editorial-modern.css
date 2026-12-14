@@ -1,0 +1,1231 @@
+/* ==========================================================================
+   MAAB TECH STUDIO — TACTILE SWISS-INDIAN MODERNIST DESIGN SYSTEM
+   Anti-AI-slop art direction: crisp 1.5px ink frames, solid offset block
+   shadows, bold full-bleed color-block rhythm (#F5EFE6 / #171311 / #A65830),
+   rotating editorial stamps, drafting grids, and zero glowing SaaS clichés.
+   ========================================================================== */
+
+/* Kill all generic AI-template ambient blur orbs and glow borders globally */
+.light-leak,
+.hero__ambient-orb,
+.film-burn,
+.services__ambient {
+  display: none !important;
+}
+
+.glow-border {
+  box-shadow: none !important;
+}
+
+.glow-border::before,
+.glow-border::after {
+  display: none !important;
+}
+
+/* Crisp Architectural Buttons (Sharp Corners + Solid Offset Press) */
+.mx-btn {
+  border-radius: 3px !important;
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  transition:
+    transform 0.22s cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 0.22s cubic-bezier(0.19, 1, 0.22, 1),
+    background-color 0.22s ease,
+    color 0.22s ease !important;
+}
+
+.mx-btn--primary {
+  background: #1c1815 !important;
+  color: #f5efe6 !important;
+  border: 1.5px solid #1c1815 !important;
+  box-shadow: 5px 5px 0 #a65830 !important;
+}
+
+.mx-btn--primary:hover {
+  background: #a65830 !important;
+  border-color: #1c1815 !important;
+  color: #fbf7f0 !important;
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 7px 7px 0 #1c1815 !important;
+}
+
+.mx-btn--ghost {
+  background: transparent !important;
+  color: #1c1815 !important;
+  border: 1.5px solid #1c1815 !important;
+  box-shadow: 4px 4px 0 rgba(28, 24, 21, 0.14) !important;
+}
+
+.mx-btn--ghost:hover {
+  background: #1c1815 !important;
+  color: #f5efe6 !important;
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 6px 6px 0 #a65830 !important;
+}
+
+.mx-btn--ivory {
+  background: #f5efe6 !important;
+  color: #1c1815 !important;
+  border: 1.5px solid #1c1815 !important;
+  box-shadow: 5px 5px 0 #1c1815 !important;
+}
+
+.mx-btn--ivory:hover {
+  background: #1c1815 !important;
+  color: #f5efe6 !important;
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 7px 7px 0 #f5efe6 !important;
+}
+
+/* Architectural Eyebrow (Clean Index Square + Tracked Mono-Grotesque) */
+.mx-eyebrow {
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase !important;
+  color: #a65830 !important;
+}
+
+.mx-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #a65830;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   1. ARCHITECTURAL NAVBAR (CRISP HAIRLINE + OFFSET TERRACOTTA SAMPLES CTA)
+   ========================================================================== */
+.mx-nav {
+  background: rgba(245, 239, 230, 0.94) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-bottom: 1.5px solid rgba(28, 24, 21, 0.16) !important;
+  color: #1c1815 !important;
+}
+
+.mx-nav.is-scrolled {
+  background: rgba(245, 239, 230, 0.98) !important;
+  border-bottom: 1.5px solid #1c1815 !important;
+  box-shadow: 0 6px 24px rgba(28, 24, 21, 0.06) !important;
+}
+
+.mx-nav .mx-wordmark__primary {
+  color: #1c1815 !important;
+}
+
+.mx-nav .mx-wordmark__sub {
+  color: #a65830 !important;
+}
+
+.mx-nav .mx-wordmark__emblem {
+  background: #1c1815 !important;
+  color: #f5efe6 !important;
+  border-color: #1c1815 !important;
+}
+
+.mx-nav .mx-nav__link {
+  color: #4f463e !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+}
+
+.mx-nav .mx-nav__link:hover,
+.mx-nav .mx-nav__link.is-active {
+  color: #1c1815 !important;
+}
+
+.mx-nav .mx-nav__link.is-active::after {
+  background: #a65830 !important;
+  height: 2px !important;
+}
+
+.mx-nav .mx-nav__samples-btn {
+  border-radius: 3px !important;
+  background: #a65830 !important;
+  color: #fbf7f0 !important;
+  border: 1.5px solid #1c1815 !important;
+  box-shadow: 3px 3px 0 #1c1815 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+}
+
+.mx-nav .mx-nav__samples-btn:hover {
+  background: #1c1815 !important;
+  color: #f5efe6 !important;
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 5px 5px 0 #a65830 !important;
+}
+
+.mx-nav .mx-nav__menu-btn {
+  border-radius: 3px !important;
+  border: 1.5px solid #1c1815 !important;
+  color: #1c1815 !important;
+  background: transparent !important;
+}
+
+.mx-nav .mx-nav__menu-btn:hover {
+  background: #1c1815 !important;
+  color: #f5efe6 !important;
+}
+
+/* ==========================================================================
+   2. HERO — FULL-BLEED WARM KHADI ARCHITECTURAL DRAFTING POSTER
+   ========================================================================== */
+.hero-editorial {
+  position: relative;
+  min-height: 100svh;
+  background: #f5efe6;
+  color: #1c1815;
+  padding: clamp(6.4rem, 11vh, 8.2rem) 0 clamp(3.5rem, 7vh, 5.2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1.5px solid #1c1815;
+}
+
+/* Crisp Architectural Drafting Grid Lines */
+.hero-editorial__grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(28, 24, 21, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 24, 21, 0.065) 1px, transparent 1px);
+  background-size: clamp(64px, 11vw, 140px) clamp(64px, 11vw, 140px);
+}
+
+/* Oversized Subtle Watermark Monogram */
+.hero-editorial__watermark {
+  position: absolute;
+  right: -0.08em;
+  bottom: -0.2em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(18rem, 42vw, 38rem);
+  line-height: 0.78;
+  color: rgba(28, 24, 21, 0.04);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-editorial__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-editorial__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: clamp(1.75rem, 4vh, 3rem);
+  border-bottom: 1.5px solid rgba(28, 24, 21, 0.18);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #5f554c;
+}
+
+.hero-editorial__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #1c1815;
+}
+
+.hero-editorial__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a65830;
+}
+
+.hero-editorial__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.85fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
+}
+
+.hero-editorial__title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.06em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 7.6vw, 7.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #1c1815;
+}
+
+.hero-editorial__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.hero-editorial__line--serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: #a65830;
+  font-size: 1.08em;
+}
+
+.hero-editorial__ribbon-line {
+  display: inline-block;
+  background: #1c1815;
+  color: #f5efe6;
+  padding: 0.06em 0.24em 0.1em;
+  margin-top: 0.08em;
+}
+
+.hero-editorial__lead {
+  margin-top: clamp(1.4rem, 3vh, 2.2rem);
+  max-width: 50ch;
+  font-size: clamp(0.98rem, 1.25vw, 1.15rem);
+  line-height: 1.65;
+  color: #463e37;
+}
+
+.hero-editorial__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.95rem;
+  margin-top: clamp(1.5rem, 3vh, 2.2rem);
+}
+
+/* Right Asymmetric Studio Dossier Card (Offset Terracotta Block Shadow) */
+.hero-dossier {
+  position: relative;
+  background: #fbf8f3;
+  border: 1.5px solid #1c1815;
+  box-shadow: 11px 11px 0 #a65830;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.hero-dossier__head {
+  background: #1c1815;
+  color: #f5efe6;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+.hero-dossier__body {
+  padding: 1.45rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.hero-dossier__stamp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid rgba(28, 24, 21, 0.14);
+}
+
+.hero-dossier__stamp-copy {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  line-height: 1.3;
+  color: #1c1815;
+}
+
+.hero-dossier__stamp {
+  flex-shrink: 0;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: #a65830;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.hero-dossier__stamp svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: dossierSpin 18s linear infinite;
+}
+
+@keyframes dossierSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero-dossier__stamp text {
+  font-family: var(--font-display);
+  font-size: 9.2px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  fill: #f5efe6;
+}
+
+.hero-dossier__stamp span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.55rem;
+  color: #fbf7f0;
+}
+
+.hero-dossier__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.hero-dossier__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1c1815;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed rgba(28, 24, 21, 0.18);
+}
+
+.hero-dossier__list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.hero-dossier__list li span:first-child {
+  color: #a65830;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+}
+
+.hero-dossier__foot {
+  border-top: 1.5px solid #1c1815;
+  padding: 0.85rem 1.25rem;
+  background: #efe7da;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hero-dossier__sample-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #1c1815;
+  transition: color 0.2s ease;
+}
+
+.hero-dossier__sample-link:hover {
+  color: #a65830;
+}
+
+/* Bold Espresso Marquee Strip Below Hero */
+.cinema-marquee {
+  background: #171311 !important;
+  color: #f5efe6 !important;
+  border-top: none !important;
+  border-bottom: 1.5px solid #1c1815 !important;
+  padding: 1.1rem 0 !important;
+}
+
+.cinema-marquee__item {
+  color: #f5efe6 !important;
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase !important;
+}
+
+.cinema-marquee__dot {
+  background: #a65830 !important;
+  width: 7px !important;
+  height: 7px !important;
+}
+
+/* ==========================================================================
+   3. ABOUT — FULL-BLEED MATTE ESPRESSO DARKROOM + ASYMMETRIC MANIFESTO SHEET
+   ========================================================================== */
+.about-editorial {
+  position: relative;
+  background: #171311;
+  color: #f5efe6;
+  padding-block: clamp(4.5rem, 8.5vh, 7.2rem);
+  border-bottom: 1.5px solid #1c1815;
+}
+
+.about-editorial__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr);
+  gap: clamp(2.5rem, 6vw, 5.2rem);
+  align-items: center;
+}
+
+.about-editorial .mx-eyebrow {
+  color: #e6a16d !important;
+}
+
+.about-editorial .mx-eyebrow::before {
+  background: #e6a16d;
+}
+
+.about-editorial__heading {
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4.6vw, 4.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: #f5efe6;
+}
+
+.about-editorial__heading em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: #d9824f;
+}
+
+.about-editorial__lead {
+  margin-top: 1.45rem;
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+  line-height: 1.72;
+  color: rgba(245, 239, 230, 0.78);
+  max-width: 52ch;
+}
+
+.about-editorial__pillars {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(245, 239, 230, 0.18);
+  border-bottom: 1px solid rgba(245, 239, 230, 0.18);
+}
+
+.about-editorial__pillar {
+  padding: 1.25rem 1rem 1.25rem 0;
+  border-right: 1px solid rgba(245, 239, 230, 0.14);
+}
+
+.about-editorial__pillar:not(:first-child) {
+  padding-left: 1.1rem;
+}
+
+.about-editorial__pillar:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.about-editorial__pillar-num {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #d9824f;
+  margin-bottom: 0.45rem;
+}
+
+.about-editorial__pillar-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fbf7f0;
+}
+
+.about-editorial__pillar-sub {
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(245, 239, 230, 0.6);
+}
+
+/* Tactile Warm-Ivory Manifesto Sheet with Solid Terracotta Margin */
+.about-sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 54px;
+  background: #f5efe6;
+  color: #1c1815;
+  border: 1.5px solid #f5efe6;
+  box-shadow: 12px 12px 0 #a65830;
+}
+
+.about-sheet__body {
+  padding: clamp(1.75rem, 4vw, 2.8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about-sheet__kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #a65830;
+  padding-bottom: 0.85rem;
+  border-bottom: 1.5px solid rgba(28, 24, 21, 0.14);
+}
+
+.about-sheet__quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  line-height: 1.24;
+  color: #1c1815;
+}
+
+.about-sheet__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.15rem;
+  border-top: 1.5px solid rgba(28, 24, 21, 0.14);
+}
+
+.about-sheet__fact-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #7c7166;
+  margin-bottom: 0.25rem;
+}
+
+.about-sheet__fact-val {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1c1815;
+}
+
+.about-sheet__margin {
+  background: #a65830;
+  color: #f5efe6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 1.5px solid #1c1815;
+}
+
+.about-sheet__margin span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   4. SERVICES — SWISS LEDGER ROWS + EXHIBITION OFFSET PRINT FRAME
+   ========================================================================== */
+.services {
+  background: #f5efe6 !important;
+  border-bottom: 1.5px solid #1c1815 !important;
+}
+
+.service-row {
+  border-top: 1.5px solid rgba(28, 24, 21, 0.2) !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  transition: background-color 0.22s ease !important;
+}
+
+.service-row:last-child {
+  border-bottom: 1.5px solid rgba(28, 24, 21, 0.2) !important;
+}
+
+.service-row.is-active {
+  background: #fbf8f3 !important;
+  border-top-color: #1c1815 !important;
+}
+
+.service-row__num {
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+  color: #a65830 !important;
+}
+
+.service-row__icon {
+  border-radius: 3px !important;
+  border: 1.5px solid #1c1815 !important;
+}
+
+.service-row.is-active .service-row__icon {
+  background: #1c1815 !important;
+  color: #f5efe6 !important;
+}
+
+.service-chip {
+  border-radius: 2px !important;
+  border: 1px solid rgba(28, 24, 21, 0.26) !important;
+  background: #f5efe6 !important;
+  color: #1c1815 !important;
+  font-family: var(--font-display) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.services__stage-frame {
+  border-radius: 4px !important;
+  border: 1.5px solid #1c1815 !important;
+  box-shadow: 12px 12px 0 #1c1815 !important;
+}
+
+.services__stage-badge {
+  border-radius: 2px !important;
+  background: #a65830 !important;
+  color: #fbf7f0 !important;
+  border: 1px solid #1c1815 !important;
+  font-weight: 700 !important;
+}
+
+/* ==========================================================================
+   5. PORTFOLIO / WORK — FULL-BLEED TERRACOTTA SHOWCASE WALL
+   ========================================================================== */
+.work-terracotta {
+  position: relative;
+  background: #a65830;
+  color: #f5efe6;
+  padding-block: clamp(4.5rem, 8.5vh, 7.2rem);
+  border-bottom: 1.5px solid #1c1815;
+}
+
+.work-terracotta__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  margin-bottom: clamp(2.2rem, 5vh, 3.6rem);
+  padding-bottom: 1.6rem;
+  border-bottom: 1.5px solid rgba(28, 24, 21, 0.28);
+}
+
+.work-terracotta .mx-eyebrow {
+  color: #fbf7f0 !important;
+}
+
+.work-terracotta .mx-eyebrow::before {
+  background: #1c1815;
+}
+
+.work-terracotta__title {
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: #fbf7f0;
+}
+
+.work-terracotta__title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: #1c1815;
+}
+
+.work-terracotta__lead {
+  max-width: 44ch;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  line-height: 1.62;
+  color: rgba(251, 247, 240, 0.9);
+}
+
+/* Bold 3-Column Architectural Specimen Cards for Real Interactive Samples */
+.work-samples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.work-sample-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #f5efe6;
+  color: #1c1815;
+  border: 1.5px solid #1c1815;
+  box-shadow: 8px 8px 0 #1c1815;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.26s cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 0.26s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.work-sample-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 13px 13px 0 #1c1815;
+}
+
+.work-sample-card__media {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: #171311;
+  border-bottom: 1.5px solid #1c1815;
+}
+
+.work-sample-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.work-sample-card:hover .work-sample-card__media img {
+  transform: scale(1.06);
+}
+
+.work-sample-card__num {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #1c1815;
+  color: #f5efe6;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  padding: 0.3rem 0.6rem;
+}
+
+.work-sample-card__body {
+  padding: 1.25rem 1.3rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.55rem;
+}
+
+.work-sample-card__cat {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #a65830;
+}
+
+.work-sample-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1c1815;
+}
+
+.work-sample-card__desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #4f463e;
+  flex: 1;
+}
+
+.work-sample-card__foot {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(28, 24, 21, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #1c1815;
+}
+
+.work-terracotta__bar {
+  margin-top: clamp(2rem, 4.5vh, 3rem);
+  padding: 1.25rem 1.5rem;
+  background: #171311;
+  color: #f5efe6;
+  border: 1.5px solid #1c1815;
+  box-shadow: 8px 8px 0 rgba(28, 24, 21, 0.36);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+/* ==========================================================================
+   6. PROCESS — 4-COLUMN SWISS BLUEPRINT GRID (NO VERTICAL SAAS TIMELINE)
+   ========================================================================== */
+.process-blueprint {
+  background: #f5efe6;
+  color: #1c1815;
+  padding-block: clamp(4.5rem, 8.5vh, 7.2rem);
+  border-bottom: 1.5px solid #1c1815;
+}
+
+.process-blueprint__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  margin-bottom: clamp(2.4rem, 5vh, 3.6rem);
+}
+
+.process-blueprint__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1.5px solid #1c1815;
+  background: #fbf8f3;
+  box-shadow: 10px 10px 0 #1c1815;
+}
+
+.process-cell {
+  position: relative;
+  padding: clamp(1.5rem, 2.8vw, 2.2rem);
+  border-right: 1.5px solid #1c1815;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+  transition: background-color 0.24s ease, color 0.24s ease;
+}
+
+.process-cell:last-child {
+  border-right: none;
+}
+
+.process-cell:hover {
+  background: #171311;
+  color: #f5efe6;
+}
+
+.process-cell__num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 4.4vw, 3.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: #a65830;
+}
+
+.process-cell__sub {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #7c7166;
+  margin-bottom: 0.45rem;
+}
+
+.process-cell:hover .process-cell__sub {
+  color: #e6a16d;
+}
+
+.process-cell__title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.process-cell__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #4f463e;
+}
+
+.process-cell:hover .process-cell__desc {
+  color: rgba(245, 239, 230, 0.8);
+}
+
+.process-cell__detail {
+  padding-top: 0.95rem;
+  border-top: 1px dashed rgba(28, 24, 21, 0.22);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #6b6157;
+}
+
+.process-cell:hover .process-cell__detail {
+  border-top-color: rgba(245, 239, 230, 0.22);
+  color: rgba(245, 239, 230, 0.68);
+}
+
+/* ==========================================================================
+   7. EXPERIMENTAL LAB & WHY SECTION — SHARP INVERSION LEDGER
+   ========================================================================== */
+.experimental {
+  background: #171311 !important;
+  border-bottom: 1.5px solid #1c1815 !important;
+}
+
+.experimental__stage {
+  border-radius: 4px !important;
+  border: 1.5px solid rgba(245, 239, 230, 0.24) !important;
+  box-shadow: 10px 10px 0 #a65830 !important;
+  background: #1d1816 !important;
+}
+
+.experimental__act-btn {
+  border-radius: 3px !important;
+  border: 1.5px solid rgba(245, 239, 230, 0.28) !important;
+  font-weight: 600 !important;
+}
+
+.experimental__act-btn.is-active {
+  background: #a65830 !important;
+  border-color: #a65830 !important;
+  color: #fbf7f0 !important;
+}
+
+/* Why Section — Crisp Stark Hover-Inversion Swiss Rows */
+.why {
+  background: #f5efe6 !important;
+  border-bottom: 1.5px solid #1c1815 !important;
+}
+
+.why__manifesto {
+  border-left: 4px solid #a65830 !important;
+  background: #fbf8f3 !important;
+  padding: 1.35rem 1.5rem !important;
+  border-top: 1.5px solid #1c1815;
+  border-right: 1.5px solid #1c1815;
+  border-bottom: 1.5px solid #1c1815;
+  box-shadow: 6px 6px 0 #1c1815;
+}
+
+.why-pillar {
+  border-top: 1.5px solid #1c1815 !important;
+  padding-inline: clamp(0.75rem, 2vw, 1.5rem) !important;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease !important;
+}
+
+.why-pillar:last-child {
+  border-bottom: 1.5px solid #1c1815 !important;
+}
+
+.why-pillar:hover {
+  background: #171311 !important;
+  color: #f5efe6 !important;
+}
+
+.why-pillar:hover .why-pillar__lead,
+.why-pillar:hover .why-pillar__index {
+  color: #e6a16d !important;
+}
+
+.why-pillar:hover .why-pillar__medium {
+  color: rgba(245, 239, 230, 0.72) !important;
+}
+
+/* ==========================================================================
+   8. CONTACT — ARCHITECTURAL COMMISSION LEDGER
+   ========================================================================== */
+.contact {
+  background: #efe7da !important;
+  border-bottom: 1.5px solid #1c1815 !important;
+}
+
+.contact__form-card,
+.contact__info-card {
+  border-radius: 4px !important;
+  border: 1.5px solid #1c1815 !important;
+  background: #fbf8f3 !important;
+  box-shadow: 10px 10px 0 #1c1815 !important;
+}
+
+.contact__input,
+.contact__select,
+.contact__textarea {
+  border-radius: 2px !important;
+  border: 1.5px solid rgba(28, 24, 21, 0.28) !important;
+  background: #f5efe6 !important;
+}
+
+.contact__input:focus,
+.contact__select:focus,
+.contact__textarea:focus {
+  border-color: #a65830 !important;
+  box-shadow: 4px 4px 0 rgba(166, 88, 48, 0.22) !important;
+}
+
+/* ==========================================================================
+   9. FOOTER — MONUMENTAL MATTE ESPRESSO STUDIO SIGN-OFF
+   ========================================================================== */
+.mx-footer {
+  background: #171311 !important;
+  color: #f5efe6 !important;
+  border-top: none !important;
+}
+
+.mx-footer .mx-wordmark__primary,
+.mx-footer h3,
+.mx-footer .mx-footer__link:hover {
+  color: #fbf7f0 !important;
+}
+
+.mx-footer .mx-wordmark__sub {
+  color: #d9824f !important;
+}
+
+.mx-footer .mx-wordmark__emblem {
+  background: #a65830 !important;
+  color: #fbf7f0 !important;
+  border-color: #a65830 !important;
+}
+
+.mx-footer__giant-sign {
+  margin-top: clamp(2rem, 5vh, 3.6rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(245, 239, 230, 0.14);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 9.6vw, 8.6rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: rgba(245, 239, 230, 0.09);
+  user-select: none;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-editorial__layout,
+  .about-editorial__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-samples-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-blueprint__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-cell:nth-child(2) {
+    border-right: none;
+  }
+
+  .process-cell:nth-child(1),
+  .process-cell:nth-child(2) {
+    border-bottom: 1.5px solid #1c1815;
+  }
+}
+
+@media (max-width: 640px) {
+  .work-samples-grid,
+  .process-blueprint__grid,
+  .about-editorial__pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .process-cell {
+    border-right: none;
+    border-bottom: 1.5px solid #1c1815;
+  }
+
+  .process-cell:last-child {
+    border-bottom: none;
+  }
+
+  .about-editorial__pillar {
+    border-right: none;
+    border-bottom: 1px solid rgba(245, 239, 230, 0.14);
+    padding: 0.9rem 0 !important;
+  }
+
+  .about-editorial__pillar:last-child {
+    border-bottom: none;
+  }
+
+  .about-sheet {
+    grid-template-columns: 1fr;
+    box-shadow: 8px 8px 0 #a65830;
+  }
+
+  .about-sheet__margin {
+    border-left: none;
+    border-top: 1.5px solid #1c1815;
+    padding: 0.65rem 1rem;
+  }
+
+  .about-sheet__margin span {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .hero-editorial__topbar {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+  }
+}

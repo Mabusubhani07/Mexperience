@@ -17,7 +17,7 @@ const whatsappIntl =
 
 export const studioConfig = {
   brandName: 'Maab Tech Studio',
-  tagline: 'Where Stories Become Experiences.',
+  tagline: 'Software, sharp websites & digital craft built from scratch.',
   contactEndpoint: readEnv(import.meta.env.VITE_CONTACT_ENDPOINT, ''),
   email: readEnv(import.meta.env.VITE_STUDIO_EMAIL, '01.mabhusubhani@gmail.com'),
   whatsappNumber: whatsappIntl,

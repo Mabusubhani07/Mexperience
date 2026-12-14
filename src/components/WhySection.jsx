@@ -14,17 +14,17 @@ export default function WhySection() {
           <div>
             <span className="mx-eyebrow">Why Maab Tech Studio</span>
             <h2 id="why-heading" className="mx-heading" style={{ marginTop: '1rem' }}>
-              Different Mediums.
+              Sharp Engineering.
               <br />
               <span className="mx-serif-italic" style={{ color: 'var(--accent)' }}>
-                One Creative Vision.
+                Zero Generic Slop.
               </span>
             </h2>
           </div>
 
           <blockquote className="why__manifesto">
-            &ldquo;Every great creation begins with an idea. We give that idea a voice, a visual
-            identity and a story worth experiencing.&rdquo;
+            &ldquo;Nobody remembers a website that looks like every other template on the internet.
+            We build work people pause to inspect.&rdquo;
           </blockquote>
         </div>
 
