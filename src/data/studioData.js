@@ -284,7 +284,7 @@ export const PORTFOLIO_CATEGORIES = [
 
 /**
  * Transparent Creative Directions & Mood References:
- * Mexperience Studio does NOT claim to have photographed these reference images or completed
+ * MStudio does NOT claim to have photographed these reference images or completed
  * fictional past commissions. These entries honestly illustrate the emotional Indian mood and
  * creative scope available across all 7 categories while the original client archive is being built.
  */
@@ -307,7 +307,7 @@ export const PORTFOLIO_PROJECTS = [
     image: '/media/india-kolkata-rain.webp',
     secondaryImage: '/media/india-darjeeling-mist.webp',
     imageAlt: 'Rain falling through a Kolkata night streetlamp — credited mood reference for short film direction',
-    note: 'Visual mood reference only — not photographed by Mexperience Studio.',
+    note: 'Visual mood reference only — not photographed by MStudio.',
   },
   {
     id: 'direction-books',
@@ -322,7 +322,7 @@ export const PORTFOLIO_PROJECTS = [
     shortDescription:
       'Book writing, short fiction, poetry, and thoughtful manuscript development grounded in warmth, depth, and honest Indian voice.',
     fullStory:
-      'From personal memoirs and literary fiction to e-books and poetry collections, Mexperience Studio partners with authors from first chapter outline through final proofreading. This curated photograph of India’s National Library represents our reverence for the written word—not a claim of a previously published title.',
+      'From personal memoirs and literary fiction to e-books and poetry collections, MStudio partners with authors from first chapter outline through final proofreading. This curated photograph of India’s National Library represents our reverence for the written word—not a claim of a previously published title.',
     disciplines: ['Book Writing', 'Short Stories', 'Poetry', 'Manuscript Editing'],
     image: '/media/india-kolkata-library.webp',
     secondaryImage: '/media/writing-typewriter.webp',
@@ -347,7 +347,7 @@ export const PORTFOLIO_PROJECTS = [
     image: '/media/india-taj-mist.webp',
     secondaryImage: '/media/india-varanasi-ghat.webp',
     imageAlt: 'Taj Mahal in winter morning mist with a lone silhouette — credited visual mood reference',
-    note: 'Visual mood reference only — photographed by Madhuranthakan Jagadeesan, not Mexperience Studio.',
+    note: 'Visual mood reference only — photographed by Madhuranthakan Jagadeesan, not MStudio.',
   },
   {
     id: 'direction-cinematography',
@@ -367,7 +367,7 @@ export const PORTFOLIO_PROJECTS = [
     image: '/media/india-jaisalmer-cinema.webp',
     secondaryImage: '/media/india-udaipur-pichola.webp',
     imageAlt: 'Golden sandstone lane inside Jaisalmer Fort — credited mood reference for Indian cinematography',
-    note: 'Visual mood reference only — photographed by Debjeet Kundu, not Mexperience Studio.',
+    note: 'Visual mood reference only — photographed by Debjeet Kundu, not MStudio.',
   },
   {
     id: 'direction-editing',
@@ -387,7 +387,7 @@ export const PORTFOLIO_PROJECTS = [
     image: '/media/india-mumbai-evening.webp',
     secondaryImage: '/media/india-alleppey-sunset.webp',
     imageAlt: 'Marine Drive Mumbai glowing in blue hour — credited mood reference for video editing and grading',
-    note: 'Visual mood reference only — photographed by Dr Vikramjit Kakati, not Mexperience Studio.',
+    note: 'Visual mood reference only — photographed by Dr Vikramjit Kakati, not MStudio.',
   },
   {
     id: 'direction-editorial',
@@ -407,7 +407,7 @@ export const PORTFOLIO_PROJECTS = [
     image: '/media/writing-fountain-pen.webp',
     secondaryImage: '/media/writing-typewriter.webp',
     imageAlt: 'Fountain pen gliding across cream notebook paper — credited visual reference for content and editorial writing',
-    note: 'Visual mood reference only — photographed by Aaron Burden (CC0), not Mexperience Studio.',
+    note: 'Visual mood reference only — photographed by Aaron Burden (CC0), not MStudio.',
   },
   {
     id: 'direction-creative',
@@ -427,7 +427,7 @@ export const PORTFOLIO_PROJECTS = [
     image: '/media/india-alleppey-sunset.webp',
     secondaryImage: '/media/india-thar-sunset.webp',
     imageAlt: 'Alleppey backwaters shimmering at dusk — credited mood reference for creative direction',
-    note: 'Visual mood reference only — photographed by Sravanbaddi, not Mexperience Studio.',
+    note: 'Visual mood reference only — photographed by Sravanbaddi, not MStudio.',
   },
 ]
 

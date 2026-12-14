@@ -12,7 +12,7 @@ export default function ShowcaseHub({ onNavigatePath }) {
             onClick={() => onNavigatePath('/')}
           >
             <ArrowLeft size={13} aria-hidden="true" />
-            <span>Back to Mexperience Studio</span>
+            <span>Back to MStudio</span>
           </button>
         </div>
 
@@ -34,7 +34,7 @@ export default function ShowcaseHub({ onNavigatePath }) {
             A Few Samples of How We Design.
           </h1>
           <p className="mxv-hub__sub">
-            A glimpse into how Mexperience Studio crafts creative web work.
+            A glimpse into how MStudio crafts creative web work.
           </p>
         </div>
 

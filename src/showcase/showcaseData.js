@@ -37,7 +37,7 @@ export const SHOWCASE_SITES = [
     slug: 'depot',
     path: '/samples/depot',
     standaloneUrl: '/samples/depot.html',
-    title: 'MEXPERIENCE DEPOT',
+    title: 'MSTUDIO DEPOT',
     subtitle: '3D Container-Crane Interactive Studio Portfolio',
     category: '3D Interactive Portfolio',
     accent: '#E27657',

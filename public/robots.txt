@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mexperiencestudio.vercel.app/sitemap.xml

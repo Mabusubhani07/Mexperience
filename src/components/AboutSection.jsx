@@ -71,7 +71,7 @@ export default function AboutSection() {
           </h2>
 
           <p className="mx-lead about-reveal">
-            Mexperience Studio is a multidisciplinary creative space where ideas transform into
+            MStudio is a multidisciplinary creative space founded by Mabusubhani where ideas transform into
             meaningful stories. From the written word to the moving image, we combine imagination,
             craft and visual expression to create work that connects with people.
           </p>

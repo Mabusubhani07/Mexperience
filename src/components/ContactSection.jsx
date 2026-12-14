@@ -138,7 +138,7 @@ export default function ContactSection({ selectedService, onServiceChange }) {
     }
 
     const formattedBrief = [
-      `Hello Mexperience Studio,`,
+      `Hello MStudio,`,
       ``,
       `Name: ${payload.name}`,
       `Email: ${payload.email}`,
@@ -177,7 +177,7 @@ export default function ContactSection({ selectedService, onServiceChange }) {
         setStatus({
           type: 'success',
           message:
-            'Thank you. Your project enquiry has been received by Mexperience Studio — we will respond shortly.',
+            'Thank you. Your project enquiry has been received by MStudio — we will respond shortly.',
           whatsappBriefUrl,
           mailtoBriefUrl,
         })
@@ -191,7 +191,7 @@ export default function ContactSection({ selectedService, onServiceChange }) {
       } else {
         setStatus({
           type: 'success',
-          message: `Thank you, ${trimmedName}. Your brief is ready — send it directly via Email or WhatsApp below so it reaches Mexperience Studio immediately.`,
+          message: `Thank you, ${trimmedName}. Your brief is ready — send it directly via Email or WhatsApp below so it reaches MStudio immediately.`,
           whatsappBriefUrl,
           mailtoBriefUrl,
         })

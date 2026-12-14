@@ -53,7 +53,7 @@ export default function ServiceModal({ service, onClose, onEnquire }) {
             <div className="mx-modal__body">
               <div style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>
                 Indian atmospheric mood reference ({service.imageLocation}) · Photo by{' '}
-                {service.imageCredit} — not shot by Mexperience Studio.
+                {service.imageCredit} — not shot by MStudio.
               </div>
               <div>
                 <span className="mx-eyebrow">Discipline {service.number} / 08</span>
