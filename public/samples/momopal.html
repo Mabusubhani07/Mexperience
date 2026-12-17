@@ -32,9 +32,11 @@
     html,
     body {
       width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #b7bec4;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      background: var(--cream);
       font-family: "Fredoka", system-ui, sans-serif;
       color: var(--ink);
       cursor: none;
@@ -56,9 +58,24 @@
       user-select: text;
     }
 
+    /* Top 100vh Interactive Counter Section */
+    #builderHero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: #b7bec4;
+      transition: filter 0.35s ease;
+    }
+
+    body.checkout-open #builderHero,
+    body.checkout-open #mp-web {
+      filter: blur(8px);
+    }
+
     /* Counter backdrop */
     #counter {
-      position: fixed;
+      position: absolute;
       inset: -2%;
       background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_042539_bee90308-05ef-4b87-a91f-6b86c7e02f94.png&w=2400&q=86");
       background-size: cover;
@@ -76,18 +93,13 @@
 
     /* Contained 16:9 Scene */
     #scene {
-      position: fixed;
+      position: absolute;
       left: 50%;
       top: 50%;
       width: calc(100 * var(--u));
       height: calc(56.25 * var(--u));
       transform: translate(-50%, -50%);
       z-index: 1;
-      transition: filter 0.35s ease;
-    }
-
-    body.checkout-open #scene {
-      filter: blur(8px);
     }
 
     /* Top Nav Band */
@@ -1244,18 +1256,320 @@
         display: none;
       }
     }
+
+    /* =========================================================================
+       Extended Full-Page Momo Pal Restaurant Website (below 100vh builder)
+       ========================================================================= */
+    #mp-web {
+      position: relative;
+      z-index: 2;
+      background: var(--cream);
+      color: var(--ink);
+      transition: filter 0.35s ease;
+    }
+
+    .mp-scallop-top {
+      height: 16px;
+      background:
+        radial-gradient(circle at 16px 16px, var(--cream) 14px, transparent 15px);
+      background-size: 32px 16px;
+      background-repeat: repeat-x;
+      margin-top: -16px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .mp-sec {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 48px);
+    }
+
+    .mp-sec--teal {
+      max-width: none;
+      background: var(--teal);
+      color: var(--cream);
+    }
+
+    .mp-sec--teal > .mp-in {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .mp-sec--peach {
+      max-width: none;
+      background: var(--coral-l);
+      color: var(--ink);
+    }
+
+    .mp-sec--peach > .mp-in {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .mp-note {
+      font-family: "Caveat Brush", cursive;
+      font-size: clamp(22px, 2.2vw, 30px);
+      color: var(--coral);
+      display: inline-block;
+      transform: rotate(-2deg);
+      margin-bottom: 6px;
+    }
+
+    .mp-sec--teal .mp-note {
+      color: #ffd3c9;
+    }
+
+    .mp-h2 {
+      font-family: "Lilita One", cursive;
+      font-size: clamp(32px, 4.2vw, 56px);
+      line-height: 0.98;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    .mp-sec--teal .mp-h2 {
+      color: var(--cream);
+    }
+
+    .mp-sub {
+      font-size: clamp(15px, 1.25vw, 17px);
+      line-height: 1.6;
+      max-width: 58ch;
+      opacity: 0.85;
+    }
+
+    /* Signature Bowls Grid */
+    .mp-bowls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .mp-bowl-card {
+      background: #fff;
+      border: 2px solid rgba(13, 106, 110, 0.16);
+      border-radius: 22px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 12px 28px rgba(15, 59, 62, 0.08);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+
+    .mp-bowl-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--coral);
+    }
+
+    .mp-bowl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .mp-bowl-card h3 {
+      font-family: "Lilita One", cursive;
+      font-size: 26px;
+      color: var(--teal);
+      line-height: 1.05;
+    }
+
+    .mp-price-pill {
+      font-family: "Courier Prime", monospace;
+      font-weight: 700;
+      font-size: 16px;
+      background: var(--coral-l);
+      color: var(--coral-d);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .mp-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mp-chips span {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--teal-l);
+      color: var(--teal-d);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .mp-btn {
+      align-self: flex-start;
+      background: var(--coral);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(242, 118, 106, 0.35);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .mp-btn:hover {
+      background: var(--coral-d);
+      transform: translateY(-2px);
+    }
+
+    /* Sides & Chutneys */
+    .mp-sides-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 34px;
+    }
+
+    .mp-side-card {
+      background: rgba(255, 248, 240, 0.08);
+      border: 1.5px solid rgba(255, 248, 240, 0.22);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .mp-side-card h3 {
+      font-family: "Lilita One", cursive;
+      font-size: 24px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .mp-side-card .mp-tag-pr {
+      font-family: "Courier Prime", monospace;
+      font-weight: 700;
+      color: #ffd3c9;
+      font-size: 15px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .mp-side-card p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(255, 248, 240, 0.86);
+    }
+
+    .mp-spice {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffd3c9;
+    }
+
+    /* Chai & Coolers */
+    .mp-drinks-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    .mp-drink {
+      background: var(--cream);
+      border: 2px solid rgba(242, 118, 106, 0.35);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .mp-drink h3 {
+      font-family: "Lilita One", cursive;
+      font-size: 21px;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .mp-drink p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      opacity: 0.82;
+      margin-bottom: 12px;
+    }
+
+    .mp-drink strong {
+      font-family: "Courier Prime", monospace;
+      color: var(--coral-d);
+      font-size: 16px;
+    }
+
+    /* Locations & Footer */
+    .mp-loc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .mp-loc {
+      background: #fff;
+      border: 2px solid rgba(13, 106, 110, 0.16);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .mp-loc h3 {
+      font-family: "Lilita One", cursive;
+      font-size: 24px;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .mp-loc p {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.82;
+    }
+
+    .mp-foot {
+      background: var(--teal-d);
+      color: var(--cream);
+      padding: 28px clamp(20px, 4vw, 48px) 74px;
+    }
+
+    .mp-foot__in {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 860px) {
+      .mp-bowls-grid,
+      .mp-sides-grid,
+      .mp-drinks-grid,
+      .mp-loc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <div id="counter"></div>
-
   <header id="band">
     <ul class="nav-links">
-      <li><a href="#menu" data-nav="Menu">Menu</a></li>
-      <li><a href="#build" class="active" data-nav="Build Your Momo Bowl">Build Your Momo Bowl</a></li>
-      <li><a href="#bowls" data-nav="Momo Bowls">Momo Bowls</a></li>
-      <li><a href="#sides" data-nav="Sides">Sides</a></li>
-      <li><a href="#drinks" data-nav="Chai & Drinks">Chai &amp; Drinks</a></li>
+      <li><a href="#mp-bowls" data-nav="Menu">Menu</a></li>
+      <li><a href="#builderHero" class="active" data-nav="Build Your Momo Bowl">Build Your Momo Bowl</a></li>
+      <li><a href="#mp-bowls" data-nav="Momo Bowls">Momo Bowls</a></li>
+      <li><a href="#mp-sides" data-nav="Sides">Sides</a></li>
+      <li><a href="#mp-drinks" data-nav="Chai & Drinks">Chai &amp; Drinks</a></li>
       <li><a href="#help" data-nav="Help">Help</a></li>
     </ul>
     <button type="button" id="howBtn" aria-expanded="false">
@@ -1273,7 +1587,9 @@
     </ol>
   </div>
 
-  <div id="scene">
+  <section id="builderHero" aria-label="Interactive Momo Bowl Builder">
+    <div id="counter"></div>
+    <div id="scene">
     <div id="logoWrap">
       <div class="logo">
         <span class="t">MOMO</span>
@@ -1356,6 +1672,180 @@
       <button type="button" id="undoBtn" disabled>↺ Undo</button>
     </div>
   </div>
+  </section>
+
+  <!-- Extended Scrollable Momo Pal Website -->
+  <main id="mp-web">
+    <div class="mp-scallop-top" aria-hidden="true"></div>
+
+    <!-- Signature Momo Bowls -->
+    <section id="mp-bowls" class="mp-sec">
+      <span class="mp-note">Chef's counter favourites!</span>
+      <h2 class="mp-h2">Signature Momo Bowls.</h2>
+      <p class="mp-sub">
+        In a hurry or craving our kitchen's best flavour combos? Click any signature bowl to load it straight onto the steel counter above and tweak it your way.
+      </p>
+
+      <div class="mp-bowls-grid">
+        <article class="mp-bowl-card">
+          <div>
+            <div class="mp-bowl-head">
+              <h3>The Darjeeling Classic</h3>
+              <span class="mp-price-pill">₹329</span>
+            </div>
+            <p style="font-size:14px;opacity:.82;margin:8px 0 14px;line-height:1.5;">
+              Fluffy Himalayan rice loaded with wok-tossed Chilli Paneer, creamy Malai Avocado, Himalayan Greens, and house Darjeeling Soy glaze.
+            </p>
+            <div class="mp-chips">
+              <span>Steamed Rice</span><span>Chilli Paneer</span><span>Malai Avocado</span><span>Himalayan Greens</span><span>Darjeeling Soy</span>
+            </div>
+          </div>
+          <button type="button" class="mp-btn" data-preset="darjeeling">Load in Builder ↗</button>
+        </article>
+
+        <article class="mp-bowl-card">
+          <div>
+            <div class="mp-bowl-head">
+              <h3>Tandoori Fire Bowl</h3>
+              <span class="mp-price-pill">₹329</span>
+            </div>
+            <p style="font-size:14px;opacity:.82;margin:8px 0 14px;line-height:1.5;">
+              Smoky Tandoori Tikka cubes balanced with sweet Kesar Mango, crisp Mint Cucumber, and generous zig-zags of fiery Schezwan Mayo.
+            </p>
+            <div class="mp-chips">
+              <span>Steamed Rice</span><span>Tandoori Tikka</span><span>Kesar Mango</span><span>Mint Cucumber</span><span>Schezwan Mayo</span>
+            </div>
+          </div>
+          <button type="button" class="mp-btn" data-preset="tandoori">Load in Builder ↗</button>
+        </article>
+
+        <article class="mp-bowl-card">
+          <div>
+            <div class="mp-bowl-head">
+              <h3>Kathmandu Crunch</h3>
+              <span class="mp-price-pill">₹319</span>
+            </div>
+            <p style="font-size:14px;opacity:.82;margin:8px 0 14px;line-height:1.5;">
+              Tandoori Tikka, Spiced Edamame pods, and Himalayan Greens drizzled with velvety Roasted Tibetan Garlic chutney + Darjeeling Momos on the side.
+            </p>
+            <div class="mp-chips">
+              <span>Steamed Rice</span><span>Tandoori Tikka</span><span>Spiced Edamame</span><span>Himalayan Greens</span><span>Tibetan Garlic</span>
+            </div>
+          </div>
+          <button type="button" class="mp-btn" data-preset="kathmandu">Load in Builder ↗</button>
+        </article>
+
+        <article class="mp-bowl-card">
+          <div>
+            <div class="mp-bowl-head">
+              <h3>Green Valley Bowl</h3>
+              <span class="mp-price-pill">₹329</span>
+            </div>
+            <p style="font-size:14px;opacity:.82;margin:8px 0 14px;line-height:1.5;">
+              100% plant-fresh Malai Avocado, Spiced Edamame, Mint Cucumber, and Kesar Mango finished with toasted sesame and Darjeeling Soy.
+            </p>
+            <div class="mp-chips">
+              <span>Steamed Rice</span><span>Malai Avocado</span><span>Spiced Edamame</span><span>Mint Cucumber</span><span>Kesar Mango</span>
+            </div>
+          </div>
+          <button type="button" class="mp-btn" data-preset="valley">Load in Builder ↗</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Hot Momos, Sides & House Chutneys -->
+    <section id="mp-sides" class="mp-sec mp-sec--teal">
+      <div class="mp-in">
+        <span class="mp-note">Steamed to order in bamboo baskets!</span>
+        <h2 class="mp-h2">Hot Momos &amp; House Chutneys.</h2>
+        <p class="mp-sub">
+          Every bento box has a dedicated side compartment — pair your bowl with sizzling pan-seared Darjeeling momos, slow-simmered thukpa broth, and stone-ground mountain chutneys.
+        </p>
+
+        <div class="mp-sides-grid">
+          <div class="mp-side-card">
+            <h3>Darjeeling Momos</h3>
+            <span class="mp-tag-pr">₹149 · 6 Pieces</span>
+            <p>Hand-pleated thin-wrapper dumplings seared crisp on the bottom and steamed juicy inside, served piping hot in our signature bamboo tray.</p>
+            <div class="mp-spice">🔥 Medium Spice · Best with Schezwan Mayo</div>
+          </div>
+          <div class="mp-side-card">
+            <h3>Himalayan Thukpa Broth</h3>
+            <span class="mp-tag-pr">₹79 · Hot Cup</span>
+            <p>Aromatic ginger, star anise, roasted garlic, and spring-onion mountain broth simmered for 6 hours — soul-warming alongside any bowl.</p>
+            <div class="mp-spice">🌿 Mild &amp; Herby · Steaming Hot</div>
+          </div>
+          <div class="mp-side-card">
+            <h3>Crispy Kurkure Cup</h3>
+            <span class="mp-tag-pr">₹89 · Shareable</span>
+            <p>Crunchy spiced rice-and-lentil crisps dusted with Kashmiri chilli, black salt, and lime zest for maximum crunch between bites.</p>
+            <div class="mp-spice">🌶️ Tangy &amp; Crisp · Dip in Tibetan Garlic</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chai & Himalayan Coolers -->
+    <section id="mp-drinks" class="mp-sec mp-sec--peach">
+      <div class="mp-in">
+        <span class="mp-note">Cool down the spice!</span>
+        <h2 class="mp-h2">Chai &amp; Mountain Coolers.</h2>
+        <p class="mp-sub">
+          Brewed fresh from Assam tea gardens and Darjeeling estates — crisp iced coolers and masala cutting chai made to balance our fiery chutneys.
+        </p>
+
+        <div class="mp-drinks-grid">
+          <div class="mp-drink">
+            <h3>Adrak Masala Chai</h3>
+            <p>Crushed ginger, green cardamom, and Assam CTC slow-boiled with creamy milk.</p>
+            <strong>₹79</strong>
+          </div>
+          <div class="mp-drink">
+            <h3>Darjeeling Iced Tea</h3>
+            <p>Chilled first-flush Darjeeling brew shaken with Gondhoraj lime and wild honey.</p>
+            <strong>₹119</strong>
+          </div>
+          <div class="mp-drink">
+            <h3>Kokum Chilli Fizz</h3>
+            <p>Tangy coastal kokum syrup, roasted cumin, and sparkling soda over crushed ice.</p>
+            <strong>₹129</strong>
+          </div>
+          <div class="mp-drink">
+            <h3>Kesar Badam Cold Brew</h3>
+            <p>Chikmagalur 18-hour cold brew finished with Kashmiri saffron and roasted almond milk.</p>
+            <strong>₹149</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Kitchens -->
+    <section id="mp-locations" class="mp-sec">
+      <span class="mp-note">Pull up a stool!</span>
+      <h2 class="mp-h2">Visit Our Counters.</h2>
+      <p class="mp-sub">
+        Watch our chefs pleat momos and ladle hot broth live behind brushed-steel counters — open every day from 11:30 AM to 11:30 PM.
+      </p>
+
+      <div class="mp-loc-grid">
+        <div class="mp-loc">
+          <h3>Indiranagar · Bengaluru</h3>
+          <p>100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038<br>Dine-in Counter · Express Pick-Up · Late-Night Delivery</p>
+        </div>
+        <div class="mp-loc">
+          <h3>Khan Market · New Delhi</h3>
+          <p>Middle Lane, Khan Market, Rabindra Nagar, New Delhi 110003<br>Dine-in Counter · Express Pick-Up · Central Delhi Delivery</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mp-foot">
+      <div class="mp-foot__in">
+        <span>© 2026 Momo Pal Kitchen · Fresh Bowls. Hot Momos. Happy Days.</span>
+        <a href="#builderHero" style="color:#ffd3c9;text-decoration:underline;">↑ Back to Interactive Bowl Counter</a>
+      </div>
+    </footer>
+  </main>
 
   <!-- Checkout Modal -->
   <div id="checkoutOverlay">
@@ -2267,7 +2757,7 @@
           return;
         }
         const el = targetEl || document.elementFromPoint(pointer.x, pointer.y);
-        const interactive = el && el.closest && el.closest('a,button,input,select,label,.pan,.bottle,.side,.pile,#closedBox');
+        const interactive = el && el.closest && el.closest('a,button,input,select,label,.pan,.bottle,.side,.pile,#closedBox,.mp-bowl-card,.mp-btn');
         gloveEl.dataset.state = interactive ? 'point' : 'open';
       }
 
@@ -2429,8 +2919,88 @@
             howBtn.setAttribute('aria-expanded', 'true');
             return;
           }
-          if (!document.body.classList.contains('open')) openBuilder();
-          showToast(a.dataset.nav + ' — Build your fresh momo bowl!');
+          const href = a.getAttribute('href');
+          const target = href && document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+            document.querySelectorAll('.nav-links a').forEach((x) => x.classList.toggle('active', x === a));
+          }
+        });
+      });
+
+      // Signature Bowl Presets -> Scroll back up, open counter, and assemble live!
+      const PRESETS = {
+        darjeeling: {
+          name: 'The Darjeeling Classic',
+          piles: ['paneer', 'avocado', 'greens'],
+          sauce: 'soy',
+          side: 'momos',
+        },
+        tandoori: {
+          name: 'Tandoori Fire Bowl',
+          piles: ['tikka', 'mango', 'cucumber'],
+          sauce: 'schezwan',
+          side: 'kurkure',
+        },
+        kathmandu: {
+          name: 'Kathmandu Crunch',
+          piles: ['tikka', 'edamame', 'greens'],
+          sauce: 'garlic',
+          side: 'momos',
+        },
+        valley: {
+          name: 'Green Valley Bowl',
+          piles: ['avocado', 'edamame', 'cucumber', 'mango'],
+          sauce: 'soy',
+          side: 'thukpa',
+        },
+      };
+
+      const PRESET_SPOTS = [
+        { nx: -0.34, ny: -0.18 },
+        { nx: 0.34, ny: -0.16 },
+        { nx: -0.14, ny: 0.28 },
+        { nx: 0.26, ny: 0.24 },
+      ];
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pre = PRESETS[btn.dataset.preset];
+          if (!pre) return;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          document.body.classList.add('open');
+          saveHistory();
+          const bt = BOTTLES.find((b) => b.id === pre.sauce) || BOTTLES[0];
+          state = {
+            rice: true,
+            piles: pre.piles.map((panId, idx) => ({
+              id: 'pre_' + idx + '_' + Date.now(),
+              panId,
+              nx: PRESET_SPOTS[idx % PRESET_SPOTS.length].nx,
+              ny: PRESET_SPOTS[idx % PRESET_SPOTS.length].ny,
+            })),
+            sauces: [
+              {
+                bottleId: bt.id,
+                color: bt.color,
+                points: [
+                  { x: 0.28, y: 0.28 },
+                  { x: 0.68, y: 0.31 },
+                  { x: 0.31, y: 0.39 },
+                  { x: 0.70, y: 0.43 },
+                  { x: 0.35, y: 0.50 },
+                ],
+              },
+            ],
+            side: pre.side,
+            topped: false,
+            fulfill: state.fulfill || 'pickup',
+          };
+          setTimeout(() => {
+            layoutSprites();
+            updateUI(false, true);
+            showToast(pre.name + ' loaded on the counter!');
+          }, 260);
         });
       });
 
