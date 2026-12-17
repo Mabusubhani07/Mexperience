@@ -95,6 +95,22 @@ export const SHOWCASE_SITES = [
     summary:
       'Dark obsidian 5-act creative director flagship opening with a crimson portrait depth reveal, orbiting 3D tool cosmos, golden astronomical timeline (2021–2026), interactive curved cinema wall, and glowing projects showcase.',
   },
+  {
+    id: 'gulmarg',
+    number: '07',
+    slug: 'gulmarg',
+    path: '/samples/gulmarg',
+    standaloneUrl: '/samples/gulmarg.html',
+    title: 'GULMARG PEAKS',
+    subtitle: 'Scroll-Driven Himalayan Residence Elevator Ride',
+    category: 'Luxury Himalayan Real Estate',
+    accent: '#B9ACD8',
+    glow: 'rgba(185, 172, 216, 0.42)',
+    image: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261213_152412_901ef06a-c597-4535-8085-8ac8a08beb68.png&w=1200&q=85',
+    vfxTags: ['MP4Box WebCodecs Scrub', '10s Continuous Camera Flight', 'Rolling Floor Counter 01→48', 'Golden-Hour Timeline & Light Trace'],
+    summary:
+      'One continuous scroll-driven Himalayan elevator ride in Pir Panjal Valley, Kashmir—diving past snowy deodar pines into the lobby, climbing 48 floors to a sunset penthouse and heated infinity pool, and closing with a warm edge light trace.',
+  },
 ]
 
 export const SHOWCASE_BY_SLUG = Object.fromEntries(
