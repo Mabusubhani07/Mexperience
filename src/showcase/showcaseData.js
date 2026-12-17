@@ -111,6 +111,22 @@ export const SHOWCASE_SITES = [
     summary:
       'One continuous scroll-driven Himalayan elevator ride in Pir Panjal Valley, Kashmir—diving past snowy deodar pines into the lobby, climbing 48 floors to a sunset penthouse and heated infinity pool, and closing with a warm edge light trace.',
   },
+  {
+    id: 'momopal',
+    number: '08',
+    slug: 'momopal',
+    path: '/samples/momopal',
+    standaloneUrl: '/samples/momopal.html',
+    title: 'MOMO PAL',
+    subtitle: 'Interactive Top-Down Momo Bowl & Chutney Counter Builder',
+    category: 'Interactive Food Ordering',
+    accent: '#F2766A',
+    glow: 'rgba(242, 118, 106, 0.4)',
+    image: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261114_042539_7e258e75-50d8-422c-8395-8506fa6fa210.png&w=1200&q=86',
+    vfxTags: ['Coral Glove Cursor', 'Freehand Chutney Drawing', 'Garnish Rain & Receipt Printer', 'INR Checkout Flow'],
+    summary:
+      'Playful brushed-steel momo bowl bar with a 3-state coral rubber-glove cursor—scoop steamed rice and tandoori fillings from steel pans, tip squeeze bottles to draw Schezwan chutney, drop Darjeeling momos on the side, and print a live receipt.',
+  },
 ]
 
 export const SHOWCASE_BY_SLUG = Object.fromEntries(
