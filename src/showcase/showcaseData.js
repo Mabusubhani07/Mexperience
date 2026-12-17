@@ -127,6 +127,22 @@ export const SHOWCASE_SITES = [
     summary:
       'Playful brushed-steel momo bowl bar with a 3-state coral rubber-glove cursor—scoop steamed rice and tandoori fillings from steel pans, tip squeeze bottles to draw Schezwan chutney, drop Darjeeling momos on the side, and print a live receipt.',
   },
+  {
+    id: 'nilaya',
+    number: '09',
+    slug: 'nilaya',
+    path: '/samples/nilaya',
+    standaloneUrl: '/samples/nilaya.html',
+    title: 'NILAYA SKY HOMES',
+    subtitle: 'Endless 33-Frame WebGL 2 Infinite-Zoom Indian Home Tour',
+    category: 'Infinite-Zoom Architecture',
+    accent: '#E6C690',
+    glow: 'rgba(230, 198, 144, 0.38)',
+    image: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_103409_1673393f-ca7b-43a8-9cc5-d94b67b36524.f72ce73207e157336b216f5620f437129ee5502d0bc4f8f82c28ac20f49ba471.png&w=1024&q=80',
+    vfxTags: ['WebGL 2 Single-Pass Ring', '33 Nested Golden-Hour Frames', 'Live Water Ripple Shader', 'Mumbai · Alibaug · Konkan Tour'],
+    summary:
+      'One seamless, endless WebGL 2 infinite dive through 33 nested golden-hour frames—gliding from a South Mumbai rooftop pool room-by-room through the penthouse, across the Sahyadri hills into an Alibaug Aangan courtyard villa, and out to a Konkan water pavilion.',
+  },
 ]
 
 export const SHOWCASE_BY_SLUG = Object.fromEntries(

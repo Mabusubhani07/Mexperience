@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NILAYA Sky Homes — Mumbai &amp; Konkan Indian Home Tour</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d1420;
+      color: #fff;
+      font-family: "Poppins", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      touch-action: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* WebGL2 Canvas */
+    #gl {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      cursor: grab;
+    }
+
+    #gl.dragging {
+      cursor: grabbing;
+    }
+
+    /* Legibility shades */
+    .shade-top,
+    .shade-bot {
+      position: fixed;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .shade-top {
+      top: 0;
+      height: 24vh;
+      background: linear-gradient(180deg, rgba(8, 14, 26, 0.42) 0%, rgba(8, 14, 26, 0) 100%);
+    }
+
+    .shade-bot {
+      bottom: 0;
+      height: 44vh;
+      background: linear-gradient(0deg, rgba(6, 10, 20, 0.6) 0%, rgba(6, 10, 20, 0) 100%);
+    }
+
+    /* Interface container */
+    #hud {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    #hud a,
+    #hud button,
+    #hud .card-next {
+      pointer-events: auto;
+    }
+
+    /* Entrance reveal */
+    .rev {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s);
+    }
+
+    body.ready .rev {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Navigation */
+    header.nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 30px 6.5vw 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .nav-side {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 52px);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .nav-side.right {
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      position: relative;
+      padding: 4px 0;
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: #fff;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .wordmark {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .wordmark strong {
+      font-family: "Marcellus", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(30px, 3.1vw, 46px);
+      letter-spacing: 0.2em;
+      padding-left: 0.2em;
+    }
+
+    .wordmark span {
+      font-family: "Poppins", sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
+      margin-top: 6px;
+      opacity: 0.9;
+    }
+
+    /* Bottom-left Chapter & Headline */
+    .chapter-box {
+      position: fixed;
+      left: 4.2vw;
+      bottom: clamp(26px, 5.4vh, 56px);
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .chap-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 0.45s ease;
+    }
+
+    .chap-row.fade {
+      opacity: 0;
+    }
+
+    .chap-line {
+      width: 28px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .chap-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+    }
+
+    .headline {
+      margin-top: 14px;
+      font-size: clamp(44px, 6.1vw, 104px);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      text-shadow: 0 2px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .headline .clip {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.04em;
+    }
+
+    .headline .ln {
+      display: block;
+      transform: translateY(0);
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.18, 1);
+      will-change: transform;
+    }
+
+    .headline .clip:nth-child(2) .ln {
+      transition-delay: 60ms;
+    }
+
+    .headline.out .ln {
+      transform: translateY(-112%);
+    }
+
+    .headline.prep .ln {
+      transition: none !important;
+      transform: translateY(112%);
+    }
+
+    /* Bottom-right White Cards */
+    .cards {
+      position: fixed;
+      right: 4.2vw;
+      bottom: clamp(26px, 5.4vh, 56px);
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+      z-index: 9;
+    }
+
+    .card {
+      background: #fff;
+      color: #121418;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-next {
+      min-width: 270px;
+      max-width: 340px;
+      padding: 12px 16px 12px 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .card-thumb {
+      width: 96px;
+      height: 74px;
+      border-radius: 13px;
+      object-fit: cover;
+      flex: 0 0 auto;
+      background: #dfe4ec;
+    }
+
+    .card-meta {
+      min-width: 0;
+      padding-right: 26px;
+    }
+
+    .card-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #9aa1ad;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .card-text {
+      transition: opacity 0.22s ease;
+    }
+
+    .card-text.swap {
+      opacity: 0;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #121418;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-sub {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-arrow {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #121418;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s ease;
+    }
+
+    .card-next:hover .card-arrow {
+      transform: translateX(3px);
+    }
+
+    .card-height {
+      min-width: 146px;
+      padding: 14px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .h-num {
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #121418;
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+    }
+
+    .h-num small {
+      font-size: 15px;
+      font-weight: 500;
+      color: #6b7280;
+    }
+
+    .h-sub {
+      font-size: 12px;
+      color: #8b93a1;
+      margin-top: 6px;
+      white-space: nowrap;
+    }
+
+    /* Right-Edge Height Ruler */
+    .ruler {
+      position: fixed;
+      right: 2.1vw;
+      top: 18vh;
+      bottom: 30vh;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.55);
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    .r-tick {
+      position: absolute;
+      right: 0;
+      width: 6px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .r-tick.major {
+      width: 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .r-tick span {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.82);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .r-dot {
+      position: absolute;
+      left: 50%;
+      bottom: 0%;
+      width: 11px;
+      height: 11px;
+      transform: translate(-50%, 50%);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 14px 3px rgba(255, 224, 172, 0.85), 0 0 4px #fff;
+      will-change: bottom;
+    }
+
+    /* Scroll Hint */
+    .hint {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(26px, 4.8vh, 52px);
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 8;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .hint.gone {
+      opacity: 0 !important;
+    }
+
+    .mouse {
+      width: 20px;
+      height: 32px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      position: relative;
+    }
+
+    .mouse i {
+      position: absolute;
+      left: 50%;
+      top: 6px;
+      width: 3px;
+      height: 5px;
+      margin-left: -1.5px;
+      border-radius: 99px;
+      background: #fff;
+      animation: wheelDrop 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes wheelDrop {
+      0% { transform: translateY(0); opacity: 1; }
+      75% { transform: translateY(11px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 0; }
+    }
+
+    .hint span {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      padding-left: 0.3em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Loader */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #0d1420;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 1s ease;
+    }
+
+    #loader.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #loader .l-brand {
+      font-family: "Marcellus", Georgia, serif;
+      font-size: 40px;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      color: #fff;
+    }
+
+    #loader .l-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.38em;
+      color: rgba(255, 255, 255, 0.55);
+      text-transform: uppercase;
+    }
+
+    .l-track {
+      width: 160px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .l-fill {
+      width: 0%;
+      height: 100%;
+      background: #fff;
+      transition: width 0.2s ease-out;
+    }
+
+    /* Quiet Indian Home Tour Drawer (opens only on nav click) */
+    #drawerBack {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 14, 26, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    #drawerBack.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      width: min(760px, 100%);
+      max-height: 82vh;
+      overflow-y: auto;
+      background: rgba(15, 23, 38, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: clamp(22px, 4vw, 34px);
+      color: #fff;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      position: relative;
+      user-select: text;
+    }
+
+    .drawer-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .drawer-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #e6c690;
+      margin-bottom: 8px;
+    }
+
+    .drawer h2 {
+      font-family: "Marcellus", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(26px, 3vw, 34px);
+      margin-bottom: 8px;
+    }
+
+    .drawer p.d-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .tour-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .tour-item {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tour-item:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(230, 198, 144, 0.65);
+    }
+
+    .tour-item small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: #e6c690;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .tour-item strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .tour-item span {
+      display: block;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.66);
+      margin-top: 2px;
+    }
+
+    .d-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .d-form input,
+    .d-form select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .d-form button {
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: #fff;
+      color: #121418;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* Small screens */
+    @media (max-width: 980px) {
+      .hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      header.nav {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 22px 20px 0;
+      }
+
+      .nav-side,
+      .ruler {
+        display: none;
+      }
+
+      .chapter-box {
+        left: 20px;
+        right: 20px;
+        bottom: 150px;
+      }
+
+      .headline {
+        font-size: 12vw;
+      }
+
+      .cards {
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        gap: 10px;
+      }
+
+      .card-next {
+        min-width: 0;
+        max-width: none;
+        flex: 1.5;
+        padding: 10px;
+        gap: 10px;
+      }
+
+      .card-thumb {
+        width: 64px;
+        height: 52px;
+      }
+
+      .card-meta {
+        padding-right: 0;
+      }
+
+      .card-arrow {
+        display: none;
+      }
+
+      .card-height {
+        min-width: 112px;
+        flex: 0 0 auto;
+        padding: 10px 14px;
+      }
+
+      .h-num {
+        font-size: 26px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mouse i {
+        animation: none;
+      }
+      .rev {
+        transition: none;
+        transform: none;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <div class="shade-top" aria-hidden="true"></div>
+  <div class="shade-bot" aria-hidden="true"></div>
+
+  <div id="hud">
+    <header class="nav rev" style="--d:0.15s">
+      <div class="nav-side left">
+        <a href="#sky" class="nav-link" data-drawer="homes">Find Your Sky</a>
+        <a href="#contact" class="nav-link" data-drawer="contact">Get in Touch</a>
+      </div>
+
+      <a href="#top" class="wordmark" id="logoReset" aria-label="NILAYA Sky Homes">
+        <strong>NILAYA</strong>
+        <span>SKY HOMES</span>
+      </a>
+
+      <div class="nav-side right">
+        <a href="#residences" class="nav-link" data-drawer="homes">Indian Residences</a>
+        <a href="#tour" class="nav-link" data-drawer="tour">Home Tour</a>
+      </div>
+    </header>
+
+    <div class="chapter-box rev" style="--d:0.3s">
+      <div class="chap-row" id="chapRow">
+        <span class="chap-line"></span>
+        <span class="chap-label" id="chapLabel">01 · South Mumbai Tower</span>
+      </div>
+      <h1 class="headline" id="headline">
+        <span class="clip"><span class="ln" id="hLine1">Fall Into</span></span>
+        <span class="clip"><span class="ln" id="hLine2">the Sky</span></span>
+      </h1>
+    </div>
+
+    <div class="hint rev" id="scrollHint" style="--d:0.45s">
+      <div class="mouse"><i></i></div>
+      <span>SCROLL TO DIVE IN</span>
+    </div>
+
+    <div class="cards rev" style="--d:0.45s">
+      <div class="card card-next" id="nextCard" role="button" tabindex="0" aria-label="Dive to next space">
+        <img class="card-thumb" id="nextThumb" alt="">
+        <div class="card-meta">
+          <div class="card-kicker">NEXT</div>
+          <div class="card-text" id="nextText">
+            <div class="card-title" id="nextTitle">Infinity Pool</div>
+            <div class="card-sub" id="nextSub">Heated, 25 m, level 52 · Worli</div>
+          </div>
+        </div>
+        <span class="card-arrow" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5"></path>
+          </svg>
+        </span>
+      </div>
+
+      <div class="card card-height" aria-label="Elevation above sea level">
+        <div class="h-num"><span id="heightVal">234</span><small>m</small></div>
+        <div class="h-sub">above sea level</div>
+      </div>
+    </div>
+
+    <div class="ruler rev" id="ruler" style="--d:0.6s" aria-hidden="true">
+      <div class="r-dot" id="rulerDot"></div>
+    </div>
+  </div>
+
+  <!-- Quiet Interactive Indian Home Tour Drawer -->
+  <div id="drawerBack" role="dialog" aria-modal="true" aria-label="Nilaya Indian Home Tour">
+    <div class="drawer" id="drawerCard">
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close">✕</button>
+      <div id="drawerBody"></div>
+    </div>
+  </div>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="l-brand">NILAYA</div>
+    <div class="l-sub">MUMBAI · ALIBAUG · KONKAN COAST</div>
+    <div class="l-track"><div class="l-fill" id="loadFill"></div></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CDN = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+      const imgUrl = (file, w, q) =>
+        'https://images.higgs.ai/?default=1&output=webp&url=' +
+        encodeURIComponent(CDN + file) +
+        '&w=' + w + '&q=' + q;
+
+      // Exact 33 pixel-nested golden-hour photographs in ring order, curated as an Indian coastal-to-courtyard home tour
+      const STOPS = [
+        { file: 'hf_20261127_103446_39e5a1bc-2fa3-48d5-aca2-a97e1a815f3c.c4e94cc146d2bd7587499732b90e3a48c6e6bf4eda81f4b94c1fbc11d1091133.png', title: 'Arabian Sea', line: 'Mumbai on the golden horizon', h: 3, water: [0.59, 1.0, 0.0] },
+        { file: 'hf_20261127_103440_b28d0ac0-0910-4f65-b668-d4bead225635.ae3366e27f4bd0f5691e803b2db940b2de607c9ef66debcc00a132d3439c68eb.png', title: 'Mumbai Bay', line: 'South Mumbai skyline at dusk', h: 14, water: [0.675, 1.0, 0.0] },
+        { file: 'hf_20261127_103431_99a9afa1-01cb-4840-aad7-826a42cbdca4.8d2575e36404ef67ab4c740df8fab43a4ab592e17fa60c5f0c61754a92151584.png', title: 'Worli Seaface', line: 'Coastal promenade at sunset', h: 46, water: [0.835, 1.0, 0.0] },
+        { file: 'hf_20261127_103423_26f27d31-ec6d-43d8-9693-74718fc3dc21.c0e8028a5e1a7932c7d5716afd6e325b214bf37e613ee9d7f902fdcbb1804e27.png', title: 'NILAYA Tower', line: '52 floors of Indian sky homes', h: 150 },
+        { file: 'hf_20261127_103415_609887b7-dde0-4583-a14b-ba58b7be63c7.449711641320bf42bdb79b0f42f47568b22911a3dcf154028de8af86e34eb3ae.png', title: 'The Sky Crown', line: 'Rooftop terrace, level 52', h: 234 },
+        { file: 'hf_20261127_103409_1673393f-ca7b-43a8-9cc5-d94b67b36524.f72ce73207e157336b216f5620f437129ee5502d0bc4f8f82c28ac20f49ba471.png', title: 'Infinity Pool', line: 'Heated, 25 m, level 52 · Worli', h: 212, water: [0.735, 0.24, 1.05] },
+        { file: 'hf_20261127_102504_9eb4d1f7-b5ce-4c86-b953-9b9d9f4c1b26.0bdd8a1a3b8a34791211c38c9187ba9813ba6709dd31009cb92053db315871e8.png', title: 'Pool Verandah', line: 'Sliding glass penthouse deck', h: 212 },
+        { file: 'hf_20261127_103401_c60a4fd1-b56c-4e70-b4ec-8f8d10eb5e78.6ba8af55c6b59d1142294bddb1b26efc7ab3b08b08db4339f8a65038553bf88e.png', title: 'Sky Baithak', line: 'Double-aspect Mumbai living', h: 212 },
+        { file: 'hf_20261127_103353_3d928954-7c51-4e5b-b69c-53a088732844.9291bd559803c3f14e9454d749180306ef620f1a8ecdb260d2c3c201a1647d3f.png', title: 'Travertine Portal', line: 'Baithak to formal dining', h: 212 },
+        { file: 'hf_20261127_103346_2f9425fe-8f9f-4fcc-92c8-ff52e32a0fc5.b2d601c7813d50e33abe2983722ed2d3db7855a5495cd29c62c7b30975826580.png', title: 'Family Dining', line: 'A stone table for twelve', h: 212 },
+        { file: 'hf_20261127_103341_d3c9bbae-afb7-4858-9d45-0d2966f5a494.77e889da7fa02ef020ce490799f7c168d77b41a7539742dfbf83355dbeee3329.png', title: 'Brass Doors', line: 'Dining to private art gallery', h: 212 },
+        { file: 'hf_20261127_103334_00750ec4-99ed-4b5e-a538-550060a67502.041b258acf4a373dfbe53c5ac44a654dcd80383d29c7939abf345519b40901ad.png', title: 'Art Gallery', line: 'Sculptures in lit stone niches', h: 212 },
+        { file: 'hf_20261127_103328_5a5f7ff9-f244-4e6d-9875-728ec5388c05.0cb20612a8c336cb197200088b1c3589f7fb6b522fa6355201a35a5516983d1f.png', title: 'Study Portal', line: 'Carved stone library entry', h: 212 },
+        { file: 'hf_20261127_103321_c14b5a5c-82b6-48a0-89d6-7f84708e7e04.aa8d0acc27b9dae373c13c542bed30a5aaaa5b69332244d10208d0fc60c47c49.png', title: 'Teak Library', line: 'Floor-to-ceiling timber study', h: 212 },
+        { file: 'hf_20261127_103315_e3640c3e-4a2e-4e6f-8254-16efdc1ff463.8716d8af271b7f31ae7de1345b2a7df5c90defc08410746e44b3bab85ce1bab1.png', title: 'Suite Doorway', line: 'Study to master bedroom', h: 212 },
+        { file: 'hf_20261127_103307_a41621af-980c-4180-9232-e2fd9e3119e0.ed3c1bda28948abd99586c0602520bb8ad8cb91ae00aa2bba1f0ee631ba086dd.png', title: 'Master Suite', line: 'West-facing teak sanctuary', h: 212 },
+        { file: 'hf_20261127_103302_3256e3b1-c800-4a6c-95ad-eacaedc5b44b.6156a6d7066f14ce859f11559ab80dda1ee8d3b7ddbda19f96d7a60076e9e765.png', title: 'Sea-Breeze Balcony', line: 'Open across the Konkan hills', h: 212 },
+        { file: 'hf_20261127_103255_4a21f703-5572-4505-aaba-5ab6333c00d9.27ef53e9b4199e349b17d9325b049ee646599e1fd6fa536185a6e09107a7c32a.png', title: 'Konkan Valley', line: 'River bend at golden hour', h: 204 },
+        { file: 'hf_20261127_103249_5386266d-8f7e-4c97-94fc-b062cefcfa59.8faffc69f496e4debdd710671edc619532e9d0ffcf0af30af5cb6d4527b1ad4f.png', title: 'Sahyadri Hills', line: 'Orchards & hilltop estate drive', h: 168 },
+        { file: 'hf_20261127_103243_ad090375-a654-4851-83b4-b26b90eb27a9.c20bc1fa80f64f1ad336ecccdf5310128a82e4bb437c0e94f17d511bcc4e274f.png', title: 'Alibaug Estate', line: 'Mangalore-tile hilltop manor', h: 96 },
+        { file: 'hf_20261127_103236_99475e3a-d4ab-47ca-9945-f4b21aafe62e.065f0039bffc1ab74730bf462418842af5a34e2fbae61f527a125293107a4569.png', title: 'Nilaya Villa', line: 'Stone, Burma teak & garden', h: 44 },
+        { file: 'hf_20261127_103223_6002d5b4-d51c-450c-87c1-44d5090bc5d4.9bc66429a612d621eb0c41221100b8027d8db0231bfbf6056d632f6ca8e9207c.png', title: 'Carved Main Door', line: 'Teak entry & brass lanterns', h: 42 },
+        { file: 'hf_20261127_103216_3b404b5b-581b-417d-a05a-26545aa2f8bb.563cae22dc1bdb146848414e5136f84b815a9878b2091c7c6bc916b8740cb5e0.png', title: 'Stone Foyer', line: 'Kota limestone & hand-forged iron', h: 42 },
+        { file: 'hf_20261127_103209_4170fd84-8e5c-47c9-b789-1f2d154d103a.f2e0f08b4230f4dbc7b8fc250295c9d88495baaddfd53a725369554cf5bc02b4.png', title: 'Aangan Portal', line: 'Foyer to inner courtyard', h: 42 },
+        { file: 'hf_20261127_103203_50a076f1-d8f7-40e4-ab36-0eb82f5fdbc9.116cbbde90a17ede5704100456896343237b0cda7696310feb04d9e04f9975c5.png', title: 'The Aangan', line: 'Courtyard reflecting pool', h: 42 },
+        { file: 'hf_20261127_103155_bc51a92b-9f5f-4af0-9fc6-84abfc30e1ca.24a7e1cea248c88bd56419b7619ce1db324349720799128b47a9a1898e0b1fa9.png', title: 'Mogra Verandah', line: 'Jasmine vines & lantern light', h: 42 },
+        { file: 'hf_20261127_103149_9c415bc5-709e-42e1-9ad3-5266a1a14cc6.cec9755c9e7b73f9212092dbbc0716c591380b7ea6d1a1d7aed4cff9d0ad6225.png', title: 'Garden Baithak', line: 'Vaulted lime-plaster salon', h: 42 },
+        { file: 'hf_20261127_103140_fce451c0-31d1-43c6-899f-b186b84224e3.b6b486a4dd3f5e09b0985d77506799e516b8871ada3a991c752678b0677158b7.png', title: 'Garden Doors', line: 'Opening to coastal palms', h: 42 },
+        { file: 'hf_20261127_103134_58cdac9d-4ee1-404d-9d77-da1eec44a0b5.cfa4454e6b5afeddc7d0ca0f7b2fd783ac703d8846c7531c5803181ab0788e46.png', title: 'Bougainvillea Steps', line: 'Terraced path to the bay', h: 30 },
+        { file: 'hf_20261127_103127_bb602cee-b9e9-4d89-9923-d93125f25a0b.75fd6e7123b61ba4f43dd4548837cf87a5461c4262b8e910d0c0fc5a32b55060.png', title: 'Konkan Jetty', line: 'Lantern-lit timber pier', h: 4 },
+        { file: 'hf_20261127_103116_5b7a60c4-e3a1-4f13-82fc-37c5a6da17fd.afd28714cdcf654ce94fcc08e1f121975f0492bdcc64ee5e22f49a1d8c8ed594.png', title: 'Water Pavilion', line: 'Backwater glass retreat', h: 3 },
+        { file: 'hf_20261127_103107_57e9046f-b610-4bb7-9c04-b3913e47664c.b7fd69581b6795aa6e08d328111a4aa018e06a529704855abd447603fa5b6a41.png', title: 'Pavilion Lounge', line: 'Teak ceiling & khadi linen', h: 3 },
+        { file: 'hf_20261127_103100_88dafdaa-1c9d-4ecd-a103-c126598e53c1.64513799efced4d90c8377d5a497ba892f84b488a6851ee64127e6a07b6501ae.png', title: 'Sea Window', line: 'Back across the Arabian Sea', h: 3 },
+      ];
+
+      const N = STOPS.length; // 33
+
+      const CHAPTERS = [
+        { label: '01 · South Mumbai Tower', l1: 'Fall Into', l2: 'the Sky', from: 0, to: 16 },
+        { label: '02 · Sahyadri Hills', l1: 'Follow', l2: 'the Light', from: 17, to: 20 },
+        { label: '03 · The Aangan Villa', l1: 'Every Door', l2: 'Stands Open', from: 21, to: 27 },
+        { label: '04 · Konkan Shore', l1: 'Arrive at', l2: 'the Water', from: 28, to: 32 },
+      ];
+
+      const mod = (n, m) => ((n % m) + m) % m;
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isPhone = /Mobi|Android|iPhone/i.test(navigator.userAgent) && Math.min(screen.width, screen.height) < 768;
+
+      // DOM refs
+      const canvas = document.getElementById('gl');
+      const loaderEl = document.getElementById('loader');
+      const loadFillEl = document.getElementById('loadFill');
+      const chapRowEl = document.getElementById('chapRow');
+      const chapLabelEl = document.getElementById('chapLabel');
+      const headlineEl = document.getElementById('headline');
+      const hLine1El = document.getElementById('hLine1');
+      const hLine2El = document.getElementById('hLine2');
+      const nextCardEl = document.getElementById('nextCard');
+      const nextThumbEl = document.getElementById('nextThumb');
+      const nextTextEl = document.getElementById('nextText');
+      const nextTitleEl = document.getElementById('nextTitle');
+      const nextSubEl = document.getElementById('nextSub');
+      const heightValEl = document.getElementById('heightVal');
+      const rulerEl = document.getElementById('ruler');
+      const rulerDotEl = document.getElementById('rulerDot');
+      const scrollHintEl = document.getElementById('scrollHint');
+      const drawerBack = document.getElementById('drawerBack');
+      const drawerBody = document.getElementById('drawerBody');
+      const drawerClose = document.getElementById('drawerClose');
+
+      // Build height ruler ticks (every 10 m from 0 to 240 m; major + label every 60 m)
+      for (let m = 0; m <= 240; m += 10) {
+        const tk = document.createElement('div');
+        const major = m % 60 === 0;
+        tk.className = 'r-tick' + (major ? ' major' : '');
+        tk.style.bottom = ((m / 240) * 100).toFixed(3) + '%';
+        if (major) {
+          const sp = document.createElement('span');
+          sp.textContent = m + ' m';
+          tk.appendChild(sp);
+        }
+        rulerEl.appendChild(tk);
+      }
+
+      // =========================================================================
+      // WebGL 2 Single-Pass Infinite Ring Renderer
+      // =========================================================================
+      const gl = canvas.getContext('webgl2', {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: 'high-performance',
+      });
+
+      if (!gl) {
+        document.body.innerHTML = '<div style="display:grid;place-items:center;height:100vh;color:#fff;">WebGL 2 is required for Nilaya Sky Homes.</div>';
+        return;
+      }
+
+      const VS = `#version 300 es
+        const vec2 P[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
+        out vec2 vNdc;
+        void main() {
+          vNdc = P[gl_VertexID];
+          gl_Position = vec4(vNdc, 0.0, 1.0);
+        }
+      `;
+
+      const FS = `#version 300 es
+        precision highp float;
+        in vec2 vNdc;
+        out vec4 fragColor;
+
+        uniform vec2 uRes;
+        uniform float uF;
+        uniform float uTime;
+        uniform float uReduced;
+
+        uniform sampler2D uTex0;
+        uniform sampler2D uTex0Prev;
+        uniform float uMix0;
+        uniform float uSize0;
+        uniform vec3 uWater0;
+
+        uniform sampler2D uTex1;
+        uniform sampler2D uTex1Prev;
+        uniform float uMix1;
+        uniform float uSize1;
+        uniform vec3 uWater1;
+
+        uniform sampler2D uTex2;
+        uniform sampler2D uTex2Prev;
+        uniform float uMix2;
+        uniform float uSize2;
+        uniform vec3 uWater2;
+
+        float sm(float a, float b, float x) {
+          float t = clamp((x - a) / max(1e-5, b - a), 0.0, 1.0);
+          return t * t * (3.0 - 2.0 * t);
+        }
+
+        vec3 sampleSharp(sampler2D tex, vec2 uv, float texSize, float screenSide) {
+          vec3 c = texture(tex, uv, -0.5).rgb;
+          float pxPerTexel = screenSide / max(1.0, texSize);
+          float strength = clamp((pxPerTexel - 0.7) * 1.15, 0.0, 1.4);
+          if (strength > 0.01) {
+            vec2 e = vec2(1.0 / max(1.0, texSize));
+            vec3 n1 = texture(tex, uv + vec2(e.x, 0.0), -0.5).rgb;
+            vec3 n2 = texture(tex, uv - vec2(e.x, 0.0), -0.5).rgb;
+            vec3 n3 = texture(tex, uv + vec2(0.0, e.y), -0.5).rgb;
+            vec3 n4 = texture(tex, uv - vec2(0.0, e.y), -0.5).rgb;
+            vec3 avg = 0.25 * (n1 + n2 + n3 + n4);
+            vec3 lo = min(min(n1, n2), min(n3, n4));
+            vec3 hi = max(max(n1, n2), max(n3, n4));
+            c = clamp(c + (c - avg) * strength, lo, hi);
+          }
+          return c;
+        }
+
+        vec3 sampleLayer(sampler2D curT, sampler2D prevT, float mixV, vec2 uv, float texSize, float screenSide, vec3 water) {
+          vec2 u = uv;
+          float glint = 0.0;
+
+          if (water.x > 0.01 && uReduced < 0.5) {
+            float top = water.x;
+            if (u.y > top) {
+              float d = clamp((u.y - top) / max(0.01, 1.0 - top), 0.0, 1.0);
+              float hw = water.y + water.z * d;
+              float sideFade = 1.0 - sm(hw * 0.78, hw, abs(u.x - 0.5));
+              float edgeDist = max(abs(u.x - 0.5), abs(u.y - 0.5));
+              // Die away cleanly near inner (0.25) and outer (0.50) ring joins
+              float ringFade = sm(0.255, 0.30, edgeDist) * (1.0 - sm(0.45, 0.495, edgeDist));
+              float topFade = sm(0.0, 0.14, d);
+              float mask = sideFade * ringFade * topFade;
+              if (mask > 0.001) {
+                float wave1 = sin(u.y * 230.0 - uTime * 1.6 + u.x * 16.0);
+                float wave2 = sin(u.y * 370.0 + uTime * 1.15 - u.x * 28.0);
+                float disp = (wave1 * 0.65 + wave2 * 0.35) * (0.45 / max(1.0, screenSide)) * mask;
+                u.x += disp;
+                u.y += disp * 0.35;
+                glint = max(0.0, wave1 * wave2) * 0.032 * mask;
+              }
+            }
+          }
+
+          vec3 col = sampleSharp(curT, u, texSize, screenSide);
+          if (mixV < 0.999) {
+            vec3 oldCol = sampleSharp(prevT, u, texSize, screenSide);
+            col = mix(oldCol, col, mixV);
+          }
+          col += vec3(1.0, 0.92, 0.76) * glint;
+          return col;
+        }
+
+        void main() {
+          float baseSide = max(uRes.x, uRes.y);
+          vec2 p = vec2(vNdc.x, -vNdc.y) * 0.5 * uRes;
+
+          float s0 = baseSide * exp2(uF);
+          float s1 = s0 * 0.5;
+          float s2 = s0 * 0.25;
+
+          vec2 uv0 = p / s0 + 0.5;
+          vec2 uv1 = p / s1 + 0.5;
+          vec2 uv2 = p / s2 + 0.5;
+
+          float m1 = max(abs(uv1.x - 0.5), abs(uv1.y - 0.5));
+          float m2 = max(abs(uv2.x - 0.5), abs(uv2.y - 0.5));
+
+          // First overlay feather closes smoothly to 0 as f goes 0.72 -> 1.0
+          float feather1 = 0.03 * (1.0 - sm(0.72, 1.0, uF));
+          float feather2 = 0.03;
+
+          float a1 = 1.0 - sm(0.5 - feather1, 0.5, m1);
+          float a2 = 1.0 - sm(0.5 - feather2, 0.5, m2);
+
+          vec3 col;
+          if (a2 >= 0.999) {
+            col = sampleLayer(uTex2, uTex2Prev, uMix2, uv2, uSize2, s2, uWater2);
+          } else if (a2 > 0.001) {
+            vec3 c1 = sampleLayer(uTex1, uTex1Prev, uMix1, uv1, uSize1, s1, uWater1);
+            vec3 c2 = sampleLayer(uTex2, uTex2Prev, uMix2, uv2, uSize2, s2, uWater2);
+            col = mix(c1, c2, a2);
+          } else if (a1 >= 0.999) {
+            col = sampleLayer(uTex1, uTex1Prev, uMix1, uv1, uSize1, s1, uWater1);
+          } else if (a1 > 0.001) {
+            vec3 c0 = sampleLayer(uTex0, uTex0Prev, uMix0, uv0, uSize0, s0, uWater0);
+            vec3 c1 = sampleLayer(uTex1, uTex1Prev, uMix1, uv1, uSize1, s1, uWater1);
+            col = mix(c0, c1, a1);
+          } else {
+            col = sampleLayer(uTex0, uTex0Prev, uMix0, uv0, uSize0, s0, uWater0);
+          }
+
+          fragColor = vec4(col, 1.0);
+        }
+      `;
+
+      function compile(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        return sh;
+      }
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const U = {};
+      [
+        'uRes', 'uF', 'uTime', 'uReduced',
+        'uTex0', 'uTex0Prev', 'uMix0', 'uSize0', 'uWater0',
+        'uTex1', 'uTex1Prev', 'uMix1', 'uSize1', 'uWater1',
+        'uTex2', 'uTex2Prev', 'uMix2', 'uSize2', 'uWater2',
+      ].forEach((n) => {
+        U[n] = gl.getUniformLocation(prog, n);
+      });
+
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+
+      // DPR capped at 2 and stepped down by 0.25 if > 9.5M pixels
+      let canvasW = 1;
+      let canvasH = 1;
+      function resizeCanvas() {
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        while (dpr > 0.75 && vw * dpr * vh * dpr > 9500000) {
+          dpr -= 0.25;
+        }
+        canvasW = Math.max(1, Math.round(vw * dpr));
+        canvasH = Math.max(1, Math.round(vh * dpr));
+        canvas.width = canvasW;
+        canvas.height = canvasH;
+        gl.viewport(0, 0, canvasW, canvasH);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+
+      // Texture pool & per-stop texture slots
+      function createTex(size) {
+        const t = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        if (size) {
+          const levels = Math.floor(Math.log2(size)) + 1;
+          gl.texStorage2D(gl.TEXTURE_2D, levels, gl.RGBA8, size, size);
+        }
+        return t;
+      }
+
+      // Reusable 4096 px texture pool (5 pre-allocated during loader)
+      const pool4k = [];
+      const sharpTarget = () => {
+        if (!isPhone && canvasW > 1100) return 4096;
+        if (canvasW > 560) return 2048;
+        return 1024;
+      };
+
+      const slots = STOPS.map(() => ({
+        tex512: null,
+        tex1024: null,
+        texSharp: null,
+        sharpSize: 0,
+        curTex: null,
+        curSize: 512,
+        prevTex: null,
+        fadeStart: 0,
+        loading1024: false,
+        loadingSharp: false,
+        abortSharp: null,
+      }));
+
+      // Strip-by-strip non-blocking GPU upload queue
+      const uploadQueue = [];
+      let est60Hz = true;
+      let frameDtAvg = 16.6;
+
+      function enqueueUpload(idx, bitmap, size, tier) {
+        let tex;
+        if (size === 4096 && pool4k.length > 0) {
+          tex = pool4k.pop();
+        } else {
+          tex = createTex(size);
+        }
+        const stripH = size === 4096 ? 128 : size === 2048 ? 256 : size;
+        let scratch = null;
+        if (size >= 2048) {
+          if (typeof OffscreenCanvas !== 'undefined') {
+            scratch = new OffscreenCanvas(size, stripH);
+          } else {
+            scratch = document.createElement('canvas');
+            scratch.width = size;
+            scratch.height = stripH;
+          }
+        }
+        const sctx = scratch ? scratch.getContext('2d') : null;
+        uploadQueue.push({
+          idx,
+          bitmap,
+          size,
+          tier,
+          tex,
+          row: 0,
+          stripH,
+          scratch,
+          sctx,
+          phase: size >= 2048 ? 'strips' : 'full',
+        });
+      }
+
+      function processUploads(now) {
+        if (!uploadQueue.length) return;
+        const job = uploadQueue[0];
+        gl.bindTexture(gl.TEXTURE_2D, job.tex);
+
+        if (job.phase === 'full') {
+          gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, job.size, job.size, gl.RGBA, gl.UNSIGNED_BYTE, job.bitmap);
+          gl.generateMipmap(gl.TEXTURE_2D);
+          job.bitmap.close();
+          commitTexture(job.idx, job.tex, job.size, job.tier, now);
+          uploadQueue.shift();
+          return;
+        }
+
+        if (job.phase === 'strips') {
+          const stripsPerFrame = est60Hz ? 2 : 1;
+          for (let s = 0; s < stripsPerFrame && job.row < job.size; s++) {
+            const h = Math.min(job.stripH, job.size - job.row);
+            job.sctx.drawImage(job.bitmap, 0, job.row, job.size, h, 0, 0, job.size, h);
+            gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, job.row, job.size, h, gl.RGBA, gl.UNSIGNED_BYTE, job.scratch);
+            job.row += h;
+          }
+          if (job.row >= job.size) {
+            job.bitmap.close();
+            job.phase = 'mip';
+          }
+          return;
+        }
+
+        if (job.phase === 'mip') {
+          gl.generateMipmap(gl.TEXTURE_2D);
+          commitTexture(job.idx, job.tex, job.size, job.tier, now);
+          uploadQueue.shift();
+        }
+      }
+
+      function commitTexture(idx, tex, size, tier, now) {
+        const sl = slots[idx];
+        if (tier === '512') {
+          sl.tex512 = tex;
+          if (!sl.curTex) {
+            sl.curTex = tex;
+            sl.prevTex = tex;
+            sl.curSize = 512;
+            sl.fadeStart = 0;
+          }
+          return;
+        }
+        if (tier === '1024') {
+          sl.tex1024 = tex;
+          sl.loading1024 = false;
+          if (sl.curSize < 1024) {
+            sl.prevTex = sl.curTex || sl.tex512;
+            sl.curTex = tex;
+            sl.curSize = 1024;
+            sl.fadeStart = now;
+          }
+          return;
+        }
+        if (tier === 'sharp') {
+          if (sl.texSharp && sl.sharpSize === 4096) pool4k.push(sl.texSharp);
+          else if (sl.texSharp) gl.deleteTexture(sl.texSharp);
+          sl.texSharp = tex;
+          sl.sharpSize = size;
+          sl.loadingSharp = false;
+          sl.prevTex = sl.curTex || sl.tex1024 || sl.tex512;
+          sl.curTex = tex;
+          sl.curSize = size;
+          sl.fadeStart = now;
+        }
+      }
+
+      function fetchBitmap(url, signal) {
+        return fetch(url, { mode: 'cors', signal })
+          .then((r) => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.blob();
+          })
+          .then((blob) => createImageBitmap(blob));
+      }
+
+      // Loader: fetch all 33 at 512 px (q=72) & pre-allocate 5x 4096 textures
+      let loaded512 = 0;
+      let isReady = false;
+
+      function bootLoader() {
+        if (sharpTarget() === 4096) {
+          for (let i = 0; i < 5; i++) pool4k.push(createTex(4096));
+        }
+
+        const finishReady = () => {
+          if (isReady) return;
+          isReady = true;
+          loaderEl.classList.add('done');
+          document.body.classList.add('ready');
+        };
+
+        STOPS.forEach((st, i) => {
+          fetchBitmap(imgUrl(st.file, 512, 72))
+            .then((bmp) => {
+              const t = createTex(512);
+              gl.bindTexture(gl.TEXTURE_2D, t);
+              gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 512, 512, gl.RGBA, gl.UNSIGNED_BYTE, bmp);
+              gl.generateMipmap(gl.TEXTURE_2D);
+              bmp.close();
+              commitTexture(i, t, 512, '512', performance.now());
+            })
+            .catch(() => {})
+            .finally(() => {
+              loaded512++;
+              loadFillEl.style.width = ((loaded512 / N) * 100).toFixed(1) + '%';
+              if (loaded512 >= N) finishReady();
+            });
+        });
+
+        setTimeout(finishReady, 8000);
+      }
+
+      // Progressive resolution manager
+      let active1024 = 0;
+      let activeSharp = 0;
+
+      function ringDist(a, b) {
+        const d = Math.abs(a - b);
+        return Math.min(d, N - d);
+      }
+
+      function signedRingDelta(from, to) {
+        let d = to - from;
+        if (d > N / 2) d -= N;
+        if (d < -N / 2) d += N;
+        return d;
+      }
+
+      function manageTextures(k, dir, absVel) {
+        if (!isReady) return;
+        const sTarget = sharpTarget();
+        const dropSharpDist = sTarget === 4096 ? 3 : 6;
+
+        // Release distant textures
+        for (let i = 0; i < N; i++) {
+          const sl = slots[i];
+          const d = ringDist(k, i);
+          const sd = signedRingDelta(k, i) * dir;
+
+          if (sl.tex1024 && d > 13) {
+            if (sl.curTex === sl.tex1024) {
+              sl.curTex = sl.tex512;
+              sl.prevTex = sl.tex512;
+              sl.curSize = 512;
+            }
+            gl.deleteTexture(sl.tex1024);
+            sl.tex1024 = null;
+          }
+
+          if (sl.texSharp && d > dropSharpDist) {
+            if (sl.curTex === sl.texSharp) {
+              sl.curTex = sl.tex1024 || sl.tex512;
+              sl.prevTex = sl.curTex;
+              sl.curSize = sl.tex1024 ? 1024 : 512;
+            }
+            if (sl.sharpSize === 4096) pool4k.push(sl.texSharp);
+            else gl.deleteTexture(sl.texSharp);
+            sl.texSharp = null;
+            sl.sharpSize = 0;
+          }
+
+          // Abort stale sharp downloads more than 4 pictures behind travel
+          if (sl.abortSharp && sd < -4) {
+            sl.abortSharp.abort();
+            sl.abortSharp = null;
+            sl.loadingSharp = false;
+          }
+        }
+
+        // Queue 1024 px one at a time, nearest first (9 ahead, 5 behind)
+        if (active1024 === 0) {
+          let bestIdx = -1;
+          let bestDist = 999;
+          for (let offset = -5; offset <= 9; offset++) {
+            const idx = mod(k + offset * dir, N);
+            const sl = slots[idx];
+            if (!sl.tex1024 && !sl.loading1024 && Math.abs(offset) < bestDist) {
+              bestDist = Math.abs(offset);
+              bestIdx = idx;
+            }
+          }
+          if (bestIdx >= 0) {
+            const sl = slots[bestIdx];
+            sl.loading1024 = true;
+            active1024++;
+            fetchBitmap(imgUrl(STOPS[bestIdx].file, 1024, 80))
+              .then((bmp) => enqueueUpload(bestIdx, bmp, 1024, '1024'))
+              .catch(() => { sl.loading1024 = false; })
+              .finally(() => { active1024--; });
+          }
+        }
+
+        // Queue sharp tier (2048/4096) for k, next 3 in travel direction, 1 behind (max 3 concurrent, paused when speed > 1.4)
+        if (sTarget > 1024 && absVel <= 1.4 && activeSharp < 3) {
+          const offsets = [0, 1, 2, 3, -1];
+          for (let j = 0; j < offsets.length && activeSharp < 3; j++) {
+            const idx = mod(k + offsets[j] * dir, N);
+            const sl = slots[idx];
+            if (!sl.texSharp && !sl.loadingSharp) {
+              sl.loadingSharp = true;
+              const ctrl = new AbortController();
+              sl.abortSharp = ctrl;
+              activeSharp++;
+              const q = sTarget === 4096 ? 74 : 78;
+              fetchBitmap(imgUrl(STOPS[idx].file, sTarget, q), ctrl.signal)
+                .then((bmp) => {
+                  sl.abortSharp = null;
+                  enqueueUpload(idx, bmp, sTarget, 'sharp');
+                })
+                .catch(() => {
+                  sl.abortSharp = null;
+                  sl.loadingSharp = false;
+                })
+                .finally(() => {
+                  activeSharp--;
+                });
+            }
+          }
+        }
+      }
+
+      // =========================================================================
+      // Movement, Drift & Input
+      // =========================================================================
+      let T = 4.1; // Opens at T = 4.1 (above The Crown / Infinity Pool)
+      const DRIFT_SPEED = reducedMotion ? 0 : 0.085;
+      let driftDir = 1;
+      let vel = DRIFT_SPEED;
+      let paused = false;
+      let hinted = false;
+      let targetJump = null;
+
+      function dismissHint() {
+        if (hinted) return;
+        hinted = true;
+        scrollHintEl.classList.add('gone');
+      }
+
+      function pushVel(dv) {
+        targetJump = null;
+        vel = clamp(vel + dv, -3.2, 3.2);
+        if (Math.abs(dv) > 0.02) {
+          driftDir = dv > 0 ? 1 : -1;
+        }
+        dismissHint();
+      }
+
+      // Wheel / trackpad
+      window.addEventListener(
+        'wheel',
+        (e) => {
+          if (drawerBack.classList.contains('show')) return;
+          e.preventDefault();
+          let dy = e.deltaY;
+          if (e.deltaMode === 1) dy *= 16;
+          else if (e.deltaMode === 2) dy *= window.innerHeight;
+          const push = clamp(dy, -240, 240) * 0.0022;
+          pushVel(push);
+        },
+        { passive: false }
+      );
+
+      // Drag (mouse & touch)
+      let dragging = false;
+      let lastY = 0;
+      canvas.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || drawerBack.classList.contains('show')) return;
+        dragging = true;
+        lastY = e.clientY;
+        canvas.classList.add('dragging');
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dy = lastY - e.clientY; // upward drag dives in (+)
+        lastY = e.clientY;
+        if (Math.abs(dy) > 0) {
+          pushVel(dy * 0.008);
+        }
+      });
+
+      const endDrag = () => {
+        dragging = false;
+        canvas.classList.remove('dragging');
+      };
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+
+      // Keys
+      window.addEventListener('keydown', (e) => {
+        if (drawerBack.classList.contains('show')) {
+          if (e.key === 'Escape') drawerBack.classList.remove('show');
+          return;
+        }
+        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+          e.preventDefault();
+          pushVel(0.9);
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          pushVel(-0.9);
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          paused = !paused;
+          dismissHint();
+        }
+      });
+
+      // Click Card 1 -> +1.5 push
+      nextCardEl.addEventListener('click', () => pushVel(1.5));
+      nextCardEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          pushVel(1.5);
+        }
+      });
+
+      document.getElementById('logoReset').addEventListener('click', (e) => {
+        e.preventDefault();
+        targetJump = 4.1;
+      });
+
+      // =========================================================================
+      // Quiet Indian Home Tour Drawer
+      // =========================================================================
+      function openDrawer(kind) {
+        if (kind === 'tour') {
+          const highlights = [
+            { idx: 4, tag: 'Mumbai · 234m', title: 'The Sky Crown', sub: 'Rooftop terrace, level 52' },
+            { idx: 5, tag: 'Mumbai · 212m', title: 'Infinity Pool', sub: 'Heated 25m pool above Worli' },
+            { idx: 7, tag: 'Penthouse', title: 'Sky Baithak', sub: 'Double-aspect living room' },
+            { idx: 9, tag: 'Penthouse', title: 'Family Dining', sub: 'Stone table for twelve' },
+            { idx: 13, tag: 'Penthouse', title: 'Teak Library', sub: 'Floor-to-ceiling walnut & teak' },
+            { idx: 15, tag: 'Penthouse', title: 'Master Suite', sub: 'West-facing teak sanctuary' },
+            { idx: 20, tag: 'Alibaug · 44m', title: 'Nilaya Villa', sub: 'Stone & Burma teak manor' },
+            { idx: 24, tag: 'Courtyard Home', title: 'The Aangan', sub: 'Reflecting lotus pool & arches' },
+            { idx: 25, tag: 'Courtyard Home', title: 'Mogra Verandah', sub: 'Jasmine vines & lantern light' },
+            { idx: 28, tag: 'Konkan Shore', title: 'Bougainvillea Steps', sub: 'Terraced path to the bay' },
+            { idx: 29, tag: 'Konkan Shore', title: 'Konkan Jetty', sub: 'Lantern-lit pier on the water' },
+            { idx: 32, tag: 'Horizon · 3m', title: 'Sea Window', sub: 'Back across the Arabian Sea' },
+          ];
+          drawerBody.innerHTML =
+            '<div class="drawer-kicker">33-Stop Continuous Indian Home Tour</div>' +
+            '<h2>Jump To Any Space</h2>' +
+            '<p class="d-sub">Every room in our South Mumbai penthouse, Alibaug Aangan courtyard villa, and Konkan water pavilion lives inside one endless zoom loop. Click any space to dive straight there.</p>' +
+            '<div class="tour-grid">' +
+            highlights
+              .map(
+                (h) =>
+                  '<button type="button" class="tour-item" data-goto="' +
+                  h.idx +
+                  '"><small>' +
+                  h.tag +
+                  '</small><strong>' +
+                  h.title +
+                  '</strong><span>' +
+                  h.sub +
+                  '</span></button>'
+              )
+              .join('') +
+            '</div>';
+          drawerBody.querySelectorAll('[data-goto]').forEach((b) => {
+            b.addEventListener('click', () => {
+              targetJump = Number(b.dataset.goto) + 0.1;
+              drawerBack.classList.remove('show');
+              dismissHint();
+            });
+          });
+        } else if (kind === 'homes') {
+          drawerBody.innerHTML =
+            '<div class="drawer-kicker">NILAYA India Collection</div>' +
+            '<h2>Sky Homes &amp; Courtyard Estates</h2>' +
+            '<p class="d-sub">Architectural residences designed around Indian natural light, Burmese teak joinery, Kota limestone, and private sea-facing verandahs.</p>' +
+            '<div class="tour-grid">' +
+            '<button type="button" class="tour-item" data-goto="5"><small>Worli · South Mumbai</small><strong>Nilaya Sky Penthouse</strong><span>52nd Floor · 6,400 sq ft · ₹48 Cr</span></button>' +
+            '<button type="button" class="tour-item" data-goto="20"><small>Alibaug · Sahyadri</small><strong>Nilaya Aangan Villa</strong><span>1.8 Acres · Courtyard Pool · ₹24 Cr</span></button>' +
+            '<button type="button" class="tour-item" data-goto="30"><small>Konkan Backwaters</small><strong>Over-Water Pavilion</strong><span>Private Timber Jetty · ₹16 Cr</span></button>' +
+            '</div>';
+          drawerBody.querySelectorAll('[data-goto]').forEach((b) => {
+            b.addEventListener('click', () => {
+              targetJump = Number(b.dataset.goto) + 0.1;
+              drawerBack.classList.remove('show');
+              dismissHint();
+            });
+          });
+        } else {
+          drawerBody.innerHTML =
+            '<div class="drawer-kicker">Private Indian Concierge</div>' +
+            '<h2>Arrange A Private Home Tour</h2>' +
+            '<p class="d-sub">Visit our South Mumbai Sky Gallery or schedule a private yacht crossing to our Alibaug Aangan Villa.</p>' +
+            '<form class="d-form" id="nilayaForm">' +
+            '<input type="text" required placeholder="Your full name">' +
+            '<input type="text" required placeholder="Phone or email (+91 ...)">' +
+            '<select><option>South Mumbai · Nilaya Sky Penthouse</option><option>Alibaug · Nilaya Aangan Courtyard Villa</option><option>Konkan · Over-Water Glass Pavilion</option></select>' +
+            '<button type="submit">Request Private Viewing</button>' +
+            '<div id="nfOk" style="display:none;font-size:13px;color:#e6c690;margin-top:4px;">Thank you — our Mumbai Private Desk will confirm your visit shortly.</div>' +
+            '</form>';
+          const f = document.getElementById('nilayaForm');
+          f.addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('nfOk').style.display = 'block';
+            f.reset();
+          });
+        }
+        drawerBack.classList.add('show');
+      }
+
+      document.querySelectorAll('[data-drawer]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          openDrawer(a.dataset.drawer);
+        });
+      });
+
+      drawerClose.addEventListener('click', () => drawerBack.classList.remove('show'));
+      drawerBack.addEventListener('click', (e) => {
+        if (e.target === drawerBack) drawerBack.classList.remove('show');
+      });
+
+      // =========================================================================
+      // Chapter & Card UI Sync
+      // =========================================================================
+      let curChapter = -1;
+      let chapTimer = 0;
+      let curNextIdx = -1;
+
+      function chapterFor(idx) {
+        for (let i = 0; i < CHAPTERS.length; i++) {
+          if (idx >= CHAPTERS[i].from && idx <= CHAPTERS[i].to) return i;
+        }
+        return 0;
+      }
+
+      function updateChapter(idx) {
+        const ch = chapterFor(idx);
+        if (ch === curChapter) return;
+        const first = curChapter === -1;
+        curChapter = ch;
+        const data = CHAPTERS[ch];
+
+        if (first || reducedMotion) {
+          chapLabelEl.textContent = data.label;
+          hLine1El.textContent = data.l1;
+          hLine2El.textContent = data.l2;
+          return;
+        }
+
+        clearTimeout(chapTimer);
+        chapRowEl.classList.add('fade');
+        headlineEl.classList.remove('prep');
+        headlineEl.classList.add('out');
+
+        chapTimer = setTimeout(() => {
+          chapLabelEl.textContent = data.label;
+          hLine1El.textContent = data.l1;
+          hLine2El.textContent = data.l2;
+          headlineEl.classList.remove('out');
+          headlineEl.classList.add('prep');
+          void headlineEl.offsetWidth;
+          requestAnimationFrame(() => {
+            headlineEl.classList.remove('prep');
+            chapRowEl.classList.remove('fade');
+          });
+        }, 820);
+      }
+
+      function updateNextCard(nextIdx) {
+        if (nextIdx === curNextIdx) return;
+        const first = curNextIdx === -1;
+        curNextIdx = nextIdx;
+        const st = STOPS[nextIdx];
+        const thumbUrl = imgUrl(st.file, 512, 72);
+
+        if (first || reducedMotion) {
+          nextThumbEl.src = thumbUrl;
+          nextTitleEl.textContent = st.title;
+          nextSubEl.textContent = st.line;
+          return;
+        }
+
+        nextTextEl.classList.add('swap');
+        setTimeout(() => {
+          nextThumbEl.src = thumbUrl;
+          nextTitleEl.textContent = st.title;
+          nextSubEl.textContent = st.line;
+          nextTextEl.classList.remove('swap');
+        }, 160);
+      }
+
+      // =========================================================================
+      // Main Render Loop (120 Hz safe)
+      // =========================================================================
+      let lastNow = performance.now();
+      let displayHeight = STOPS[4].h;
+
+      function bindLayerUniforms(slotIdx, unitCur, unitPrev, uTex, uPrev, uMix, uSize, uWater, now) {
+        const sl = slots[slotIdx];
+        const curT = sl.curTex || sl.tex512;
+        const prevT = sl.prevTex || curT;
+        if (!curT) return false;
+
+        gl.activeTexture(gl.TEXTURE0 + unitCur);
+        gl.bindTexture(gl.TEXTURE_2D, curT);
+        gl.uniform1i(uTex, unitCur);
+
+        gl.activeTexture(gl.TEXTURE0 + unitPrev);
+        gl.bindTexture(gl.TEXTURE_2D, prevT);
+        gl.uniform1i(uPrev, unitPrev);
+
+        const mixV = sl.fadeStart > 0 ? clamp((now - sl.fadeStart) / 450, 0, 1) : 1;
+        gl.uniform1f(uMix, mixV);
+        gl.uniform1f(uSize, sl.curSize);
+
+        const w = STOPS[slotIdx].water || [0, 0, 0];
+        gl.uniform3f(uWater, w[0], w[1], w[2]);
+        return true;
+      }
+
+      function frame(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+        lastNow = now;
+        frameDtAvg = frameDtAvg * 0.92 + dt * 1000 * 0.08;
+        est60Hz = frameDtAvg > 12;
+
+        // Smooth jump from drawer if active
+        if (targetJump !== null) {
+          const delta = signedRingDelta(mod(T, N), mod(targetJump, N));
+          if (Math.abs(delta) < 0.02) {
+            T = mod(targetJump, N);
+            targetJump = null;
+          } else {
+            T += delta * Math.min(1, dt * 6);
+          }
+        } else {
+          // Exponential decay back toward drift
+          const targetDrift = paused || reducedMotion ? 0 : DRIFT_SPEED * driftDir;
+          const rate = Math.abs(vel) > Math.abs(targetDrift) ? 1.6 : 0.8;
+          vel += (targetDrift - vel) * (1 - Math.exp(-rate * dt));
+          T += vel * dt;
+        }
+
+        const kRaw = Math.floor(T);
+        const f = T - kRaw;
+        const k0 = mod(kRaw, N);
+        const k1 = mod(k0 + 1, N);
+        const k2 = mod(k0 + 2, N);
+
+        // Process non-blocking strip upload & progressive resolution manager
+        processUploads(now);
+        manageTextures(k0, vel >= 0 ? 1 : -1, Math.abs(vel));
+
+        // Update UI (dominant picture is k0 if f < 0.5 else k1)
+        const dominant = f < 0.5 ? k0 : k1;
+        updateChapter(dominant);
+        updateNextCard(mod(dominant + 1, N));
+
+        const h0 = STOPS[k0].h;
+        const h1 = STOPS[k1].h;
+        const easeF = f * f * (3 - 2 * f);
+        const targetH = h0 + (h1 - h0) * easeF;
+        displayHeight += (targetH - displayHeight) * Math.min(1, dt * 10);
+        heightValEl.textContent = String(Math.round(displayHeight));
+        rulerDotEl.style.bottom = clamp((displayHeight / 240) * 100, 0, 100).toFixed(2) + '%';
+
+        // Draw WebGL2 single-pass frame
+        if (slots[k0].tex512 && slots[k1].tex512 && slots[k2].tex512) {
+          gl.uniform2f(U.uRes, canvasW, canvasH);
+          gl.uniform1f(U.uF, f);
+          gl.uniform1f(U.uTime, now * 0.001);
+          gl.uniform1f(U.uReduced, reducedMotion ? 1 : 0);
+
+          bindLayerUniforms(k0, 0, 1, U.uTex0, U.uTex0Prev, U.uMix0, U.uSize0, U.uWater0, now);
+          bindLayerUniforms(k1, 2, 3, U.uTex1, U.uTex1Prev, U.uMix1, U.uSize1, U.uWater1, now);
+          bindLayerUniforms(k2, 4, 5, U.uTex2, U.uTex2Prev, U.uMix2, U.uSize2, U.uWater2, now);
+
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      bootLoader();
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
