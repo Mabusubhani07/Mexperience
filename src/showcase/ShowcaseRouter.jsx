@@ -14,15 +14,13 @@ export default function ShowcaseRouter({ pathname, onNavigatePath }) {
   }, [pathname])
 
   const resolvedSlug =
-    slug === 'summit' || slug === 'mountain-forge'
-      ? 'thalia'
-      : slug === 'kova'
-        ? 'depot'
-        : slug === 'velva'
-          ? 'folio'
-          : slug === 'gulmarg'
-            ? 'malabar'
-            : slug
+    slug === 'kova'
+      ? 'depot'
+      : slug === 'velva'
+        ? 'folio'
+        : slug === 'gulmarg'
+          ? 'malabar'
+          : slug
   const sample = resolvedSlug ? SHOWCASE_BY_SLUG[resolvedSlug] : null
 
   if (sample && sample.standaloneUrl) {

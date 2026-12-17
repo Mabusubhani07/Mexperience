@@ -20,7 +20,7 @@ export default function ShowcaseHub({ onNavigatePath }) {
           <button
             type="button"
             className="mxv-pill mxv-pill--gold"
-            onClick={() => onNavigatePath('/samples/thalia')}
+            onClick={() => onNavigatePath('/samples/folio')}
           >
             <span>Explore Work</span>
             <ArrowUpRight size={13} aria-hidden="true" />

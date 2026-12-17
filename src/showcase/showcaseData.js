@@ -1,23 +1,7 @@
 export const SHOWCASE_SITES = [
   {
-    id: 'thalia',
-    number: '01',
-    slug: 'thalia',
-    path: '/samples/thalia',
-    standaloneUrl: '/samples/thalia/index.html',
-    title: 'THALÏA',
-    subtitle: 'The Deep End — Fine Jewellery Camera-Move Storefront',
-    category: 'Fine Jewellery',
-    accent: '#2BF0EE',
-    glow: 'rgba(43, 240, 238, 0.36)',
-    image: '/samples/thalia/frames/d/c001.webp',
-    vfxTags: ['481-Frame WebP Scrub', 'Monotone Speed Ramp', 'Side-Docked Product Cards', 'Lenis Single rAF'],
-    summary:
-      'One continuous scroll-driven camera move across a lit night pool—craning into macro shots of pear-cut Paraíba tourmaline earrings, pendant, and ring with side-docking ivory product cards, fast rewind, and slide-in bag.',
-  },
-  {
     id: 'folio',
-    number: '02',
+    number: '01',
     slug: 'folio',
     path: '/samples/folio',
     standaloneUrl: '/samples/folio.html',
@@ -33,7 +17,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'depot',
-    number: '03',
+    number: '02',
     slug: 'depot',
     path: '/samples/depot',
     standaloneUrl: '/samples/depot.html',
@@ -49,7 +33,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'veloce',
-    number: '04',
+    number: '03',
     slug: 'veloce',
     path: '/samples/veloce',
     standaloneUrl: '/samples/veloce.html',
@@ -65,7 +49,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'agni',
-    number: '05',
+    number: '04',
     slug: 'agni',
     path: '/samples/agni',
     standaloneUrl: '/samples/agni.html',
@@ -81,7 +65,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'vikram',
-    number: '06',
+    number: '05',
     slug: 'vikram',
     path: '/samples/vikram',
     standaloneUrl: '/samples/vikram.html',
@@ -97,7 +81,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'malabar',
-    number: '07',
+    number: '06',
     slug: 'malabar',
     path: '/samples/malabar',
     standaloneUrl: '/samples/malabar.html',
@@ -113,7 +97,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'momopal',
-    number: '08',
+    number: '07',
     slug: 'momopal',
     path: '/samples/momopal',
     standaloneUrl: '/samples/momopal.html',
@@ -129,7 +113,7 @@ export const SHOWCASE_SITES = [
   },
   {
     id: 'nilaya',
-    number: '09',
+    number: '08',
     slug: 'nilaya',
     path: '/samples/nilaya',
     standaloneUrl: '/samples/nilaya.html',

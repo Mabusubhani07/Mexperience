@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +8,9 @@
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Courier+Prime:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Courier+Prime:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Lilita+One&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --coral: #f2766a;
@@ -572,10 +575,21 @@
     }
 
     @keyframes bowlSquash {
-      0% { transform: scale(1); }
-      35% { transform: scale(1.06, 0.93); }
-      72% { transform: scale(0.98, 1.02); }
-      100% { transform: scale(1); }
+      0% {
+        transform: scale(1);
+      }
+
+      35% {
+        transform: scale(1.06, 0.93);
+      }
+
+      72% {
+        transform: scale(0.98, 1.02);
+      }
+
+      100% {
+        transform: scale(1);
+      }
     }
 
     #bowlEmpty,
@@ -616,9 +630,20 @@
     }
 
     @keyframes dropPile {
-      0% { transform: translateY(-40%) scale(1.25); opacity: 0.4; }
-      62% { transform: translateY(3%) scale(1.08, 0.9); opacity: 1; }
-      100% { transform: translateY(0) scale(1); opacity: 1; }
+      0% {
+        transform: translateY(-40%) scale(1.25);
+        opacity: 0.4;
+      }
+
+      62% {
+        transform: translateY(3%) scale(1.08, 0.9);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
     }
 
     #sauceCanvas {
@@ -650,7 +675,11 @@
         opacity: 0;
         transform: translate(-50%, calc(-50% - 70px)) rotate(var(--r0, 0deg)) scale(1.3);
       }
-      18% { opacity: 1; }
+
+      18% {
+        opacity: 1;
+      }
+
       100% {
         opacity: 1;
         transform: translate(-50%, -50%) rotate(var(--r1, 45deg)) scale(1);
@@ -716,9 +745,20 @@
     }
 
     @keyframes sideDrop {
-      0% { transform: scale(1.22) translateY(-28px); opacity: 0.4; }
-      65% { transform: scale(0.94, 1.06) translateY(3px); opacity: 1; }
-      100% { transform: scale(1) translateY(0); opacity: 1; }
+      0% {
+        transform: scale(1.22) translateY(-28px);
+        opacity: 0.4;
+      }
+
+      65% {
+        transform: scale(0.94, 1.06) translateY(3px);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
     }
 
     /* Sides Shelf */
@@ -983,7 +1023,10 @@
     }
 
     @keyframes recPrint {
-      to { opacity: 1; transform: none; }
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     .rec-tot {
@@ -1189,7 +1232,9 @@
     }
 
     @keyframes drawTick {
-      to { stroke-dashoffset: 0; }
+      to {
+        stroke-dashoffset: 0;
+      }
     }
 
     .order-id {
@@ -1249,9 +1294,17 @@
     }
 
     @media (hover: none) and (pointer: coarse) {
-      html, body, a, button, input, select, label {
+
+      html,
+      body,
+      a,
+      button,
+      input,
+      select,
+      label {
         cursor: auto;
       }
+
       #glove {
         display: none;
       }
@@ -1291,7 +1344,7 @@
       color: var(--cream);
     }
 
-    .mp-sec--teal > .mp-in {
+    .mp-sec--teal>.mp-in {
       max-width: 1200px;
       margin: 0 auto;
     }
@@ -1302,7 +1355,7 @@
       color: var(--ink);
     }
 
-    .mp-sec--peach > .mp-in {
+    .mp-sec--peach>.mp-in {
       max-width: 1200px;
       margin: 0 auto;
     }
@@ -1553,6 +1606,7 @@
     }
 
     @media (max-width: 860px) {
+
       .mp-bowls-grid,
       .mp-sides-grid,
       .mp-drinks-grid,
@@ -1562,6 +1616,7 @@
     }
   </style>
 </head>
+
 <body>
   <header id="band">
     <ul class="nav-links">
@@ -1590,88 +1645,88 @@
   <section id="builderHero" aria-label="Interactive Momo Bowl Builder">
     <div id="counter"></div>
     <div id="scene">
-    <div id="logoWrap">
-      <div class="logo">
-        <span class="t">MOMO</span>
-        <span class="c">PAL</span>
-      </div>
-      <div class="tagline">Hot momos.<br>Happy days.</div>
-    </div>
-
-    <div class="sticker st-tr b-item" style="--d:380ms">Steamed with love.</div>
-    <div class="sticker st-bl b-item" style="--d:440ms">Spice it yours!</div>
-    <div class="sticker st-br b-item" style="--d:500ms">Momo Pal!</div>
-
-    <!-- Intro Screen -->
-    <div id="intro">
-      <div id="introCopy">
-        <h1>Good things come in bowls.</h1>
-        <p>Steamed Himalayan rice, juicy fillings, fiery momo chutney and hot dumplings on the side.</p>
-      </div>
-      <div id="closedBox" role="button" tabindex="0" aria-label="Open Momo Pal box"></div>
-      <button type="button" id="openBtn">Open for hot momos ↗</button>
-    </div>
-
-    <!-- Builder Pans, Bottles, Open Box & Sides -->
-    <div id="pansLayer"></div>
-    <div id="bottlesLayer"></div>
-
-    <div id="boxWrap" class="b-item" style="--d:240ms">
-      <div id="boxSprite"></div>
-      <div id="bowlSlot">
-        <div id="bowlEmpty"></div>
-        <div id="bowlRice"></div>
-        <div id="piles"></div>
-        <canvas id="sauceCanvas"></canvas>
-        <div id="garnishLayer"></div>
-      </div>
-      <div id="sideSlot">
-        <div id="menuCard">
-          <h3>Momo Bowl</h3>
-          <p>Hot dumplings · Big vibes</p>
+      <div id="logoWrap">
+        <div class="logo">
+          <span class="t">MOMO</span>
+          <span class="c">PAL</span>
         </div>
-        <div id="placedSide"></div>
+        <div class="tagline">Hot momos.<br>Happy days.</div>
+      </div>
+
+      <div class="sticker st-tr b-item" style="--d:380ms">Steamed with love.</div>
+      <div class="sticker st-bl b-item" style="--d:440ms">Spice it yours!</div>
+      <div class="sticker st-br b-item" style="--d:500ms">Momo Pal!</div>
+
+      <!-- Intro Screen -->
+      <div id="intro">
+        <div id="introCopy">
+          <h1>Good things come in bowls.</h1>
+          <p>Steamed Himalayan rice, juicy fillings, fiery momo chutney and hot dumplings on the side.</p>
+        </div>
+        <div id="closedBox" role="button" tabindex="0" aria-label="Open Momo Pal box"></div>
+        <button type="button" id="openBtn">Open for hot momos ↗</button>
+      </div>
+
+      <!-- Builder Pans, Bottles, Open Box & Sides -->
+      <div id="pansLayer"></div>
+      <div id="bottlesLayer"></div>
+
+      <div id="boxWrap" class="b-item" style="--d:240ms">
+        <div id="boxSprite"></div>
+        <div id="bowlSlot">
+          <div id="bowlEmpty"></div>
+          <div id="bowlRice"></div>
+          <div id="piles"></div>
+          <canvas id="sauceCanvas"></canvas>
+          <div id="garnishLayer"></div>
+        </div>
+        <div id="sideSlot">
+          <div id="menuCard">
+            <h3>Momo Bowl</h3>
+            <p>Hot dumplings · Big vibes</p>
+          </div>
+          <div id="placedSide"></div>
+        </div>
+      </div>
+
+      <div id="sidesLayer"></div>
+
+      <!-- Printed Receipt -->
+      <aside id="receipt" aria-label="Order receipt">
+        <div class="rec-head">
+          <h2>MOMO PAL</h2>
+          <p>ONE VERY GOOD BOWL</p>
+        </div>
+        <hr class="rec-dash">
+        <ul id="recLines"></ul>
+        <hr class="rec-dash">
+        <div class="rec-tot">
+          <span>TOTAL</span>
+          <span id="recTotal">₹0</span>
+        </div>
+        <div class="rec-mode">
+          <label><input type="radio" name="fulfill" value="pickup" checked> Pick up</label>
+          <label><input type="radio" name="fulfill" value="delivery"> Delivery +₹49</label>
+        </div>
+        <button type="button" id="checkoutBtn">Checkout ↗</button>
+        <button type="button" id="backBtn">← Back to building</button>
+      </aside>
+
+      <!-- Toast -->
+      <div id="toast" role="status" aria-live="polite"></div>
+
+      <!-- Bottom Step & Total Bar -->
+      <div id="bar" class="b-item" style="--d:540ms">
+        <div class="step cur" data-step="0"><span class="n">1</span><span>Choose base</span></div>
+        <div class="step" data-step="1"><span class="n">2</span><span>Add fillings</span></div>
+        <div class="step" data-step="2"><span class="n">3</span><span>Pick toppings</span></div>
+        <div class="step" data-step="3"><span class="n">4</span><span>Select chutney</span></div>
+        <div class="bar-div"></div>
+        <span id="totalVal">₹0</span>
+        <button type="button" id="topBtn" disabled>Top it off ↗</button>
+        <button type="button" id="undoBtn" disabled>↺ Undo</button>
       </div>
     </div>
-
-    <div id="sidesLayer"></div>
-
-    <!-- Printed Receipt -->
-    <aside id="receipt" aria-label="Order receipt">
-      <div class="rec-head">
-        <h2>MOMO PAL</h2>
-        <p>ONE VERY GOOD BOWL</p>
-      </div>
-      <hr class="rec-dash">
-      <ul id="recLines"></ul>
-      <hr class="rec-dash">
-      <div class="rec-tot">
-        <span>TOTAL</span>
-        <span id="recTotal">₹0</span>
-      </div>
-      <div class="rec-mode">
-        <label><input type="radio" name="fulfill" value="pickup" checked> Pick up</label>
-        <label><input type="radio" name="fulfill" value="delivery"> Delivery +₹49</label>
-      </div>
-      <button type="button" id="checkoutBtn">Checkout ↗</button>
-      <button type="button" id="backBtn">← Back to building</button>
-    </aside>
-
-    <!-- Toast -->
-    <div id="toast" role="status" aria-live="polite"></div>
-
-    <!-- Bottom Step & Total Bar -->
-    <div id="bar" class="b-item" style="--d:540ms">
-      <div class="step cur" data-step="0"><span class="n">1</span><span>Choose base</span></div>
-      <div class="step" data-step="1"><span class="n">2</span><span>Add fillings</span></div>
-      <div class="step" data-step="2"><span class="n">3</span><span>Pick toppings</span></div>
-      <div class="step" data-step="3"><span class="n">4</span><span>Select chutney</span></div>
-      <div class="bar-div"></div>
-      <span id="totalVal">₹0</span>
-      <button type="button" id="topBtn" disabled>Top it off ↗</button>
-      <button type="button" id="undoBtn" disabled>↺ Undo</button>
-    </div>
-  </div>
   </section>
 
   <!-- Extended Scrollable Momo Pal Website -->
@@ -1683,7 +1738,8 @@
       <span class="mp-note">Chef's counter favourites!</span>
       <h2 class="mp-h2">Signature Momo Bowls.</h2>
       <p class="mp-sub">
-        In a hurry or craving our kitchen's best flavour combos? Click any signature bowl to load it straight onto the steel counter above and tweak it your way.
+        In a hurry or craving our kitchen's best flavour combos? Click any signature bowl to load it straight onto the
+        steel counter above and tweak it your way.
       </p>
 
       <div class="mp-bowls-grid">
@@ -1694,10 +1750,12 @@
               <span class="mp-price-pill">₹329</span>
             </div>
             <p style="font-size:14px;opacity:.82;margin:8px 0 14px;line-height:1.5;">
-              Fluffy Himalayan rice loaded with wok-tossed Chilli Paneer, creamy Malai Avocado, Himalayan Greens, and house Darjeeling Soy glaze.
+              Fluffy Himalayan rice loaded with wok-tossed Chilli Paneer, creamy Malai Avocado, Himalayan Greens, and
+              house Darjeeling Soy glaze.
             </p>
             <div class="mp-chips">
-              <span>Steamed Rice</span><span>Chilli Paneer</span><span>Malai Avocado</span><span>Himalayan Greens</span><span>Darjeeling Soy</span>
+              <span>Steamed Rice</span><span>Chilli Paneer</span><span>Malai Avocado</span><span>Himalayan
+                Greens</span><span>Darjeeling Soy</span>
             </div>
           </div>
           <button type="button" class="mp-btn" data-preset="darjeeling">Load in Builder ↗</button>
@@ -1710,10 +1768,12 @@
               <span class="mp-price-pill">₹329</span>
             </div>
             <p style="font-size:14px;opacity:.82;margin:8px 0 14px;line-height:1.5;">
-              Smoky Tandoori Tikka cubes balanced with sweet Kesar Mango, crisp Mint Cucumber, and generous zig-zags of fiery Schezwan Mayo.
+              Smoky Tandoori Tikka cubes balanced with sweet Kesar Mango, crisp Mint Cucumber, and generous zig-zags of
+              fiery Schezwan Mayo.
             </p>
             <div class="mp-chips">
-              <span>Steamed Rice</span><span>Tandoori Tikka</span><span>Kesar Mango</span><span>Mint Cucumber</span><span>Schezwan Mayo</span>
+              <span>Steamed Rice</span><span>Tandoori Tikka</span><span>Kesar Mango</span><span>Mint
+                Cucumber</span><span>Schezwan Mayo</span>
             </div>
           </div>
           <button type="button" class="mp-btn" data-preset="tandoori">Load in Builder ↗</button>
@@ -1726,10 +1786,12 @@
               <span class="mp-price-pill">₹319</span>
             </div>
             <p style="font-size:14px;opacity:.82;margin:8px 0 14px;line-height:1.5;">
-              Tandoori Tikka, Spiced Edamame pods, and Himalayan Greens drizzled with velvety Roasted Tibetan Garlic chutney + Darjeeling Momos on the side.
+              Tandoori Tikka, Spiced Edamame pods, and Himalayan Greens drizzled with velvety Roasted Tibetan Garlic
+              chutney + Darjeeling Momos on the side.
             </p>
             <div class="mp-chips">
-              <span>Steamed Rice</span><span>Tandoori Tikka</span><span>Spiced Edamame</span><span>Himalayan Greens</span><span>Tibetan Garlic</span>
+              <span>Steamed Rice</span><span>Tandoori Tikka</span><span>Spiced Edamame</span><span>Himalayan
+                Greens</span><span>Tibetan Garlic</span>
             </div>
           </div>
           <button type="button" class="mp-btn" data-preset="kathmandu">Load in Builder ↗</button>
@@ -1742,10 +1804,12 @@
               <span class="mp-price-pill">₹329</span>
             </div>
             <p style="font-size:14px;opacity:.82;margin:8px 0 14px;line-height:1.5;">
-              100% plant-fresh Malai Avocado, Spiced Edamame, Mint Cucumber, and Kesar Mango finished with toasted sesame and Darjeeling Soy.
+              100% plant-fresh Malai Avocado, Spiced Edamame, Mint Cucumber, and Kesar Mango finished with toasted
+              sesame and Darjeeling Soy.
             </p>
             <div class="mp-chips">
-              <span>Steamed Rice</span><span>Malai Avocado</span><span>Spiced Edamame</span><span>Mint Cucumber</span><span>Kesar Mango</span>
+              <span>Steamed Rice</span><span>Malai Avocado</span><span>Spiced Edamame</span><span>Mint
+                Cucumber</span><span>Kesar Mango</span>
             </div>
           </div>
           <button type="button" class="mp-btn" data-preset="valley">Load in Builder ↗</button>
@@ -1759,26 +1823,30 @@
         <span class="mp-note">Steamed to order in bamboo baskets!</span>
         <h2 class="mp-h2">Hot Momos &amp; House Chutneys.</h2>
         <p class="mp-sub">
-          Every bento box has a dedicated side compartment — pair your bowl with sizzling pan-seared Darjeeling momos, slow-simmered thukpa broth, and stone-ground mountain chutneys.
+          Every bento box has a dedicated side compartment — pair your bowl with sizzling pan-seared Darjeeling momos,
+          slow-simmered thukpa broth, and stone-ground mountain chutneys.
         </p>
 
         <div class="mp-sides-grid">
           <div class="mp-side-card">
             <h3>Darjeeling Momos</h3>
             <span class="mp-tag-pr">₹149 · 6 Pieces</span>
-            <p>Hand-pleated thin-wrapper dumplings seared crisp on the bottom and steamed juicy inside, served piping hot in our signature bamboo tray.</p>
+            <p>Hand-pleated thin-wrapper dumplings seared crisp on the bottom and steamed juicy inside, served piping
+              hot in our signature bamboo tray.</p>
             <div class="mp-spice">🔥 Medium Spice · Best with Schezwan Mayo</div>
           </div>
           <div class="mp-side-card">
             <h3>Himalayan Thukpa Broth</h3>
             <span class="mp-tag-pr">₹79 · Hot Cup</span>
-            <p>Aromatic ginger, star anise, roasted garlic, and spring-onion mountain broth simmered for 6 hours — soul-warming alongside any bowl.</p>
+            <p>Aromatic ginger, star anise, roasted garlic, and spring-onion mountain broth simmered for 6 hours —
+              soul-warming alongside any bowl.</p>
             <div class="mp-spice">🌿 Mild &amp; Herby · Steaming Hot</div>
           </div>
           <div class="mp-side-card">
             <h3>Crispy Kurkure Cup</h3>
             <span class="mp-tag-pr">₹89 · Shareable</span>
-            <p>Crunchy spiced rice-and-lentil crisps dusted with Kashmiri chilli, black salt, and lime zest for maximum crunch between bites.</p>
+            <p>Crunchy spiced rice-and-lentil crisps dusted with Kashmiri chilli, black salt, and lime zest for maximum
+              crunch between bites.</p>
             <div class="mp-spice">🌶️ Tangy &amp; Crisp · Dip in Tibetan Garlic</div>
           </div>
         </div>
@@ -1791,7 +1859,8 @@
         <span class="mp-note">Cool down the spice!</span>
         <h2 class="mp-h2">Chai &amp; Mountain Coolers.</h2>
         <p class="mp-sub">
-          Brewed fresh from Assam tea gardens and Darjeeling estates — crisp iced coolers and masala cutting chai made to balance our fiery chutneys.
+          Brewed fresh from Assam tea gardens and Darjeeling estates — crisp iced coolers and masala cutting chai made
+          to balance our fiery chutneys.
         </p>
 
         <div class="mp-drinks-grid">
@@ -1824,17 +1893,20 @@
       <span class="mp-note">Pull up a stool!</span>
       <h2 class="mp-h2">Visit Our Counters.</h2>
       <p class="mp-sub">
-        Watch our chefs pleat momos and ladle hot broth live behind brushed-steel counters — open every day from 11:30 AM to 11:30 PM.
+        Watch our chefs pleat momos and ladle hot broth live behind brushed-steel counters — open every day from 11:30
+        AM to 11:30 PM.
       </p>
 
       <div class="mp-loc-grid">
         <div class="mp-loc">
           <h3>Indiranagar · Bengaluru</h3>
-          <p>100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038<br>Dine-in Counter · Express Pick-Up · Late-Night Delivery</p>
+          <p>100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru 560038<br>Dine-in Counter · Express Pick-Up ·
+            Late-Night Delivery</p>
         </div>
         <div class="mp-loc">
           <h3>Khan Market · New Delhi</h3>
-          <p>Middle Lane, Khan Market, Rabindra Nagar, New Delhi 110003<br>Dine-in Counter · Express Pick-Up · Central Delhi Delivery</p>
+          <p>Middle Lane, Khan Market, Rabindra Nagar, New Delhi 110003<br>Dine-in Counter · Express Pick-Up · Central
+            Delhi Delivery</p>
         </div>
       </div>
     </section>
@@ -1891,18 +1963,27 @@
   <!-- Coral Rubber-Glove Cursor (58x62 SVG, 3 states: open, point, grab) -->
   <svg id="glove" data-state="open" viewBox="0 0 58 62" aria-hidden="true">
     <!-- OPEN PALM -->
-    <g class="g-pose g-open" fill="#f2766a" stroke="#a8392f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M16 54 L15 39 C11 36 8 30 9 25 C10 21 14 21 16 25 L17 28 L16 14 C16 10 21 10 21 14 L22 24 L24 9 C24 5 29 5 29 9 L29 23 L32 10 C32 6 37 6 37 10 L36 24 L40 15 C41 11 46 13 45 17 L41 34 C40 41 37 46 35 54 Z"></path>
+    <g class="g-pose g-open" fill="#f2766a" stroke="#a8392f" stroke-width="2.2" stroke-linejoin="round"
+      stroke-linecap="round">
+      <path
+        d="M16 54 L15 39 C11 36 8 30 9 25 C10 21 14 21 16 25 L17 28 L16 14 C16 10 21 10 21 14 L22 24 L24 9 C24 5 29 5 29 9 L29 23 L32 10 C32 6 37 6 37 10 L36 24 L40 15 C41 11 46 13 45 17 L41 34 C40 41 37 46 35 54 Z">
+      </path>
       <path d="M16 49 Q26 46 35 49" fill="none"></path>
     </g>
     <!-- POINT -->
-    <g class="g-pose g-point" fill="#f2766a" stroke="#a8392f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M17 54 L16 39 C11 35 9 30 11 26 C13 23 17 25 18 29 L18 11 C18 6 24 6 24 11 L24 25 C26 22 30 22 31 26 C33 23 37 24 38 28 C40 26 44 28 43 33 L41 42 C39 47 37 50 36 54 Z"></path>
+    <g class="g-pose g-point" fill="#f2766a" stroke="#a8392f" stroke-width="2.2" stroke-linejoin="round"
+      stroke-linecap="round">
+      <path
+        d="M17 54 L16 39 C11 35 9 30 11 26 C13 23 17 25 18 29 L18 11 C18 6 24 6 24 11 L24 25 C26 22 30 22 31 26 C33 23 37 24 38 28 C40 26 44 28 43 33 L41 42 C39 47 37 50 36 54 Z">
+      </path>
       <path d="M17 49 Q26 46 36 49" fill="none"></path>
     </g>
     <!-- GRAB FIST -->
-    <g class="g-pose g-grab" fill="#f2766a" stroke="#a8392f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M15 54 L14 38 C11 33 11 24 16 21 C19 19 23 20 24 22 C26 19 30 19 32 22 C34 19 38 20 39 23 C42 22 46 25 45 30 L43 40 C41 46 38 50 36 54 Z"></path>
+    <g class="g-pose g-grab" fill="#f2766a" stroke="#a8392f" stroke-width="2.2" stroke-linejoin="round"
+      stroke-linecap="round">
+      <path
+        d="M15 54 L14 38 C11 33 11 24 16 21 C19 19 23 20 24 22 C26 19 30 19 32 22 C34 19 38 20 39 23 C42 22 46 25 45 30 L43 40 C41 46 38 50 36 54 Z">
+      </path>
       <path d="M16 31 C20 29 25 30 27 34" fill="none"></path>
       <path d="M15 49 Q26 46 36 49" fill="none"></path>
     </g>
@@ -3122,4 +3203,5 @@
     })();
   </script>
 </body>
+
 </html>
